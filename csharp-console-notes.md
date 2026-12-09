@@ -14,7 +14,7 @@
 
 Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/)
 
-A 14. fejezet, valamint az 1–4., a 8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
+A 14. fejezet, valamint az 1–5., a 8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
 
 Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu)
 
@@ -63,7 +63,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra vár |
 | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra vár |
 | 04 | Szövegek | lektorálásra vár |
-| 05 | Metódusok | tervezett |
+| 05 | Metódusok | lektorálásra vár |
 | 06 | Programozási tételek ciklussal | tervezett |
 | 07 | Saját típus: osztály és objektum | tervezett |
 | 08 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra vár |
@@ -2828,7 +2828,747 @@ Console.WriteLine($"Vezetéknév: {name.Substring(0, space)}, keresztnév: {name
 
 <!-- pdf-page-break -->
 
-> **A 05–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat (01. fejezet), az elágazást és a ciklust (02. fejezet), a `List<T>` listát (03. fejezet), a szövegek darabolását (`Split`, `Trim`, 04. fejezet), a metódusokat, a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
+# 05 – Metódusok
+
+| | |
+|---|---|
+| **Témakör** | saját metódus a `Program.cs` végén (`static`); paraméter és argumentum; visszatérési érték (`return`), `void`; egysoros metódus (`=>`); `bool`, `string`, `List<int>` visszatérés; több visszatérési érték: tuple és `out`; érték és referencia átadása; konstans a metódusban; refaktorálás: metódus kiemelése; léptetés metódusba (F11) |
+| **Előfeltétel** | 04. fejezet: szövegek; 03. fejezet: tömb, lista, érték- és referenciatípus (3.5); 02. fejezet: `switch` kifejezés, ciklusok, szökőév (2.2) |
+| **Törzsfeladatok** | 5.1, 5.2, 5.3, 5.4, 5.5, 5.8 |
+| **Becsült idő** | kb. 8 tanóra |
+| **Forrás** | az 5.2–5.8 feladat és az 1–9. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
+
+Az eddigi programjaid felülről lefelé futottak, és ha valamit kétszer kellett csinálni (például ellenőrzötten bekérni egy számot), a kódot lemásoltad. Ebben a fejezetben a kód egy darabjának nevet adsz: ez a **metódus** (method). Egyszer megírod, és ahányszor kell, meghívod. A metódus kap adatot (paraméter), és visszaadhat eredményt (visszatérési érték). Jó metódusnevekkel a program főrésze úgy olvasható, mint egy tartalomjegyzék.
+
+**Olvasnivaló a fejezethez:** [Metódusok](https://learn.microsoft.com/dotnet/csharp/methods), [Helyi függvények](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/local-functions) (Microsoft Learn).
+
+---
+
+## 5.1 Hullámvasút
+
+**Cél:** a vidámpark hullámvasútjára az ülhet fel, aki legalább 10 éves és legalább 140 cm magas. A program bekéri, hányan állnak a sorban (1–6), majd mindenkinek az életkorát és a magasságát, ellenőrzötten. Mindenkiről megmondja, felülhet-e, a végén összesít.
+
+**Minta kimenet:**
+
+```text
+Hullámvasút – beléptetés
+========================
+Hány fő áll a sorban (1–6)? «3»
+1. fő életkora (3–99): «12»
+1. fő magassága (cm, 80–220): «151»
+   Felülhet.
+2. fő életkora (3–99): «8»
+2. fő magassága (cm, 80–220): «145»
+   Sajnos nem ülhet fel.
+3. fő életkora (3–99): «húsz»
+3 és 99 közötti egész számot írj: «35»
+3. fő magassága (cm, 80–220): «250»
+80 és 220 közötti egész számot írj: «182»
+   Felülhet.
+Felülhet: 2 fő, nem ülhet fel: 1 fő.
+```
+
+> **Új elem: saját metódus**
+>
+> ```csharp
+> int visitors = ReadInt("Hány fő áll a sorban (1–6)? ", 1, 6);         // hívás
+>
+> static int ReadInt(string prompt, int min, int max)                   // fej
+> {                                                                     // törzs
+>     Console.Write(prompt);
+>     int number;
+>     while (!int.TryParse(Console.ReadLine(), out number) || number < min || number > max)
+>     {
+>         Console.Write($"{min} és {max} közötti egész számot írj: ");
+>     }
+>     return number;                                                    // eredmény
+> }
+> ```
+>
+> - A metódus **feje** (header) sorrendben: `static`, a visszatérési érték típusa (`int`), a név (PascalCase, igével kezdődik: `ReadInt`, `PrintTitle`), zárójelben a **paraméterek** típussal. A **törzs** kapcsos zárójelek között áll.
+> - A metódust a nevével és zárójelben az **argumentumokkal** hívod: `ReadInt("Életkor: ", 3, 99)`. Az argumentumok sorrendben a paraméterekbe kerülnek: `prompt = "Életkor: "`, `min = 3`, `max = 99`.
+> - A `return` befejezi a metódust, és az utána álló értéket adja vissza a hívás helyére. Ha a metódus nem ad vissza semmit (csak kiír, rajzol, módosít), a típusa `void`, és nem kell `return`.
+> - A metódusokat a `Program.cs` **végére** írjuk, a főprogram után; a főprogram ettől még felülről indul. Előbb is hívhatod, mint ahol a metódus áll.
+> - A `static` azt jelenti: a metódus nem látja a főprogram változóit, mindent paraméterként kap. Így a metódus magában is érthető, és bárhonnan hívható. (A konstansokat látja: 5.7.)
+>
+> Bővebben: [Metódusok](https://learn.microsoft.com/dotnet/csharp/methods), [Felső szintű utasítások](https://learn.microsoft.com/dotnet/csharp/fundamentals/program-structure/top-level-statements)
+
+> **Jó tudni: metódus kiemelése (refaktorálás).** Ha egy kódrészletből utólag csinálnál metódust, a Visual Studio megteszi helyetted: jelöld ki a sorokat, nyomd meg a **Ctrl + .** billentyűt (Quick Actions and Refactorings), és válaszd az **Extract method** lehetőséget. A szükséges paramétereket és a visszatérési értéket magától kitalálja; a nevet utána írd át beszédesre (**Ctrl + R, Ctrl + R**: átnevezés minden előfordulásnál). A program működése nem változik, csak a szerkezete: ez a **refaktorálás** (refactoring).
+>
+> Bővebben: [Metódus kiemelése](https://learn.microsoft.com/visualstudio/ide/reference/extract-method)
+
+**Működés:**
+
+1. Konstansok: a legkisebb életkor (10) és magasság (140).
+2. Írj `void PrintTitle(string title)` metódust: kiírja a címet, alá annyi `=` jelet, ahány karakteres a cím (`new string('=', title.Length)`).
+3. Írd meg a `ReadInt` metódust a fenti formában.
+4. A főprogram: cím, a létszám bekérése, majd `for` ciklusban az életkor és a magasság bekérése `ReadInt` hívásokkal, döntés, számlálás.
+5. A végén írd ki, hányan ülhetnek fel, és hányan nem.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta kimenet bemenetei | `Felülhet: 2 fő, nem ülhet fel: 1 fő.` |
+| Létszám: `7`, `0`, majd `1`; 10 év, 139 cm | kétszer kér újra; `Sajnos nem ülhet fel.` |
+| A `ReadInt` végéről törlöd a `return number;` sort | fordítási hiba: `CS0161: 'ReadInt(string, int, int)': not all code paths return a value` |
+| `ReadInt("Életkor: ", 3)` (hiányzik egy argumentum) | fordítási hiba: `CS7036: There is no argument given that corresponds to the required parameter 'max'…` |
+| Megszámolod, hányszor szerepel a programban a bekérő ciklus | egyszer; a metódus nélkül háromszor kellene leírni |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írj `bool AskYesNo(string question)` metódust, amely `i` vagy `n` választ fogad el, és a program a végén kérdezze meg, jön-e még egy csoport.
+- Emeld ki a döntést egy `bool CanRide(int age, int height)` metódusba (5.3).
+
+---
+
+## 5.2 Osztályzat és hónap
+
+**Cél:** két metódus. A `GradeName` a számjegyes osztályzathoz (1–5) a szöveges nevét adja, érvénytelen számra ezt jelzi. A `MonthNumber` a hónap nevéhez a sorszámát adja (kis- és nagybetűtől, a szélein álló szóközöktől függetlenül), ismeretlen névre 0-t. A főprogram több argumentummal is kipróbálja őket.
+
+**Minta kimenet:**
+
+```text
+0: érvénytelen osztályzat
+1: elégtelen
+2: elégséges
+3: közepes
+4: jó
+5: jeles
+6: érvénytelen osztályzat
+„január”: a(z) 1. hónap
+„Május”: a(z) 5. hónap
+„ december ”: a(z) 12. hónap
+„Smarch”: nincs ilyen hónap
+```
+
+> **Új elem: egysoros metódus és `return` ciklusból**
+>
+> ```csharp
+> static string GradeName(int grade) => grade switch
+> {
+>     1 => "elégtelen",
+>     // …
+>     5 => "jeles",
+>     _ => "érvénytelen osztályzat",
+> };
+> ```
+>
+> - Ha a metódus törzse egyetlen kifejezés, a kapcsos zárójelek és a `return` helyett `=>` is írható (expression-bodied member). A `switch` kifejezés (2.1) erre tökéletes: a metódus a kiválasztott ág értékét adja vissza.
+> - A `return` bárhol állhat, ciklus belsejében is: amint megvan az eredmény, a metódus azonnal véget ér, a ciklus hátralevő része nem fut le. Ha a ciklus végig nem talál semmit, a ciklus utáni `return 0;` fut le.
+> - A visszaadott 0 itt azt jelenti: nincs ilyen hónap. Ez a „nincs eredmény” jelzése, mint a 4. fejezetben az `IndexOf` −1-e.
+>
+> Bővebben: [Kifejezéstörzsű tagok](https://learn.microsoft.com/dotnet/csharp/programming-guide/statements-expressions-operators/expression-bodied-members)
+
+**Működés:**
+
+1. A `GradeName` `switch` kifejezéssel, `=>` törzzsel.
+2. A `MonthNumber` egy tömbben tárolja a hónapneveket. A kapott nevet tisztítsd meg (`Trim`, `ToLower`), majd keresd meg a tömbben; ha megvan, add vissza az index + 1-et.
+3. A főprogram `for` ciklussal 0-tól 6-ig kiírja az osztályzatok nevét, és egy tömb neveivel kipróbálja a `MonthNumber`-t.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta kimenet | 0 és 6: `érvénytelen osztályzat`; `„ december ”`: 12. hónap |
+| A `_` ág nélkül | figyelmeztetés: `CS8509`; futáskor a `GradeName(0)` hívásnál `SwitchExpressionException` (*Unmatched value was 0.*) |
+| A `MonthNumber`-ben `return i;` | minden hónap eggyel kisebb, a január `nincs ilyen hónap` lesz |
+| A ciklus utáni `return 0;` nélkül | fordítási hiba: `CS0161` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írj fordított irányú `string MonthName(int number)` metódust.
+- A `MonthNumber` fogadja el a rövidítést is (`jan`, `febr`, `márc`): elég, ha a hónap neve így kezdődik (`StartsWith`).
+
+---
+
+## 5.3 Háromszög
+
+**Cél:** a program bekéri egy háromszög három oldalát (pozitív valós számok), és ha szerkeszthető belőlük háromszög, kiírja a kerületét és a területét két tizedesjegyre.
+
+**Minta kimenet:**
+
+```text
+A háromszög oldalai:
+a = «3»
+b = «4»
+c = «5»
+Kerület: 12,00
+Terület: 6,00
+```
+
+> **Új elem: `bool` metódus és metódus a metódusban**
+>
+> ```csharp
+> static bool IsTriangle(double a, double b, double c)
+> {
+>     return a + b > c && a + c > b && b + c > a;
+> }
+>
+> static double Area(double a, double b, double c)
+> {
+>     double s = Perimeter(a, b, c) / 2;              // másik metódust hív
+>     return Math.Sqrt(s * (s - a) * (s - b) * (s - c));
+> }
+> ```
+>
+> - A `bool` metódus eldöntendő kérdésre válaszol, ezért a neve `Is`, `Has` vagy `Can` kezdetű, és elágazás feltételében olvasható: `if (IsTriangle(a, b, c))`.
+> - A feltétel értéke maga is `bool`, ezért `return a + b > c && …;` elég. Fölösleges így írni: `if (feltétel) { return true; } else { return false; }`.
+> - Egy metódus hívhat másik metódust: az `Area` a `Perimeter` eredményéből számol (Hérón-képlet: *s* a félkerület).
+> - A paraméter neve lehet ugyanaz, mint a főprogram egy változójáé (`a`, `b`, `c`): a metódusban a paraméter számít.
+> - A `Math` osztály metódusai: `Math.Sqrt(x)` négyzetgyök, `Math.Pow(x, y)` hatvány, `Math.Abs(x)` abszolút érték, `Math.Min`, `Math.Max`, `Math.Round(x, 2)`.
+>
+> Bővebben: [Math osztály](https://learn.microsoft.com/dotnet/api/system.math)
+
+**Működés:**
+
+1. Írj `double ReadPositive(string prompt)` metódust (a `ReadInt` mintájára, `double.TryParse`-szal), és kérd be vele az oldalakat.
+2. Írd meg az `IsTriangle`, a `Perimeter` (egysoros) és az `Area` metódust.
+3. A főprogram csak bekér, dönt és kiír: a számolás a metódusokban van.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `3`, `4`, `5` | kerület 12,00, terület 6,00 |
+| `1`, `2`, `3` | `nem szerkeszthető háromszög` (1 + 2 nem nagyobb 3-nál) |
+| `0`, `-2`, `három`, majd `2,5`, `2,5`, `2,5` | háromszor kér újra; kerület 7,50, terület 2,71 |
+| Töréspont az `Area` hívásánál, majd **F11** (*Step Into*, 2.7) | a végrehajtás belép az `Area`-ba, onnan a `Perimeter`-be; a *Locals* ablakban a paraméterek értéke látszik. Az **F10** a hívást egy lépésben hajtja végre. |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írj `string TriangleType(double a, double b, double c)` metódust: szabályos, egyenlő szárú vagy általános.
+- Döntsd el, derékszögű-e a háromszög. (A valós számok miatt ne `==`-vel hasonlíts, hanem azt nézd, hogy a különbség abszolút értéke kisebb-e 0,0001-nél.)
+
+---
+
+## 5.4 Kerület és terület
+
+**Cél:** egy lakás három szobájának méretei (szélesség és hosszúság méterben) két tömbben vannak. Egyetlen metódus adja vissza a téglalap kerületét **és** területét; a program szobánként kiírja őket, a végén az összes alapterületet.
+
+**Minta kimenet:**
+
+```text
+nappali      4 × 3,5 m: kerület 15,0 m, terület 14,00 m²
+gyerekszoba  3,2 × 2,8 m: kerület 12,0 m, terület 8,96 m²
+konyha       5,5 × 4 m: kerület 19,0 m, terület 22,00 m²
+Összes alapterület: 44,96 m²
+Ugyanez out paraméterekkel (nappali): 15,0 m, 14,00 m²
+```
+
+> **Új elem: több visszatérési érték (tuple és `out`)**
+>
+> ```csharp
+> static (double Perimeter, double Area) Rectangle(double width, double length)
+> {
+>     return (2 * (width + length), width * length);
+> }
+>
+> (double perimeter, double area) = Rectangle(4, 3.5);   // szétbontás két változóba
+> ```
+>
+> - A `return` egyetlen értéket ad vissza. Ha kettő kell, zárójelben összefogod őket: ez a **tuple** (rendezett pár, n-es). A típusa zárójelben a tagok típusa és neve: `(double Perimeter, double Area)`.
+> - A hívó két változóba bonthatja szét az eredményt. A változók nevét te adod, a **sorrend** számít, nem a név.
+> - A régebbi megoldás az `out` paraméter: a metódus ezekbe írja az eredményt, a hívásnál is ki kell írni az `out` szót. Ilyet használ a `TryParse` (1.6): egy `bool` a visszatérési érték, a szám `out` paraméterben jön.
+>
+> ```csharp
+> static void RectangleOut(double width, double length, out double perimeter, out double area)
+> {
+>     perimeter = 2 * (width + length);
+>     area = width * length;
+> }
+>
+> RectangleOut(4, 3.5, out double p, out double t);
+> ```
+>
+> Saját metódusban a tuple-t használd; az `out` paramétert a beépített metódusok miatt kell ismerned.
+>
+> Bővebben: [Tuple típusok](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/value-tuples), [Metódusparaméterek (`out`)](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/method-parameters)
+
+**Működés:**
+
+1. A szobák neve, szélessége és hossza három tömbben (párhuzamos tömbök, 3.6).
+2. Írd meg a `Rectangle` metódust tuple visszatérési értékkel.
+3. `for` ciklusban hívd meg minden szobára, bontsd szét az eredményt, írd ki, és összegezd a területet.
+4. Írd meg az `out` paraméteres változatot is, és hívd meg a nappalira.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A három szoba | 15,0 / 12,0 / 19,0 m; összesen 44,96 m² |
+| `(double area, double perimeter) = …` | a kerület és a terület felcserélődik: a változók neve nem számít, csak a sorrend |
+| A hívásban elhagyod az utolsó `out` szót (előre deklarált `t` változóval: `out p, t`) | fordítási hiba: `CS1620: Argument 4 must be passed with the 'out' keyword` |
+| Az `out` metódusban az `area = …` sort törlöd | fordítási hiba: `CS0177`, az `out` paraméternek a metódus végéig értéket kell kapnia |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A metódus adja vissza a szoba átlójának hosszát is (három tagú tuple).
+- Kérd be a szobák méretét a felhasználótól (`ReadPositive`, 5.3).
+
+---
+
+## 5.5 Keverés
+
+**Cél:** írj `Shuffle` metódust, amely egy karaktertömb elemeit véletlen sorrendbe keveri, és erre építve `Anagram` metódust, amely egy szó egy véletlen anagrammáját adja vissza. A program háromszor kiírja az INFORMATIKA szó egy anagrammáját.
+
+**Minta kimenet** (véletlen):
+
+```text
+Összekeverve: MRNIAATIFKO
+1. anagramma: ARFNTIIOKAM
+2. anagramma: NORFIATKIAM
+3. anagramma: AKOIRITAMFN
+Az eredeti szó: INFORMATIKA
+```
+
+> **Új elem: tömb paraméter – a metódus a hívó tömbjét módosítja**
+>
+> ```csharp
+> static void Shuffle(char[] items)
+> {
+>     for (int i = items.Length - 1; i > 0; i--)
+>     {
+>         int j = Random.Shared.Next(i + 1);           // 0 … i
+>         (items[i], items[j]) = (items[j], items[i]); // csere
+>     }
+> }
+> ```
+>
+> - A 3.5-ben láttad: a tömb referenciatípus. A metódus paramétere ugyanarra a tömbre mutat, mint a hívó változója, ezért a `Shuffle` a **hívó tömbjét** keveri össze, és nem kell visszaadnia semmit (`void`).
+> - Az értéktípusú paraméter (`int`, `double`, `bool`) **másolat**: ha a metódus átírja, a hívó változója nem változik. A `string` paraméter sem változik a hívónál, mert a szöveg nem módosítható: a metódus csak új szöveget készíthet, és azt vissza kell adnia.
+> - A keverés módja: hátulról haladva minden elemet kicserélünk egy véletlen, nála nem hátrébb álló elemmel (Fisher–Yates-keverés). Minden sorrend egyforma eséllyel jön ki. A `Random.Shared.Shuffle` (4.7) ugyanezt teszi.
+> - Két változó cseréje egy sorban: `(x, y) = (y, x);` (tuple, 5.4). Segédváltozóval: `char temp = x; x = y; y = temp;`.
+>
+> Bővebben: [Metódusparaméterek](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/method-parameters)
+
+**Működés:**
+
+1. Írd meg a `Shuffle` metódust.
+2. Az `Anagram(string text)` készítsen karaktertömböt a szövegből (`ToCharArray`, 4.4), keverje meg a `Shuffle`-lel, és adja vissza új szövegként.
+3. A főprogram keverjen meg egyszer egy karaktertömböt közvetlenül is, majd hívja meg háromszor az `Anagram`-ot.
+4. Végül írd ki az eredeti szót tartalmazó változót.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Többször futtatod | minden futáskor más sorrend; mindig 11 betű, két I és két A |
+| `Anagram(word);` után kiírod a `word` változót | `INFORMATIKA`: a szöveg nem változott, az eredményt a hívás eldobta |
+| A `Shuffle` hívás után kiírod a `letters` tömböt | összekeveredett: a metódus a hívó tömbjét módosította |
+| A `Shuffle`-ben `Next(i + 1)` helyett `Next(i)` | az utolsó betű soha nem marad a helyén: nem minden sorrend jöhet ki, a keverés nem egyenletes |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írj `int[] Permutation(int n)` metódust, amely az 1, 2, …, *n* számok egy véletlen sorrendjét adja vissza (4. gyakorló feladat).
+- Írj `void Reverse(int[] numbers)` metódust, amely helyben megfordítja a tömböt.
+
+---
+
+## 5.6 Osztók és prímek
+
+**Cél:** a program bekér egy pozitív egész számot, kiírja az osztóit és azok számát, megmondja, prímszám-e, végül kiírja a prímszámokat 50-ig. Az osztókat egy metódus listában adja vissza, a prímvizsgálat egy `bool` metódus.
+
+**Minta kimenet:**
+
+```text
+Pozitív egész szám (1–100000): «360»
+Osztói (24 db): 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360
+Nem prímszám.
+Prímek 50-ig: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+```
+
+> **Új elem: lista visszatérési érték és korai `return`**
+>
+> ```csharp
+> static List<int> Divisors(int n)
+> {
+>     List<int> result = [];
+>     for (int d = 1; d <= n; d++)
+>     {
+>         if (n % d == 0)
+>         {
+>             result.Add(d);
+>         }
+>     }
+>     return result;
+> }
+> ```
+>
+> - A metódus listát is visszaadhat: a hívó megkapja a kész listát, és azt csinál vele, amit akar (kiírja, megszámolja, összegzi).
+> - Az `IsPrime` metódus az első osztónál `return false;`-szal kilép: fölösleges tovább keresni. Elég a szám négyzetgyökéig keresni (`d * d <= n`), mert ha *n*-nek van osztója a gyöke fölött, akkor van alatta is.
+> - Az 1 nem prímszám, ezért a metódus első sora: `if (n < 2) { return false; }`.
+
+**Működés:**
+
+1. Kérd be a számot a `ReadInt` metódussal (5.1; másold át).
+2. Írd meg a `Divisors` metódust, és írd ki az eredményét `string.Join`-nal.
+3. Írd meg az `IsPrime` metódust a fenti két gondolattal.
+4. Gyűjtsd listába a prímeket 1-től 50-ig, és írd ki őket.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `360` | 24 osztó, nem prímszám |
+| `97` | `Osztói (2 db): 1, 97`, prímszám |
+| `1` | `Osztói (1 db): 1`, nem prímszám |
+| Az `IsPrime` helyett `Divisors(n).Count == 2` | ugyanaz az eredmény, egyszerűbb kód, de nagy számnál lassabb (minden osztót végignéz) |
+| Az `n < 2` vizsgálat nélkül | az 1 prímnek látszik: a ciklus egyszer sem fut le |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írj `int DivisorCount(int n)` metódust, és keresd meg 1 és 1000 között azt a számot, amelynek a legtöbb osztója van.
+- Írj `int Gcd(int a, int b)` metódust a legnagyobb közös osztóra (5. gyakorló feladat).
+
+---
+
+## 5.7 Hangrend
+
+**Cél:** a magyar szavak magánhangzói alapján egy szó lehet mély (a, á, o, ó, u, ú), magas (e, é, i, í, ö, ő, ü, ű) vagy vegyes hangrendű. Írj metódust, amely egy szóról eldönti, melyik; ha nincs benne magánhangzó, azt jelezze. A főprogram egy szólistán próbálja ki.
+
+**Minta kimenet:**
+
+```text
+autó     mély hangrendű
+kenyér   magas hangrendű
+papír    vegyes hangrendű
+Ödön     magas hangrendű
+TÜKÖR    magas hangrendű
+pszt     nincs benne magánhangzó
+kávé     vegyes hangrendű
+```
+
+> **Új elem: konstans a metódusban**
+>
+> ```csharp
+> const string LowVowels = "aáoóuú";
+> const string HighVowels = "eéiíöőüű";
+>
+> static string VowelHarmony(string word)
+> {
+>     // … LowVowels.Contains(c) …
+> }
+> ```
+>
+> - A `static` metódus a főprogram **változóit** nem látja, a **konstansait** viszont igen. Ami a program egészére rögzített (betűkészlet, határérték), azt konstansba teszed a program elején, és a metódusok használhatják.
+> - Ha a `LowVowels` változó lenne (`string lowVowels = …`), a fordító nem engedné: `CS8421: A static local function cannot contain a reference to 'lowVowels'.` Ilyenkor paraméterként add át.
+> - A `string.Contains` egy karaktert is kereshet: `"aáoóuú".Contains(c)`. Ezzel egyetlen feltételben vizsgálod, hogy a karakter mély magánhangzó-e.
+
+**Működés:**
+
+1. Konstansba tedd a mély és a magas magánhangzókat.
+2. A `VowelHarmony` két `bool` változóban jegyzi meg, talált-e mély, illetve magas magánhangzót (kisbetűsítve vizsgálj).
+3. A ciklus után négy eset: mindkettő → vegyes, csak mély, csak magas, egyik sem. Mindegyik ág `return`-nel ér véget.
+4. A főprogram egy szótömbön `foreach` ciklussal hívja meg, a szót 8 karakter szélesen, balra igazítva írja ki.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta szavai | `papír` és `kávé` vegyes, `Ödön` és `TÜKÖR` magas |
+| A `ToLower` nélkül | `TÜKÖR`: `nincs benne magánhangzó`; az `Ödön` magas marad, mert a második `ö` kisbetű |
+| A konstansok helyett változók | fordítási hiba: `CS8421` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A metódus a szó helyett egy egész mondatot kapjon, és szavanként adja vissza az eredményt (`Split`, 4.6).
+- Számold meg egy szövegben a mély, a magas és a vegyes hangrendű szavakat.
+
+---
+
+## 5.8 Az év hány százaléka telt el?
+
+**Cél:** a program bekér egy időpontot (év, hónap, nap, óra, perc), és kiírja, hogy az év szökőév-e, hány napos, hányadik napja a megadott nap, és az évnek hány százaléka telt el addig a percig. A napot csak az adott hónap napjainak száma szerint fogadja el.
+
+**Minta kimenet:**
+
+```text
+Add meg az időpontot!
+Év (1901–2100): «2026»
+Hónap (1–12): «12»
+Nap (1–31): «9»
+Óra (0–23): «19»
+Perc (0–59): «30»
+2026. nem szökőév, 365 napos.
+Ez az év 343. napja.
+Az évből eddig 93,92% telt el.
+```
+
+Ez a fejezet záró feladata: új elem nincs benne, a metódusok egymásra épülnek.
+
+**Működés:**
+
+1. Másold át a `ReadInt` metódust (5.1).
+2. Írd meg a következő metódusokat; mindegyik a korábbiakat használja:
+   - `bool IsLeapYear(int year)`: a 2.2 szabálya;
+   - `int DaysInYear(int year)`: 365 vagy 366 (egysoros);
+   - `int DaysInMonth(int year, int month)`: tömbből, szökőévben a február 29;
+   - `int DayOfYear(int year, int month, int day)`: az előző hónapok napjai összeadva, plusz a nap;
+   - `double YearPercent(int year, int month, int day, int hour, int minute)`: az eltelt percek és az év perceinek aránya százalékban.
+3. A nap bekérésénél a felső határ a `DaysInMonth(year, month)`.
+4. A főprogram csak bekér és kiír.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 2026. 12. 09. 19:30 | 343. nap, 93,92% |
+| 2024. 02. `30`, majd `29`, 12:00 | a 30-at nem fogadja el (`Nap (1–29)`); 60. nap, 16,26% |
+| 2026. 01. 01. 0:00 | 1. nap, 0,00% |
+| 2024. 07. 02. 0:00 | 184. nap, 50,00%: a szökőév pontosan fele |
+| 2100. 12. 31. 23:59 | `nem szökőév` (100-zal osztható, 400-zal nem); 100,00%, mert a hiányzó egy perc két tizedesjegyre kerekítve eltűnik |
+| A `DayOfYear`-ben `m <= month` | minden nap egy hónappal később lesz, decemberben a százalék 100 fölé megy |
+
+A 08. fejezetben a `DateTime` típus ezt egyszerűbben tudja (`DayOfYear`, `DateTime.IsLeapYear`). Most az a cél, hogy lásd, hogyan épül fel egy nagyobb feladat kis, egyenként kipróbálható metódusokból.
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki azt is, hány nap van hátra az évből, és hány nap van hátra a születésnapodig.
+- Írj `string DayName(int year, int month, int day)` metódust, amely megmondja, a hét melyik napjára esik a dátum. (Ötlet: 2026. január 1. csütörtök; számold ki, hány nap telt el azóta, és vedd a 7-tel való osztás maradékát.)
+
+---
+
+## Összefoglalás
+
+- Metódus: `static` + visszatérési típus + név + paraméterek, törzs kapcsos zárójelben. A `Program.cs` végére írjuk.
+- Hívás: név és argumentumok: `ReadInt("Kor: ", 3, 99)`. Az argumentumok sorrendben a paraméterekbe kerülnek.
+- `return` érték: befejezi a metódust. `void`: nincs visszatérési érték. Egysoros törzs: `=> kifejezés;`.
+- `bool` metódus: `Is…`, `Has…`, `Can…` név, `return feltétel;`.
+- Több eredmény: tuple (`(double Perimeter, double Area)`), a hívó szétbontja; régebbi forma az `out` paraméter.
+- Értéktípusú paraméter másolat; tömb és lista paraméter a hívó adatára mutat, a metódus módosíthatja. A `string` nem módosítható: az új szöveget vissza kell adni.
+- A `static` metódus a főprogram változóit nem látja, a konstansait igen.
+- Refaktorálás: kijelölés, **Ctrl + .**, *Extract method*; léptetés metódusba: **F11**.
+
+> **Jó tudni: túlterhelés.** A beépített metódusoknak gyakran több változata van ugyanazzal a névvel, más paraméterekkel: `Math.Round(x)` és `Math.Round(x, 2)`, vagy a `Console.WriteLine` szöveggel, számmal, paraméter nélkül. Ez a **túlterhelés** (overloading). A `Program.cs` végére írt metódusoknál ez nem megy: két azonos nevű metódusra a fordító `CS0128` hibát ad (*A local variable or function named 'Area' is already defined in this scope*). Osztályban (07. fejezet) már írhatsz túlterhelt metódusokat.
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+int[] scores = [12, 18, 7, 20];
+Console.WriteLine($"Átlag: {Average(scores):F2}");       // hívás: név, zárójelben az argumentum
+(int min, int max) = MinMax(scores);                     // két érték egyszerre
+Console.WriteLine($"Legkisebb: {min}, legnagyobb: {max}");
+AddBonus(scores, 2);                                     // a tömböt a metódus módosítja
+Console.WriteLine($"Pótponttal: {string.Join(", ", scores)}");
+Console.WriteLine(IsPassed(scores[2]) ? "A 3. dolgozat megfelelt." : "A 3. dolgozat nem felelt meg.");
+
+static double Average(int[] numbers)                     // visszatérési típus, név, paraméterek
+{
+    int sum = 0;
+    foreach (int n in numbers)
+    {
+        sum += n;
+    }
+    return (double)sum / numbers.Length;                 // return: az eredmény
+}
+
+static (int Min, int Max) MinMax(int[] numbers)          // tuple: több visszatérési érték
+{
+    int min = numbers[0];
+    int max = numbers[0];
+    foreach (int n in numbers)
+    {
+        min = Math.Min(min, n);
+        max = Math.Max(max, n);
+    }
+    return (min, max);
+}
+
+static void AddBonus(int[] numbers, int bonus)           // void: nincs visszatérési érték
+{
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        numbers[i] += bonus;
+    }
+}
+
+static bool IsPassed(int score) => score >= 10;          // egysoros metódus
+```
+
+A program kimenete: `Átlag: 14,25`, `Legkisebb: 7, legnagyobb: 20`, `Pótponttal: 14, 20, 9, 22`, `A 3. dolgozat nem felelt meg.`
+
+## Mit ír ki?
+
+Előbb gondold végig papíron, utána futtasd le. Mindhárom blokk egy-egy önálló program; a metódusok a végén állnak.
+
+**1.**
+
+```csharp
+Console.WriteLine($"A: {Square(3) + Square(4)}");
+Console.WriteLine($"B: {Square(Square(2))}");
+Console.WriteLine($"C: {Bigger(7, Square(3))}");
+Console.WriteLine($"D: {Bigger(Square(-3), 9)}");
+
+static int Square(int x) => x * x;
+static int Bigger(int x, int y) => x > y ? x : y;
+```
+
+**2.**
+
+```csharp
+int n = 5;
+int[] a = [5, 5];
+Change(n, a);
+Console.WriteLine($"A: {n} {a[0]} {a[1]}");
+string s = "nap";
+Append(s);
+Console.WriteLine($"B: {s}");
+s = Appended(s);
+Console.WriteLine($"C: {s}");
+
+static void Change(int x, int[] numbers)
+{
+    x = 10;
+    numbers[0] = 10;
+    numbers = [20, 20];
+}
+static void Append(string text)
+{
+    text += "fény";
+}
+static string Appended(string text) => text + "fény";
+```
+
+**3.**
+
+```csharp
+(int low, int high) = MinMax([4, 9, 1, 7]);
+Console.WriteLine($"A: {low} {high}");
+bool ok = int.TryParse("12a", out int value);
+Console.WriteLine($"B: {ok} {value}");
+Console.WriteLine($"C: {Sign(0)} {Sign(-3)} {Sign(8)}");
+
+static (int Min, int Max) MinMax(int[] numbers)
+{
+    int min = numbers[0];
+    int max = numbers[0];
+    foreach (int x in numbers)
+    {
+        if (x < min)
+        {
+            min = x;
+        }
+        if (x > max)
+        {
+            max = x;
+        }
+    }
+    return (min, max);
+}
+static string Sign(int x)
+{
+    if (x > 0)
+    {
+        return "pozitív";
+    }
+    if (x < 0)
+    {
+        return "negatív";
+    }
+    return "nulla";
+}
+```
+
+A 2. blokkban a `numbers = [20, 20];` sor a paramétert egy **új** tömbre állítja át; ettől a hívó tömbje már nem változik. Gondold végig, mi történt előtte a `numbers[0] = 10;` sornál.
+
+## Kapott program: dolgozatpontok
+
+A `ch05-test-scores.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+
+```csharp
+// Kapott program az 5. fejezethez: dolgozatpontok.
+#nullable disable
+int[] points = [12, 18, 7, 20, 15];
+
+AddBonus(points[2]);
+Console.WriteLine($"A 3. dolgozat a pótpontokkal: {points[2]} pont");
+Console.WriteLine($"Átlag: {Average(points)} pont");
+for (int i = 0; i < points.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. dolgozat: {points[i]} pont, {Grade(points[i])}");
+}
+
+static void AddBonus(int score)
+{
+    score += 2;
+}
+
+static double Average(int[] numbers)
+{
+    int sum = 0;
+    foreach (int n in numbers)
+    {
+        sum += n;
+    }
+    return sum / numbers.Length;
+}
+
+static string Grade(int score)
+{
+    if (score >= 18)
+    {
+        return "jeles";
+    }
+    if (score >= 15)
+    {
+        return "jó";
+    }
+    if (score >= 12)
+    {
+        return "közepes";
+    }
+    if (score >= 9)
+    {
+        return "elégséges";
+    }
+    return "elégtelen";
+}
+```
+
+**Előbb értsd meg:**
+
+1. A 3. dolgozat 7 pontos maradt, pedig a program 2 pótpontot adott rá. Miért? Lépj be az `AddBonus`-ba **F11**-gyel, és figyeld a `score` és a `points[2]` értékét.
+2. Az átlag 14, pedig 72 / 5 = 14,4. A metódus `double` értéket ad vissza; hol veszett el a tizedes rész?
+3. A `Grade` metódusban nincs `else`. Miért működik mégis helyesen?
+
+**Módosítsd:**
+
+1. Az `AddBonus` adja vissza az új pontszámot, és kapja paraméterként a pótpont mennyiségét is. A pontszám nem lehet több 20-nál (konstans; `Math.Min`). Adj 2 pótpontot a 3. és 6-ot az 5. dolgozatra.
+2. Javítsd az átlagot, és írd ki egy tizedesjegyre.
+3. Írj `int CountGrade(int[] scores, string grade)` metódust, amely megszámolja, hány dolgozat kapott adott jegyet (a `Grade` metódust használja), és írd ki a jelesek számát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | a 3. dolgozat 7 pont, átlag 14 pont |
+| A módosított program | a 3. dolgozat 9 pont, az 5. dolgozat 20 pont (nem 21); átlag 15,8 pont; jeles dolgozat: 3 db |
+
+## Gyakorló feladatok
+
+1. **Véletlen jelszó.** Írj `char RandomUpper()` metódust, amely az angol ábécé egy véletlen nagybetűjét adja vissza (kódjuk 65–90; `(char)Random.Shared.Next(65, 91)`). Erre építve írj `string Password(int length)` metódust, és írj ki vele egy 6 karakteres jelszót.
+2. **Tömbfeltöltés és kiírás.** Írj `void Fill(int[] numbers, int max)` metódust, amely a kapott tömböt 1 és `max` közötti véletlen egészekkel tölti fel, és `void Print(int[] numbers)` metódust, amely egy sorba írja az elemeket. Próbáld ki egy 10 és egy 100 elemű tömbbel, különböző `max` értékekkel.
+3. **Intervallum.** Írj metódust, amely egy feltöltött tömb legszűkebb intervallumát adja meg, vagyis a legkisebb és a legnagyobb elemét (tuple).
+4. **Permutáció.** Írj `int[] Permutation(int n)` metódust, amely az 1, 2, …, *n* számok egy véletlen sorrendjét adja vissza (az 5.5 `Shuffle` mintájára, `int[]` tömbre).
+5. **Legnagyobb közös osztó.** Írj `int Gcd(int a, int b)` metódust az euklideszi algoritmussal: amíg `b` nem 0, `(a, b) = (b, a % b)`; az eredmény `a`. Erre építve írj `int Lcm(int a, int b)` metódust a legkisebb közös többszörösre.
+6. **Hányszor szerepel?** Írj `int CountOf(int[] numbers, int value)` metódust, amely megszámolja, hányszor szerepel egy érték a tömbben. A főprogram egy 50 elemű, 1–10 közötti véletlen számokkal feltöltött tömbre minden értéket megszámol.
+7. **Egyező karakterek.** Írj metódust, amely két szöveget kap, és visszaadja, hány helyen áll bennük ugyanaz a karakter (a rövidebb hosszáig): `sátortábor` és `bátorság` → 5; `ágy` és `vágy` → 0.
+8. **Párosak előre.** Írj metódust, amely egy egész elemű tömbből új tömböt készít: elöl a páros elemek, utánuk a páratlanok, mindkét csoport az eredeti sorrendben. Az eredeti tömb ne változzon.
+9. **Prím, amely 1-re végződik.** Írj metódust, amely egy *n* pozitív egészhez (1–6) visszaadja az első olyan *n* jegyű prímszámot, amely 1-re végződik (az 5.6 `IsPrime` metódusával). Mi legyen az eredmény *n* = 1 esetén?
+10. **Refaktorálás.** Vedd elő a 2.8 vagy a 4.1 feladat megoldását, és emeld ki belőle a jól elkülöníthető részeket metódusokba (**Ctrl + .**, *Extract method*). A főprogram végül néhány beszédes nevű hívásból álljon. Ellenőrizd, hogy a kimenet ugyanaz maradt.
+
+> **Vizsgaszemmel.**
+>
+> - **Ismétlődő bekérés és kiírás metódusba:** a konzolos vizsgafeladat jellemzően sok, egymáshoz hasonló részfeladatból áll (például „írja ki … a képernyőre” minta szerint). Ha ugyanazt a kódot másodszor írnád le, készíts belőle metódust.
+> - **A metódus ne írjon ki, hanem adjon vissza:** a számolást végző metódus eredményt adjon vissza, a kiírás a főprogramban legyen. Így a metódust máshol is felhasználhatod, és könnyű ellenőrizni (16. fejezet: tesztelés).
+> - **Beszédes név:** a metódus neve igével kezdődik, és megmondja, mit csinál (`CountGrade`, `IsTriangle`). Az értékelésnél a kód olvashatósága is számít.
+> - **Minden ág adjon vissza értéket:** a `CS0161` hiba azt jelenti, hogy van olyan út a metódusban, amelyiken nincs `return`.
+
+<!-- pdf-page-break -->
+
+> **A 06–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat (01. fejezet), az elágazást és a ciklust (02. fejezet), a `List<T>` listát (03. fejezet), a szövegek darabolását (`Split`, `Trim`, 04. fejezet), a metódusokat (05. fejezet), a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
 
 <!-- pdf-page-break -->
 

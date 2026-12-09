@@ -10,6 +10,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 - 02. fejezet: Elágazások és ciklusok; hibakeresés lépésenként: nyolc feladat (köztük töréspontos hibakeresés), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch02-pin.cs`), tíz gyakorló feladat.
 - 03. fejezet: Tömb, lista, érték- és referenciatípus: hét feladat (köztük kétdimenziós tömb és az érték- és referenciatípus összevetése), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch03-shopping-list.cs`), tíz gyakorló feladat.
 - 04. fejezet: Szövegek: hét feladat (köztük tartomány, darabolás több elválasztóval és `StringBuilder`), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch04-monogram.cs`), tíz gyakorló feladat.
+- 05. fejezet: Metódusok: nyolc feladat (köztük tuple visszatérési érték, tömb paraméter és metódus kiemelése refaktorálással), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch05-test-scores.cs`), tíz gyakorló feladat.
 - A fejezetek fejtáblájában **Forrás** sor jelzi, mely feladatok készültek Molnár Judit Zita feladatai alapján; a borító és a README közreműködői sora erre utal.
 
 ### Módosítva

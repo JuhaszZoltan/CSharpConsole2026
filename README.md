@@ -16,7 +16,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra vár |
 | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra vár |
 | 04 | Szövegek | lektorálásra vár |
-| 05 | Metódusok | tervezett |
+| 05 | Metódusok | lektorálásra vár |
 | 06 | Programozási tételek ciklussal | tervezett |
 | 07 | Saját típus: osztály és objektum | tervezett |
 | 08 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra vár |
@@ -91,7 +91,7 @@ A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 
 ## Közreműködők
 
-Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). A 14. fejezet, valamint az 1–4., a 8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
+Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). A 14. fejezet, valamint az 1–5., a 8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
 
 Készült a [BMSZC Verebélÿ László Technikum](https://www.verebelyszki.hu/) | [NMSZC Szent-Györgyi Albert Technikum](https://szentgyorgyi-nmszc.hu/) számára.
 

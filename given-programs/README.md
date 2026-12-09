@@ -8,6 +8,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch02-pin.cs` | 02 – PIN-kód | – | – |
 | `ch03-shopping-list.cs` | 03 – bevásárlólista | – | – |
 | `ch04-monogram.cs` | 04 – monogram | – | – |
+| `ch05-test-scores.cs` | 05 – dolgozatpontok | – | – |
 | `ch08-hikes.cs` | 08 – túranapló | `hikes.txt` | – |
 | `ch09-station.cs` | 09 – a pályaudvar adatai ciklussal | `trains.csv` | `Train` |
 | `ch10-train-info.cs` | 10 – járatinformáció | `trains.csv` | `Train` |
