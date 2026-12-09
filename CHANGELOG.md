@@ -4,6 +4,10 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 
 ## [Kiadatlan]
 
+## [0.4] – 2026-12-09
+
+Elkészült az alapozó rész (01–07. fejezet), és bekerültek a v0.3 független átnézésének javításai.
+
 ### Hozzáadva
 
 - 01. fejezet: Első programok C#-ban (projekt, kiírás, bekérés, típusok, számolás): hét feladat, összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch01-pizza.cs`), tíz gyakorló feladat.
@@ -43,4 +47,5 @@ Az első kiadott változat: a fájlkezelés, a LINQ négy fejezete és a két ob
 - A 08–12. fejezet végén összefoglalás mintaprogrammal, „Mit ír ki?” kérdések, módosítandó kapott program és tíz gyakorló feladat; a LINQ-fejezetekben „Tétel, LINQ, SQL” táblázat.
 - Adatfájlok a `data` mappában (leírás: `data/README.md`), kapott programok a `given-programs` mappában.
 
+[0.4]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.4
 [0.3]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.3
