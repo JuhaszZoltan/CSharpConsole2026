@@ -14,7 +14,7 @@
 
 Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/)
 
-A 14. fejezet, az 1.3, az 1.4, a 8.7, a 11.8 és a 12.8 feladat, valamint az 1. fejezet 1. és 5–8. gyakorló feladata **Molnár Judit Zita** feladatai és gyűjtései alapján készült.
+A 14. fejezet, valamint az 1., a 2., a 8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
 
 Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu)
 
@@ -60,7 +60,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | Fejezet | Téma | Állapot |
 |---|---|---|
 | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra vár |
-| 02 | Elágazások és ciklusok; hibakeresés lépésenként | tervezett |
+| 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra vár |
 | 03 | Tömb, lista, érték- és referenciatípus | tervezett |
 | 04 | Szövegek | tervezett |
 | 05 | Metódusok | tervezett |
@@ -106,7 +106,7 @@ A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána 
 ### Adatfájlok és kapott programok
 
 - Az adatfájlok a jegyzet `data` mappájában vannak. Ahol egy feladat fájlt olvas, a fájlt a **saját projekted** `data` mappájába kell másolnod; a 8.1 feladat lépésről lépésre megmutatja, hogyan.
-- A fejezetvégi kapott programok a `given-programs` mappában vannak (`ch01-pizza.cs`, `ch08-hikes.cs`, …). Új projektet készítesz, és a fájl tartalmát a `Program.cs` fájlba másolod.
+- A fejezetvégi kapott programok a `given-programs` mappában vannak (`ch01-pizza.cs`, `ch02-pin.cs`, …). Új projektet készítesz, és a fájl tartalmát a `Program.cs` fájlba másolod.
 - **Egy osztály, egy fájl.** A fő program a `Program.cs` fájlban van, minden osztály a saját fájljában (*Solution Explorer → jobb klikk a projekten → Add → Class…*; a fájl neve egyezzen az osztály nevével).
 
 <!-- pdf-page-break -->
@@ -119,6 +119,7 @@ A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána 
 | **Előfeltétel** | nincs; jó, ha programoztál már valamilyen nyelven |
 | **Törzsfeladatok** | 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 |
 | **Becsült idő** | kb. 8 tanóra |
+| **Forrás** | az 1.3 és az 1.4 feladat, valamint az 1. és az 5–8. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
 
 Ebben a fejezetben megírod az első C# programjaidat. Sok minden ismerős lesz: kiírás, bekérés, változó, számolás. A C# néhány dologban mégis szigorúbb, mint amit eddig megszoktál: minden változónak típusa van, és a típus nem változik; a programot futás előtt a fordító ellenőrzi; és két egész szám hányadosa egész szám. A feladatok ezekre a különbségekre épülnek, ezért akkor is oldd meg őket, ha elsőre könnyűnek tűnnek.
 
@@ -762,7 +763,849 @@ Console.WriteLine($"Fejenként: {total / people} Ft");
 
 <!-- pdf-page-break -->
 
-> **A 02–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat (01. fejezet), az elágazást és a ciklust, a `List<T>` listát, a szövegek darabolását (`Split`, `Trim`), a metódusokat, a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
+# 02 – Elágazások és ciklusok; hibakeresés lépésenként
+
+| | |
+|---|---|
+| **Témakör** | elágazás (`if`, `else if`, `else`); összehasonlító és logikai operátorok (`&&`, `\|\|`, `!`); `switch` kifejezés és utasítás, relációs minta; feltételes operátor (`?:`); számlálós ciklus (`for`), elöl- és hátultesztelő ciklus (`while`, `do`–`while`); bemenet ellenőrzése ciklusban; véletlenszám (`Random.Shared`); egymásba ágyazott ciklusok; hibakeresés töréspontokkal |
+| **Előfeltétel** | 01. fejezet: változók és típusok, `TryParse`, formázott kiírás |
+| **Törzsfeladatok** | 2.1, 2.2, 2.3, 2.4, 2.5, 2.7 |
+| **Becsült idő** | kb. 10 tanóra |
+| **Forrás** | a 2.1, 2.2, 2.4, 2.5, 2.6 és 2.8 feladat, a kapott program és a gyakorló feladatok Molnár Judit Zita feladatai alapján készültek |
+
+Az 1. fejezet programjai felülről lefelé, minden sort pontosan egyszer hajtottak végre. Ebben a fejezetben a program dönt (elágazás), és ismétel (ciklus). Ezzel már olyan programot is írhatsz, amely addig kérdez, amíg jó választ nem kap, vagy egy egész táblázatot kiír néhány sorból. A fejezet végén megtanulod azt is, hogyan nézz bele a futó programba, amikor nem azt csinálja, amit vársz.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Operátorok](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/operatorok/), [Boole Algebra](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/boole-algebra/), [A C# nyelv alapelemei](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/a-c-nyelv-alapelemei/), [Matematika](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/matematika/).
+
+---
+
+## 2.1 Témazáró értékelése
+
+**Cél:** a program bekéri egy témazáró dolgozat pontszámát (0–100), és kiírja az érdemjegyet számmal és szövegesen. A ponthatárok: 0–42 elégtelen, 43–57 elégséges, 58–72 közepes, 73–87 jó, 88–100 jeles.
+
+**Minta kimenet:**
+
+```text
+Pontszám (0–100): «73»
+Jegy: 4 (jó)
+```
+
+```text
+Pontszám (0–100): «101»
+A pontszám 0 és 100 között legyen.
+```
+
+> **Új elem: elágazás és összehasonlítás**
+>
+> ```csharp
+> if (!int.TryParse(text, out int points))
+> {
+>     Console.WriteLine($"Ez nem egész szám: {text}");
+> }
+> else if (points < 0 || points > 100)
+> {
+>     Console.WriteLine("A pontszám 0 és 100 között legyen.");
+> }
+> else
+> {
+>     …
+> }
+> ```
+>
+> - Az elágazás ágai közül **legfeljebb egy** fut le: az első, amelynek a feltétele igaz. Ha egyik sem igaz, az `else` ág.
+> - Összehasonlítás: `==` (egyenlő), `!=` (nem egyenlő), `<`, `<=`, `>`, `>=`. Az eredményük `bool`. Az egyenlőség két egyenlőségjel: az egy `=` értékadás.
+> - Logikai műveletek: `&&` (és), `||` (vagy), `!` (nem). A `!int.TryParse(…)` akkor igaz, ha az átalakítás **nem** sikerült.
+> - A kapcsos zárójel egyetlen utasításnál is kötelező a jegyzet programjaiban: így nem csúszik el, melyik sor tartozik az ághoz.
+>
+> Bővebben: [if utasítás](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/selection-statements), [Operátorok](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/operatorok/)
+
+> **Új elem: `switch` kifejezés**
+>
+> Ha egy értékből egy másik érték lesz, a `switch` kifejezés (switch expression) rövidebb, mint az `if`–`else if` lánc:
+>
+> ```csharp
+> int grade = points switch
+> {
+>     >= 88 => 5,
+>     >= 73 => 4,
+>     >= 58 => 3,
+>     >= 43 => 2,
+>     _ => 1,
+> };
+>
+> string gradeText = grade switch
+> {
+>     5 => "jeles",
+>     4 => "jó",
+>     …
+>     _ => "elégtelen",
+> };
+> ```
+>
+> - A sorokat a program felülről lefelé nézi, és az **első** illeszkedő sor értékét adja. Ezért a ponthatárok csökkenő sorrendben állnak: a `>= 88` sor után a `>= 73` sor már csak a 73–87 pontot kapja meg.
+> - A `>= 88` egy **relációs minta** (relational pattern), az `5` egy konstans minta. A `_` minden másra illeszkedik; enélkül a fordító figyelmeztet, hogy nem minden esetre van érték (`CS8509`).
+> - A végén pontosvessző áll, mert az egész egyetlen értékadás.
+>
+> Bővebben: [switch kifejezés](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/switch-expression), [Minták](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
+
+**Működés:**
+
+1. Kérd be a pontszámot szövegként.
+2. Ha nem egész szám, vagy nem 0 és 100 közötti, írj hibaüzenetet (`if`, `else if`).
+3. Egyébként határozd meg a jegyet `switch` kifejezéssel, relációs mintákkal.
+4. A jegyből egy második `switch` kifejezés készítse el a szöveget, és írd ki mindkettőt.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 73 | `Jegy: 4 (jó)` |
+| 87, illetve 88 | 4 (jó), illetve 5 (jeles): a határ két oldala |
+| 42, illetve 43 | 1 (elégtelen), illetve 2 (elégséges) |
+| 57, 58 és 72 | 2, 3 és 3 |
+| 0 és 100 | 1 (elégtelen) és 5 (jeles) |
+| 101 és −1 | `A pontszám 0 és 100 között legyen.` |
+| `hetven` | `Ez nem egész szám: hetven` |
+| A relációs mintákat növekvő sorrendbe írod (`>= 43` először) | fordítási hiba: `CS8510: The pattern is unreachable`. A `>= 58` sorhoz sosem jutna el a program, mert minden ilyen pontszámot már a `>= 43` sor elvisz |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd meg a jegy kiszámítását `if`–`else if` lánccal is, és hasonlítsd össze a kettőt.
+- Írd ki azt is, hány pont hiányzott a következő jegyhez (jelesnél ne írj ki semmit).
+- A ponthatárok legyenek konstansok.
+
+---
+
+## 2.2 Szökőév
+
+**Cél:** a program bekér egy évszámot, és megmondja, szökőév-e, és hány napos abban az évben a február. A szabály: szökőév minden néggyel osztható év, kivéve a százzal is oszthatókat; a 400-zal osztható évek viszont szökőévek. A végén összeveti az eredményt a .NET beépített metódusával.
+
+**Minta kimenet:**
+
+```text
+Évszám: «2024»
+2024 szökőév, a február 29 napos.
+A DateTime.IsLeapYear szerint: True
+```
+
+```text
+Évszám: «1900»
+1900 nem szökőév, a február 28 napos.
+A DateTime.IsLeapYear szerint: False
+```
+
+> **Új elem: összetett feltétel**
+>
+> ```csharp
+> bool isLeap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+> ```
+>
+> - A „néggyel osztható” C#-ban: `year % 4 == 0` (a maradék nulla).
+> - A `&&` erősebben köt, mint a `||`, ahogy a szorzás az összeadásnál. A zárójel itt nem kötelező, de olvashatóbbá teszi a feltételt, ezért kiírjuk.
+> - A feltétel eredménye `bool`: eltehető egy beszédes nevű változóba, és később többször is használható.
+> - A `&&` és a `||` **rövidzáras** (short-circuit): ha az eredmény a bal oldalból már eldől, a jobb oldalt ki sem értékeli. Ezért írható le az 1.7 feladatban egymás után több `TryParse`.
+
+> **Új elem: feltételes operátor (`?:`)**
+>
+> ```csharp
+> int februaryDays = isLeap ? 29 : 28;
+> ```
+>
+> Ha a `?` előtti feltétel igaz, a kifejezés értéke a `:` előtti, egyébként a `:` utáni érték. Két lehetőség közötti választásra rövidebb, mint egy `if`–`else`. Interpolációban zárójelbe kell tenni: `{(isLeap ? "szökőév" : "nem szökőév")}`.
+>
+> Bővebben: [Feltételes operátor](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/conditional-operator), [DateTime.IsLeapYear](https://learn.microsoft.com/dotnet/api/system.datetime.isleapyear)
+
+**Működés:**
+
+1. Kérd be az évszámot. Csak 1 és 9999 közötti egész számot fogadj el; ha más jön, írj hibaüzenetet.
+2. Számold ki a szabály szerint egy `bool` változóba, hogy szökőév-e.
+3. A február napjainak száma feltételes operátorral.
+4. Írd ki az eredményt, és alatta a `DateTime.IsLeapYear(year)` értékét.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 2024 | szökőév, 29 nap, `True` |
+| 2026 | nem szökőév, 28 nap, `False` |
+| 1900 | nem szökőév (osztható 100-zal, de 400-zal nem) |
+| 2000 | szökőév (osztható 400-zal) |
+| 2100 | nem szökőév |
+| 0, illetve 10000 | hibaüzenet; a `DateTime.IsLeapYear` is csak 1 és 9999 között működik |
+| A feltételből elhagyod a `\|\| year % 400 == 0` részt | 2000-re a saját eredményed `nem szökőév`, a .NET szerint `True` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Kérd be a hónap sorszámát is, és írd ki, hány napos az a hónap abban az évben (`switch` kifejezés: `1 or 3 or 5 … => 31`).
+- Kérj be két évszámot, és írd ki, hány szökőév van közöttük (ehhez ciklus kell: 2.3).
+- Kérd be a születési dátumodat, és írd ki, hogy február 29-én születtél-e.
+
+---
+
+## 2.3 Edzésnapló
+
+**Cél:** a program bekéri, hány edzésed volt a héten, majd edzésenként a lefutott kilométert. Kiírja az összes távot, az átlagot és azt, hány legalább 5 km-es edzésed volt.
+
+**Minta kimenet:**
+
+```text
+Hány edzésed volt a héten? «4»
+1. edzés (km): «5,2»
+2. edzés (km): «3,5»
+3. edzés (km): «8»
+4. edzés (km): «5»
+Összesen: 21,7 km
+Átlag: 5,4 km
+Legalább 5 km-es edzés: 3
+```
+
+> **Új elem: számlálós ciklus (`for`)**
+>
+> ```csharp
+> for (int i = 1; i <= count; i++)
+> {
+>     Console.Write($"{i}. edzés (km): ");
+>     …
+> }
+> ```
+>
+> A zárójelben három rész áll, pontosvesszővel elválasztva:
+>
+> 1. **kezdés**: `int i = 1` egyszer fut le, a ciklus előtt;
+> 2. **feltétel**: `i <= count` minden kör **előtt** kiértékelődik; ha hamis, a ciklus véget ér (ha már elsőre hamis, a ciklusmag egyszer sem fut le);
+> 3. **léptetés**: `i++` minden kör **után** lefut. Az `i++` jelentése `i = i + 1`; a `i--` eggyel csökkent, az `i -= 3` hárommal.
+>
+> Visszaszámlálás: `for (int i = 3; i >= 1; i--)` → 3, 2, 1.
+>
+> A ciklusváltozó (`i`) csak a cikluson belül létezik. Ha a ciklus után kiírnád, fordítási hiba: `CS0103: The name 'i' does not exist in the current context`.
+>
+> Bővebben: [for utasítás](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements#the-for-statement)
+
+> **Új elem: összegzés és számlálás**
+>
+> ```csharp
+> double total = 0;          // a ciklus előtt nulláról indul
+> int longRuns = 0;
+> …
+>     total += km;           // total = total + km
+>     if (km >= LongRun)
+>     {
+>         longRuns++;
+>     }
+> ```
+>
+> A gyűjtőváltozót (`total`) és a számlálót (`longRuns`) a ciklus **előtt** hozod létre. Ha a ciklusmagba tennéd, minden körben újra nulláról indulna.
+
+**Működés:**
+
+1. Konstans: a hosszú edzés határa, 5 km.
+2. Kérd be az edzések számát.
+3. Két változó a ciklus előtt: az összes táv (`double`) és a hosszú edzések száma (`int`).
+4. Ciklus 1-től az edzések számáig: kérd be a távot, add hozzá az összeghez, és ha legalább 5 km, növeld a számlálót.
+5. A ciklus után írd ki az összeget, az átlagot és a számlálót, egy tizedesjegyre. Ha 0 edzés volt, az átlagot ne írd ki.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 4 edzés: 5,2; 3,5; 8; 5 | a minta kimenet; az 5 km-es is beleszámít (`>=`) |
+| 3 edzés: 5; 4,9; 5,0 | 14,9 km, átlag 5,0 km, 2 hosszú edzés |
+| 0 edzés | `Összesen: 0,0 km`, az átlag nem jelenik meg, `Legalább 5 km-es edzés: 0` |
+| A ciklus feltétele `i < count` | eggyel kevesebb távot kér |
+| A `double total = 0;` sort a ciklusba teszed | fordítási hiba a ciklus utáni kiírásnál (`CS0103`): a `total` csak a cikluson belül létezik |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki a leghosszabb edzést is (szélsőérték: a 06. fejezet témája, de már most megoldható).
+- Az edzések számánál és a távnál is kezeld a hibás bemenetet (2.4).
+- Írj visszaszámlálót: egy bekért számtól 1-ig írja ki a számokat, a végén `Rajt!`.
+
+---
+
+## 2.4 Eszközkölcsönzés
+
+**Cél:** egy sportbolt napi 3500 forintért kölcsönöz hótalpat. A program bekéri, hány napra (1–14) és hány darabot (1–5) kérsz, és kiírja a díjat. Hibás bemenetnél nem áll le, és nem is lép tovább: addig kérdez újra, amíg jó választ nem kap.
+
+**Minta kimenet:**
+
+```text
+Hány napra kéred (1–14)? «0»
+  1 és 14 közötti egész számot írj!
+Hány napra kéred (1–14)? «15»
+  1 és 14 közötti egész számot írj!
+Hány napra kéred (1–14)? «hét»
+  1 és 14 közötti egész számot írj!
+Hány napra kéred (1–14)? «7»
+Hány darabot (1–5)? «6»
+  1 és 5 közötti egész számot írj!
+Hány darabot (1–5)? «0»
+  1 és 5 közötti egész számot írj!
+Hány darabot (1–5)? «2»
+2 db, 7 napra: 49 000 Ft
+```
+
+> **Új elem: hátultesztelő ciklus (`do`–`while`)**
+>
+> ```csharp
+> int days;
+> bool valid;
+> do
+> {
+>     Console.Write("Hány napra kéred (1–14)? ");
+>     valid = int.TryParse(Console.ReadLine(), out days) && days >= 1 && days <= 14;
+>     if (!valid)
+>     {
+>         Console.WriteLine("  1 és 14 közötti egész számot írj!");
+>     }
+> } while (!valid);
+> ```
+>
+> - A ciklusmag **legalább egyszer** lefut, a feltétel a kör **végén** dől el. Bekérésnél pont ez kell: előbb kérdezni kell, aztán lehet eldönteni, jó-e a válasz.
+> - A `days` és a `valid` a ciklus **előtt** jön létre, mert a ciklus után is használod őket. Ezért az `out days` előtt nincs `int`.
+> - A `while (!valid);` végén pontosvessző áll.
+
+> **Új elem: elöltesztelő ciklus (`while`)**
+>
+> ```csharp
+> string text = Console.ReadLine();
+> int pieces;
+> while (!int.TryParse(text, out pieces) || pieces < 1 || pieces > 5)
+> {
+>     Console.WriteLine("  1 és 5 közötti egész számot írj!");
+>     Console.Write("Hány darabot (1–5)? ");
+>     text = Console.ReadLine();
+> }
+> ```
+>
+> A feltétel a kör **előtt** dől el; ha már elsőre hamis, a ciklusmag egyszer sem fut le. Bekérésnél ezért a kérdést a ciklus előtt is fel kell tenni. A két forma ugyanazt tudja; bekéréshez a `do`–`while` a rövidebb, és a jegyzet ezt használja.
+>
+> Ha a feltétel sosem lesz hamis, a ciklus végtelen (infinite loop): a program „lefagy”. Visual Studióban a *Stop Debugging* (Shift+F5) állítja le.
+>
+> Bővebben: [while és do utasítás](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements)
+
+**Működés:**
+
+1. Konstans: a napidíj (`decimal`).
+2. Kérd be a napok számát `do`–`while` ciklussal; hibás válasznál írj hibaüzenetet.
+3. Kérd be a darabszámot `while` ciklussal.
+4. Számold ki és írd ki a díjat ezres tagolással.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta kimenet bemenetei | `2 db, 7 napra: 49 000 Ft` |
+| 1 nap, 1 db | `3 500 Ft`: a határ is elfogadható |
+| 14 nap, 5 db | `245 000 Ft` |
+| Napnak `7,5` | hibaüzenet, újra kérdez |
+| Napnak csak Enter | hibaüzenet, újra kérdez |
+| A `do`–`while` feltételéből elhagyod a `!` jelet | jó válasz után kérdez újra, rossz után továbblép |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Hét napnál hosszabb kölcsönzésnél a 8. naptól féláron számolj.
+- Kérdezd meg a végén, szeretne-e még valamit kölcsönözni (`i` vagy `n`), és ha igen, kezdje elölről; a végén írd ki a teljes összeget.
+- A hibaüzenet mondja meg, mi volt a baj: nem szám, vagy nem esik a határok közé.
+
+---
+
+## 2.5 Számkitaláló
+
+**Cél:** a program gondol egy számot 1 és 50 között. Te tippelsz, és minden rossz tipp után megmondja, hogy a gondolt szám nagyobb vagy kisebb. Ha eltaláltad, kiírja, hány tippből sikerült.
+
+**Minta kimenet** (a gondolt szám itt 37):
+
+```text
+Tipp (1–50): «25»
+  A gondolt szám nagyobb.
+Tipp (1–50): «40»
+  A gondolt szám kisebb.
+Tipp (1–50): «harminc»
+  Egész számot írj!
+Tipp (1–50): «31»
+  A gondolt szám nagyobb.
+Tipp (1–50): «36»
+  A gondolt szám nagyobb.
+Tipp (1–50): «37»
+Eltaláltad: 37. Tippek száma: 5
+```
+
+> **Új elem: véletlenszám**
+>
+> ```csharp
+> int secret = Random.Shared.Next(1, 51);   // 1, 2, …, 50
+> ```
+>
+> - A `Random.Shared.Next(min, max)` egy véletlen egész számot ad, amely legalább `min`, de **kisebb**, mint `max`. A felső határ tehát nem jár bele: 1 és 50 közötti számhoz `Next(1, 51)` kell. Ha a határok konstansok, írd így: `Next(Min, Max + 1)`.
+> - A `Random.Shared.Next(6)` 0 és 5 közötti számot ad; dobókockához `Next(1, 7)` kell.
+> - **Teszteléshez** a véletlen nem jó, mert minden futás más. Amíg a programot próbálod, írd ideiglenesen `int secret = 37;`, és csak a végén cseréld vissza.
+>
+> Bővebben: [Random.Next](https://learn.microsoft.com/dotnet/api/system.random.next), [Random.Shared](https://learn.microsoft.com/dotnet/api/system.random.shared)
+
+**Működés:**
+
+1. Két konstans: a legkisebb és a legnagyobb szám (1 és 50).
+2. A gondolt szám véletlenszerű; teszteléshez egyelőre 37.
+3. Ciklus, amíg a tipp nem egyezik a gondolt számmal. A ciklus előtt a tipp legyen 0, hogy a feltétel elsőre igaz legyen.
+4. Hibás bemenetnél írj hibaüzenetet; ez nem számít tippnek.
+5. Jó formájú tippnél növeld a számlálót, és írd ki, nagyobb vagy kisebb a gondolt szám.
+6. A ciklus után írd ki a gondolt számot és a tippek számát.
+
+**Ellenőrizd** (a gondolt szám: 37):
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta kimenet tippjei | `Tippek száma: 5`: a `harminc` nem számít bele |
+| Elsőre 37 | `Tippek száma: 1` |
+| 0, illetve 51 | `nagyobb`, illetve `kisebb`; a program nem szól, hogy kívül esik a tartományon (lásd: továbbfejlesztés) |
+| Visszacseréled a véletlenre, és többször futtatod | minden futásban más szám; ügyes stratégiával legfeljebb 6 tipp elég |
+| `Next(Min, Max)` a `Max + 1` helyett | az 50 sosem lesz a gondolt szám (ezt csak sok futtatásból vennéd észre: ezért fontos a határok ismerete) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Ha a tipp nem 1 és 50 közötti, a program szóljon, és ne számítsa tippnek.
+- Legfeljebb 7 tipp legyen; ha elfogy, a program írja ki a gondolt számot.
+- Fordítsd meg a szerepeket: te gondolsz egy számot, a program tippel, és te mondod meg, hogy nagyobb (`n`) vagy kisebb (`k`). Mindig a lehetséges tartomány közepére tippeljen.
+
+---
+
+## 2.6 Szorzótábla
+
+**Cél:** a program kiírja a 10 × 10-es szorzótáblát rendezett oszlopokban.
+
+**Minta kimenet:**
+
+```text
+   1   2   3   4   5   6   7   8   9  10
+   2   4   6   8  10  12  14  16  18  20
+   3   6   9  12  15  18  21  24  27  30
+...
+  10  20  30  40  50  60  70  80  90 100
+```
+
+> **Új elem: egymásba ágyazott ciklusok**
+>
+> ```csharp
+> for (int row = 1; row <= Size; row++)
+> {
+>     for (int column = 1; column <= Size; column++)
+>     {
+>         Console.Write($"{row * column,4}");
+>     }
+>     Console.WriteLine();
+> }
+> ```
+>
+> A külső ciklus egy köre egy sor. Ezen belül a belső ciklus végigmegy a sor összes oszlopán, és `Console.Write` segítségével egymás mellé írja a számokat. A sor végén a `Console.WriteLine()` új sort kezd. A belső ciklus minden külső körben elölről indul: 10 sor × 10 oszlop = 100 kiírás.
+>
+> A ciklusváltozók neve itt beszédes (`row`, `column`), mert két ciklusnál az `i` és a `j` könnyen összekeveredik.
+
+**Működés:**
+
+1. Konstans: a tábla mérete (10).
+2. Két egymásba ágyazott `for` ciklus a fenti minta szerint.
+3. Minden szám 4 karakter széles, jobbra igazítva.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Futtatás | 10 sor, minden sorban 10 szám; az utolsó szám `100`, a jobb oldali oszlop egy vonalban |
+| A `{row * column,4}` helyett `{row * column}` | a számok összefolynak (`12345678910`) |
+| A `Console.WriteLine();` a belső ciklusba kerül | minden szám külön sorba kerül (100 sor) |
+| A `Size` értéke 5 | 5 × 5-ös tábla, az utolsó szám 25 |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Legyen fejléc: az első sor és az első oszlop a szorzandókat mutassa, egy `|` és egy `-` vonallal elválasztva.
+- Kérd be a tábla méretét (1–20).
+- Csak a főátló alatti részt írd ki (háromszög alakban): a belső ciklus `column <= row` feltétellel menjen.
+
+---
+
+## 2.7 Lépésenként: hibakeresés
+
+**Cél:** az alábbi programnak öt jegy átlagát kellene kiszámolnia, de rosszul működik. A hibát nem találgatással keresed meg, hanem a Visual Studio **hibakeresőjével** (debugger): megállítod a programot futás közben, lépésenként haladsz, és közben figyeled a változók értékét.
+
+```csharp
+#nullable disable
+// Hibás program: öt jegy átlagát kellene kiszámolnia.
+const int GradeCount = 5;
+
+int sum = 0;
+for (int i = 1; i < GradeCount; i++)
+{
+    Console.Write($"{i}. jegy: ");
+    int grade = int.Parse(Console.ReadLine());
+    sum += grade;
+}
+double average = sum / GradeCount;
+Console.WriteLine($"Az átlag: {average:F2}");
+```
+
+**Minta kimenet** (a hibás program, az 5, 4, 3, 5 jegyekkel):
+
+```text
+1. jegy: «5»
+2. jegy: «4»
+3. jegy: «3»
+4. jegy: «5»
+Az átlag: 3,00
+```
+
+A javított program öt jegyet kér, és az 5, 4, 3, 5, 4 jegyekre `Az átlag: 4,20` választ adja.
+
+> **Új elem: töréspont és léptetés**
+>
+> | Mit akarsz? | Hogyan? |
+> |---|---|
+> | **Töréspont** (breakpoint) egy sorra | kattints a sor melletti szürke sávra, vagy állj a sorra, és nyomd meg az F9-et. Piros pötty jelenik meg. |
+> | Indítás hibakereséssel | F5. A program a töréspontnál **megáll**; a sárga nyíl azt a sort mutatja, amely **következik**, még nem futott le. |
+> | Egy sor végrehajtása | F10 (*Step Over*) |
+> | Belépés a sorban hívott saját metódusba | F11 (*Step Into*); az 5. fejezettől lesz rá szükség |
+> | Futás a következő töréspontig | F5 (*Continue*) |
+> | Leállítás | Shift+F5 (*Stop Debugging*) |
+>
+> Megálláskor a változók értékét így látod:
+>
+> - Vidd az egeret a kódban egy változó fölé: kis ablakban megjelenik az értéke.
+> - **Locals** ablak (*Debug → Windows → Locals*): az összes éppen létező változó, az értékükkel. A megváltozott érték pirossal jelenik meg.
+> - **Watch** ablak (*Debug → Windows → Watch → Watch 1*): ide te írsz be változót vagy kifejezést, például `sum / GradeCount`, és a program minden lépés után kiszámolja.
+>
+> Bővebben: [Hibakeresés kezdőknek](https://learn.microsoft.com/visualstudio/debugger/debugging-absolute-beginners), [Töréspontok](https://learn.microsoft.com/visualstudio/debugger/using-breakpoints)
+
+**Működés:**
+
+1. Készíts új projektet, másold be a programot, és futtasd le a fenti jegyekkel. Nézd meg: hány jegyet kér, és mennyi az átlag?
+2. Tegyél töréspontot a `sum += grade;` sorra, és indítsd F5-tel. Az első jegy beírása után a program megáll. Nézd meg a Locals ablakban a `grade`, a `sum` és az `i` értékét.
+3. Nyomj F10-et, és figyeld, hogyan változik a `sum`. F5-tel menj tovább körről körre, és figyeld az `i` értékét. Hányadik körnél ér véget a ciklus? Miért?
+4. Vedd le a töréspontot (F9), és tegyél egyet az `average` számolása utáni sorra. A Watch ablakba írd be: `sum / GradeCount` és `(double)sum / GradeCount`. Miben különbözik a kettő?
+5. Javítsd ki a két hibát, és ellenőrizd a javított programot is lépésenként.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Töréspont a `sum += grade;` soron, első jegy: 5 | megáll; Locals: `grade` = 5, `sum` = 0, `i` = 1 (a sor még nem futott le) |
+| F10 | `sum` = 5, pirossal jelölve |
+| Tovább F5-tel, a 4. körben | `i` = 4; a következő F5 után a ciklus véget ér, mert az `i` = 5 már nem kisebb, mint 5 |
+| Watch, a hibás programban (összeg: 17) | `sum / GradeCount` = 3, `(double)sum / GradeCount` = 3,4 |
+| A javított program, 5, 4, 3, 5, 4 | öt jegyet kér, `Az átlag: 4,20` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A töréspontra jobb gombbal kattintva feltételt adhatsz meg (*Conditions…*), például `i == 3`: a program csak akkor áll meg, ha a feltétel igaz. Próbáld ki.
+- Keresd meg ugyanígy a hibát a fejezet kapott programjában.
+
+---
+
+## 2.8 Alapműveletek gyakorlása
+
+**Cél:** fejszámolást gyakoroltató program. Menüből választhatod ki a műveletet; a program tíz feladatot ad véletlen számokkal, minden válaszról megmondja (színesen), hogy helyes-e, a végén pedig értékel. Ez a fejezet záró feladata.
+
+A számok: összeadásnál 1 és 50 között; kivonásnál szintén, de az eredmény nem lehet negatív; szorzásnál 2 és 10 között; osztásnál az osztó 2 és 10 között van, az osztandó legfeljebb 100, és az eredmény mindig egész. Az értékelés: 10 jó válasz kitűnő, 9 nagyon jó, 8 jó, 7 közepes, 6 fejlődőképes, 6-nál kevesebb: „Neked készült ez a program!”.
+
+**Minta kimenet** (a számok minden futásban mások):
+
+```text
+Alapműveletek gyakorlása
+  1. Összeadás
+  2. Kivonás
+  3. Szorzás
+  4. Osztás
+Válassz menüpontot (1–4): «1»
+ 1. 20 + 44 = «64»
+    helyes
+ 2. 34 + 3 = «37»
+    helyes
+...
+ 6. 23 + 47 = «hetven»
+    helytelen (jó válasz: 70)
+...
+10. 44 + 2 = «46»
+    helyes
+Eredmény: 9/10, nagyon jó
+```
+
+A `helyes` zöld, a `helytelen` piros színnel jelenik meg.
+
+> **Új elem: `switch` utasítás**
+>
+> ```csharp
+> switch (choice)
+> {
+>     case "1":
+>         a = Random.Shared.Next(1, 51);
+>         b = Random.Shared.Next(1, 51);
+>         sign = "+";
+>         result = a + b;
+>         break;
+>     case "2":
+>         …
+>         break;
+> }
+> ```
+>
+> A `switch` kifejezés (2.1) egy **értéket** ad. Ha esetenként több utasítást kell végrehajtani, a `switch` **utasítás** (switch statement) kell. Minden `case` ága `break`-kel zárul. Ha egyik ág sem illeszkedik, és van `default:` ág, az fut le.
+>
+> Bővebben: [switch utasítás](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/selection-statements#the-switch-statement)
+
+> **Új elem: színes kiírás**
+>
+> ```csharp
+> Console.ForegroundColor = ConsoleColor.Green;
+> Console.WriteLine("    helyes");
+> Console.ResetColor();
+> ```
+>
+> A beállított szín a következő kiírásokra érvényes, amíg vissza nem állítod (`ResetColor`). A háttérszín: `Console.BackgroundColor`.
+>
+> Bővebben: [Console.ForegroundColor](https://learn.microsoft.com/dotnet/api/system.console.foregroundcolor)
+
+**Működés:**
+
+1. Konstans: a feladatok száma (10).
+2. Írd ki a menüt, és kérd be a választást szövegként. Ha nem `1`, `2`, `3` vagy `4`, a program búcsúzzon el, és lépjen ki.
+3. Ciklus tízszer: a `switch` utasítás a választás szerint előállítja a két számot, a műveleti jelet és a helyes eredményt.
+   - Kivonásnál a második szám legfeljebb akkora, mint az első: `b = Random.Shared.Next(1, a + 1);`.
+   - Osztásnál előbb az osztót és az eredményt sorsold ki, az osztandó a kettő szorzata.
+4. Írd ki a feladatot sorszámmal, és kérd be a választ. Ha a válasz egész szám, és egyezik az eredménnyel, zölden írd ki, hogy helyes, és növeld a számlálót; egyébként pirossal, hogy helytelen, a jó válasszal együtt.
+5. A ciklus után írd ki az eredményt és az értékelést (`switch` kifejezés).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Menüpontnak `5`, `0` vagy `x` | `Nincs ilyen menüpont. Viszlát!`, és a program véget ér |
+| Mind a tíz válasz jó | `Eredmény: 10/10, kitűnő` |
+| Egy válasz helyett `hetven` | a program nem áll le; helytelen, `9/10, nagyon jó` |
+| Két válasznál csak Enter | `8/10, jó` |
+| Kivonás, többször lefuttatva | az eredmény soha nem negatív (lehet 0) |
+| Osztás, többször lefuttatva | az osztandó legfeljebb 100, az eredmény mindig egész |
+| Egy válasz után nincs `ResetColor()` | a következő feladat szövege is színes marad |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A menü a feladatsor után jelenjen meg újra, és egy `0. Kilépés` menüpont zárja a programot.
+- Legyen egy `5. Vegyes` menüpont, amely feladatonként véletlenszerűen választ műveletet.
+- Mérd az időt: a feladatsor elején `DateTime start = DateTime.Now;`, a végén írd ki, hány másodperc telt el (`(DateTime.Now - start).TotalSeconds`).
+
+---
+
+## Összefoglalás
+
+- Elágazás: `if`, `else if`, `else`; legfeljebb egy ág fut le. Összehasonlítás: `==`, `!=`, `<`, `<=`, `>`, `>=`; logikai műveletek: `&&`, `||`, `!` (rövidzárasak).
+- `switch` kifejezés: egy értékből másik érték; relációs minta (`>= 88 => 5`), `_` minden másra; az első illeszkedő sor nyer. `switch` utasítás: esetenként több utasítás, `case … break;`.
+- Feltételes operátor: `feltétel ? ha igaz : ha hamis`.
+- `for`: kezdés; feltétel; léptetés. A ciklusváltozó csak a ciklusban létezik. Gyűjtőváltozó és számláló a ciklus előtt.
+- `while`: a feltétel a kör előtt; `do`–`while`: a kör után, a mag legalább egyszer lefut. Bemenet ellenőrzése: `do`–`while` és `TryParse`.
+- Véletlenszám: `Random.Shared.Next(min, max)`, a `max` nem jár bele. Teszteléshez rögzített érték.
+- Hibakeresés: töréspont (F9), indítás (F5), léptetés (F10, F11), leállítás (Shift+F5); Locals és Watch ablak.
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+const int MaxScore = 50;
+
+int score;
+bool valid;
+do                                                          // hátultesztelő: legalább egyszer lefut
+{
+    Console.Write($"Pontszám (0–{MaxScore}): ");
+    valid = int.TryParse(Console.ReadLine(), out score)
+        && score >= 0 && score <= MaxScore;                 // összetett feltétel
+} while (!valid);
+
+string result = score switch                                // switch kifejezés, relációs minták
+{
+    >= 40 => "kiváló",
+    >= 25 => "megfelelt",
+    _ => "nem felelt meg",
+};
+Console.WriteLine($"Eredmény: {result}");
+
+for (int i = 1; i <= score / 10; i++)                       // számlálós ciklus
+{
+    Console.Write("*");
+}
+Console.WriteLine(score % 10 >= 5 ? "+" : "");              // feltételes operátor
+```
+
+A program kimenete `60`, `-3`, `ötven`, `42` bemenetekre: háromszor újra kérdez, aztán `Eredmény: kiváló` és `****`. `27`-re: `Eredmény: megfelelt` és `**+`.
+
+## Mit ír ki?
+
+Előbb gondold végig papíron, utána futtasd le. Ha elakadsz, lépj végig rajta a hibakeresővel.
+
+**1.**
+
+```csharp
+int total = 0;
+for (int i = 1; i <= 4; i++)
+{
+    total += i;
+}
+Console.WriteLine($"A: {total}");
+
+Console.Write("B: ");
+for (int i = 10; i > 0; i -= 3)
+{
+    Console.Write($"{i} ");
+}
+Console.WriteLine();
+
+int n = 0;
+while (n < 20)
+{
+    n += 7;
+}
+Console.WriteLine($"C: {n}");
+
+int k = 5;
+do
+{
+    k--;
+} while (k > 10);
+Console.WriteLine($"D: {k}");
+```
+
+**2.**
+
+```csharp
+int x = 7;
+string a = x switch
+{
+    < 5 => "kicsi",
+    < 10 => "közepes",
+    _ => "nagy",
+};
+Console.WriteLine($"A: {a}");
+Console.WriteLine($"B: {x > 5 && x % 2 == 0}");
+Console.WriteLine($"C: {x > 5 || x / 0 == 1}");
+Console.WriteLine($"D: {!(x == 7)}");
+Console.WriteLine($"E: {(x % 2 == 0 ? "páros" : "páratlan")}");
+```
+
+Mi történne, ha a C sorban `||` helyett `&&` állna?
+
+**3.**
+
+```csharp
+Console.Write("A: ");
+for (int i = 1; i <= 3; i++)
+{
+    for (int j = 1; j <= i; j++)
+    {
+        Console.Write(j);
+    }
+    Console.Write(" ");
+}
+Console.WriteLine();
+
+int count = 0;
+for (int i = 0; i < 5; i++)
+{
+    for (int j = i; j < 5; j++)
+    {
+        count++;
+    }
+}
+Console.WriteLine($"B: {count}");
+```
+
+## Kapott program: PIN-kód
+
+A `ch02-pin.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+
+```csharp
+// Kapott program a 2. fejezethez: a telefon PIN-kódjának bekérése.
+#nullable disable
+const string Pin = "4321";
+const int MaxTries = 3;
+
+int tries = 0;
+bool unlocked = false;
+while (tries <= MaxTries && !unlocked)
+{
+    Console.Write("PIN: ");
+    string input = Console.ReadLine();
+    tries++;
+    if (input == Pin)
+    {
+        unlocked = true;
+    }
+    else
+    {
+        Console.WriteLine($"Hibás PIN. Még {MaxTries - tries} próbálkozás.");
+    }
+}
+
+if (unlocked)
+{
+    Console.WriteLine("A telefon feloldva.");
+}
+else
+{
+    Console.WriteLine("Hibás PIN-kód, csak a 112 hívható!");
+}
+```
+
+**Előbb értsd meg:**
+
+1. Mire való az `unlocked` változó? Mi történne, ha a ciklus feltételéből elhagynád a `&& !unlocked` részt?
+2. Futtasd le négy rossz PIN-nel. Hányszor kérdez a program, és mi a furcsa az utolsó hibaüzenetben? Lépj végig rajta a hibakeresővel, és figyeld a `tries` értékét a ciklus feltételénél.
+3. Miért szöveg (`string`) a PIN, és nem szám? (Gondolj a `0123` kódra.)
+
+**Módosítsd:**
+
+1. Javítsd ki: legfeljebb három próbálkozás legyen.
+2. Írd át `do`–`while` ciklusra. A kérdés mutassa, hányadik próbálkozás jön: `PIN (2/3):`.
+3. Az utolsó rossz próbálkozás után ne írja ki, hogy „Még 0 próbálkozás”, csak a záró üzenetet.
+4. Ha a beírt kód nem 4 karakter hosszú, a program szóljon (`A PIN-kód 4 számjegyből áll.`). Ez is próbálkozásnak számít.
+5. Feloldáskor írja ki, hányadik próbálkozásra sikerült.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program, négy rossz PIN | négyszer kérdez; az utolsó üzenet `Még -1 próbálkozás.` |
+| A módosított program, három rossz PIN | háromszor kérdez, a harmadik után csak `Hibás PIN-kód, csak a 112 hívható!` |
+| `1111`, `4321` | `A telefon feloldva (2. próbálkozásra).` |
+| `1111`, `2222`, `4321` | feloldva a 3. próbálkozásra: az utolsó lehetőség is érvényes |
+| `123`, `1111`, `2222` | az első után `A PIN-kód 4 számjegyből áll.`; a harmadik után a záró üzenet |
+
+## Gyakorló feladatok
+
+1. **Bekérés ellenőrzéssel.** Írj egy-egy `do`–`while` ciklust, amely addig kér, amíg (a) 10 és 50 közötti; (b) háromjegyű pozitív; (c) páros; (d) 3-mal és 5-tel is osztható; (e) 5-tel vagy 7-tel osztható egész számot nem kap.
+2. **Napok és hónapok.** Kérd be egy nap sorszámát (1–7), és írd ki a nevét (hétfő, …, vasárnap); kérd be egy hónap sorszámát (1–12), és írd ki a nevét. Más számra `Hibás adat` legyen a válasz (`switch` kifejezés, `_`).
+3. **Településtípus.** Kérd be egy település nevét és lélekszámát. Írd ki a típusát: 5000 alatt község, 20 000 alatt kisváros, 100 000 alatt középváros, 1 000 000 alatt nagyváros, egyébként metropolisz. 0 vagy negatív lélekszámra `Hibás adat`.
+4. **Számológép.** Kérj be két számot és egy műveleti jelet (`+`, `-`, `*`, `/`), és írd ki az eredményt (`switch` kifejezés a műveleti jelre). Nullával osztásnál és ismeretlen műveleti jelnél hibaüzenet jelenjen meg.
+5. **Vásárlás.** Kérd be egy termék egységárát, a kívánt darabszámot és azt, mennyi pénzed van. Ha elég, írd ki, mennyi marad; ha nem, írd ki, hány darabra elég a pénzed.
+6. **Apa és fia.** Kérj be két életkort 10 és 90 között (hibás bemenetnél újra). Nem tudni, melyik az apáé: a nagyobb. Írd ki, hány éves volt az apa, amikor a fia született; ha 18-nál fiatalabb vagy 50-nél idősebb, írd mellé: `bár ez nehezen hihető`.
+7. **Páros számok.** Kérj be egy pozitív `a` számot, majd egy `b` számot, amely legalább 10-zel nagyobb `a`-nál (mindkettőt ellenőrzéssel). Írd ki az `[a; b]` intervallum páros számait egy sorba.
+8. **Kockadobások.** Dobj 600-szor egy kockával (`Random.Shared.Next(1, 7)`), és írd ki, hányszor jött ki a hatos, és hányszor páros szám. Futtasd többször: mennyire térnek el az eredmények a várhatótól (100 és 300)?
+9. **Számháromszög.** Kérj be egy `n` számot (1–9), és írd ki a mintát egymásba ágyazott ciklusokkal (`n` = 4 esetén):
+
+   ```text
+   1
+   1 2
+   1 2 3
+   1 2 3 4
+   ```
+
+10. **Jegyek gyakorisága.** Kérj be dolgozatjegyeket (1–5) addig, amíg 0-t nem kapsz; más számra kérje újra. A végén írd ki, hány jegyet vittél be, mennyi az átlaguk, mi a legrosszabb és a legjobb jegy, és melyik jegyből hány darab volt (öt számláló).
+
+> **Vizsgaszemmel.**
+>
+> - **Határértékek:** a feladat szövegében figyeld a „legalább”, „több mint”, „legfeljebb”, „között” szavakat, és ezek szerint válassz a `>=` és a `>` között. Az Ellenőrizd táblázatok határeseteit (87 és 88 pont) a vizsgán magadnak kell végiggondolnod.
+> - **Besorolás:** a vizsgafeladatokban jellemzően előfordul, hogy egy értéket kategóriába kell sorolni (pontszám, ár vagy életkor alapján). Erre a `switch` kifejezés relációs mintákkal a legrövidebb és a legolvashatóbb.
+> - **Hibakeresés:** ha a program rossz eredményt ad, ne találgass és ne írj át mindent: tegyél töréspontot, lépkedj, és nézd meg a változókat. Ez a leggyorsabb út a hibához.
+> - **Végtelen ciklus:** ha a program „lefagy”, a ciklus feltétele sosem lesz hamis. Shift+F5 leállítja; utána nézd meg, mi változik a ciklusmagban.
+
+<!-- pdf-page-break -->
+
+> **A 03–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat (01. fejezet), az elágazást és a ciklust (02. fejezet), a `List<T>` listát, a szövegek darabolását (`Split`, `Trim`), a metódusokat, a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
 
 <!-- pdf-page-break -->
 
@@ -774,6 +1617,7 @@ Console.WriteLine($"Fejenként: {total / people} Ft");
 | **Előfeltétel** | 07. fejezet: saját osztály, tulajdonság, objektumlista; 06. fejezet: programozási tételek ciklussal; 04. fejezet: `Split`, `Trim`; 03. fejezet: `List<T>` |
 | **Törzsfeladatok** | 8.1, 8.2, 8.3, 8.5, 8.6 |
 | **Becsült idő** | kb. 10 tanóra |
+| **Forrás** | a 8.7 feladat Molnár Judit Zita feladata alapján készült |
 
 Eddig minden adatot a billentyűzetről kértél be, vagy beírtál a programba. Egy valódi program adatai fájlban vannak: a program elindul, beolvassa őket, dolgozik velük, és az eredményt gyakran fájlba is menti. Ebben a fejezetben ezt a három lépést tanulod meg. A vizsgafeladatok konzolos része jellemzően ezzel kezdődik: ha a beolvasás nem megy, a többi részfeladathoz hozzá sem tudsz kezdeni.
 
@@ -2957,6 +3801,7 @@ Az 1–6. feladat a `trains.csv`, a többi a korábbi fejezetek fájljaival dolg
 | **Előfeltétel** | 10. fejezet: `First`, `FirstOrDefault`, `Any`; 09. fejezet: lambda, `Where` az összesítés előtt; 08. fejezet: fájlba írás; 06. fejezet: kiválogatás ciklussal |
 | **Törzsfeladatok** | 11.1, 11.2, 11.3, 11.4, 11.5, 11.8 |
 | **Becsült idő** | kb. 12 tanóra |
+| **Forrás** | a 11.8 feladat Molnár Judit Zita feladata alapján készült |
 
 Az eddigi két fejezetben a lekérdezés eredménye mindig **egy** érték volt: egy szám, egy igen vagy nem, egy elem. Most a kérdésekre **több elem** a válasz: „melyek azok a koncertek, amelyek…?”, „milyen műfajok vannak?”, „mi a sorrend?”. Az eredmény itt egy újabb sorozat, amelyet be lehet járni, tovább lehet szűrni, rendezni, és a végén ki lehet írni a képernyőre vagy fájlba.
 
@@ -3830,6 +4675,7 @@ Az 1–6. feladat a `concerts.csv`, a többi a korábbi fejezetek fájljaival do
 | **Előfeltétel** | 11. fejezet: `Where`, `Select`, `OrderBy`, `Take`, `var`, `ToList`; 09. fejezet: `Count`, `Sum`, `Average`, `MaxBy`; 08. fejezet: fájlba írás |
 | **Törzsfeladatok** | 12.1, 12.2, 12.3, 12.4, 12.5, 12.8 |
 | **Becsült idő** | kb. 14 tanóra |
+| **Forrás** | a 12.8 feladat Molnár Judit Zita feladata alapján készült |
 
 Eddig egy-egy kategóriára kérdeztél rá: „hány jazzkoncert volt?”. Ha mind a hat műfajra kíváncsi vagy, hat `Count` hívást írhatnál, de ehhez előre tudnod kellene, milyen műfajok vannak, és ha jövőre hetedik is lesz, a programot át kellene írni. A **csoportosítás** ezt oldja meg: a program maga deríti ki, milyen kategóriák vannak, és mindegyikre elvégzi ugyanazt a számítást.
 
@@ -4756,6 +5602,7 @@ Mindegyik feladat csoportosítást kér; a fájlok a korábbi fejezetekből isme
 | **Előfeltétel** | 07. fejezet: [osztály](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/classes) (`class`, `new`), [tulajdonság](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/properties) (`{ get; }`), [konstruktor](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors); 02. fejezet: [switch kifejezés](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/switch-expression) (`switch`, `<=` minta); 08. fejezet: szövegfájl beolvasása (`File.ReadAllLines`, `Split`); a 14.5 és a 14.6 feladathoz 09–12. fejezet: [LINQ](https://learn.microsoft.com/dotnet/csharp/linq/) (`Where`, `Sum`, `MaxBy`, `GroupBy`) |
 | **Törzsfeladatok** | 14.1, 14.2, 14.3, 14.4, 14.6 |
 | **Becsült idő** | kb. 10 tanóra |
+| **Forrás** | a fejezet Molnár Judit Zita feladatai és gyűjtései alapján készült |
 
 A 07. fejezetben az osztály még csak „adattartó doboz” volt: mezők és tulajdonságok, amiket bárki átírhatott. Most az objektum **felelősséget** kap: ő dönti el, mit lehet vele csinálni, és nem enged rossz állapotba kerülni. A fejezet második felében olyan tagokat is látsz, amelyek nem egy-egy objektumhoz, hanem **az egész osztályhoz** tartoznak (`static`).
 

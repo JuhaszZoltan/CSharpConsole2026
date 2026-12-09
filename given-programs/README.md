@@ -5,6 +5,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | Fájl | Fejezet | Adatfájl | Osztály |
 |---|---|---|---|
 | `ch01-pizza.cs` | 01 – pizzarendelés | – | – |
+| `ch02-pin.cs` | 02 – PIN-kód | – | – |
 | `ch08-hikes.cs` | 08 – túranapló | `hikes.txt` | – |
 | `ch09-station.cs` | 09 – a pályaudvar adatai ciklussal | `trains.csv` | `Train` |
 | `ch10-train-info.cs` | 10 – járatinformáció | `trains.csv` | `Train` |
