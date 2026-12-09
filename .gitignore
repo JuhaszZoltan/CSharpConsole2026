@@ -1,0 +1,18 @@
+# A PDF a .md fájlból készül (sh tools/build.sh), nem verziózzuk
+csharp-console-notes.pdf
+# Tanári tervezés és véleményezés, nem része a kiadott anyagnak
+review-and-learning-path.md
+# A build ideiglenes fájljai
+*.tmp.md
+*.tmp.html
+# .NET (ha valaki a mappában próbálja ki a feladatokat)
+bin/
+obj/
+.vs/
+# Python (az adatgenerátorhoz)
+__pycache__/
+*.pyc
+# Rendszerfájlok
+Thumbs.db
+desktop.ini
+.DS_Store

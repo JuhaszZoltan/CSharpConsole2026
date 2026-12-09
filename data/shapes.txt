@@ -1,0 +1,9 @@
+kör 2.5
+téglalap 3 4
+négyzet 2
+kör 1
+téglalap 10 0.5
+négyzet 3.5
+kör 3
+téglalap 6 6
+négyzet 1

@@ -1,0 +1,46 @@
+# Adatfájlok
+
+Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM nélkül), a tizedesjel pont, az elválasztó `,` (kivétel: `market-prices.csv`, szándékosan). A személynevek, telefonszámok és rendszámok nem valódiak.
+
+- 08–12. fejezet: `tools/gen_data_08_13.py` (seed: 20261210). Az oszlopnevek magyarok, ékezet nélkül.
+- 14–15. fejezet: korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában). Az oszlopnevek angolok.
+
+## 08. fejezet: fájlkezelés
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `choir.txt` | 8.1 Kórustagok | 12 név, soronként egy; fejléc nincs |
+| `pool-temperatures.txt` | 8.2 Vízhőmérséklet | az első sor cím, utána 21 nap tizedespontos értéke; holtverseny a legmelegebb napnál (26.3 kétszer, egymás után) |
+| `boardgames.csv` | 8.3 Társasjátékok, 8.6 Mentés fájlba | 16 játék; ár a határ két oldalán (8000 és 8001 Ft), játékidő a határon (60 és 61 perc); holtverseny a legdrágábbnál (21 990 Ft kétszer); kétszemélyes játékok (`MinFo` = `MaxFo` = 2) |
+| `market-prices.csv` | 8.4 Piaci árak | szándékosan „piszkos”: nincs fejléc, `;` az elválasztó, tizedesvessző, két sorban szóközök az elválasztó körül (újhagyma, méz), egy üres sor a fájl közepén |
+| `rentals.csv` | 8.5 Szerszámkölcsönző | 20 kölcsönzés; aznapi visszahozás (1 nap); hónaphatáron átnyúló kölcsönzés; október első és utolsó napja, november első napja; holtverseny a leghosszabbnál (8 nap kétszer); szombati és vasárnapi visszahozás |
+| `calls.csv` | 8.7 Hívásnapló | 40 hívás időrendben; a csúcsidő (7:00–18:00) mindkét határa másodpercre (6:59:59, 7:00:00, 17:59:59, 18:00:00); 59, 60 és 61 másodperces hívás a megkezdett percekhez; 1 másodperces hívás; pontosan 1 órás hívás (a leghosszabb); éjfélen átnyúló hívás; mobil-, budapesti és vidéki számok |
+| `quiz-scores.csv` | 08. fejezet összefoglalása | 8 sor; két azonos pontszám (25) |
+| `hikes.txt` | 08. fejezet kapott programja | 6 túra, mindegyik három sorban (név, dátum, táv); holtverseny a leghosszabbnál (21.3 km kétszer) |
+
+## 09–10. fejezet: LINQ 1–2.
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `trains.csv` | 9.1–9.5, 10.1–10.6 és a két kapott program | egy pályaudvar 51 induló vonata, időrendben; négy típus (16 InterCity, 16 személy, 13 gyors, 6 nemzetközi); holtverseny a legnagyobb késésnél (47 perc kétszer); egy telt vonat (IC972: 6 kocsi, kocsinként 80 hely, 480 utas); késés nélküli és késő vonatok vegyesen |
+| `theatre.csv` | 9.6 Színházi november | 30 előadás; telt ház (eladott jegy = férőhely) három előadáson, köztük a legkisebb teremben; holtverseny a legkevesebb nézőnél |
+| `matches.csv` | 10.7 Bajnokság | 6 csapat, oda-visszavágós körmérkőzés: 10 forduló, 30 mérkőzés; három gól nélküli mérkőzés (az első a 2. fordulóban); egy csapat (Vadvirág TE) otthon egyszer sem nyer („mind” kérdéshez); pontosan 1000 néző a 8. fordulóban (nem „több mint 1000”) és egyetlen 1000 fő feletti nézőszám (1240) |
+
+## 11–12. fejezet: LINQ 3–4.
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `concerts.csv` | 11.1–11.7, 12.1–12.7 és a két kapott program | egy fesztivál 45 koncertje három színpadon (15–15–15), **nem időrendben**; hat műfaj; öt ország; három nap; előadók, akik többször lépnek fel; holtverseny a nézőszám szerinti 3–4. helyen; egy koncert a színpad befogadóképessége felett (4150 a 4000-ből), egy pontosan annyi (800) |
+| `stages.csv` | 12.7 Színpadok befogadóképessége | 4 színpad; a Gyerekszínpadon nincs koncert (kulcs, amelyhez nem tartozik csoport) |
+| `used-cars.csv` | 11.8 Használtautó-kereskedés | 34 autó; ár pontosan a határon (3 000 000 Ft), futás pontosan a határon (100 000 km), 2020-as évjárat a „2020 utáni” kérdéshez; holtverseny a legolcsóbbnál (890 000 Ft kétszer) |
+| `election.csv` | 12.8 Diákönkormányzati választás | 40 jelölt 8 körzetben; négy csoport és 10 független jelölt (`-`); holtverseny a legtöbb szavazatnál, két külön körzetben; körzeten belül nincs holtverseny; a nevek egyediek |
+
+## 14–15. fejezet: osztályok, öröklődés
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `cars.csv` | 14.5 Gépjárműadó | 18 autó 2006–2026 között; minden sávhatár mindkét oldala (0, 3, 4, 7, 8, 11, 12, 15, 16 éves); két 147 kW-os autó eltérő sávban |
+| `talks.csv` | 14.6 Konferencia | 19 előadás 3 napra (7/6/6), keverve; holtverseny a leghosszabb előadásnál (58 perc, 2 fő); Erdős Kristóf 3×, Rácz Zsolt és Nyári Dániel 2× ad elő |
+| `vehicles.csv` | 15.1–15.2 Járműpark, Flottadíj | 7 személyautó (5 és 9 ülés), 4 teherautó (3500 és 3501 kg a határ két oldalán), 3 motor (125 cm³ a határon); pontosan 8 éves (2018) és 8 évnél idősebb járművek |
+| `shapes.txt` | 15.3 Alakzatok | 3 kör, 3 téglalap, 3 négyzet; tizedespontos méretek (`2.5`, `0.5`, `3.5`) |
+| `animals.csv` | 15.6 Állatmenhely | 8 kutya, 6 macska, 3 nyúl; holtverseny a legidősebbnél (Bodri, Mirr: 2012); Csoki pontosan 365 napja, Répa 366, Bodri 363 napja érkezett; Pamacs ma (2026-12-01) |
