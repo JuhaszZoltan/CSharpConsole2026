@@ -2,7 +2,7 @@
 
 Jegyzet és feladatgyűjtemény a C# nyelv alapjaitól a szakmai vizsga konzolos programozási feladatáig. Azoknak szól, akik programoztak már valamilyen nyelven, de C#-ot még nem láttak: az első fejezetek újra elővesznek minden alapot, a jegyzet közepe az adatfájlok feldolgozásáról és a LINQ-ról szól, a vége az objektumorientált programozásról és a vizsgáról.
 
-**Verzió:** [0.4](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.4) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.14](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.14) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest
 
@@ -84,8 +84,8 @@ Az adatfájlok újra előállíthatók: `python tools/gen_data_08_13.py` (a rep�
 A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét követi (MAJOR.MINOR.PATCH), egy jegyzetre alkalmazva:
 
 - **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a tizenhét fejezet elkészült és lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
-- **MINOR:** új fejezet vagy feladat, illetve olyan átrendezés, amely megváltoztatja a feladatok számozását.
-- **PATCH:** javítás, pontosítás, tördelés, illetve a meglévő feladatok módszerének igazítása, új feladat és átszámozás nélkül.
+- **MINOR:** az elkészült fejezetek száma (a 0.14-ben 14 fejezet kész). Új feladat vagy a feladatok számozását megváltoztató átrendezés esetén, új fejezet nélkül, a PATCH nő.
+- **PATCH:** javítás, pontosítás, tördelés, a meglévő feladatok módszerének igazítása, új feladat vagy átszámozás, új fejezet nélkül.
 
 A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 
