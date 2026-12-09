@@ -4,6 +4,10 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 
 ## [Kiadatlan]
 
+### Hozzáadva
+
+- 01. fejezet: Első programok C#-ban (projekt, kiírás, bekérés, típusok, számolás): hét feladat, összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch01-pizza.cs`), tíz gyakorló feladat.
+
 ### Módosítva
 
 - A „Vizsgaszemmel” dobozok (08–12. fejezet) felsorolásként, csapdánként egy ponttal.

@@ -12,7 +12,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 
 | Fejezet | Téma | Állapot |
 |---|---|---|
-| 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | tervezett |
+| 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra vár |
 | 02 | Elágazások és ciklusok; hibakeresés lépésenként | tervezett |
 | 03 | Tömb, lista, érték- és referenciatípus | tervezett |
 | 04 | Szövegek | tervezett |
@@ -91,7 +91,7 @@ A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 
 ## Közreműködők
 
-Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). A 14. fejezet, valamint a 8.7, a 11.8 és a 12.8 feladat **Molnár Judit Zita** feladatai és gyűjtései alapján készült.
+Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). A 14. fejezet, az 1.3, az 1.4, a 8.7, a 11.8 és a 12.8 feladat, valamint az 1. fejezet 1. és 5–8. gyakorló feladata **Molnár Judit Zita** feladatai és gyűjtései alapján készült.
 
 Készült a [BMSZC Verebélÿ László Technikum](https://www.verebelyszki.hu/) | [NMSZC Szent-Györgyi Albert Technikum](https://szentgyorgyi-nmszc.hu/) számára.
 

@@ -14,7 +14,7 @@
 
 Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/)
 
-A 14. fejezet, valamint a 8.7, a 11.8 és a 12.8 feladat **Molnár Judit Zita** feladatai és gyűjtései alapján készült.
+A 14. fejezet, az 1.3, az 1.4, a 8.7, a 11.8 és a 12.8 feladat, valamint az 1. fejezet 1. és 5–8. gyakorló feladata **Molnár Judit Zita** feladatai és gyűjtései alapján készült.
 
 Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu)
 
@@ -59,7 +59,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 | Fejezet | Téma | Állapot |
 |---|---|---|
-| 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | tervezett |
+| 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra vár |
 | 02 | Elágazások és ciklusok; hibakeresés lépésenként | tervezett |
 | 03 | Tömb, lista, érték- és referenciatípus | tervezett |
 | 04 | Szövegek | tervezett |
@@ -106,12 +106,663 @@ A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána 
 ### Adatfájlok és kapott programok
 
 - Az adatfájlok a jegyzet `data` mappájában vannak. Ahol egy feladat fájlt olvas, a fájlt a **saját projekted** `data` mappájába kell másolnod; a 8.1 feladat lépésről lépésre megmutatja, hogyan.
-- A fejezetvégi kapott programok a `given-programs` mappában vannak (`ch08-hikes.cs`, `ch09-station.cs`, …). Új projektet készítesz, és a fájl tartalmát a `Program.cs` fájlba másolod.
+- A fejezetvégi kapott programok a `given-programs` mappában vannak (`ch01-pizza.cs`, `ch08-hikes.cs`, …). Új projektet készítesz, és a fájl tartalmát a `Program.cs` fájlba másolod.
 - **Egy osztály, egy fájl.** A fő program a `Program.cs` fájlban van, minden osztály a saját fájljában (*Solution Explorer → jobb klikk a projekten → Add → Class…*; a fájl neve egyezzen az osztály nevével).
 
 <!-- pdf-page-break -->
 
-> **A 01–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat, az elágazást és a ciklust, a `List<T>` listát, a szövegek darabolását (`Split`, `Trim`), a metódusokat, a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
+# 01 – Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás
+
+| | |
+|---|---|
+| **Témakör** | Visual Studio, konzolos projekt, fordítás és futtatás, fordítási hiba; kiírás (`Console.WriteLine`, `Console.Write`) és bekérés (`Console.ReadLine`); változó és típus (`string`, `int`, `double`, `decimal`, `bool`); konstans; string interpoláció és formázott kiírás; egész osztás, maradék, típuskényszerítés, kerekítés; szám bekérése (`Parse`, `TryParse`) |
+| **Előfeltétel** | nincs; jó, ha programoztál már valamilyen nyelven |
+| **Törzsfeladatok** | 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 |
+| **Becsült idő** | kb. 8 tanóra |
+
+Ebben a fejezetben megírod az első C# programjaidat. Sok minden ismerős lesz: kiírás, bekérés, változó, számolás. A C# néhány dologban mégis szigorúbb, mint amit eddig megszoktál: minden változónak típusa van, és a típus nem változik; a programot futás előtt a fordító ellenőrzi; és két egész szám hányadosa egész szám. A feladatok ezekre a különbségekre épülnek, ezért akkor is oldd meg őket, ha elsőre könnyűnek tűnnek.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Ismerkedés a Visual Studióval, első C# programunk](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/ismerkedes-a-visual-studio-val-elso-c-programunk/), [Első programunk futtatása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/elso-programunk-futtatasa/), [Alap típusok a C# nyelvben](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/alap-tipusok-a-c-nyelvben/), [Operátorok](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/operatorok/), [A konzol programozása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/a-konzol-programozasa/), [Adatok konvertálása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/adatok-konvertalasa/), [String interpolation](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/string-interpolation/), [Egész szám aritmetika](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/egesz-szam-aritmetika/), [Matematika](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/matematika/).
+
+**A minta kimenetekről.** A keretes blokk azt mutatja, ami a konzolon megjelenik. «Így» jelöljük, amit **te** gépelsz be. A kiírásnak nem kell betűre egyeznie, de a számoknak és a neveknek igen.
+
+---
+
+## 1.1 Helló, C#!
+
+**Cél:** elkészíted az első C# programodat Visual Studióban. A program három sort ír ki. Közben megnézed, hogyan lesz a kódból futó program, és mit kezdj a fordítási hibával.
+
+**Minta kimenet:**
+
+```text
+Helló, C#!
+Ez az első programom.
+2026
+```
+
+> **Új elem: új konzolos projekt**
+>
+> 1. Visual Studio → *Create a new project* → **Console App** (C#). A *Console App (.NET Framework)* nevű sablon a régi keretrendszeré, azt ne válaszd.
+> 2. *Configure your new project*: a **Project name** legyen beszédes; a dátumos-sorszámos formát az órán megbeszélt módon használd (például `CLI26120901`). A *Location* az a mappa, ahol a projektjeidet tartod.
+> 3. *Additional information*: a **Framework** legyen **.NET 10.0 (Long Term Support)**. A listában újabb verzió is lehet (például .NET 11.0), de a jegyzet a .NET 10-et használja. Ha a lapon van *Do not use top-level statements* jelölőnégyzet, maradjon üresen.
+> 4. *Create*.
+>
+> A Visual Studio a projekt köré egy **megoldást** (solution) is készít. Egy megoldásban több projekt is lehet; most egy van. A Solution Explorer ablakban látod a projekt fájljait; a programod a `Program.cs` fájlban van.
+>
+> Bővebben: [Ismerkedés a Visual Studióval, első C# programunk](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/ismerkedes-a-visual-studio-val-elso-c-programunk/), [Oktatóanyag: konzolalkalmazás készítése](https://learn.microsoft.com/visualstudio/get-started/csharp/tutorial-console)
+
+> **Új elem: a program szerkezete**
+>
+> Az új projekt `Program.cs` fájlja ennyi:
+>
+> ```csharp
+> // See https://aka.ms/new-console-template for more information
+> Console.WriteLine("Hello, World!");
+> ```
+>
+> - A program az első sortól fut, felülről lefelé. Nincs körülötte más keret (top-level statements, „legfelső szintű utasítások”).
+> - A `//` után **megjegyzés** (comment) áll: a fordító nem veszi figyelembe, embereknek szól.
+> - A `Console.WriteLine(…)` kiírja, amit a zárójelbe írsz, és új sort kezd. A szöveg idézőjelek közé kerül, a szám idézőjel nélkül áll: `Console.WriteLine(2026);`.
+> - Minden utasítás végén **pontosvessző** áll.
+> - A kis- és a nagybetű különbözik: a `Console` és a `console` két különböző név.
+>
+> Bővebben: [Top-level statements](https://learn.microsoft.com/dotnet/csharp/fundamentals/program-structure/top-level-statements), [Console.WriteLine](https://learn.microsoft.com/dotnet/api/system.console.writeline)
+
+> **Új elem: fordítás és futtatás**
+>
+> - **Futtatás:** F5, vagy a zöld ▶ gomb az eszköztáron. A Visual Studio előbb **lefordítja** (compile) a programot: a **fordító** (compiler) ellenőrzi az egész kódot, és a számítógép számára futtatható alakra hozza. Csak hibátlan program indulhat el. A lefordított program a projekt `bin\Debug\net10.0` mappájába kerül.
+> - A konzolablak a program végén nyitva marad, amíg le nem nyomsz egy billentyűt. A Ctrl+F5 hibakeresés (debugging) nélkül indít; a hibakeresésről a 02. fejezetben lesz szó.
+> - **Fordítási hiba** (compile error): a hibás részt piros hullámos vonal húzza alá, és az **Error List** ablakban (*View → Error List*) megjelenik a hiba kódja (például `CS1002`), leírása és sora. A sorra duplán kattintva a Visual Studio odaugrik. Mindig az **első** hibával kezdd: egyetlen elírás több hibaüzenetet is okozhat.
+>
+> Bővebben: [Első programunk futtatása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/elso-programunk-futtatasa/)
+
+**Működés:**
+
+1. Hozd létre a projektet a fenti lépésekkel.
+2. A sablon sorai helyett írd meg a saját programodat: az első sor egy megjegyzés legyen (`// Az első programom`), utána három `Console.WriteLine` jöjjön a minta kimenet szerint. A harmadik sor egy szám, idézőjel nélkül.
+3. Futtasd a programot.
+4. Próbáld ki egyenként az Ellenőrizd táblázat hibáit: rontsd el a kódot, olvasd el az Error List üzenetét, aztán javítsd vissza.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Futtatás | három sor, az utolsó `2026` |
+| Az első `Console.WriteLine` sor végéről elhagyod a `;` jelet | `CS1002: ; expected`; a program nem indul el |
+| `Console.Writeline` (kis `l` betűvel) | `CS0117: 'Console' does not contain a definition for 'Writeline'` |
+| `console.WriteLine` (kis `c` betűvel) | `CS0103: The name 'console' does not exist in the current context` |
+| Elhagyod a szöveg záró idézőjelét | egyszerre három hiba: `CS1010: Newline in constant`, `CS1026: ) expected` és `CS1002: ; expected`; mindhármat ugyanaz az elírás okozza |
+| `Console.WriteLine(2026);` helyett `Console.WriteLine("2026");` | a kimenet ugyanaz; az egyik szám, a másik szöveg (a különbség az 1.3 feladatban számít) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki a nevedet egy keretben: a keret felső és alsó sora `+----------+`, a nevedet `|` jelek fogják közre.
+- Mi a kimenete a `Console.WriteLine(7 + 3);` és a `Console.WriteLine("7 + 3");` utasításnak? Előbb tippelj, aztán próbáld ki.
+- Írd át a három `WriteLine` utasítást `Console.Write` utasításra. Mi változik?
+
+---
+
+## 1.2 Névjegy
+
+**Cél:** a program bekéri a neved, az osztályod és a kedvenc tantárgyad, kiír belőlük egy keretes névjegyet, végül köszön, és megmondja, hány karakterből áll a neved.
+
+**Minta kimenet:**
+
+```text
+Neved: «Kiss Dorka»
+Osztályod: «11.B»
+Kedvenc tantárgyad: «informatika»
+
++--------------------------------+
+  Kiss Dorka (11.B)
+  Kedvenc tantárgya: informatika
++--------------------------------+
+Szia, Kiss Dorka! A neved 10 karakter hosszú.
+```
+
+> **Új elem: bekérés, változó, string interpoláció**
+>
+> ```csharp
+> #nullable disable
+> Console.Write("Neved: ");
+> string name = Console.ReadLine();
+> Console.WriteLine($"Szia, {name}!");
+> ```
+>
+> - A `Console.Write` kiír, de **nem** kezd új sort: a kurzor a kérdés után marad, a felhasználó ott gépel.
+> - A `Console.ReadLine()` megvárja, amíg a felhasználó beír egy sort és lenyomja az Entert, és a beírt szöveget adja vissza.
+> - A `string name` egy **változó** (variable) létrehozása: a `string` a típusa (szöveg), a `name` a neve. C#-ban minden változónak típusa van, ezt létrehozáskor meg kell adni, és utána nem változik: a `name` a program végéig szöveg marad.
+> - A `$"…"` a **string interpoláció** (string interpolation): a kapcsos zárójelek közé írt változó (vagy kifejezés) értéke a szövegbe kerül.
+> - A `#nullable disable` sor a fájl **első** sora. Nélküle a fordító figyelmeztet (warning, zöld hullámos vonal), mert a `ReadLine()` elvileg „semmit” (`null`) is visszaadhat. A figyelmeztetés nem hiba, a program lefut, de a jegyzet programjai ezzel a sorral kezdődnek, hogy a fontos üzenetek ne vesszenek el a sok figyelmeztetés között.
+>
+> Bővebben: [Console.ReadLine](https://learn.microsoft.com/dotnet/api/system.console.readline), [String interpoláció](https://learn.microsoft.com/dotnet/csharp/language-reference/tokens/interpolated), [A konzol programozása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/a-konzol-programozasa/)
+
+> **Új elem: a szöveg hossza**
+>
+> A `name.Length` a szöveg karaktereinek száma. A szóköz is karakter: a `"Kiss Dorka"` hossza 10.
+
+**Működés:**
+
+1. Az első sor: `#nullable disable`.
+2. Kérd be a három adatot három változóba: `name`, `className`, `subject`. Mindegyik `string`.
+3. Írj ki egy üres sort: `Console.WriteLine();`.
+4. Írd ki a keretet és a két adatsort interpolációval.
+5. Az utolsó sorban köszönj, és írd ki a név hosszát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Kiss Dorka, 11.B, informatika | a minta kimenet; a név 10 karakter, mert a szóköz is számít |
+| A névnél csak Entert nyomsz | a névjegyben a név helye üres, és `A neved 0 karakter hosszú.` |
+| A kérdésnél `Console.Write` helyett `Console.WriteLine` áll | a válasz a kérdés alatti sorba kerül |
+| Elhagyod a `$` jelet: `"Szia, {name}!"` | szó szerint `Szia, {name}!` jelenik meg |
+| Kitörlöd a `#nullable disable` sort | figyelmeztetés: `CS8600: Converting null literal or possible null value to non-nullable type.`; a program ettől még lefut. Írd vissza a sort |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Kérd be a születési éved is, és írd ki a névjegyen.
+- A keret olyan széles legyen, mint a leghosszabb sor. Egy adott jelből adott hosszú szöveget így kapsz: `new string('-', 20)`.
+- Írd ki a nevet csupa nagybetűvel is: `name.ToUpper()`.
+
+---
+
+## 1.3 Pénzváltó
+
+**Cél:** nyáron Ausztriába mész táborba. A program bekéri, hány eurót váltasz, és mennyi az árfolyam, majd kiírja, mennyi ez forintban, mennyi a 0,3%-os kezelési költség, és összesen mennyit kell fizetned.
+
+**Minta kimenet:**
+
+```text
+Hány eurót váltasz? «120»
+Árfolyam (Ft/euró): «392,5»
+120 euró = 47100,0 forint
+Kezelési költség: 141,3000 forint
+Összesen fizetendő: 47241,3000 forint
+```
+
+A sok tizedesjegy furcsa, de ez is a feladat része: a következő feladatban rendbe teszed.
+
+> **Új elem: számtípusok**
+>
+> | Típus | Mire való? | Példa |
+> |---|---|---|
+> | `int` | egész szám (kb. ±2,1 milliárdig) | `int euros = 120;` |
+> | `double` | tört szám: mérés, számolás | `double height = 1.72;` |
+> | `decimal` | pénz: pontos tizedes tört | `decimal rate = 392.5m;` |
+> | `string` | szöveg | `string name = "Dorka";` |
+>
+> - A **kódban** a tizedesjel mindig pont (`1.72`), akármilyen nyelvű a gép. A `decimal` szám végére `m` betű kerül.
+> - Miért kell pénzre külön típus? A `double` kettes számrendszerben tárolja a számot, és a 0,1 így nem írható le pontosan: a `0.1 + 0.2` eredménye `0,30000000000000004`. A `decimal` tízes számrendszerben számol: a `0.1m + 0.2m` pontosan `0,3`.
+> - `int` és `decimal` együtt `decimal`, `int` és `double` együtt `double` eredményt ad. A `decimal` és a `double` nem keverhető: a fordító hibát jelez (`CS0019`).
+> - A `const` kulcsszóval **konstanst** (constant) hozol létre: olyan értéket, amely a program futása alatt nem változik. A neve PascalCase: `const decimal FeeRate = 0.003m;`. Ha a kezelési költség változik, egyetlen helyen kell átírnod.
+>
+> Bővebben: [Beépített numerikus típusok](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types), [Alap típusok a C# nyelvben](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/alap-tipusok-a-c-nyelvben/)
+
+> **Új elem: szám bekérése (`Parse`)**
+>
+> ```csharp
+> int euros = int.Parse(Console.ReadLine());
+> decimal rate = decimal.Parse(Console.ReadLine());
+> ```
+>
+> A `ReadLine()` mindig **szöveget** ad: a `"120"` nem szám, hanem három karakter. Számolni csak azután tudsz vele, hogy a `Parse` számmá alakította.
+>
+> A felhasználó a gép beállítása szerinti tizedesjellel gépel: magyar beállítású Windowson **vesszővel** (`392,5`). Ponttal (`392.5`) a program leáll. Hogy mit kezdj a hibás bemenettel, azt az 1.6 feladatban tanulod meg.
+>
+> Bővebben: [Adatok konvertálása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/adatok-konvertalasa/)
+
+**Működés:**
+
+1. Hozz létre konstanst a kezelési költségre: 0,3% = `0.003m`.
+2. Kérd be az euró összegét egy `int`, az árfolyamot egy `decimal` változóba.
+3. Számold ki a forintösszeget, a kezelési költséget és a végösszeget. Mindhárom `decimal`.
+4. Írd ki a három eredményt a minta szerint.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 120 euró, 392,5 Ft/euró | `47100,0`, `141,3000` és `47241,3000` forint |
+| 0 euró | minden összeg 0 (`0,0` és `0,0000`) |
+| Az árfolyamot ponttal írod be: `392.5` | a program leáll: `FormatException: The input string '392.5' was not in a correct format.` |
+| Az euróhoz tört számot írsz: `120,5` | a program leáll (`FormatException`): az `int` egész számot vár |
+| Az árfolyam változója `decimal` helyett `double` | fordítási hiba: `CS0266: Cannot implicitly convert type 'double' to 'decimal'` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Számolj fordított irányba is: hány euró jár egy forintösszegért?
+- Kérd be a kezelési költség mértékét is százalékban.
+- Hány eurót kapsz 50 000 forintért, ha a kezelési költséget is ebből kell kifizetned?
+
+---
+
+## 1.4 Zöldséges nyugta
+
+**Cél:** a piaci standon paradicsomot, paprikát és tojást árulnak. Az egységárak a programban állnak. A program bekéri a vásárolt mennyiségeket, és táblázatos nyugtát ír ki tételenként és összesen.
+
+**Minta kimenet:**
+
+```text
+Paradicsom (kg): «1,25»
+Paprika (kg): «0,8»
+Tojás (db): «10»
+
+Tétel          Mennyiség    Egységár          Ár
+Paradicsom       1,25 kg      899 Ft    1 124 Ft
+Paprika          0,80 kg    1 190 Ft      952 Ft
+Tojás              10 db     89,5 Ft      895 Ft
+Összesen                                2 971 Ft
+```
+
+> **Új elem: formázott kiírás**
+>
+> A kapcsos zárójelben a kifejezés után megadhatod, hogyan jelenjen meg:
+>
+> | Forma | Jelentése | Példa → kimenet |
+> |---|---|---|
+> | `{x:F2}` | 2 tizedesjegy, kerekítve | `{0.8:F2}` → `0,80` |
+> | `{x:N0}` | ezres tagolás, tizedesjegy nélkül | `{1123.75m:N0}` → `1 124` |
+> | `{x:N2}` | ezres tagolás, 2 tizedesjegy | `{1234.5:N2}` → `1 234,50` |
+> | `{x,6}` | 6 karakter szélesen, jobbra igazítva | `[{42,6}]` → `[    42]` |
+> | `{x,-6}` | 6 karakter szélesen, balra igazítva | `[{42,-6}]` → `[42    ]` |
+> | `{x,8:F2}` | a kettő együtt | `[{3.14159,8:F2}]` → `[    3,14]` |
+>
+> - Szöveg is igazítható: `{"Tétel",-12}`.
+> - A formázás csak a kiírást változtatja meg. A változó értéke marad, ami volt: a paradicsom ára 1 124 forintnak látszik, de a változóban 1123,75 van.
+> - Ha a szám nem fér el a megadott szélességben, nem vész el belőle semmi, csak a sor tolódik el.
+>
+> Bővebben: [Szövegek kezelése, formázása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/szovegek-kezelese-formazasa/), [Szabványos számformátumok](https://learn.microsoft.com/dotnet/standard/base-types/standard-numeric-format-strings)
+
+**Működés:**
+
+1. A három egységár legyen `decimal` konstans: paradicsom 899 Ft/kg, paprika 1190 Ft/kg, tojás 89,5 Ft/db.
+2. Kérd be a két tömeget `decimal`, a tojások számát `int` változóba.
+3. Számold ki a három részösszeget és a végösszeget.
+4. Írd ki a táblázatot. Az első oszlop 12 karakter, balra igazítva; a többi oszlop 12 karakter, jobbra igazítva (a számnak 9 karakter, utána a mértékegység: `{tomatoKg,9:F2} kg`). A tömeg két tizedesjegyre, az ár ezres tagolással jelenjen meg.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 1,25 kg, 0,8 kg, 10 db | a minta kimenet, összesen 2 971 Ft |
+| 2 kg, 1 kg, 30 db | 1 798, 1 190 és 2 685 Ft, összesen 5 673 Ft |
+| 0, 0, 0 | minden ár 0 Ft; a tömegek `0,00 kg` alakúak |
+| A paradicsom árának kiírásából elhagyod a `:N0` részt | `1123,75` jelenik meg, ezres tagolás nélkül |
+| 100000 kg paradicsom | `89 900 000 Ft`: a szám nem fér el 9 karakteren, a sor eltolódik |
+| Tojásnál `10,5` | a program leáll (`FormatException`): a darabszám egész |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Árulj egy negyedik terméket is.
+- Ha az összeg eléri az 5000 forintot, írj ki egy 5%-os kedvezmény sort és a fizetendő összeget.
+- Kérd be, mennyit fizet a vevő, és írd ki a visszajárót.
+
+---
+
+## 1.5 Évfolyamkirándulás
+
+**Cél:** az évfolyam kirándulni megy. Egy buszon 45 hely van, a szállás négyágyas szobáiban 4 ágy. A program bekéri a diákok számát, és kiírja: hány busz telik meg és hány diák marad; hány busz kell összesen; hány szoba kell, és hány ágy marad üresen; és átlagosan hány diák ül egy buszon.
+
+**Minta kimenet:**
+
+```text
+Hány diák megy? «103»
+Teli busz: 2, a maradék: 13 diák
+Busz összesen: 3
+Szoba: 26, üres ágy: 1
+Egy buszra átlagosan: 34,33 diák (egész osztással: 34)
+```
+
+> **Új elem: egész osztás és maradék**
+>
+> - Ha két **egész** számot osztasz, az eredmény is egész: a tört rész levágódik. `17 / 5` → `3`, `7 / 2` → `3`, `-7 / 2` → `-3`.
+> - A `%` a **maradék**: `17 % 5` → `2`.
+> - Ha legalább az egyik szám `double`, az osztás tört eredményt ad: `7 / 2.0` → `3,5`.
+> - Egész változóból így lesz `double` az osztás előtt: `(double)students / SeatsPerBus`. Ez a **típuskényszerítés** (cast). A zárójel helye számít: a `(double)(students / SeatsPerBus)` már az egész osztás eredményét alakítja át, vagyis 103 diáknál `2`.
+> - A műveletek balról jobbra haladnak: `10 / 4 * 2.0` → `4`, mert előbb a `10 / 4` egész osztás fut le, és `2` lesz.
+>
+> Bővebben: [Aritmetikai operátorok](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators), [Egész szám aritmetika](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/egesz-szam-aritmetika/)
+
+> **Új elem: kerekítés**
+>
+> | Kód | Eredmény | Mit csinál? |
+> |---|---|---|
+> | `Math.Ceiling(2.01)` | `3` | felfelé kerekít |
+> | `Math.Floor(2.99)` | `2` | lefelé kerekít |
+> | `Math.Round(3.5)` | `4` | a legközelebbi egészre kerekít |
+> | `Math.Round(2.5)` | `2` | ,5-nél a **páros** szomszéd felé kerekít (bankári kerekítés, banker's rounding) |
+> | `Math.Round(2.5, MidpointRounding.AwayFromZero)` | `3` | ,5-nél felfelé kerekít, ahogy az iskolában tanultad |
+> | `(int)3.99` | `3` | levágja a tört részt; `(int)-3.99` → `-3` |
+>
+> A `Math.Ceiling` eredménye `double`. Ha `int` változóba teszed, alakítsd át: `int buses = (int)Math.Ceiling((double)students / SeatsPerBus);`.
+>
+> Bővebben: [Math.Ceiling](https://learn.microsoft.com/dotnet/api/system.math.ceiling), [Math.Round](https://learn.microsoft.com/dotnet/api/system.math.round), [Matematika](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/matematika/)
+
+**Működés:**
+
+1. Két konstans: a busz helyeinek száma (45) és a szoba ágyainak száma (4).
+2. Kérd be a diákok számát egy `int` változóba.
+3. A teli buszok száma egész osztás, a maradék diákoké `%`.
+4. A szükséges buszok és szobák számát felfelé kerekítéssel kapod. Az üres ágyak száma: szobák × ágyak − diákok.
+5. Az átlagos létszám `double` legyen, két tizedesjeggyel kiírva. Mellé írd ki az egész osztás eredményét is, hogy lásd a különbséget.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 103 diák | a minta kimenet |
+| 90 diák | pontosan 2 busz, a maradék 0; 23 szoba, 2 üres ágy; átlag 45,00. Ha itt 3 busz jön ki, rosszul kerekítesz |
+| 44 diák | 0 teli busz, a maradék 44; 1 busz; 11 szoba, 0 üres ágy |
+| A `Math.Ceiling` zárójelében elhagyod a `(double)` részt | 103 diáknál 2 busz: 13 diák otthon marad |
+| 0 diák | a program az átlagnál leáll: `DivideByZeroException` (egészet nullával osztani nem lehet). Ezt a 02. fejezetben elágazással kivédheted |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Minden megkezdett 15 diák mellé kell egy kísérő tanár, és ők is buszon ülnek. Hány busz kell így?
+- A kirándulás teljes költsége 1 850 000 Ft. Mennyit fizet egy diák? (Pénz: `decimal`.)
+- Írd ki, hány szobában lesz négy diák, és hányban kevesebb.
+
+---
+
+## 1.6 Hibás bemenet
+
+**Cél:** a program megkérdezi, hány éves vagy, és kiírja, hány éves leszel jövőre. Ha a felhasználó nem egész számot ír be, a program nem áll le, hanem megmondja, mi a baj.
+
+**Minta kimenet:**
+
+```text
+Hány éves vagy? «16»
+Jövőre 17 éves leszel.
+```
+
+```text
+Hány éves vagy? «tizenhat»
+Ezt nem tudom egész számként értelmezni: tizenhat
+```
+
+> **Új elem: kivétel (exception)**
+>
+> Írd meg először `int.Parse` segítségével, és írj be szöveget. A program leáll; Ctrl+F5-tel indítva ezt látod:
+>
+> ```text
+> Hány éves vagy? «tizenhat»
+> Unhandled exception. System.FormatException: The input string 'tizenhat' was not in a correct format.
+>    at System.Number.ThrowFormatException[TChar](ReadOnlySpan`1 value)
+>    ...
+> ```
+>
+> Ez egy **kivétel** (exception): futás közbeni hiba, amelyet a program nem kezelt le, ezért leállt. F5-tel indítva a Visual Studio megáll a hibás sornál, és egy kis ablakban mutatja ugyanezt (*Exception Unhandled*). A gyakoriak:
+>
+> - `FormatException`: a szöveg nem szám (`"alma"`, üres szöveg, `"3,5"` az `int.Parse` számára);
+> - `OverflowException`: a szám túl nagy a típushoz (`"99999999999"` az `int` számára);
+> - `DivideByZeroException`: egész szám osztása nullával.
+>
+> A fordító ezeket nem tudja előre jelezni, mert csak futás közben derül ki, mit gépel a felhasználó.
+
+> **Új elem: `TryParse` és egy egyszerű elágazás**
+>
+> ```csharp
+> string text = Console.ReadLine();
+> if (int.TryParse(text, out int age))
+> {
+>     // sikerült: az age változóban a szám van
+> }
+> else
+> {
+>     // nem sikerült: az age értéke 0
+> }
+> ```
+>
+> - Az `int.TryParse` **megpróbálja** számmá alakítani a szöveget. Nem áll le: `true` értéket ad, ha sikerült, `false` értéket, ha nem. Az igaz-hamis érték típusa a `bool`.
+> - Az `out int age` azt jelenti: a metódus ebbe az új változóba teszi az eredményt.
+> - Az `if` után zárójelben áll a feltétel. Ha igaz, az első kapcsos zárójeles blokk fut le, egyébként az `else` utáni. Az elágazásról részletesen a 02. fejezet szól.
+> - A `double.TryParse` és a `decimal.TryParse` ugyanígy működik.
+>
+> Bővebben: [Int32.TryParse](https://learn.microsoft.com/dotnet/api/system.int32.tryparse), [Kivételek](https://learn.microsoft.com/dotnet/csharp/fundamentals/exceptions/)
+
+**Működés:**
+
+1. Írd meg a programot `int.Parse` segítségével, és próbáld ki a táblázat hibás bemeneteivel. Figyeld meg, melyik kivétel melyik bemenetnél jön.
+2. Írd át `int.TryParse` segítségével: a bekért szöveget előbb tedd egy `string` változóba, utána alakítsd át.
+3. A hibaüzenetben szerepeljen, amit a felhasználó beírt.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 16 | `Jövőre 17 éves leszel.` |
+| `tizenhat` | hibaüzenet, és a program rendben véget ér |
+| Csak Entert nyomsz | hibaüzenet (az üres szöveg sem szám) |
+| ` 16 ` (szóközzel előtte és utána) | `Jövőre 17 éves leszel.`: a szám körüli szóköz nem baj |
+| 16,5 | hibaüzenet: a program egész számot vár |
+| 99999999999 | hibaüzenet; `int.Parse` esetén `OverflowException` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Kérd be a magasságodat méterben (`double.TryParse`), és írd ki centiméterben.
+- Kérd be a születési éved, és írd ki, hány éves leszel idén. Az aktuális év: `DateTime.Now.Year`.
+- Ha a szám negatív, az sem jó életkor. Mit kellene ehhez a programba írni? (A 02. fejezetben megoldod.)
+
+---
+
+## 1.7 Biciklitúra
+
+**Cél:** baráti társasággal biciklitúrára mentek. A program bekéri a táv hosszát, a tervezett átlagsebességet és a létszámot, majd kiírja a menetidőt órában és percben, a szükséges vizet (fejenként óránként 0,5 liter) és azt, hány 0,75 literes kulacs kell hozzá. Ez a fejezet záró feladata: a fejezet szinte minden új eleme kell hozzá.
+
+**Minta kimenet:**
+
+```text
+Táv (km): «42,5»
+Átlagsebesség (km/h): «17»
+Hányan mentek? «4»
+Menetidő: 2 óra 30 perc
+Víz összesen: 5,0 liter
+Kulacs (0,75 l): 7 db
+```
+
+```text
+Táv (km): «42.5»
+Átlagsebesség (km/h): «17»
+Hányan mentek? «4»
+Hibás adat: a táv és a sebesség szám, a létszám egész szám legyen.
+```
+
+> **Új elem: több feltétel együtt (`&&`)**
+>
+> ```csharp
+> if (double.TryParse(distanceText, out double distance)
+>     && double.TryParse(speedText, out double speed))
+> {
+>     …
+> }
+> ```
+>
+> Az `&&` (és) akkor igaz, ha mindkét oldala igaz. Ha a bal oldala már hamis, a jobb oldalát ki sem értékeli. Így egyetlen feltétellel ellenőrizheted, hogy minden bemenet jó-e.
+
+**Működés:**
+
+1. Két konstans: a fejenkénti óránkénti vízmennyiség (0,5) és a kulacs mérete (0,75).
+2. Kérd be a három adatot három `string` változóba.
+3. Egyetlen `if` feltételben alakítsd át mindhármat `TryParse` segítségével (a táv és a sebesség `double`, a létszám `int`). Ha bármelyik hibás, az `else` ágban írj hibaüzenetet.
+4. A menetidő órában: táv / sebesség. Váltsd át percre, kerekítsd egészre, és bontsd órára és percre egész osztással és maradékkal.
+5. A víz: létszám × 0,5 × menetidő órában, egy tizedesjegyre kiírva. A kulacsok száma felfelé kerekítve.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 42,5 km, 17 km/h, 4 fő | 2 óra 30 perc, 5,0 liter, 7 kulacs |
+| 30 km, 20 km/h, 4 fő | 1 óra 30 perc, 3,0 liter, pontosan 4 kulacs (határeset: nem 5) |
+| 25 km, 15 km/h, 2 fő | 1 óra 40 perc, 1,7 liter, 3 kulacs |
+| A távot ponttal írod: `42.5` | hibaüzenet: magyar beállítású gépen a pont nem tizedesjel |
+| A létszám `négy` | hibaüzenet |
+| Sebesség 0 | értelmetlen eredmény (például `Víz összesen: ∞ liter`): a `double` nullával osztva végtelen. Ezt a 02. fejezetben elágazással kiszűröd |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Minden teljes órányi kerekezés után 15 perc pihenő jár. Írd ki a teljes időt a pihenőkkel együtt.
+- Kérd be a kulacs méretét is.
+- Számold ki, hány kalóriát égetnek el összesen, ha egy ember óránként átlagosan 450 kalóriát használ el.
+
+---
+
+## Összefoglalás
+
+- Új projekt: *Console App*, **.NET 10.0**. A program a `Program.cs` első sorától fut. Az első sor: `#nullable disable`.
+- Futtatás előtt a fordító ellenőrzi a programot; fordítási hibánál nem indul el. Az Error List első hibájával kezdd.
+- Kiírás: `Console.WriteLine` (új sort kezd), `Console.Write` (nem kezd új sort). Bekérés: `Console.ReadLine()`, amely mindig szöveget ad.
+- Minden változónak típusa van, és az nem változik: `string`, `int`, `double`, `decimal` (pénz), `bool`. A kódban a tizedesjel pont, a `decimal` szám végén `m` áll. A konstans (`const`) nem változik, a neve PascalCase.
+- Interpoláció: `$"…{x}…"`; formázás: `{x:F2}`, `{x:N0}`, igazítás: `{x,10}`, `{x,-10}`.
+- Két egész hányadosa egész (`7 / 2` → `3`), a maradék `%`. Tört osztás: `(double)a / b`. Felfelé kerekítés: `(int)Math.Ceiling(…)`. A `Math.Round` ,5-nél a páros felé kerekít.
+- Szöveg számmá: `int.Parse` (hibás bemenetnél leáll), `int.TryParse(text, out int n)` (nem áll le, `true` vagy `false`). A felhasználó magyar beállítású gépen tizedesvesszőt gépel.
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+const decimal TicketPrice = 2490m;   // konstans: egy helyen, beszédes névvel
+const int SeatsPerRow = 12;
+
+Console.Write("Neved: ");
+string name = Console.ReadLine();                     // a bekért adat mindig szöveg
+Console.Write("Hány jegyet kérsz? ");
+string countText = Console.ReadLine();
+
+if (int.TryParse(countText, out int count))           // átalakítás leállás nélkül
+{
+    decimal total = count * TicketPrice;              // pénz: decimal
+    int fullRows = count / SeatsPerRow;               // egész osztás
+    int extraSeats = count % SeatsPerRow;             // maradék
+    int rows = (int)Math.Ceiling((double)count / SeatsPerRow);   // felfelé kerekítés
+    Console.WriteLine($"{name}: {count} jegy, {total:N0} Ft");
+    Console.WriteLine($"Teli sor: {fullRows}, és még {extraSeats} szék");
+    Console.WriteLine($"Összesen {rows} sorba kerültök.");
+}
+else
+{
+    Console.WriteLine($"Ez nem egész szám: {countText}");
+}
+```
+
+A program kimenete `Kiss Dorka` és `27` bemenetre: `Kiss Dorka: 27 jegy, 67 230 Ft`, `Teli sor: 2, és még 3 szék`, `Összesen 3 sorba kerültök.`
+
+## Mit ír ki?
+
+Előbb gondold végig papíron, utána futtasd le (magyar beállítású gépen).
+
+**1.**
+
+```csharp
+int a = 17;
+int b = 5;
+Console.WriteLine($"A: {a / b}");
+Console.WriteLine($"B: {a % b}");
+Console.WriteLine($"C: {a / 2.0}");
+Console.WriteLine($"D: {(double)a / b}");
+Console.WriteLine($"E: {(double)(a / b)}");
+Console.WriteLine($"F: {a / b * b + a % b}");
+```
+
+**2.**
+
+```csharp
+string x = "12";
+int y = 3;
+Console.WriteLine($"A: {x + y}");
+Console.WriteLine($"B: {int.Parse(x) + y}");
+Console.WriteLine("C: " + y + y);
+Console.WriteLine("D: " + (y + y));
+Console.WriteLine($"E: {x.Length + y}");
+Console.WriteLine($"F: [{y,4}][{x,-4}]");
+```
+
+**3.**
+
+```csharp
+double price = 2.5;
+Console.WriteLine($"A: {(int)price}");
+Console.WriteLine($"B: {Math.Ceiling(price)}");
+Console.WriteLine($"C: {price * 2:F2}");
+Console.WriteLine($"D: {int.TryParse("2,5", out int n)} {n}");
+Console.WriteLine($"E: {double.TryParse("2,5", out double d)} {d}");
+Console.WriteLine($"F: {0.1 + 0.2 == 0.3}");
+Console.WriteLine($"G: {0.1m + 0.2m == 0.3m}");
+```
+
+## Kapott program: pizzarendelés
+
+A `ch01-pizza.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+
+```csharp
+// Kapott program az 1. fejezethez: pizzarendelés az osztálybulira.
+#nullable disable
+const int SlicesPerPizza = 8;
+const decimal PizzaPrice = 4290m;
+const decimal DeliveryFee = 990m;
+
+Console.Write("Hányan lesztek? ");
+int people = int.Parse(Console.ReadLine());
+Console.Write("Hány szeletet eszik egy ember? ");
+int slicesEach = int.Parse(Console.ReadLine());
+
+int slices = people * slicesEach;
+int pizzas = slices / SlicesPerPizza;
+decimal total = pizzas * PizzaPrice + DeliveryFee;
+
+Console.WriteLine($"Szelet összesen: {slices}");
+Console.WriteLine($"Pizza: {pizzas} db");
+Console.WriteLine($"Fizetendő: {total} Ft");
+Console.WriteLine($"Fejenként: {total / people} Ft");
+```
+
+**Előbb értsd meg:**
+
+1. Hol kell átírni a programot, ha drágul a pizza? Miért csak egy helyen?
+2. Futtasd 26 fővel és fejenként 3 szelettel. Hány pizzát rendel a program, és hány kellene valójában? Melyik sor a hibás, és miért?
+3. Miért ilyen hosszú a fejenkénti összeg? Milyen típusú a `total / people` eredménye?
+4. Mi történik, ha 0 főt írsz be? És ha a létszám helyére betűt?
+
+**Módosítsd:**
+
+1. Javítsd ki a pizzák számát: mindenkinek jusson elég szelet.
+2. Írd ki, hány szelet marad meg.
+3. Az összegek ezres tagolással, tizedesjegy nélkül jelenjenek meg. A fejenkénti összeget kerekítsd **felfelé** egész forintra (a `Math.Ceiling` a `decimal` értéket is kerekíti).
+4. Hibás bemenetre a program ne álljon le, hanem írjon hibaüzenetet (`TryParse`).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program, 26 fő, 3 szelet | 78 szelet, 9 pizza, `39600 Ft`, fejenként `1523,0769230769230769230769231 Ft` |
+| A módosított program, 26 fő, 3 szelet | 10 pizza, 2 szelet marad, `43 890 Ft`, fejenként `1 689 Ft` |
+| 5 fő, 3 szelet | 2 pizza, 1 szelet marad, `9 570 Ft`, fejenként `1 914 Ft` |
+| 24 fő, 2 szelet | pontosan 6 pizza, 0 szelet marad (határeset), `26 730 Ft`, fejenként `1 114 Ft` |
+| A létszám `öt` | hibaüzenet |
+
+## Gyakorló feladatok
+
+1. **Postacím.** Kérd be az irányítószámot, a település nevét, a közterület nevét és jellegét (utca, tér, út), valamint a házszámot, és írd ki a címet egy sorban: `1234 Mintaváros, Fő utca 1.`
+2. **Szobafestés.** Kérd be a szoba két oldalának hosszát és a falak magasságát méterben. Egy liter festék 8 m² falra elég, két rétegben festesz, a festék 2,5 literes dobozban kapható. Hány doboz kell? (Az ajtót és az ablakot ne vond le.) Például 4 × 3,5 m-es, 2,7 m magas szobához 5 doboz.
+3. **Mértékegységek.** Kérj be egy sebességet km/h-ban, és írd ki m/s-ban két tizedesjegyre (osztás 3,6-tal; 50 km/h → 13,89 m/s). Kérj be egy hőmérsékletet Celsius-fokban, és írd ki Fahrenheitben (`C × 9 / 5 + 32`) és kelvinben (`C + 273,15`) egy tizedesjegyre. Mi a különbség, ha a Fahrenheit-értéket formázás nélkül írod ki?
+4. **Kölcsönbringa.** A városi kölcsönbringa díja minden megkezdett fél óra után 450 Ft. Kérd be, hány percig bicikliztél, és írd ki a díjat. (65 perc → 3 fél óra → 1 350 Ft; 60 perc → 900 Ft.)
+5. **Hordó és kancsó.** Kérd be egy hordó és egy kancsó térfogatát egész literben. Hány teli kancsó mérhető ki a hordóból, és mennyi víz marad benne? Mennyi a két térfogat hányadosa két tizedesjegyre? (180 és 7 liter: 25 kancsó, 5 liter marad, a hányados 25,71.)
+6. **Bankjegyautomata.** Az automatából legfeljebb 300 000 forint vehető fel 10 000, 5 000 és 1 000 forintos címletekben. Kérj be egy ezerrel osztható összeget, és írd ki, melyik címletből hány darab kell, ha a lehető legkevesebb bankjegyet akarjuk kiadni. (287 000 Ft: 28 db 10 000-es, 1 db 5 000-es, 2 db 1 000-es.)
+7. **Üzemidő.** Kérd be egy gép üzemidejét másodpercben, és írd ki nap, óra, perc, másodperc formában. (200 000 másodperc: 2 nap 7 óra 33 perc 20 másodperc.)
+8. **Utazási költségtérítés.** Kérd be a megtett utat km-ben, az autó fogyasztását literben 100 km-en és az üzemanyag literenkénti árát; mindhárom lehet tört szám. Az üzemanyagköltség: út × fogyasztás × ár / 100. A térítés 100 km-ig az üzemanyagköltség, ennél hosszabb útnál ehhez hozzájön a megtett út 25-szöröse forintban (`if (distance > 100)`). Írd ki címmel, rendezett formában. (230 km, 6,8 l, 612,9 Ft/l: 15 336 Ft.)
+9. **Zsebpénz.** Kérd be a heti zsebpénzt és egy kinézett fülhallgató árát. Hány hét alatt gyűlik össze az ára, és mennyi pénz marad utána? (Heti 3500 Ft, 24 990 Ft-os fülhallgató: 8 hét, 3 010 Ft marad.)
+10. **Recept.** Egy palacsintarecept 4 főre szól: 300 g liszt, 0,5 l tej, 2 tojás. Kérd be a létszámot, és írd ki, mennyi kell az egyes hozzávalókból. A tojások számát kerekítsd felfelé. (6 főre: 450 g liszt, 0,75 l tej, 3 tojás.)
+
+> **Vizsgaszemmel.** Ez a fejezet minden későbbi feladat alapja: a vizsgán ezek a lépések már gondolkodás nélkül kell, hogy menjenek.
+>
+> - **Kiírás minta szerint:** a vizsgafeladatok jellemzően megadják, milyen formában kell kiírni az eredményt (szöveg, mértékegység, tizedesjegyek száma). Tartsd be pontosan; erre való az interpoláció és a formázás (`F2`, `N0`).
+> - **Bekérés:** a konzolos részben jellemzően van olyan részfeladat, amely egy adatot kér be a felhasználótól (például egy nevet vagy egy számot), és arra válaszol. A bekért adat szöveg: ha szám kell, alakítsd át.
+> - **Egész osztás:** a hibás átlag leggyakoribb oka. Ha tört eredményt vársz, legalább az egyik oldal legyen `double`.
+> - **Fordítási hiba:** a vizsgán senki nem mondja meg, mi a baj. Olvasd el az Error List első sorát, és azzal kezdd.
+
+<!-- pdf-page-break -->
+
+> **A 02–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat (01. fejezet), az elágazást és a ciklust, a `List<T>` listát, a szövegek darabolását (`Split`, `Trim`), a metódusokat, a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
 
 <!-- pdf-page-break -->
 
