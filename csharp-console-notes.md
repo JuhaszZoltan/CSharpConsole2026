@@ -14,7 +14,7 @@
 
 Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/)
 
-A 14. fejezet, valamint az 1–3., a 8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
+A 14. fejezet, valamint az 1–4., a 8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
 
 Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu)
 
@@ -62,7 +62,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra vár |
 | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra vár |
 | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra vár |
-| 04 | Szövegek | tervezett |
+| 04 | Szövegek | lektorálásra vár |
 | 05 | Metódusok | tervezett |
 | 06 | Programozási tételek ciklussal | tervezett |
 | 07 | Saját típus: osztály és objektum | tervezett |
@@ -2256,7 +2256,579 @@ Console.WriteLine($"Tej nélkül: {items.Count} tétel");
 
 <!-- pdf-page-break -->
 
-> **A 04–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat (01. fejezet), az elágazást és a ciklust (02. fejezet), a `List<T>` listát (03. fejezet), a szövegek darabolását (`Split`, `Trim`), a metódusokat, a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
+# 04 – Szövegek
+
+| | |
+|---|---|
+| **Témakör** | a `string` mint karakterek sora (`Length`, indexelés, `^1`); `char` és a `char.Is…` vizsgálatok; szövegmetódusok (`ToUpper`, `ToLower`, `Trim`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf`, `Replace`); tartomány (`s[1..3]`, `s[..2]`, `s[^2..]`) és `Substring`; darabolás (`Split` több elválasztóval, `StringSplitOptions`); `ToCharArray`, `new string(…)`; `StringBuilder`; `Random.Shared.Shuffle` |
+| **Előfeltétel** | 03. fejezet: tömb, lista, `foreach`, `Array.Sort`, `string.Join`; a `string` nem módosítható (3.5); 02. fejezet: `switch` kifejezés, `do`–`while` |
+| **Törzsfeladatok** | 4.1, 4.2, 4.3, 4.4, 4.6, 4.7 |
+| **Becsült idő** | kb. 8 tanóra |
+| **Forrás** | a 4.1–4.5 és a 4.7 feladat, valamint az 1–7. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
+
+A programok adatainak nagy része szöveg: név, cím, jelszó, egy fájl egy sora. Ebben a fejezetben szétszeded a szöveget karakterekre és szavakra, keresel benne, átalakítod, és újat építesz belőle. Ami a 3.5-ben kiderült, itt mindenütt számít: a `string` nem módosítható, minden szövegmetódus **új** szöveget ad vissza.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Szövegek kezelése, formázása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/szovegek-kezelese-formazasa/).
+
+---
+
+## 4.1 Mondatelemző
+
+**Cél:** a program bekér egy mondatot, és kiírja a hosszát, nagy- és kisbetűvel, visszafelé, megszámolja benne az „e” betűket és a szavakat, végül az utolsó írásjel alapján megmondja a mondat típusát.
+
+**Minta kimenet:**
+
+```text
+Írj be egy mondatot: «  Holnap is   esni fog az eső?  »
+Hossza: 28 karakter
+Nagybetűvel: HOLNAP IS   ESNI FOG AZ ESŐ?
+Kisbetűvel: holnap is   esni fog az eső?
+Visszafelé: ?őse za gof inse   si panloH
+Az „e” betűk száma: 2
+Szavak száma: 6
+Mondattípus: kérdő
+```
+
+> **Új elem: a szöveg mint karakterek sora**
+>
+> ```csharp
+> string word = "alma";
+> char first = word[0];          // 'a'
+> char last = word[^1];          // 'a'
+> foreach (char c in word)       // a, l, m, a
+> {
+>     Console.Write(c);
+> }
+> ```
+>
+> - A `string` karakterek (`char`) sora. A hossza `Length`, a karaktereit index alapján éred el, mint a tömb elemeit: az első `word[0]`, az utolsó `word[^1]` vagy `word[word.Length - 1]`.
+> - A `char` **egyetlen** karakter, aposztrófok közé írjuk: `'a'`, `'?'`, `' '`. A `"a"` viszont egy karakterből álló szöveg (`string`). A kettő nem ugyanaz: `word[0] == "a"` le sem fordul (CS0019).
+> - Egy karaktert olvasni lehet, átírni nem: `word[0] = 'A';` fordítási hiba (CS0200), mert a `string` nem módosítható. Új szöveget építeni lehet: `reversed += c;`.
+> - Üres szövegnek (`""`) nincs `[0]` és `[^1]` eleme: `IndexOutOfRangeException`.
+>
+> Bővebben: [Karakterláncok](https://learn.microsoft.com/dotnet/csharp/programming-guide/strings/), [char típus](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/char)
+
+> **Új elem: szövegmetódusok**
+>
+> Egyik sem módosítja az eredeti szöveget: az eredmény új szöveg (vagy szám, `bool`), amit eltárolsz vagy kiírsz.
+>
+> | Metódus | Példa | Eredmény |
+> |---|---|---|
+> | `ToUpper()`, `ToLower()` | `"Alma".ToUpper()` | `"ALMA"` |
+> | `Trim()` | `"  alma ".Trim()` | `"alma"` (csak a két végéről vág) |
+> | `Contains(x)` | `"körte".Contains("rt")` | `true` (kis- és nagybetűt megkülönbözteti) |
+> | `StartsWith(x)`, `EndsWith(x)` | `"körte".EndsWith("te")` | `true` |
+> | `IndexOf(x)`, `LastIndexOf(x)` | `"banán".IndexOf('a')` | `1` (az első előfordulás indexe; ha nincs: −1) |
+> | `Replace(régi, új)` | `"banán".Replace("n", "")` | `"baá"` (minden előfordulást cserél) |
+> | `Split(c)` | `"a b".Split(' ')` | `["a", "b"]` (3.4) |
+>
+> - A szavak számlálásánál vigyázz: a `Split(' ')` két egymás melletti szóköz között **üres** darabot is ad. Ezt hagyja el a `StringSplitOptions.RemoveEmptyEntries`: `sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries)`.
+>
+> Bővebben: [String osztály metódusai](https://learn.microsoft.com/dotnet/api/system.string), [Szövegek kezelése, formázása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/szovegek-kezelese-formazasa/)
+
+**Működés:**
+
+1. Kérd be a mondatot, és rögtön vágd le a két végéről a szóközöket (`Trim`).
+2. Írd ki a hosszát, nagybetűvel és kisbetűvel.
+3. Egy `for` ciklussal haladj hátulról előre, és fűzd a karaktereket egy üres szöveghez.
+4. Egy `foreach` ciklussal számold meg az „e” betűket a kisbetűs változatban (így a nagy `E` is számít).
+5. Darabold a mondatot szóközöknél, az üres darabok nélkül, és írd ki a darabok számát.
+6. Ha a mondat nem üres, az utolsó karakterére írj `switch` kifejezést (2.1): `'?'` kérdő, `'!'` felkiáltó vagy felszólító, `'.'` kijelentő, minden más: nincs a végén írásjel.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta kimenet mondata | 28 karakter (a belső szóközök megmaradnak), 6 szó, kérdő |
+| A darabolás `RemoveEmptyEntries` nélkül | `Szavak száma: 8`: a három szóköz között két üres darab van |
+| `Éva éppen evett.` | 3 „e” betű: az `é` másik karakter, nem számít bele |
+| Csak Enter | `Hossza: 0 karakter`, `Mondattípus: üres a mondat` |
+| Az üres mondat vizsgálata nélkül, csak Enter | `IndexOutOfRangeException`: az üres szövegnek nincs utolsó karaktere |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Számold meg a magánhangzókat is (`"aáeéiíoóöőuúüű".Contains(c)`).
+- Írd ki a leghosszabb szót.
+- Döntsd el, hogy a mondat nagybetűvel kezdődik-e (`char.IsUpper(sentence[0])`).
+
+---
+
+## 4.2 Budapesti kerület
+
+**Cél:** a budapesti irányítószám második és harmadik számjegye a kerület sorszáma (1137: XIII. kerület). A program bekér egy irányítószámot, ellenőrzi, és kiírja a kerületet római számmal.
+
+**Minta kimenet:**
+
+```text
+Budapesti irányítószám: «1137»
+XIII. kerület
+```
+
+> **Új elem: tartomány és `Substring`**
+>
+> ```csharp
+> string zip = "1137";
+> string district = zip[1..3];     // "13": az 1. indextől a 3. előttig
+> string tail = zip[2..];          // "37": a 2. indextől a végéig
+> string head = zip[..2];          // "11": az elejétől a 2. előttig
+> string end = zip[^2..];          // "37": az utolsó két karakter
+> string same = zip.Substring(1, 2);   // "13": az 1. indextől 2 karakter
+> ```
+>
+> - A tartomány (range) `[kezdet..vég]` alakú: a kezdet benne van, a vég **már nincs**. Ezért `[1..3]` két karakter (az 1. és a 2. indexű), és a hossza `vég − kezdet`.
+> - Bármelyik vége elhagyható; a `^` hátulról számol (`^2` az utolsó előtti).
+> - A `Substring(kezdet, hossz)` ugyanezt tudja, csak a második szám a **hossz**. A régebbi programokban ezt látod; a tartomány rövidebb, és nem kell számolni.
+> - Ha a tartomány kilóg a szövegből, a program leáll: `ArgumentOutOfRangeException`.
+> - Ha csak az a kérdés, hogy egy szöveg szám-e, az eredmény nem kell: `int.TryParse(zip, out _)`. Az `_` jelentése: az értéket eldobjuk.
+>
+> Bővebben: [Indexek és tartományok](https://learn.microsoft.com/dotnet/csharp/tutorials/ranges-indexes), [String.Substring](https://learn.microsoft.com/dotnet/api/system.string.substring)
+
+**Működés:**
+
+1. Tömbbe tedd a római számokat I-től XXIII-ig (Budapestnek 23 kerülete van).
+2. Kérd be az irányítószámot, és vágd le róla a szóközöket.
+3. Érvényes, ha 4 karakter hosszú, az első karaktere `'1'`, és szám.
+4. Ha érvényes, a 2–3. számjegyből (`zip[1..3]`) számot csinálj. Ha 1 és 23 közé esik, írd ki a tömb megfelelő elemét (vigyázz: a tömb 0-tól indexel), különben azt, hogy nincs ilyen kerület.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `1011` | `I. kerület` |
+| `1239` | `XXIII. kerület` |
+| `1000`, illetve `1240` | `Nincs 0. kerület.`, illetve `Nincs 24. kerület.` |
+| `2600` | `A budapesti irányítószám négy számjegy, és 1-gyel kezdődik.` |
+| `1a23` | ugyanez az üzenet: a `TryParse` nem tudta számmá alakítani |
+| `zip[1..3]` helyett `zip[1..2]` | `1137` esetén `I. kerület`: a tartomány vége már nincs benne, csak egy számjegy maradt |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A kerület mellé írd ki a nevét is (I. Várkerület, II., …, a nevek egy második tömbben).
+- A program ismételten kérjen irányítószámot, amíg üres sort nem kap.
+
+---
+
+## 4.3 Felhasználónév
+
+**Cél:** egy iskolai rendszer felhasználónevet javasol a diákoknak. A program bekéri a vezeték- és a keresztnevet, ékezet nélküli kisbetűsre alakítja, és három javaslatot ad: a vezetéknév első két betűje és a keresztnév első két betűje; a vezetéknév első két betűje és a keresztnév utolsó két betűje; a vezetéknév első három betűje és egy háromjegyű véletlen szám.
+
+**Minta kimenet** (a szám véletlen):
+
+```text
+Vezetéknév: «Szőke»
+Keresztnév: «Ádám»
+Javasolt felhasználónevek:
+  szad
+  szam
+  szo303
+```
+
+> **Új elem: keresés karakterre és ékezetmentesítés**
+>
+> ```csharp
+> const string Accented = "áéíóöőúüű";
+> const string Plain = "aeiooouuu";
+>
+> int index = Accented.IndexOf('ő');   // 5
+> char plain = Plain[index];          // 'o'
+> ```
+>
+> - Az `IndexOf` megmondja, hányadik helyen áll a karakter a szövegben, vagy −1-et ad, ha nincs benne. Két egyforma hosszú szöveg azonos helyén álló karakterek így „összepárosíthatók”: ami az egyikben az 5. helyen áll, annak párja a másikban is az 5. helyen van.
+> - Az ékezetmentes szöveget karakterenként építed fel: ha a karakter ékezetes, a párját fűzöd hozzá, különben önmagát.
+> - A feltételes operátor (2.2) itt rövidíti a kódot: `plain += index >= 0 ? Plain[index] : c;`.
+>
+> Bővebben: [String.IndexOf](https://learn.microsoft.com/dotnet/api/system.string.indexof)
+
+**Működés:**
+
+1. Kérd be a két nevet, fűzd össze egy szóközzel, vágd le a széleiről a szóközöket, és alakítsd kisbetűsre.
+2. Karakterenként építsd fel az ékezet nélküli változatot.
+3. Darabold szóközöknél (üres darabok nélkül). Ha nem pontosan két darab jött, vagy a vezetéknév 3-nál, a keresztnév 2-nél rövidebb, írj hibaüzenetet.
+4. Írd ki a három javaslatot tartományokkal (`[..2]`, `[^2..]`, `[..3]`); a véletlen szám 100 és 999 között legyen (`Random.Shared.Next(100, 1000)`).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `Szőke`, `Ádám` | `szad`, `szam`, `szo` és egy háromjegyű szám |
+| `Kiss`, `Ádám` | `kiad`, `kiam`, `kis` és egy háromjegyű szám |
+| `Ő`, `Anna` | hibaüzenet: a vezetéknév túl rövid (a `last[..3]` leállna) |
+| `Nagy Kovács`, `Éva` | hibaüzenet: három névtag lett |
+| Az ékezetmentesítés nélkül, `Szőke`, `Ádám` | `szád`, `szám`, `sző…`: az ékezetes betű a felhasználónévbe kerül |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Kezeld az összetett vezetéknevet is: a vezetéknév az utolsó előtti névtagig tart, kötőjel nélkül összefűzve.
+- Egy listában tartsd nyilván a kiosztott neveket; ha a javaslat foglalt, írj a végére számot (`szad2`).
+
+---
+
+## 4.4 Anagramma
+
+**Cél:** két szó anagramma, ha ugyanazokból a betűkből állnak, csak más sorrendben (kalap – lapka). A program bekér két szót vagy kifejezést, és eldönti, anagrammák-e. A szóközök és a kis- és nagybetűk nem számítanak.
+
+**Minta kimenet:**
+
+```text
+Első szó: «Kalap»
+Második szó: «lapka»
+Betűi rendezve: aaklp és aaklp
+Anagramma
+```
+
+> **Új elem: szövegből karaktertömb és vissza**
+>
+> ```csharp
+> char[] letters = "kalap".ToCharArray();   // ['k', 'a', 'l', 'a', 'p']
+> Array.Sort(letters);                       // ['a', 'a', 'k', 'l', 'p']
+> string sorted = new string(letters);       // "aaklp"
+> ```
+>
+> - A `string` nem módosítható, de a karaktertömb igen: rendezhető, az elemei átírhatók. A `ToCharArray()` a szöveg karaktereit új tömbbe másolja, a `new string(tömb)` a tömbből újra szöveget készít.
+> - Két szó akkor anagramma, ha rendezett betűsoruk egyforma. A rendezés így egy nehéz összehasonlítást egyszerű `==` vizsgálattá alakít.
+> - A karakterek rendezése a **karakterkód** szerint történik, nem ábécérendben: az ékezetes betűk a `z` után kerülnek (`almpá`). Az anagrammánál ez nem baj, mert mindkét szót ugyanígy rendezed.
+>
+> Bővebben: [String.ToCharArray](https://learn.microsoft.com/dotnet/api/system.string.tochararray)
+
+**Működés:**
+
+1. Kérd be a két szót.
+2. Mindkettőből hagyd el a szóközöket (`Replace(" ", "")`), alakítsd kisbetűsre, és készíts karaktertömböt.
+3. Rendezd mindkét tömböt, és csinálj belőlük szöveget.
+4. Írd ki a két rendezett szöveget, majd hasonlítsd össze őket.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `Kalap`, `lapka` | `aaklp és aaklp`, anagramma |
+| `kalap`, `lap ka` | anagramma: a szóköz nem számít |
+| `rét`, `TÉR` | `rté és rté`, anagramma |
+| `alma`, `lámpa` | `aalm és almpá`, nem anagramma |
+| A `ToLower` nélkül: `Kalap`, `lapka` | nem anagramma: a `K` és a `k` két különböző karakter |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A program ne csak két szót kérjen be, hanem egy szólistából (gyűjteménykifejezés) írja ki a beírt szó összes anagrammáját.
+- Hagyd el az írásjeleket is (`char.IsLetter`).
+
+---
+
+## 4.5 Jelszó
+
+**Cél:** a program bekéri, hány jelszót kérsz (1–10), és mindegyikhez 8 karakteres véletlen jelszót készít a `abcdefgh1234567890_!` karakterekből. Egy jelszó csak akkor jó, ha van benne betű, számjegy és írásjel is; ha nem, a program újat sorsol, és kiírja, hányadik próbálkozásra sikerült.
+
+**Minta kimenet** (a jelszavak véletlenek):
+
+```text
+Hány jelszót kérsz (1–10)? «0»
+1 és 10 közötti számot írj: «három»
+1 és 10 közötti számot írj: «4»
+ 1. !793h1ab  (2. próbálkozásra)
+ 2. _c0d91d2  (2. próbálkozásra)
+ 3. bfda1fe_  (4. próbálkozásra)
+ 4. 5!ad0c2_  (2. próbálkozásra)
+```
+
+> **Új elem: `StringBuilder`**
+>
+> ```csharp
+> using System.Text;
+>
+> StringBuilder builder = new();
+> builder.Append('a');
+> builder.Append("bc");
+> string result = builder.ToString();   // "abc"
+> ```
+>
+> - A `reversed += c` minden lépésben **új** szöveget hoz létre, és a régit eldobja, mert a `string` nem módosítható. Néhány karakternél ez nem számít, de 100 000 karakter összefűzése így már érezhető ideig, nagyjából egy másodpercig tart.
+> - A `StringBuilder` módosítható szövegépítő: az `Append` a végére fűz, a `ToString()` a kész szöveget adja. Ugyanaz a 100 000 karakter így egy ezredmásodpercnél rövidebb idő alatt elkészül.
+> - Ökölszabály: ha egy ciklusban sokszor fűzöl hozzá egy szöveghez, `StringBuilder` kell. Néhány összefűzéshez elég a `+` és a string interpoláció.
+> - A `StringBuilder` a `System.Text` névtérben van, ezért kell a program elejére a `using System.Text;` (a `#nullable disable` után).
+>
+> A `char` osztály vizsgálatai: `char.IsLetter(c)` (betű-e, az ékezetes is), `char.IsDigit(c)` (számjegy-e), `char.IsUpper(c)`, `char.IsLower(c)`, `char.IsWhiteSpace(c)`.
+>
+> Bővebben: [A StringBuilder használata](https://learn.microsoft.com/dotnet/standard/base-types/stringbuilder), [Char.IsLetter](https://learn.microsoft.com/dotnet/api/system.char.isletter)
+
+**Működés:**
+
+1. Konstansok: a felhasználható karakterek és a jelszó hossza.
+2. Kérd be a darabszámot ellenőrzéssel (1.6, 2.4: `while` ciklus `TryParse`-szal és határokkal).
+3. Minden jelszónál `do`–`while` ciklus: építs `StringBuilder`-rel 8 véletlen karaktert, növeld a próbálkozások számát, majd egy `foreach` ciklussal állapítsd meg, van-e benne betű, számjegy és egyéb karakter. A ciklus addig ismétlődik, amíg mindhárom nincs meg.
+4. Írd ki a jelszót és a próbálkozások számát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `0`, `három`, `11`, majd `4` | háromszor kér újra, utána 4 jelszó |
+| Többször futtatod | gyakori a 2–4. próbálkozás: a 20 karakterből csak 2 írásjel, így sok jelszóból hiányzik |
+| A jelszó hossza 3 | a próbálkozások száma nagyon megnő |
+| Az írásjel feltételét elhagyod | szinte minden jelszó elsőre jó |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A felhasználható karakterek közé vedd fel a nagybetűket is, és követeld meg, hogy legyen benne nagybetű.
+- Írj jelszóerősség-mérőt: a program bekér egy jelszót, és pontozza (hossz, betű, számjegy, írásjel, nagybetű).
+
+---
+
+## 4.6 Mondatok
+
+**Cél:** a programban egy rövid szöveg van. A program mondatokra bontja, kiírja a mondatok számát, a leghosszabb mondatot (a legtöbb szóból állót), a mondatonkénti átlagos szószámot, és azt, hogy előfordul-e benne a „hullám” szó.
+
+**Minta kimenet:**
+
+```text
+Mondatok száma: 5
+A leghosszabb mondat (17 szó): A matrózok a hullámokat figyelték, a kapitány a térképet nézte, a szakács pedig  már a vacsorán gondolkodott
+Átlagosan 7,4 szó egy mondatban
+Szerepel-e a „hullám” szó: igen
+```
+
+A szöveg (a programban egy konstans; a „pedig” után szándékosan két szóköz áll):
+
+```text
+A hajó lassan kifutott a kikötőből. Vajon látjuk még valaha a partot? A matrózok a hullámokat
+figyelték, a kapitány a térképet nézte, a szakács pedig  már a vacsorán gondolkodott. Milyen szép a
+tenger! Estére a szél elcsendesedett.
+```
+
+> **Új elem: darabolás több elválasztóval**
+>
+> ```csharp
+> string[] sentences = text.Split(['.', '?', '!'],
+>     StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+> ```
+>
+> - A `Split` egyszerre több elválasztó karaktert is kaphat, tömbben (gyűjteménykifejezéssel).
+> - A `StringSplitOptions` két beállítása a `|` jellel kapcsolható össze: a `RemoveEmptyEntries` elhagyja az üres darabokat (a szöveg végi `.` után ilyen keletkezne), a `TrimEntries` minden darab két végéről levágja a szóközöket.
+> - A 08. fejezetben a fájl minden sorát így daraboljuk, csak ott egyetlen elválasztóval (`','` vagy `';'`).
+> - A `Contains` szövegrészt keres: a `"hullámokat"` szóban is megtalálja a `"hullám"` részt.
+>
+> Bővebben: [Szöveg darabolása a Split metódussal](https://learn.microsoft.com/dotnet/csharp/how-to/parse-strings-using-split)
+
+**Működés:**
+
+1. Konstansba tedd a szöveget (hosszú szöveg több sorban: `"…" + "…"`).
+2. Darabold mondatokra, és írd ki a darabszámot.
+3. Egy `foreach` ciklusban minden mondatot darabolj szavakra (üres darabok nélkül), összegezd a szavak számát, és jegyezd meg a legtöbb szóból álló mondatot (szélsőérték, részletesen a 06. fejezetben).
+4. Írd ki a leghosszabb mondatot és az átlagos szószámot (vigyázz az egész osztásra).
+5. Vizsgáld meg, hogy a kisbetűs szöveg tartalmazza-e a „hullám” részt.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti szöveg | 5 mondat, a leghosszabb 17 szó, átlag 7,4 |
+| A `RemoveEmptyEntries` nélkül | `Mondatok száma: 6`: a szöveg végi pont után egy üres darab is keletkezik |
+| A szavakra bontásnál `RemoveEmptyEntries` nélkül | a leghosszabb mondat 18 „szó” lesz: a dupla szóköz között üres darab van |
+| A `TrimEntries` nélkül | a mondatok szóközzel kezdődnek |
+| `"hullám"` helyett `"Hullám"` | `nem`: a `Contains` megkülönbözteti a kis- és nagybetűt |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki minden mondat típusát is (4.1). Mi a gond? (A `Split` elhagyja az írásjeleket. Ötlet: a mondatvégeket az `IndexOfAny` metódussal keresd meg.)
+- Számold meg, hány szóban van „a” betű.
+
+---
+
+## 4.7 j vagy ly?
+
+**Cél:** helyesírás-gyakorló. A programban tíz szó van, mindegyikben j vagy ly. A program véletlen sorrendben kiírja a szavakat úgy, hogy a j és az ly helyén `_` áll, és bekéri a választ (`j` vagy `ly`; más válasz esetén újra kérdez). Rossz válasznál kiírja a helyes szót, a végén a jó válaszok számát és arányát.
+
+**Minta kimenet** (a sorrend véletlen):
+
+```text
+ 1. moso_og  (j vagy ly?) «ly»
+ 2. ba_usz  (j vagy ly?) «j»
+ 3. gó_a  (j vagy ly?) «ly»
+ 4. fe_sze  (j vagy ly?) «j»
+ 5. kirá_  (j vagy ly?) «j»
+    Nem jó: király
+ 6. to_ás  (j vagy ly?) «j»
+ 7. fo_osó  (j vagy ly?) «ly»
+ 8. ha_ó  (j vagy ly?) «i»
+ 8. ha_ó  (j vagy ly?) «j»
+ 9. _uk  (j vagy ly?) «ly»
+10. pá_a  (j vagy ly?) «j»
+    Nem jó: pálya
+Jó válasz: 8/10 (80%)
+```
+
+> **Új elem: keverés**
+>
+> `Random.Shared.Shuffle(words);` helyben, véletlen sorrendbe keveri a tömb elemeit. (A keverést a 05. fejezetben saját metódussal is megírjuk.)
+>
+> Bővebben: [Random.Shuffle](https://learn.microsoft.com/dotnet/api/system.random.shuffle)
+
+Ez a fejezet záró feladata: az eddigiekből áll össze.
+
+**Működés:**
+
+1. A szavak tömbje: `mosolyog`, `bajusz`, `gólya`, `fejsze`, `király`, `tojás`, `folyosó`, `hajó`, `lyuk`, `pálya`. Keverd össze.
+2. Minden szónál állapítsd meg a helyes választ (`Contains("ly")`), és készítsd el a feladványt két `Replace` hívással: az `ly` és a `j` helyére is `_` kerül.
+3. `do`–`while` ciklussal kérd be a választ (`Trim`, `ToLower`), amíg `j` vagy `ly` nem jön.
+4. Számold a jó válaszokat; rossz válasznál írd ki a szót.
+5. A végén írd ki az eredményt és a százalékot egészre kerekítve.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta kimenet válaszai (a keverést megjegyzésbe téve) | `Jó válasz: 8/10 (80%)` |
+| `LY`, ` ly ` | elfogadja: a `Trim` és a `ToLower` miatt |
+| Csak a `j`-t cseréled | `mosolyog`: az ly-os szavakban ott a megoldás |
+| A százaléknál `correct / words.Length * 100` | `(0%)`: a `8 / 10` egész osztás, az eredménye 0 |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A szavak száma legyen 20, és a program minden körben csak 10-et kérdezzen közülük.
+- Akasztófa (szorgalmi): lásd a 7. gyakorló feladatot.
+
+---
+
+## Összefoglalás
+
+- A `string` karakterek (`char`) sora: `Length`, `s[0]`, `s[^1]`, `foreach (char c in s)`. Nem módosítható: minden metódus új szöveget ad.
+- Gyakori metódusok: `ToUpper`, `ToLower`, `Trim`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf` (ha nincs: −1), `Replace`.
+- Részszöveg: tartomány `s[1..3]` (a vég már nincs benne), `s[..2]`, `s[^2..]`; vagy `s.Substring(kezdet, hossz)`.
+- Darabolás: `Split(elválasztó)`; több elválasztóval tömbben; `RemoveEmptyEntries`, `TrimEntries`. Összefűzés: `string.Join`.
+- Karaktertömb: `ToCharArray()`, rendezés `Array.Sort`, vissza `new string(tömb)`. A karakterek rendezése kód szerint történik.
+- `char` vizsgálatok: `char.IsLetter`, `char.IsDigit`, `char.IsUpper`, `char.IsWhiteSpace`.
+- Sok hozzáfűzés ciklusban: `StringBuilder` (`Append`, `ToString`).
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+using System.Text;
+
+string line = "  Kovács Anna;11.B;  4,5 ";
+string trimmed = line.Trim();                     // szóközök le a két végéről
+string[] fields = trimmed.Split(';');             // darabolás elválasztó mentén
+Console.WriteLine($"{fields.Length} mező, a név: {fields[0]}");
+
+string name = fields[0];
+Console.WriteLine($"{name.Length} karakter, első: {name[0]}, utolsó: {name[^1]}");
+Console.WriteLine($"Vezetéknév: {name[..name.IndexOf(' ')]}");  // tartomány: [..vége)
+Console.WriteLine($"Nagybetűvel: {name.ToUpper()}");           // új szöveg, name változatlan
+Console.WriteLine($"Van benne „nn”: {name.Contains("nn")}");
+
+StringBuilder builder = new();                    // sok hozzáfűzéshez
+foreach (char c in name)
+{
+    if (char.IsUpper(c))
+    {
+        builder.Append(c).Append('.');
+    }
+}
+Console.WriteLine($"Monogram: {builder}");
+```
+
+A program kimenete: `3 mező, a név: Kovács Anna`, `11 karakter, első: K, utolsó: a`, `Vezetéknév: Kovács`, `Nagybetűvel: KOVÁCS ANNA`, `Van benne „nn”: True`, `Monogram: K.A.`.
+
+## Mit ír ki?
+
+Előbb gondold végig papíron, utána futtasd le.
+
+**1.**
+
+```csharp
+string s = "Programozás";
+Console.WriteLine($"A: {s.Length}");
+Console.WriteLine($"B: {s[0]}{s[^1]}");
+Console.WriteLine($"C: {s[3..7]}");
+Console.WriteLine($"D: {s.IndexOf('o')} {s.LastIndexOf('o')}");
+Console.WriteLine($"E: {s.ToUpper().Contains("GRAM")}");
+Console.WriteLine($"F: {s.Replace("r", "")}");
+```
+
+**2.**
+
+```csharp
+string list = " alma; körte ;;szilva ";
+string[] a = list.Split(';');
+string[] b = list.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+Console.WriteLine($"A: {a.Length} {b.Length}");
+Console.WriteLine($"B: [{a[1]}]");
+Console.WriteLine($"C: {string.Join("|", b)}");
+Console.WriteLine($"D: [{list.Trim()}]");
+```
+
+**3.**
+
+```csharp
+Console.WriteLine($"A: {'a' + 1}");
+Console.WriteLine($"B: {(char)('a' + 1)}");
+Console.WriteLine($"C: {"3" + 4}");
+Console.WriteLine($"D: {'3' + 4}");
+Console.WriteLine($"E: {char.IsDigit('7')} {char.IsLetter('é')}");
+Console.WriteLine($"F: {"alma".CompareTo("körte")}");
+```
+
+A 3. blokk magyarázata a futtatás után: a `char` belül egy szám (a karakter kódja), ezért a `+` számként adja össze. A `"3" + 4` viszont szöveg és szám, az eredmény összefűzés. A `CompareTo` negatív számot ad, ha az első szöveg ábécérendben előbb áll, pozitívat, ha később, és 0-t, ha egyformák.
+
+## Kapott program: monogram
+
+A `ch04-monogram.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+
+```csharp
+// Kapott program a 4. fejezethez: monogram.
+#nullable disable
+Console.Write("Teljes név: ");
+string name = Console.ReadLine();
+int space = name.IndexOf(' ');
+string monogram = name[0] + "." + name[space] + ".";
+Console.WriteLine($"Monogram: {monogram}");
+Console.WriteLine($"Vezetéknév: {name.Substring(0, space)}, keresztnév: {name.Substring(space)}");
+```
+
+**Előbb értsd meg:**
+
+1. Futtasd a `Kovács Anna` névvel. Miért `K. .` a monogram? Melyik karaktert írja ki a `name[space]`?
+2. A kiírásban a „keresztnév:” után két szóköz látszik. Honnan jön a második?
+3. Futtasd a `Kovács` névvel (szóköz nélkül). Mit ad az `IndexOf`, és miért áll le a program (`IndexOutOfRangeException`)?
+
+**Módosítsd:**
+
+1. Darabold a nevet szóközöknél, az üres darabok nélkül. Ha kettőnél kevesebb névtag jött, írj hibaüzenetet.
+2. A monogram minden névtag első betűjéből álljon (`Kovács Anna Mária`: `K.A.M.`).
+3. Minden névtagot alakíts át nagy kezdőbetűsre, a többi betűt kisbetűsre (`char.ToUpper(part[0]) + part[1..].ToLower()`).
+4. A keresztnév az első névtag utáni összes névtag legyen, szóközzel összefűzve (`string.Join(" ", parts[1..])`: a tartomány tömbön is működik).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program, `Kovács Anna` | `Monogram: K. .`, `keresztnév:  Anna` (két szóköz) |
+| Az eredeti program, `Kovács` | `IndexOutOfRangeException` |
+| A módosított program, `  kovács   anna  mária ` | `Monogram: K.A.M.`, `Vezetéknév: Kovács, keresztnév: Anna Mária` |
+| A módosított program, `Kovács` | `Legalább két névtag kell.` |
+
+## Gyakorló feladatok
+
+1. **Ritkítva.** Kérj be egy szót, és írd ki ritkítva, a betűk közé szóközt téve (`alma` → `a l m a`). A végén ne legyen szóköz.
+2. **Függőlegesen és átlósan.** Kérj be egy szót, és írd ki betűnként egymás alá, majd átlósan: minden betű eggyel több szóközzel beljebb, mint az előző (`new string(' ', i)`).
+3. **Keret.** Kérj be egy szöveget, és írd ki csillagokból álló keretben: a keret felső és alsó sora a szöveg hosszánál 4-gyel hosszabb, a szöveg előtt és után `* ` és ` *` áll.
+4. **Szavanként.** Kérj be egy mondatot, és írd ki szavanként külön sorba, mindegyik mellé a hosszát. Végül írd ki a leghosszabb szót.
+5. **Különböző karakterek.** Kérj be egy szöveget, és írd ki, hány különböző karakter van benne, és melyek ezek (gyűjtsd egy listába azokat, amelyek még nincsenek benne).
+6. **Nagy kezdőbetűk.** Kérj be egy mondatot, és írd ki úgy, hogy minden szava nagybetűvel kezdődjön, a többi betűje kisbetű legyen.
+7. **Akasztófa (szorgalmi).** A program egy szólistából véletlenszerűen választ egy szót, és vonalakkal (`_ _ _ _`) kiírja. A játékos betűket tippel; a jó tipp betűi megjelennek a helyükön, a rossz tippeket a program számolja, és ki is írja. Hat rossz tipp után vége a játéknak. A már tippelt betűt ne számolja újra.
+8. **Palindrom.** Döntsd el egy beírt mondatról, hogy visszafelé olvasva ugyanaz-e, ha a szóközöket és a kis- és nagybetűket nem nézzük (`Indul a görög aludni` → palindrom).
+9. **Caesar-kód.** Kérj be egy szöveget kisbetűkkel, ékezet nélkül, és told el minden betűjét az angol ábécében hárommal (`a` → `d`, `x` → `a`). Ami nem betű, maradjon változatlan. Utána írd ki a visszafejtett szöveget is. (Ötlet: `(char)('a' + (c - 'a' + 3) % 26)`.)
+10. **E-mail-cím.** Kérj be egy e-mail-címet, és döntsd el, formailag jó-e: pontosan egy `@` van benne, előtte nem üres, utána van pont, de nem közvetlenül a `@` után és nem a végén, és nincs benne szóköz. Ha rossz, írd ki az első hibát.
+
+> **Vizsgaszemmel.**
+>
+> - **Darabolás:** a vizsgafeladatok forrásfájljának minden sorát jellemzően `Split` bontja mezőkre (08. fejezet). Nézd meg az elválasztót a fájlban, mielőtt elkezded.
+> - **Tartomány és `Substring`:** a kódokból, azonosítókból (rendszám, irányítószám, dátum szövegként) gyakran egy részt kell kivágni. Írd fel papírra az indexeket, és ne feledd: a tartomány vége már nincs benne.
+> - **Kis- és nagybetű:** a `Contains`, a `StartsWith` és a `==` megkülönbözteti őket. Ha a feladat nem kéri, hasonlíts kisbetűsítve.
+> - **Üres szöveg:** mielőtt `s[0]`-t vagy `s[^1]`-et írsz, gondold végig, lehet-e üres a szöveg.
+
+<!-- pdf-page-break -->
+
+> **A 05–07. fejezet még nem készült el.** A 08. fejezet arra épít, hogy ismered a változókat és a típusokat (01. fejezet), az elágazást és a ciklust (02. fejezet), a `List<T>` listát (03. fejezet), a szövegek darabolását (`Split`, `Trim`, 04. fejezet), a metódusokat, a programozási tételeket ciklussal (megszámlálás, összegzés, szélsőérték, eldöntés, keresés, kiválogatás), és tudsz saját osztályt írni tulajdonságokkal.
 
 <!-- pdf-page-break -->
 
