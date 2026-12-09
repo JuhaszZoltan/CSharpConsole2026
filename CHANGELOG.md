@@ -12,6 +12,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 - 04. fejezet: Szövegek: hét feladat (köztük tartomány, darabolás több elválasztóval és `StringBuilder`), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch04-monogram.cs`), tíz gyakorló feladat.
 - 05. fejezet: Metódusok: nyolc feladat (köztük tuple visszatérési érték, tömb paraméter és metódus kiemelése refaktorálással), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch05-test-scores.cs`), tíz gyakorló feladat.
 - 06. fejezet: Programozási tételek ciklussal: nyolc feladat (összegzés, megszámlálás, szélsőérték, eldöntés, keresés, kiválasztás, kiválogatás, gyakoriság, rendezés; ismételhető véletlen 2026-os maggal), tételtáblázat, összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch06-winter-temperatures.cs`), tíz gyakorló feladat.
+- 07. fejezet: Saját típus: osztály és objektum: hat feladat (osztály és tulajdonság külön fájlban, objektuminicializáló, konstruktor, `ToString`, metódus és számított tulajdonság az osztályban, a változó hivatkozást tárol, `struct` és `null`, a tételek objektumlistán, menüs program), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch07-shopping-cart.cs`), tíz gyakorló feladat.
 - A fejezetek fejtáblájában **Forrás** sor jelzi, mely feladatok készültek Molnár Judit Zita feladatai alapján; a borító és a README közreműködői sora erre utal.
 
 ### Módosítva
