@@ -2,25 +2,23 @@
 const string FilePath = "..\\..\\..\\data\\trains.csv";
 
 List<Train> trains = [];
-using (StreamReader reader = new(FilePath))
+using StreamReader reader = new(FilePath);
+reader.ReadLine();
+while (!reader.EndOfStream)
 {
-    reader.ReadLine();
-    while (!reader.EndOfStream)
+    string[] parts = reader.ReadLine().Split(',');
+    trains.Add(new Train
     {
-        string[] parts = reader.ReadLine().Split(',');
-        trains.Add(new Train
-        {
-            Number = parts[0],
-            Type = parts[1],
-            Destination = parts[2],
-            Departure = TimeOnly.Parse(parts[3]),
-            Platform = int.Parse(parts[4]),
-            Cars = int.Parse(parts[5]),
-            Passengers = int.Parse(parts[6]),
-            Price = int.Parse(parts[7]),
-            Delay = int.Parse(parts[8]),
-        });
-    }
+        Number = parts[0],
+        Type = parts[1],
+        Destination = parts[2],
+        Departure = TimeOnly.Parse(parts[3]),
+        Platform = int.Parse(parts[4]),
+        Cars = int.Parse(parts[5]),
+        Passengers = int.Parse(parts[6]),
+        Price = int.Parse(parts[7]),
+        Delay = int.Parse(parts[8]),
+    });
 }
 
 // Kapott program a 10. fejezethez: információs pult.

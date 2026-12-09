@@ -17,6 +17,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 - 14–15. fejezet: az „Új elem” jelölések rendbetétele (a `TimeOnly` a 14.6 feladatban és az `InvariantCulture` a 15.3 feladatban ismétlés; a 15.6 feladatban a `protected` és a `DateOnly` új elemként szerepel); megjegyzés a statikus, változó adat hátrányáról (14.3); a kimeneti fájlok neve kötőjeles (`sorted-shapes.txt`, `shelter-2026-12-01.csv`); a 14.4 feladat ismétlődő példája törölve.
 - 15.4: `CompareTo(Product other)` a `#nullable disable` beállításhoz igazítva, magyarázattal.
 - Fejezetlista: a 02. fejezet címében megjelenik a hibakeresés.
+- `using` deklaráció (`using StreamWriter writer = new(…);`) a `using` blokk helyett a 08. fejezet mintáiban és a 09–12. fejezet kapott programjaiban; a blokkos forma csak ott marad, ahol ugyanazt a fájlt a program újra megnyitja (8.6 „Új elem”, 8. fejezet „Mit ír ki?” 3.). 12.7: a két olvasó külön nevet kap.
 
 ## [0.3] – 2026-12-09
 

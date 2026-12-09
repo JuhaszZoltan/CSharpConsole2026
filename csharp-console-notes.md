@@ -1218,21 +1218,26 @@ Piaci Nap,2,4,30,6490,7.0
 > **Új elem: írás fájlba (`StreamWriter`)**
 >
 > ```csharp
-> using (StreamWriter writer = new(TargetFile))
+> using StreamWriter writer = new(TargetFile);
+> writer.WriteLine(header);
+> foreach (Game game in games)
 > {
->     writer.WriteLine(header);
->     foreach (Game game in games)
->     {
->         writer.WriteLine($"{game.Title},{game.Price}");
->     }
+>     writer.WriteLine($"{game.Title},{game.Price}");
 > }
 > ```
 >
 > - A `StreamWriter` ugyanúgy ír a fájlba, ahogy a `Console` a képernyőre: `WriteLine` és `Write`.
 > - Ha a fájl még nincs meg, létrejön. Ha megvan, **kérdés nélkül felülíródik**.
 > - Hozzáfűzéshez (a régi tartalom megmarad, az új sor a végére kerül): `new(LogFile, append: true)`.
-> - Itt a `using` után **blokk** áll: a fájl a záró kapcsos zárójelnél bezáródik. Íráskor ez nem kényelmi kérdés. A `StreamWriter` előbb a memóriában gyűjti a sorokat, és csak bezáráskor írja ki mindet. `using` nélkül a fájl üres maradhat (próbáld ki!).
-> - A blokk nélküli `using` (8.1) csak a program végén zárja be a fájlt. Ha egy fájlt még futás közben újra meg akarsz nyitni (például visszaolvasnád, amit mentettél), blokkos `using` kell.
+> - A `using` itt is ugyanaz, mint a 8.1 feladatban: gondoskodik a fájl bezárásáról. Íráskor ez nem kényelmi kérdés. A `StreamWriter` előbb a memóriában gyűjti a sorokat, és csak bezáráskor írja ki mindet. `using` nélkül a fájl üres maradhat (próbáld ki!).
+> - Ez a `using` a program végén zárja be a fájlt. Ha egy fájlt még futás közben újra meg akarsz nyitni (például visszaolvasnád, amit mentettél), a `using` után **blokk** kell, és a fájl a blokk záró kapcsos zárójelénél bezáródik:
+>
+> ```csharp
+> using (StreamWriter writer = new(TargetFile))
+> {
+>     …
+> }
+> ```
 >
 > A fájl a `data` mappába kerül, mert az útvonal oda mutat. A Solution Explorerben a `data` mappán jobb klikk → *Open Folder in File Explorer*, ott megtalálod.
 >
@@ -1283,7 +1288,7 @@ Piaci Nap,2,4,30,6490,7.0
 | A programot háromszor futtatod | a `budget-games.csv` ugyanaz marad (felülírás), a `log.txt` három soros (hozzáfűzés) |
 | A `budget-games.csv` fájlt adod meg a 8.3 programjának | hibátlanul beolvassa: 7 játék |
 | Az `append: true` paramétert kitörlöd | a `log.txt` mindig egysoros |
-| A mentés `using` blokkját kiveszed (`StreamWriter writer = new(TargetFile);`) | a fájl létrejön, de üres maradhat |
+| A mentésnél elhagyod a `using` szót (`StreamWriter writer = new(TargetFile);`) | a fájl létrejön, de üres maradhat |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -1400,7 +1405,7 @@ A `bill.txt` eleje és vége:
 - Mielőtt beolvasol, nézd meg a fájlt: fejléc, elválasztó, tizedesjel, üres sorok, szóközök.
 - Tizedespont: `CultureInfo.InvariantCulture`; tizedesvessző: `new CultureInfo("hu-HU")`. Íráskor ugyanaz kell, mint olvasáskor.
 - Dátum: `DateTime`; két dátum különbsége `TimeSpan`. A `Days`, `Hours` a részeket, a `TotalHours`, `TotalSeconds` az egészet adja.
-- Írás: `StreamWriter`, mindig `using` blokkban. Alapból felülír; hozzáfűzés: `append: true`.
+- Írás: `using StreamWriter writer = new(…);`; a `using` sosem maradhat el. Ha ugyanazt a fájlt a programban újra megnyitod, `using` blokk kell. Alapból felülír; hozzáfűzés: `append: true`.
 - Ami a fájlból kiszámítható (napok száma, díj), azt nem tároljuk külön, hanem számított tulajdonság adja.
 
 A fejezet mintái egy programban (a `quiz-scores.csv` fejléce `Nev,Pont`):
@@ -1411,36 +1416,30 @@ const string DataFolder = "..\\..\\..\\data\\";
 const int Limit = 25;
 
 List<Score> scores = [];
-using (StreamReader reader = new(DataFolder + "quiz-scores.csv"))   // olvasás
+using StreamReader reader = new(DataFolder + "quiz-scores.csv");      // olvasás
+reader.ReadLine();                                                    // fejléc
+while (!reader.EndOfStream)                                           // soronként
 {
-    reader.ReadLine();                                              // fejléc
-    while (!reader.EndOfStream)                                     // soronként
-    {
-        string[] parts = reader.ReadLine().Split(',');              // darabolás
-        scores.Add(new Score { Name = parts[0], Points = int.Parse(parts[1]) });
-    }
+    string[] parts = reader.ReadLine().Split(',');                    // darabolás
+    scores.Add(new Score { Name = parts[0], Points = int.Parse(parts[1]) });
 }
 Console.WriteLine($"Beolvasott sorok: {scores.Count}");
 
 int passed = 0;
-using (StreamWriter writer = new(DataFolder + "passed.csv"))        // írás: felülír
+using StreamWriter writer = new(DataFolder + "passed.csv");           // írás: felülír
+writer.WriteLine("Nev,Pont");
+foreach (Score score in scores)
 {
-    writer.WriteLine("Nev,Pont");
-    foreach (Score score in scores)
+    if (score.Points >= Limit)
     {
-        if (score.Points >= Limit)
-        {
-            writer.WriteLine($"{score.Name},{score.Points}");
-            passed++;
-        }
+        writer.WriteLine($"{score.Name},{score.Points}");
+        passed++;
     }
 }
 Console.WriteLine($"Legalább {Limit} pontos: {passed}");
 
-using (StreamWriter log = new(DataFolder + "log.txt", append: true)) // hozzáfűzés
-{
-    log.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm} határ: {Limit} pont, megfelelt: {passed}");
-}
+using StreamWriter log = new(DataFolder + "log.txt", append: true);   // hozzáfűzés
+log.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm} határ: {Limit} pont, megfelelt: {passed}");
 
 class Score            // a rövidség kedvéért itt egy fájlban; a saját projektedben külön fájlba kerül
 {
@@ -4431,7 +4430,7 @@ Gyerekszínpad,300,igen
 
 **Működés:**
 
-1. Új projekt a `Concert` osztállyal. Készíts `Stage` osztályt (`Name`, `Capacity`, `IsCovered`), és olvasd be mindkét fájlt.
+1. Új projekt a `Concert` osztállyal. Készíts `Stage` osztályt (`Name`, `Capacity`, `IsCovered`), és olvasd be mindkét fájlt. A két olvasó neve különbözzön (`concertReader`, `stageReader`): a blokk nélküli `using` változója a program végéig él, ezért egy második `reader` nevű változót a fordító nem enged (`CS0128`).
 2. Készíts szótárat a színpadokból a nevük szerint.
 3. Listázd azokat a koncerteket, amelyeken több néző volt, mint a színpad befogadóképessége.
 4. Listázd a legalább 95%-os telítettségű koncerteket telítettség szerint csökkenő sorrendben. A százalék kiírása: `{arány,7:P1}` (az arány 0 és 1 közötti tört, a `P1` formátum szorozza meg százzal).

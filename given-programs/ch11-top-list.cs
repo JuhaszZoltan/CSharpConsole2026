@@ -2,24 +2,22 @@
 const string DataFolder = "..\\..\\..\\data\\";
 
 List<Concert> concerts = [];
-using (StreamReader reader = new(DataFolder + "concerts.csv"))
+using StreamReader reader = new(DataFolder + "concerts.csv");
+reader.ReadLine();
+while (!reader.EndOfStream)
 {
-    reader.ReadLine();
-    while (!reader.EndOfStream)
+    string[] parts = reader.ReadLine().Split(',');
+    concerts.Add(new Concert
     {
-        string[] parts = reader.ReadLine().Split(',');
-        concerts.Add(new Concert
-        {
-            Day = DateTime.Parse(parts[0]),
-            Start = TimeOnly.Parse(parts[1]),
-            Stage = parts[2],
-            Performer = parts[3],
-            Genre = parts[4],
-            Country = parts[5],
-            Minutes = int.Parse(parts[6]),
-            Audience = int.Parse(parts[7]),
-        });
-    }
+        Day = DateTime.Parse(parts[0]),
+        Start = TimeOnly.Parse(parts[1]),
+        Stage = parts[2],
+        Performer = parts[3],
+        Genre = parts[4],
+        Country = parts[5],
+        Minutes = int.Parse(parts[6]),
+        Audience = int.Parse(parts[7]),
+    });
 }
 
 // Kapott program a 11. fejezethez: a Nagyszínpad toplistája.
