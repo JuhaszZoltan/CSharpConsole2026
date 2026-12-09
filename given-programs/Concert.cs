@@ -11,5 +11,5 @@ class Concert
     public int Audience { get; set; }
 
     public override string ToString() =>
-        $"{Day:MM. dd.} {Start:HH\\:mm} {Performer} ({Genre}, {Country}), {Stage}, {Minutes} perc, {Audience:N0} néző";
+        $"{Day:MM. dd.} {Start:HH:mm} {Performer} ({Genre}, {Country}), {Stage}, {Minutes} perc, {Audience:N0} néző";
 }

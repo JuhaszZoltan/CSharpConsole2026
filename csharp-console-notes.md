@@ -60,7 +60,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | Fejezet | Téma | Állapot |
 |---|---|---|
 | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | tervezett |
-| 02 | Elágazások és ciklusok | tervezett |
+| 02 | Elágazások és ciklusok; hibakeresés lépésenként | tervezett |
 | 03 | Tömb, lista, érték- és referenciatípus | tervezett |
 | 04 | Szövegek | tervezett |
 | 05 | Metódusok | tervezett |
@@ -165,6 +165,8 @@ A kórusnak 12 tagja van.
 > A program nem a projekt mappájából fut, hanem a `bin\Debug\net10.0` mappából. A `..` azt jelenti: egy mappával feljebb. Háromszor feljebb lépve a projekt mappájába jutsz, ott van a `data`. Ez a **relatív útvonal** (relative path): ott is működik, ahová a projektet később másolod. Az `C:\Users\…` kezdetű **abszolút útvonal** (absolute path) csak a te gépeden jó, ezért soha ne használd.
 >
 > A `\` jel a szövegben különleges, ezért duplán kell írni (`\\`). Ugyanez rövidebben, `@` jellel: `@"..\..\..\data\choir.txt"`. A kettő ugyanazt jelenti; a jegyzet az elsőt használja.
+>
+> **Jó tudni:** ez az útvonal akkor jó, ha a programot Visual Studióból indítod. Ha parancssorból, a projekt mappájában a `dotnet run` paranccsal futtatod, a program a projekt mappájából fut, és onnan az útvonal egyszerűen `data\\choir.txt`.
 
 > **Új elem: beolvasás soronként (`StreamReader`)**
 >
@@ -704,7 +706,7 @@ A `bill.txt` eleje és vége:
 >
 > A `TotalSeconds` `double`, ezért az osztás valós. Egész osztással (`61 / 60`) az eredmény 1 lenne, és a kerekítésnek már nem volna mit felfelé kerekítenie.
 >
-> Az időtartamok össze is adhatók: `total += call.Duration;` (a kezdőérték `TimeSpan.Zero`). A kiírásnál a `{span:h\\:mm\\:ss}` formátum a napokat elhagyja, ezért 24 óránál hosszabb összegnél az órákat magad számold: `(int)total.TotalHours`.
+> Az időtartamok össze is adhatók: `total += call.Duration;` (a kezdőérték `TimeSpan.Zero`). A kiírásnál a `{span:h\\:mm\\:ss}` formátum a napokat elhagyja, ezért 24 óránál hosszabb összegnél az órákat magad számold: `(int)total.TotalHours`. Időtartam (`TimeSpan`) formátumában a kettőspont elé `\\` kell; időpontnál (`DateTime`, `TimeOnly`) nem: ott `{start:HH:mm}` is jó.
 >
 > Bővebben: [TimeSpan](https://learn.microsoft.com/dotnet/api/system.timespan), [Math.Ceiling](https://learn.microsoft.com/dotnet/api/system.math.ceiling)
 
@@ -910,7 +912,12 @@ Console.WriteLine($"Túrák száma: {count}");
 9. **Napi hívások.** A `calls.csv` alapján írd ki naponként a hívások számát és összes időtartamát. (A fájl időrendben van: figyeld, mikor vált a dátum.)
 10. **Saját adatfájl.** Készíts saját CSV-fájlt legalább 10 sorral és 4 mezővel egy téged érdeklő témáról (filmek, játékok, edzések). Írj hozzá osztályt, beolvasást és három kérdést.
 
-> **Vizsgaszemmel.** A vizsgafeladatok konzolos része jellemzően azzal indul, hogy egy kapott szövegfájlt be kell olvasnod egy saját osztály példányainak listájába. A többi részfeladat erre a listára épül, ezért a beolvasásnak rutinból kell mennie: `data` mappa, relatív útvonal, fejléc átugrása, `Split`, átalakítás, lista. Mielőtt kódot írsz, nyisd meg a fájlt, és nézd meg az elválasztót, a fejlécet és a tizedesjelet. Beolvasás után rögtön írasd ki a lista elemszámát, és vesd össze a fájl sorainak számával: ha egyezik, mehetsz tovább. Gyakori záró részfeladat a fájlba írás is; a kért fájlnevet és a sorok formáját betűre tartsd be, mert a javító a fájlt nézi meg.
+> **Vizsgaszemmel.** A vizsgafeladatok konzolos része jellemzően azzal indul, hogy egy kapott szövegfájlt be kell olvasnod egy saját osztály példányainak listájába. A többi részfeladat erre a listára épül.
+>
+> - **Legyen rutin a beolvasás:** `data` mappa, relatív útvonal, fejléc átugrása, `Split`, átalakítás, lista.
+> - **Előbb nézd meg a fájlt:** mielőtt kódot írsz, nyisd meg, és nézd meg az elválasztót, a fejlécet és a tizedesjelet.
+> - **Ellenőrizd az elemszámot:** beolvasás után rögtön írasd ki a lista elemszámát, és vesd össze a fájl sorainak számával. Ha egyezik, mehetsz tovább.
+> - **Fájlba írás:** gyakori záró részfeladat. A kért fájlnevet és a sorok formáját betűre tartsd be, mert a javító a fájlt nézi meg.
 
 <!-- pdf-page-break -->
 
@@ -1021,7 +1028,7 @@ Dél előtt indult: 22
 > ```csharp
 > TimeOnly departure = TimeOnly.Parse("05:42");
 > bool isMorning = departure < new TimeOnly(12, 0);    // 12:00 előtt
-> Console.WriteLine($"{departure:HH\\:mm}");            // 05:42
+> Console.WriteLine($"{departure:HH:mm}");              // 05:42
 > ```
 >
 > Összehasonlítani ugyanúgy lehet, mint a számokat. Az `Hour` és a `Minute` tulajdonság az órát és a percet adja. Párja a `DateOnly`, amely csak dátumot tárol.
@@ -1415,7 +1422,7 @@ Datum,Cim,Mufaj,Terem,Ferohely,EladottJegy,Jegyar_Ft
 
 ## Tétel, LINQ, SQL
 
-Ugyanaz a kérdés háromféleképpen. A ciklus kezdőértékét és frissítését a 06. fejezetből ismered; az SQL oszlop azoknak szól, akik már tanultak adatbázis-kezelést (a tábla neve `trains`, az oszlopoké a tulajdonságoké).
+Ugyanaz a kérdés háromféleképpen. A ciklus kezdőértékét és frissítését a 06. fejezetből ismered; az SQL oszlop azoknak szól, akik már tanultak adatbázis-kezelést (a tábla neve `trains`, az oszlopoké a tulajdonságoké). Az „első n sor” írásmódja adatbázis-kezelőnként eltér: a táblázatok a MySQL, a MariaDB, a PostgreSQL és az SQLite alakját mutatják (`… LIMIT 1`); SQL Serveren ugyanez `SELECT TOP 1 …`.
 
 | A kérdés | Tétel (ciklus) | LINQ | SQL |
 |---|---|---|---|
@@ -1607,7 +1614,12 @@ A feladatokat LINQ-val oldd meg. Az 1–5. a `trains.csv`, a többi a 08. fejeze
 9. **Hívások.** A `calls.csv` alapján: mennyi a mobilhívások átlagos hossza másodpercben; melyik volt a legdrágább hívás; mennyi a csúcsidős hívások összes díja.
 10. **Ellenőrzés ciklussal.** Válassz ki az előző feladatokból hármat, és írd meg ciklussal is. A két eredménynek egyeznie kell.
 
-> **Vizsgaszemmel.** A vizsgafeladatok kérdéseinek nagy része ebbe a fejezetbe tartozik: hány, mennyi összesen, mennyi átlagosan, melyik a legnagyobb. Ha a beolvasás megvan, ezekre egy-egy LINQ-sor a válasz, de a pontok a részleteken múlnak. Olvasd el kétszer, mit kérdez a feladat: darabszámot vagy összeget; értéket (`Max`) vagy a hozzá tartozó elemet (`MaxBy`); „több mint” (`>`) vagy „legalább” (`>=`). Nézd meg, az összes elemre vonatkozik-e a kérdés, vagy csak egy részükre (`Where`). A kiírás formáját a minta szerint add meg: tizedesjegyek száma, mértékegység, sorszám. Ha marad időd, a gyanús eredményt ellenőrizd egy gyors ciklussal vagy a fájl néhány sorának fejben való átszámolásával.
+> **Vizsgaszemmel.** A vizsgafeladatok kérdéseinek nagy része ebbe a fejezetbe tartozik: hány, mennyi összesen, mennyi átlagosan, melyik a legnagyobb. Ha a beolvasás megvan, ezekre egy-egy LINQ-sor a válasz, de a pontok a részleteken múlnak.
+>
+> - **Olvasd el kétszer, mit kérdez a feladat:** darabszámot vagy összeget; értéket (`Max`) vagy a hozzá tartozó elemet (`MaxBy`); „több mint” (`>`) vagy „legalább” (`>=`).
+> - **Minden elemre vonatkozik a kérdés, vagy csak egy részükre?** Az utóbbihoz `Where` kell.
+> - **A kiírás formáját a minta szerint add meg:** tizedesjegyek száma, mértékegység, sorszám.
+> - **A gyanús eredményt ellenőrizd,** ha marad időd: egy gyors ciklussal, vagy a fájl néhány sorát fejben átszámolva.
 
 <!-- pdf-page-break -->
 
@@ -2222,7 +2234,7 @@ if (index == -1)
 }
 else
 {
-    Console.WriteLine($"A vágányról a következő vonat: {trains[index].Number}, {trains[index].Departure:HH\\:mm}");
+    Console.WriteLine($"A vágányról a következő vonat: {trains[index].Number}, {trains[index].Departure:HH:mm}");
 }
 
 bool allOnTime = true;
@@ -2278,7 +2290,12 @@ Az 1–6. feladat a `trains.csv`, a többi a korábbi fejezetek fájljaival dolg
 9. **Kölcsönző.** A `rentals.csv` alapján: kérj be egy eszköznevet; írd ki az első és az utolsó kölcsönzését, vagy azt, hogy ilyet nem kölcsönöztek. Volt-e olyan kölcsönzés, amely hétvégén kezdődött és hétvégén is ért véget?
 10. **Színház.** A `theatre.csv` alapján: melyik volt az első telt házas előadás; volt-e olyan nap, amikor egyetlen előadáson sem volt 50 nézőnél több; igaz-e, hogy minden musical legalább 200 nézőt vonzott?
 
-> **Vizsgaszemmel.** A „nincs ilyen” ág a vizsgafeladatok visszatérő csapdája. Ha a feladat szövegében ilyen mondat áll: „ha nincs ilyen, írja ki, hogy…”, vagy a keresett értéket a felhasználó adja meg, akkor `FirstOrDefault` és `is null` kell, és mindkét ágat ki kell próbálnod: egy létező és egy nem létező értékkel is. Ha a szöveg azt mondja, „feltételezheti, hogy van ilyen”, akkor elég a `First`. Eldöntendő kérdésnél a kiírás szövegét a minta szerint add meg, ne `True` és `False` jelenjen meg. A hiba itt ritkán a LINQ-n múlik, inkább azon, hogy a program az első váratlan bemenetre leáll; egy leálló programnál pedig a hiba utáni részfeladatok kiírása sem jelenik meg.
+> **Vizsgaszemmel.** A „nincs ilyen” ág a vizsgafeladatok visszatérő csapdája. A hiba itt ritkán a LINQ-n múlik, inkább azon, hogy a program az első váratlan bemenetre leáll; egy leálló programnál pedig a hiba utáni részfeladatok kiírása sem jelenik meg.
+>
+> - **„Ha nincs ilyen, írja ki, hogy…”**, vagy a keresett értéket a felhasználó adja meg: `FirstOrDefault` és `is null` kell.
+> - **Mindkét ágat próbáld ki:** egy létező és egy nem létező értékkel is.
+> - **„Feltételezheti, hogy van ilyen”:** elég a `First`.
+> - **Eldöntendő kérdésnél** a kiírás szövegét a minta szerint add meg, ne `True` és `False` jelenjen meg.
 
 <!-- pdf-page-break -->
 
@@ -3145,7 +3162,13 @@ Az 1–6. feladat a `concerts.csv`, a többi a korábbi fejezetek fájljaival do
 9. **Színház.** A `theatre.csv` alapján: a műfajok listája; a Nagyterem előadásai kihasználtság szerint csökkenő sorrendben; a telt házas előadások címe egy sorban.
 10. **Kölcsönző.** A `rentals.csv` alapján: az eszközfajták névsora; a három leghosszabb kölcsönzés; a novemberi kölcsönzések mentése a `november.csv` fájlba díj szerint csökkenő sorrendben.
 
-> **Vizsgaszemmel.** A listázós részfeladatoknál három dolog szokott elcsúszni. Az első a **sorrend**: ha a feladat rendezést kér, a szempontot és az irányt is add meg pontosan (növekvő vagy csökkenő; mi dönt egyezésnél), ha nem kér, hagyd az eredeti sorrendet. A második a **határ**: „legalább”, „legfeljebb”, „több mint”, „között”; próbáld ki olyan adattal, amely pontosan a határra esik. A harmadik a **kiírás**: a sorozatot be kell járni vagy `string.Join` hívással összefűzni; ha a képernyőn `System.Linq.Enumerable…` jelenik meg, a lekérdezést írtad ki az elemei helyett. Hosszabb láncot tördelj több sorba, soronként egy metódussal: így a hibás lépést megjegyzésbe téve gyorsan megtalálod, hol romlik el az eredmény.
+> **Vizsgaszemmel.** A listázós részfeladatoknál három dolog szokott elcsúszni.
+>
+> - **A sorrend:** ha a feladat rendezést kér, a szempontot és az irányt is add meg pontosan (növekvő vagy csökkenő; mi dönt egyezésnél). Ha nem kér, hagyd az eredeti sorrendet.
+> - **A határ:** „legalább”, „legfeljebb”, „több mint”, „között”. Próbáld ki olyan adattal, amely pontosan a határra esik.
+> - **A kiírás:** a sorozatot be kell járni, vagy `string.Join` hívással összefűzni. Ha a képernyőn `System.Linq.Enumerable…` jelenik meg, a lekérdezést írtad ki az elemei helyett.
+>
+> Hosszabb láncot tördelj több sorba, soronként egy metódussal: így a hibás lépést megjegyzésbe téve gyorsan megtalálod, hol romlik el az eredmény.
 
 <!-- pdf-page-break -->
 
@@ -4059,7 +4082,13 @@ Mindegyik feladat csoportosítást kér; a fájlok a korábbi fejezetekből isme
 9. **Kölcsönző.** A `rentals.csv` alapján: eszközfajtánként a kölcsönzések száma, az összes nap és a bevétel, bevétel szerint csökkenő sorrendben; havonta a bevétel.
 10. **Hívások.** A `calls.csv` alapján: a három legtöbbször hívott szám; naponként a hívások száma és díja; a hívás típusa (mobil, budapesti, vidéki) és a napszak (csúcsidő vagy nem) szerint a hívások száma.
 
-> **Vizsgaszemmel.** A csoportosítás a vizsgafeladatok legnehezebb része, és többnyire a feladatsor végén áll. Ha a kérdésben „-nként” szerepel, vagy azt kérdezi, „melyikből van a legtöbb”, csoportosítanod kell. Haladj lépésenként, és minden lépés után írasd ki, amid van: előbb csak a `GroupBy` és a kulcsok; utána a darabszám vagy az összeg; a végén a rendezés és a levágás. Ha elakadsz a láncolt lekérdezéssel, írd meg `foreach` ciklussal a csoportokon, a cikluson belül külön sorokban számolva: az is teljes megoldás. Ha a `GroupBy` sem megy, a 12.1 feladat szótáras megszámlálása ugyanazt az eredményt adja, csak hosszabban. Kiírás előtt nézd meg a mintát: kell-e rendezés, és mi szerint; ha a feladat nem kér sorrendet, az első előfordulás sorrendje megfelel.
+> **Vizsgaszemmel.** A csoportosítás a vizsgafeladatok legnehezebb része, és többnyire a feladatsor végén áll.
+>
+> - **Miről ismered fel?** A kérdésben „-nként” szerepel, vagy azt kérdezi, „melyikből van a legtöbb”.
+> - **Haladj lépésenként,** és minden lépés után írasd ki, amid van: előbb csak a `GroupBy` és a kulcsok; utána a darabszám vagy az összeg; a végén a rendezés és a levágás.
+> - **Ha elakadsz a láncolt lekérdezéssel,** írd meg `foreach` ciklussal a csoportokon, a cikluson belül külön sorokban számolva: az is teljes megoldás.
+> - **Ha a `GroupBy` sem megy,** a 12.1 feladat szótáras megszámlálása ugyanazt az eredményt adja, csak hosszabban.
+> - **Kiírás előtt nézd meg a mintát:** kell-e rendezés, és mi szerint. Ha a feladat nem kér sorrendet, az első előfordulás sorrendje megfelel.
 
 <!-- pdf-page-break -->
 
@@ -4082,7 +4111,7 @@ A 07. fejezetben az osztály még csak „adattartó doboz” volt: mezők és t
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Osztály létrehozása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/osztaly-letrehozasa/), [Tulajdonságok](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/tulajdonsagok/), [Konstruktor, példányosítás](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-konstruktor-peldanyositas/), [Elérés és jelentés módosítók](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/eleres-es-jelentes-modositok/).
 
-**Egy osztály, egy fájl.** A feladatokban a fő program a `Program.cs` fájlban van, minden osztály a saját fájljában.
+**Egy osztály, egy fájl.** A feladatokban a fő program a `Program.cs` fájlban van, minden osztály a saját fájljában. A fájlok első sora továbbra is `#nullable disable` (8.1 feladat).
 
 **Adatfájlok.** Ahol a feladat fájlt olvas, a fájl a projekt `data` mappájába kerül, az útvonal pedig egyetlen helyen, a `Program.cs` elején, konstansban szerepel (8.1 feladat): `const string FilePath = "..\\..\\..\\data\\cars.csv";`.
 
@@ -4269,7 +4298,7 @@ tej          399 Ft  (raktáron: 5 db)
 > public Product(string name, decimal unitPrice) : this(name, unitPrice, 1) { }
 > ```
 >
-> - **Statikus tag** (`static`): az osztályhoz tartozik, nem egy objektumhoz. Egyetlen példány van belőle, akárhány terméket hozol létre. Az osztály nevén keresztül éred el: `Product.TotalRevenue`.
+> - **Statikus tag** (`static`): az osztályhoz tartozik, nem egy objektumhoz. Egyetlen példány van belőle, akárhány terméket hozol létre. Az osztály nevén keresztül éred el: `Product.TotalRevenue`. Csínján bánj vele: a statikus, változó adat az egész programban közös, ezért nehéz követni, ki és mikor írta át, és az automatikus tesztek is zavarják egymást rajta (16. fejezet).
 >
 > ```csharp
 > public static decimal TotalRevenue { get; private set; }
@@ -4369,7 +4398,7 @@ Eddig 3 átváltás történt.
 **Továbbfejlesztési lehetőségek:**
 
 - `FahrenheitToCelsius` és `MilesToKm`; ellenőrizd, hogy oda-vissza váltva az eredeti számot kapod (kerekítve).
-- `FormatMinutes` írja ki szebben: `135` → `2 óra 15 perc`, `120` → `2 óra`, `45` → `45 perc`.
+- A `FormatMinutes` a kerek értékeket írja ki szebben: `120` → `2 óra`, `45` → `45 perc`.
 
 ---
 
@@ -4508,16 +4537,16 @@ A `schedule.txt` eleje:
 …
 ```
 
-> **Új elem: statikus osztály a szabályoknak, `TimeOnly`**
+> **Új elem: statikus osztály a szabályoknak; percek hozzáadása (`AddMinutes`)**
 >
 > - A konferencia szabályai (kezdés, vita hossza, ebéd) mindenkire közösek: egy statikus `Schedule` osztályba kerülnek konstansként, és ide kerül az időrendet kiszámoló metódus is. Így a szabály egy helyen van, és a `Talk` osztály is eléri: `Schedule.DiscussionMinutes`.
-> - A **`TimeOnly`** egy napon belüli időpont (dátum nélkül). Hozzá lehet adni perceket, és össze lehet hasonlítani:
+> - A `TimeOnly` típust a 9.1 feladatból ismered: egy napon belüli időpont, dátum nélkül. Itt perceket is adsz hozzá (`AddMinutes`):
 >
 > ```csharp
 > TimeOnly start = new(8, 0);
 > TimeOnly end = start.AddMinutes(33);      // 08:33
 > bool afterNoon = end >= new TimeOnly(12, 0);
-> Console.WriteLine($"{end:HH\\:mm}");      // 08:33
+> Console.WriteLine($"{end:HH:mm}");        // 08:33
 > ```
 >
 > - Az előadás kezdete nincs a fájlban, a program számolja ki. Ezért a `Start` tulajdonság írható (`{ get; set; }`), a vége viszont számított: `public TimeOnly End => Start.AddMinutes(Minutes);`
@@ -4829,7 +4858,7 @@ Kerület > 10: 6
 > - A `ToString` az ősben van, mégis a leszármazott `Area()`-ját hívja: ez is polimorfizmus.
 > - A `Square` a `Rectangle` leszármazottja: a területet és a kerületet örökli, csak a nevet írja felül.
 > - **A négyzet is téglalap:** `s is Rectangle` négyzetre is igaz. Ha **pontosan** a típust kérdezed: `s.GetType() == typeof(Rectangle)`.
-> - **Tizedespont a fájlban:** magyar gépen a `double.Parse("2.5")` hibát dob. A fájlok tizedespontját a `double.Parse(s, CultureInfo.InvariantCulture)` olvassa be helyesen (`using System.Globalization;`).
+> - **Tizedespont a fájlban (ismétlés, 8.2 feladat):** magyar gépen a `double.Parse("2.5")` hibát dob. A fájlok tizedespontját a `double.Parse(s, CultureInfo.InvariantCulture)` olvassa be helyesen (`using System.Globalization;`).
 >
 > Bővebben: [`abstract`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/abstract), [`CultureInfo.InvariantCulture`](https://learn.microsoft.com/dotnet/api/system.globalization.cultureinfo.invariantculture)
 
@@ -4857,7 +4886,7 @@ Kerület > 10: 6
 **Továbbfejlesztési lehetőségek:**
 
 - Új alakzat: `Triangle` (három oldal; terület a Hérón-képlettel). Ellenőrizd a konstruktorban, hogy a háromszög létezik-e.
-- Rendezd az alakzatokat terület szerint csökkenő sorrendbe, és írd ki a sorrendet a `sorted_shapes.txt` fájlba.
+- Rendezd az alakzatokat terület szerint csökkenő sorrendbe, és írd ki a sorrendet a `sorted-shapes.txt` fájlba.
 
 ---
 
@@ -4885,7 +4914,7 @@ vaj        899 Ft
 > ```csharp
 > class Product : IComparable<Product>
 > {
->     public int CompareTo(Product? other)
+>     public int CompareTo(Product other)
 >     {
 >         if (other is null) return 1;
 >         int byPrice = UnitPrice.CompareTo(other.UnitPrice);
@@ -4895,6 +4924,8 @@ vaj        899 Ft
 > ```
 >
 > A `string.Compare` a magyar ábécé szerint hasonlít (a `kenyér` a `sajt` előtt van).
+>
+> A fájl elején itt is `#nullable disable` áll (8.1 feladat). Nélküle a fordító figyelmeztet, és `Product? other` alakot vár: a kérdőjel azt jelzi, hogy a paraméter `null` is lehet.
 >
 > Bővebben: [`IComparable<T>`](https://learn.microsoft.com/dotnet/api/system.icomparable-1), [interfészek](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces)
 
@@ -5045,14 +5076,14 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 8. feladat: nagy mozgásigényű kutyák: Tappancs, Vakarcs, Bodri
 ```
 
-> **Új elem: nincs új elem**
+> **Új elem: `protected` konstruktor, napok száma két dátum között**
 >
-> Ez a feladat a fejezet összefoglalása; minden eszközt ismersz hozzá. Néhány tipp a tervezéshez:
+> Ez a feladat a fejezet összefoglalása: két apróság kivételével minden eszközt ismersz hozzá. Néhány tipp a tervezéshez:
 >
 > - Ami minden állatnak van (név, születési év, tömeg, érkezés), az az ősbe kerül. Ami fajonként más (mozgásigény, lakásban tartható-e, a táp képlete), az a leszármazottakba.
 > - „Állat” önmagában nem kerül a menhelyre: az ős lehet `abstract`, a táp képlete is.
-> - Az ős konstruktora lehet `protected`: így csak a leszármazottak hívhatják.
-> - Az érkezés napja `DateOnly`. Két nap között eltelt napok: `today.DayNumber - Arrived.DayNumber`. A fájlbeli dátumot és tömeget az `InvariantCulture` olvassa be helyesen.
+> - Új: az ős konstruktora lehet `protected`. A `protected` tagot csak maga az osztály és a leszármazottai érik el, kívülről nem látszik.
+> - Új: az érkezés napja `DateOnly` (a `TimeOnly` párja: csak dátum, időpont nélkül). Két nap között eltelt napok: `today.DayNumber - Arrived.DayNumber`. A fájlbeli dátumot és tömeget az `InvariantCulture` olvassa be helyesen (8.2 feladat).
 >
 > Bővebben: [`DateOnly`](https://learn.microsoft.com/dotnet/api/system.dateonly), [`protected`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/protected)
 
@@ -5084,7 +5115,7 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 
 - Új faj: `tengerimalac` (napi táp: 80 + tömeg × 30 g). Hány helyen kellett a meglévő kódot módosítani?
 - Írd ki fajonként az átlagos menhelyen töltött napok számát.
-- Az örökbefogadott állatok kerüljenek ki a listából, és a megmaradtak a `shelter_2026-12-01.csv` fájlba, ugyanabban a formában, mint a bemenet.
+- Az örökbefogadott állatok kerüljenek ki a listából, és a megmaradtak a `shelter-2026-12-01.csv` fájlba, ugyanabban a formában, mint a bemenet.
 
 ---
 

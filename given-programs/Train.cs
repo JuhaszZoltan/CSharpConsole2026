@@ -12,5 +12,5 @@ class Train
     public int Delay { get; set; }
 
     public override string ToString() =>
-        $"{Number} ({Type}) {Destination}, {Departure:HH\\:mm}, {Platform}. vágány, {Cars} kocsi, {Passengers} utas, késés: {Delay} perc";
+        $"{Number} ({Type}) {Destination}, {Departure:HH:mm}, {Platform}. vágány, {Cars} kocsi, {Passengers} utas, késés: {Delay} perc";
 }

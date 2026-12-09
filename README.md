@@ -13,7 +13,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 | Fejezet | Téma | Állapot |
 |---|---|---|
 | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | tervezett |
-| 02 | Elágazások és ciklusok | tervezett |
+| 02 | Elágazások és ciklusok; hibakeresés lépésenként | tervezett |
 | 03 | Tömb, lista, érték- és referenciatípus | tervezett |
 | 04 | Szövegek | tervezett |
 | 05 | Metódusok | tervezett |

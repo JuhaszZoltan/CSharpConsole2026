@@ -2,6 +2,18 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [Kiadatlan]
+
+### Módosítva
+
+- A „Vizsgaszemmel” dobozok (08–12. fejezet) felsorolásként, csapdánként egy ponttal.
+- Időpont formázása egyszerűbben: `{t:HH:mm}` a `{t:HH\\:mm}` helyett (9.1, 14.6, a 10. fejezet kapott programja, `Train.cs`, `Concert.cs`); a 8.7 feladatnál megjegyzés arról, hogy időtartamnál (`TimeSpan`) kell a `\\`.
+- 8.1: „Jó tudni” a `dotnet run` paranccsal indított program útvonaláról.
+- 09. fejezet, „Tétel, LINQ, SQL”: megjegyzés a `LIMIT` és a `TOP` eltéréséről.
+- 14–15. fejezet: az „Új elem” jelölések rendbetétele (a `TimeOnly` a 14.6 feladatban és az `InvariantCulture` a 15.3 feladatban ismétlés; a 15.6 feladatban a `protected` és a `DateOnly` új elemként szerepel); megjegyzés a statikus, változó adat hátrányáról (14.3); a kimeneti fájlok neve kötőjeles (`sorted-shapes.txt`, `shelter-2026-12-01.csv`); a 14.4 feladat ismétlődő példája törölve.
+- 15.4: `CompareTo(Product other)` a `#nullable disable` beállításhoz igazítva, magyarázattal.
+- Fejezetlista: a 02. fejezet címében megjelenik a hibakeresés.
+
 ## [0.3] – 2026-12-09
 
 Az első kiadott változat: a fájlkezelés, a LINQ négy fejezete és a két objektumorientált fejezet. A többi fejezet tervezett.

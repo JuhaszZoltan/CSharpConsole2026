@@ -58,7 +58,7 @@ if (index == -1)
 }
 else
 {
-    Console.WriteLine($"A vágányról a következő vonat: {trains[index].Number}, {trains[index].Departure:HH\\:mm}");
+    Console.WriteLine($"A vágányról a következő vonat: {trains[index].Number}, {trains[index].Departure:HH:mm}");
 }
 
 bool allOnTime = true;
