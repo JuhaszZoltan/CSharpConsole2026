@@ -68,7 +68,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
 |  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
 |  | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra&nbsp;vár |
-|  | 04 | Szövegek | átdolgozás&nbsp;alatt |
+|  | 04 | Szövegek | lektorálásra&nbsp;vár |
 |  | 05 | Metódusok | átdolgozás&nbsp;alatt |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek ciklussal | átdolgozás&nbsp;alatt |
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | készül |
@@ -2536,11 +2536,11 @@ Console.WriteLine($"Tej nélkül: {items.Count} tétel");
 
 | | |
 |---|---|
-| **Témakör** | a `string` mint karakterek sora (`Length`, indexelés, `^1`); `char` és a `char.Is…` vizsgálatok; szövegmetódusok (`ToUpper`, `ToLower`, `Trim`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf`, `Replace`); tartomány (`s[1..3]`, `s[..2]`, `s[^2..]`) és `Substring`; darabolás (`Split` több elválasztóval, `StringSplitOptions`); `ToCharArray`, `new string(…)`; `StringBuilder`; `Random.Shared.Shuffle` |
+| **Témakör** | a `string` mint karakterek sora (`Length`, indexelés, `^1`); `char` és a `char.Is…` vizsgálatok; szövegmetódusok (`ToUpper`, `ToLower`, `Trim`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf`, `Replace`); tartomány (`s[1..3]`, `s[..2]`, `s[^2..]`) és `Substring`; darabolás (`Split` több elválasztóval, `StringSplitOptions`); `ToCharArray`, `new string(…)`; `StringBuilder`; `Random.Shared.Shuffle`; haladóknak: reguláris kifejezés (`Regex`), szó szerinti szöveg (`@"…"`) |
 | **Előfeltétel** | 03. fejezet: tömb, lista, `foreach`, `Array.Sort`, `string.Join`; a `string` nem módosítható (3.5); 02. fejezet: `switch` kifejezés, `do`–`while` |
 | **Törzsfeladatok** | 4.1, 4.2, 4.3, 4.4, 4.6, 4.7 |
-| **Becsült idő** | kb. 8 tanóra |
-| **Forrás** | a 4.1–4.5 és a 4.7 feladat, valamint az 1–7. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
+| **Becsült idő** | kb. 9 tanóra |
+| **Forrás** | a 4.1–4.5 és a 4.7 feladat, valamint az 1–6. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
 
 A programok adatainak nagy része szöveg: név, cím, jelszó, egy fájl egy sora. Ebben a fejezetben szétszeded a szöveget karakterekre és szavakra, keresel benne, átalakítod, és újat építesz belőle. Ami a 3.5-ben kiderült, itt mindenütt számít: a `string` nem módosítható, minden szövegmetódus **új** szöveget ad vissza.
 
@@ -2635,10 +2635,13 @@ Mondattípus: kérdő
 
 **Minta kimenet:**
 
+<!-- színek: 2:1-13 sárga -->
 ```text
 Budapesti irányítószám: «1137»
 XIII. kerület
 ```
+
+A kerület sárga; a hibaüzenetek pirosak.
 
 > **Új elem: tartomány és `Substring`**
 >
@@ -2664,7 +2667,7 @@ XIII. kerület
 1. Tömbbe tedd a római számokat I-től XXIII-ig (Budapestnek 23 kerülete van).
 2. Kérd be az irányítószámot, és vágd le róla a szóközöket.
 3. Érvényes, ha 4 karakter hosszú, az első karaktere `'1'`, és szám.
-4. Ha érvényes, a 2–3. számjegyből (`zip[1..3]`) számot csinálj. Ha 1 és 23 közé esik, írd ki a tömb megfelelő elemét (vigyázz: a tömb 0-tól indexel), különben azt, hogy nincs ilyen kerület.
+4. Ha érvényes, a 2–3. számjegyből (`zip[1..3]`) számot csinálj. Ha 1 és 23 közé esik, írd ki sárgával a tömb megfelelő elemét (vigyázz: a tömb 0-tól indexel), különben pirossal azt, hogy nincs ilyen kerület. A formai hibáról szóló üzenet is piros.
 
 **Ellenőrizd:**
 
@@ -2690,6 +2693,7 @@ XIII. kerület
 
 **Minta kimenet** (a szám véletlen):
 
+<!-- színek: 3:1-26 cián -->
 ```text
 Vezetéknév: «Szőke»
 Keresztnév: «Ádám»
@@ -2719,8 +2723,8 @@ Javasolt felhasználónevek:
 
 1. Kérd be a két nevet, fűzd össze egy szóközzel, vágd le a széleiről a szóközöket, és alakítsd kisbetűsre.
 2. Karakterenként építsd fel az ékezet nélküli változatot.
-3. Darabold szóközöknél (üres darabok nélkül). Ha nem pontosan két darab jött, vagy a vezetéknév 3-nál, a keresztnév 2-nél rövidebb, írj hibaüzenetet.
-4. Írd ki a három javaslatot tartományokkal (`[..2]`, `[^2..]`, `[..3]`); a véletlen szám 100 és 999 között legyen (`Random.Shared.Next(100, 1000)`).
+3. Darabold szóközöknél (üres darabok nélkül). Ha nem pontosan két darab jött, vagy a vezetéknév 3-nál, a keresztnév 2-nél rövidebb, írj piros hibaüzenetet.
+4. Írd ki ciánnal a címsort, alá a három javaslatot tartományokkal (`[..2]`, `[^2..]`, `[..3]`); a véletlen szám 100 és 999 között legyen (`Random.Shared.Next(100, 1000)`).
 
 **Ellenőrizd:**
 
@@ -2745,6 +2749,7 @@ Javasolt felhasználónevek:
 
 **Minta kimenet:**
 
+<!-- színek: 4:1-9 zöld -->
 ```text
 Első szó: «Kalap»
 Második szó: «lapka»
@@ -2771,7 +2776,7 @@ Anagramma
 1. Kérd be a két szót.
 2. Mindkettőből hagyd el a szóközöket (`Replace(" ", "")`), alakítsd kisbetűsre, és készíts karaktertömböt.
 3. Rendezd mindkét tömböt, és csinálj belőlük szöveget.
-4. Írd ki a két rendezett szöveget, majd hasonlítsd össze őket.
+4. Írd ki a két rendezett szöveget, majd hasonlítsd össze őket: az `Anagramma` zöld, a `Nem anagramma` piros legyen.
 
 **Ellenőrizd:**
 
@@ -2796,6 +2801,7 @@ Anagramma
 
 **Minta kimenet** (a jelszavak véletlenek):
 
+<!-- színek: 2:1-27 piros; 3:1-27 piros -->
 ```text
 Hány jelszót kérsz (1–10)? «0»
 1 és 10 közötti számot írj: «három»
@@ -2829,7 +2835,7 @@ Hány jelszót kérsz (1–10)? «0»
 **Működés:**
 
 1. Konstansok: a felhasználható karakterek és a jelszó hossza.
-2. Kérd be a darabszámot ellenőrzéssel (1.6, 2.4: `while` ciklus `TryParse`-szal és határokkal).
+2. Kérd be a darabszámot ellenőrzéssel (1.6, 2.4: `while` ciklus `TryParse`-szal és határokkal); az újrakérdezés szövege piros.
 3. Minden jelszónál `do`–`while` ciklus: építs `StringBuilder`-rel 8 véletlen karaktert, növeld a próbálkozások számát, majd egy `foreach` ciklussal állapítsd meg, van-e benne betű, számjegy és egyéb karakter. A ciklus addig ismétlődik, amíg mindhárom nincs meg.
 4. Írd ki a jelszót és a próbálkozások számát.
 
@@ -2884,11 +2890,26 @@ tenger! Estére a szél elcsendesedett.
 >
 > Bővebben: [Szöveg darabolása a Split metódussal](https://learn.microsoft.com/dotnet/csharp/how-to/parse-strings-using-split)
 
+> **Új elem: a legnagyobb megjegyzése**
+>
+> ```csharp
+> int mostWords = 0;
+> string longest = "";
+> …
+>     if (wordCount > mostWords)      // jobb, mint az eddigi legjobb?
+>     {
+>         mostWords = wordCount;      // akkor mostantól ez a legjobb
+>         longest = sentence;
+>     }
+> ```
+>
+> A ciklus előtt két változót hozol létre: az eddigi legnagyobb értéket és azt, amihez tartozik. A ciklusban minden elemet összevetsz az eddigi legnagyobbal; ha nagyobb, mindkét változót lecseréled. A ciklus végén a két változóban a legnagyobb érték és a gazdája áll.
+
 **Működés:**
 
 1. Konstansba tedd a szöveget (hosszú szöveg több sorban: `"…" + "…"`).
 2. Darabold mondatokra, és írd ki a darabszámot.
-3. Egy `foreach` ciklusban minden mondatot darabolj szavakra (üres darabok nélkül), összegezd a szavak számát, és jegyezd meg a legtöbb szóból álló mondatot (szélsőérték, részletesen a 06. fejezetben).
+3. Egy `foreach` ciklusban minden mondatot darabolj szavakra (üres darabok nélkül), összegezd a szavak számát, és jegyezd meg a legtöbb szóból álló mondatot a fenti minta szerint.
 4. Írd ki a leghosszabb mondatot és az átlagos szószámot (vigyázz az egész osztásra).
 5. Vizsgáld meg, hogy a kisbetűs szöveg tartalmazza-e a „hullám” részt.
 
@@ -2915,6 +2936,7 @@ tenger! Estére a szél elcsendesedett.
 
 **Minta kimenet** (a sorrend véletlen):
 
+<!-- színek: 6:5-18 piros; 13:5-17 piros; 14:1-21 sárga -->
 ```text
  1. moso_og  (j vagy ly?) «ly»
  2. ba_usz  (j vagy ly?) «j»
@@ -2945,8 +2967,8 @@ Ez a fejezet záró feladata: az eddigiekből áll össze.
 1. A szavak tömbje: `mosolyog`, `bajusz`, `gólya`, `fejsze`, `király`, `tojás`, `folyosó`, `hajó`, `lyuk`, `pálya`. Keverd össze.
 2. Minden szónál állapítsd meg a helyes választ (`Contains("ly")`), és készítsd el a feladványt két `Replace` hívással: az `ly` és a `j` helyére is `_` kerül.
 3. `do`–`while` ciklussal kérd be a választ (`Trim`, `ToLower`), amíg `j` vagy `ly` nem jön.
-4. Számold a jó válaszokat; rossz válasznál írd ki a szót.
-5. A végén írd ki az eredményt és a százalékot egészre kerekítve.
+4. Számold a jó válaszokat; rossz válasznál írd ki pirossal a szót.
+5. A végén írd ki sárgával az eredményt és a százalékot egészre kerekítve.
 
 **Ellenőrizd:**
 
@@ -2960,7 +2982,101 @@ Ez a fejezet záró feladata: az eddigiekből áll össze.
 **Továbbfejlesztési lehetőségek:**
 
 - A szavak száma legyen 20, és a program minden körben csak 10-et kérdezzen közülük.
-- Akasztófa (szorgalmi): lásd a 7. gyakorló feladatot.
+- Akasztófa (szorgalmi): lásd a 6. gyakorló feladatot.
+
+---
+
+## 4.8 Rendszámok a szövegben (haladóknak)
+
+**Cél:** a programban egy parkoló naplójának részlete áll. A program kigyűjti belőle a rendszámokat és az időpontokat, majd a beírt rendszámokról eldönti, hogy formailag jók-e. A rendszám három vagy négy nagybetű, kötőjel és három számjegy (`ABC-123`, `AAAA-999`). Kiegészítő feladat: a későbbi fejezetek nem építenek rá.
+
+**Minta kimenet:**
+
+<!-- színek: 4:3-19 zöld; 6:3-14 piros; 8:3-20 zöld -->
+```text
+Rendszámok: ABC-123, RBX-456, AAAA-999
+Időpontok: 7:45, 8:05, 14:30
+Rendszám (Enter: vége): «abc-123»
+  érvényes: ABC-123
+Rendszám (Enter: vége): «ABC123»
+  nem érvényes
+Rendszám (Enter: vége): «AAAA-999»
+  érvényes: AAAA-999
+Rendszám (Enter: vége): «»
+```
+
+A szöveg (a programban egy konstans):
+
+```text
+Reggel 7:45-kor az ABC-123 állt a kapu előtt, 8:05-kor a RBX-456 és az AAAA-999 érkezett. Délután
+14:30-kor egy külföldi autó jött (W-12345X), a kamera pedig tévesen XABCD-1234-et olvasott.
+```
+
+> **Új elem: reguláris kifejezés**
+>
+> A **reguláris kifejezés** (regular expression, röviden regex) egy **minta**: azt írja le, hogyan néz ki, amit keresel. A `Contains` egy adott szöveget keres; a minta mindent megtalál, ami az adott formára illik.
+>
+> ```csharp
+> using System.Text.RegularExpressions;
+>
+> const string PlatePattern = @"\b[A-Z]{3,4}-\d{3}\b";
+>
+> bool found = Regex.IsMatch(text, PlatePattern);            // van benne ilyen?
+> foreach (Match match in Regex.Matches(text, PlatePattern)) // az összes találat
+> {
+>     Console.WriteLine(match.Value);
+> }
+> ```
+>
+> - A `Regex.IsMatch` megmondja, van-e a szövegben a mintára illő rész. A `Regex.Matches` minden találatot megad; egy találat szövege a `match.Value`.
+> - A `@"…"` **szó szerinti szöveg** (verbatim string): a `\` jel benne közönséges karakter. A mintákat mindig így írjuk, különben minden `\` jelet duplázni kellene.
+>
+> Bővebben: [Reguláris kifejezések a .NET-ben](https://learn.microsoft.com/dotnet/standard/base-types/regular-expressions)
+
+> **Új elem: a minta elemei**
+>
+> | A mintában | Mire illik? |
+> |---|---|
+> | `\d` | egy számjegy |
+> | `[A-Z]` | egy nagybetű A-tól Z-ig (az ékezetesekre nem) |
+> | `{3}` | az előtte álló elem pontosan háromszor |
+> | `{3,4}` | háromszor vagy négyszer |
+> | `+` | az előtte álló elem egyszer vagy többször |
+> | `\b` | szóhatár: itt kezdődik vagy végződik egy szó |
+> | `^` és `$` | a szöveg eleje és vége |
+> | `.` | bármilyen karakter (maga a pont: `\.`) |
+> | bármi más | önmaga: a `-` kötőjelre, a `:` kettőspontra illik |
+>
+> - A `Regex.IsMatch` akkor is igaz, ha a szövegnek csak egy **része** illik a mintára. Ha egy bemenetet ellenőrzöl, az egész szövegnek illenie kell: a minta `^` jellel kezdődjön, és `$` jellel végződjön.
+> - A `Regex.Replace(szöveg, minta, új)` minden találatot kicserél.
+> - Mikor jó a minta? Ha a keresett szövegnek **formája** van: rendszám, időpont, irányítószám, telefonszám. Ha egy `Contains`, `StartsWith` vagy `Split` is megoldja, az olvashatóbb.
+>
+> Bővebben: [A mintanyelv rövid áttekintése](https://learn.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)
+
+**Működés:**
+
+1. A `#nullable disable` után: `using System.Text.RegularExpressions;`. A szöveg és a két minta legyen konstans.
+2. Gyűjtsd listába a rendszámokat (`Regex.Matches`), és írd ki őket egy sorban (`string.Join`).
+3. Ugyanígy az időpontokat: egy vagy két számjegy, kettőspont, két számjegy, szóhatárok között.
+4. Ciklusban kérj be rendszámokat üres sorig. A beírt szövegről vágd le a szóközöket, alakítsd nagybetűsre, és a `Regex.IsMatch` döntse el, hogy az **egész** szöveg rendszám-e. A jó válasz zöld, a rossz piros.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti szöveg | 3 rendszám és 3 időpont; a `W-12345X` és az `XABCD-1234` nem rendszám |
+| A rendszám mintájából elhagyod a két `\b` jelet | negyedik „rendszám” is lesz: `ABCD-123`, az `XABCD-1234` közepe |
+| `abc-123`, ` AAAA-999 ` | érvényes: a `Trim` és a `ToUpper` miatt |
+| `ABC123`, `AB-123`, `ABC-1234` | nem érvényes |
+| `ÁBC-123` | nem érvényes: az `[A-Z]` az ékezetes betűkre nem illik |
+| Az ellenőrző mintából elhagyod a `^` és a `$` jelet; bemenet: `xABC-123x` | érvényesnek mondja: elég, ha a szöveg egy része illik a mintára |
+| A minta elől elhagyod a `@` jelet | fordítási hiba: `CS1009: Unrecognized escape sequence` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Takard ki a rendszámokat a szövegben: `Regex.Replace(Text, PlatePattern, "***-***")`.
+- Írj mintát dátumra (`2026-12-23`) és telefonszámra (`06 30 123 4567`), és próbáld ki jó és rossz bemenettel.
+- Oldd meg mintával a 9. gyakorló feladatot (e-mail-cím) is. Melyik megoldás rövidebb, és melyik mondja meg, mi a hiba?
 
 ---
 
@@ -2973,6 +3089,7 @@ Ez a fejezet záró feladata: az eddigiekből áll össze.
 - Karaktertömb: `ToCharArray()`, rendezés `Array.Sort`, vissza `new string(tömb)`. A karakterek rendezése kód szerint történik.
 - `char` vizsgálatok: `char.IsLetter`, `char.IsDigit`, `char.IsUpper`, `char.IsWhiteSpace`.
 - Sok hozzáfűzés ciklusban: `StringBuilder` (`Append`, `ToString`).
+- Haladóknak: minta szerinti keresés reguláris kifejezéssel (`Regex.IsMatch`, `Regex.Matches`); a mintát szó szerinti szövegbe írjuk: `@"\d{3}"`.
 
 A fejezet mintái egy programban:
 
@@ -3068,7 +3185,7 @@ Console.WriteLine($"Vezetéknév: {name.Substring(0, space)}, keresztnév: {name
 
 **Módosítsd:**
 
-1. Darabold a nevet szóközöknél, az üres darabok nélkül. Ha kettőnél kevesebb névtag jött, írj hibaüzenetet.
+1. Darabold a nevet szóközöknél, az üres darabok nélkül. Ha kettőnél kevesebb névtag jött, írj piros hibaüzenetet.
 2. A monogram minden névtag első betűjéből álljon (`Kovács Anna Mária`: `K.A.M.`).
 3. Minden névtagot alakíts át nagy kezdőbetűsre, a többi betűt kisbetűsre (`char.ToUpper(part[0]) + part[1..].ToLower()`).
 4. A keresztnév az első névtag utáni összes névtag legyen, szóközzel összefűzve (`string.Join(" ", parts[1..])`: a tartomány tömbön is működik).
@@ -3080,20 +3197,20 @@ Console.WriteLine($"Vezetéknév: {name.Substring(0, space)}, keresztnév: {name
 | Az eredeti program, `Kovács Anna` | `Monogram: K. .`, `keresztnév:  Anna` (két szóköz) |
 | Az eredeti program, `Kovács` | `IndexOutOfRangeException` |
 | A módosított program, `  kovács   anna  mária ` | `Monogram: K.A.M.`, `Vezetéknév: Kovács, keresztnév: Anna Mária` |
-| A módosított program, `Kovács` | `Legalább két névtag kell.` |
+| A módosított program, `Kovács` | `Legalább két névtag kell.` (pirossal) |
 
 ## Gyakorló feladatok
 
-1. **Ritkítva.** Kérj be egy szót, és írd ki ritkítva, a betűk közé szóközt téve (`alma` → `a l m a`). A végén ne legyen szóköz.
-2. **Függőlegesen és átlósan.** Kérj be egy szót, és írd ki betűnként egymás alá, majd átlósan: minden betű eggyel több szóközzel beljebb, mint az előző (`new string(' ', i)`).
-3. **Keret.** Kérj be egy szöveget, és írd ki csillagokból álló keretben: a keret felső és alsó sora a szöveg hosszánál 4-gyel hosszabb, a szöveg előtt és után `* ` és ` *` áll.
-4. **Szavanként.** Kérj be egy mondatot, és írd ki szavanként külön sorba, mindegyik mellé a hosszát. Végül írd ki a leghosszabb szót.
-5. **Különböző karakterek.** Kérj be egy szöveget, és írd ki, hány különböző karakter van benne, és melyek ezek (gyűjtsd egy listába azokat, amelyek még nincsenek benne).
-6. **Nagy kezdőbetűk.** Kérj be egy mondatot, és írd ki úgy, hogy minden szava nagybetűvel kezdődjön, a többi betűje kisbetű legyen.
-7. **Akasztófa (szorgalmi).** A program egy szólistából véletlenszerűen választ egy szót, és vonalakkal (`_ _ _ _`) kiírja. A játékos betűket tippel; a jó tipp betűi megjelennek a helyükön, a rossz tippeket a program számolja, és ki is írja. Hat rossz tipp után vége a játéknak. A már tippelt betűt ne számolja újra.
-8. **Palindrom.** Döntsd el egy beírt mondatról, hogy visszafelé olvasva ugyanaz-e, ha a szóközöket és a kis- és nagybetűket nem nézzük (`Indul a görög aludni` → palindrom).
-9. **Caesar-kód.** Kérj be egy szöveget kisbetűkkel, ékezet nélkül, és told el minden betűjét az angol ábécében hárommal (`a` → `d`, `x` → `a`). Ami nem betű, maradjon változatlan. Utána írd ki a visszafejtett szöveget is. (Ötlet: `(char)('a' + (c - 'a' + 3) % 26)`.)
-10. **E-mail-cím.** Kérj be egy e-mail-címet, és döntsd el, formailag jó-e: pontosan egy `@` van benne, előtte nem üres, utána van pont, de nem közvetlenül a `@` után és nem a végén, és nincs benne szóköz. Ha rossz, írd ki az első hibát.
+1. **Ritkítva, függőlegesen, átlósan.** Kérj be egy szót, és írd ki ritkítva, a betűk közé szóközt téve (`alma` → `a l m a`; a végén ne legyen szóköz), utána betűnként egymás alá, végül átlósan: minden betű eggyel több szóközzel beljebb, mint az előző (`new string(' ', i)`).
+2. **Keret.** Kérj be egy szöveget, és írd ki csillagokból álló keretben: a keret felső és alsó sora a szöveg hosszánál 4-gyel hosszabb, a szöveg előtt és után `* ` és ` *` áll.
+3. **Szavanként.** Kérj be egy mondatot, és írd ki szavanként külön sorba, mindegyik mellé a hosszát. Végül írd ki a leghosszabb szót.
+4. **Különböző karakterek.** Kérj be egy szöveget, és írd ki, hány különböző karakter van benne, és melyek ezek (gyűjtsd egy listába azokat, amelyek még nincsenek benne).
+5. **Nagy kezdőbetűk.** Kérj be egy mondatot, és írd ki úgy, hogy minden szava nagybetűvel kezdődjön, a többi betűje kisbetű legyen.
+6. **Akasztófa (szorgalmi).** A program egy szólistából véletlenszerűen választ egy szót, és vonalakkal (`_ _ _ _`) kiírja. A játékos betűket tippel; a jó tipp betűi megjelennek a helyükön, a rossz tippeket a program számolja, és ki is írja. Hat rossz tipp után vége a játéknak. A már tippelt betűt ne számolja újra.
+7. **Palindrom.** Döntsd el egy beírt mondatról, hogy visszafelé olvasva ugyanaz-e, ha a szóközöket és a kis- és nagybetűket nem nézzük (`Indul a görög aludni` → palindrom).
+8. **Caesar-kód.** Kérj be egy szöveget kisbetűkkel, ékezet nélkül, és told el minden betűjét az angol ábécében hárommal (`a` → `d`, `x` → `a`). Ami nem betű, maradjon változatlan. Utána írd ki a visszafejtett szöveget is. (Ötlet: `(char)('a' + (c - 'a' + 3) % 26)`.)
+9. **E-mail-cím.** Kérj be egy e-mail-címet, és döntsd el, formailag jó-e: pontosan egy `@` van benne, előtte nem üres, utána van pont, de nem közvetlenül a `@` után és nem a végén, és nincs benne szóköz. Ha rossz, írd ki pirossal az első hibát.
+10. **Keresd meg!** A jegyzet nem tanít meg minden metódust: ami hiányzik, azt a dokumentációban találod meg. Nyisd meg a [String osztály](https://learn.microsoft.com/dotnet/api/system.string) leírását, és keresd meg a metódusok között azt, amelyik egy szöveget **balról** egészít ki adott hosszúságúra egy megadott karakterrel, és a párját, amelyik jobbról. Írd ki velük a sorszámokat 1-től 12-ig három számjegyen (`001`, `002`, …, `012`), utána egy háromtételes árlistát, amelyben a tétel neve után pontok töltik ki a helyet az árig (`kenyér........ 899 Ft`). Megjegyzésben írd a program elejére, mi a két metódus neve, és milyen paramétereket várnak.
 
 > **Vizsgaszemmel.**
 >
@@ -4607,7 +4724,7 @@ Console.WriteLine($"-10 °C alatt először: {day + 1}. nap");
 4. **Leghosszabb növekvő szakasz.** Egy 20 elemű véletlen számsorban keresd meg a leghosszabb, szigorúan növekvő, egymás utáni elemekből álló szakaszt. Írd ki a kezdetét és a hosszát.
 5. **Prímek kiválogatása.** Tölts fel egy 50 elemű tömböt 1 és 200 közötti véletlen számokkal, és válogasd ki a prímeket egy listába az 5.6 `IsPrime` metódusával. Van-e köztük 100-nál nagyobb?
 6. **Kiválasztás vagy keresés?** Egy tömbben 20 véletlen szám van 1 és 100 között. Keresd meg az első 7-tel osztható számot (keresés), majd az első olyat, amely nagyobb a tömb legkisebb eleménél (kiválasztás). Miért biztos, hogy a másodiknál van találat? Biztos-e?
-7. **Magánhangzóval kezdődik.** Kérj be szavakat üres sorig. Hány szó kezdődik magánhangzóval? Van-e köztük palindrom (4. fejezet, 8. gyakorló feladat)? Válogasd ki a 3 betűnél rövidebb szavakat.
+7. **Magánhangzóval kezdődik.** Kérj be szavakat üres sorig. Hány szó kezdődik magánhangzóval? Van-e köztük palindrom (4. fejezet, 7. gyakorló feladat)? Válogasd ki a 3 betűnél rövidebb szavakat.
 8. **Betűgyakoriság.** Kérj be egy angol nyelvű mondatot, és számold meg a betűk gyakoriságát egy 26 elemű tömbben (az index: `c - 'a'`, kisbetűsítve; ami nem `a`–`z`, kimarad). Írd ki a leggyakoribb betűt, és az összes előforduló betűt a darabszámával.
 9. **Összefuttatás.** Két rendezett listából (például két osztály dolgozatpontjai) készíts egyetlen rendezett listát úgy, hogy mindkét listán csak egyszer haladsz végig (két index, mindig a kisebb elem kerül át).
 10. **Minimumkiválasztásos rendezés.** Írj metódust, amely egy tömböt úgy rendez, hogy minden lépésben megkeresi a hátralévő rész legkisebb elemét, és az első helyére cseréli. Számold a cseréket, és hasonlítsd össze a buborékrendezéssel (6.7) ugyanazon az adaton.

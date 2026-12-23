@@ -17,7 +17,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 | I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
 |  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
 |  | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra&nbsp;vár |
-|  | 04 | Szövegek | átdolgozás&nbsp;alatt |
+|  | 04 | Szövegek | lektorálásra&nbsp;vár |
 |  | 05 | Metódusok | átdolgozás&nbsp;alatt |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek ciklussal | átdolgozás&nbsp;alatt |
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | készül |
