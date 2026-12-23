@@ -20,8 +20,8 @@ while (!reader.EndOfStream)
     });
 }
 
-// Kapott program a 11. fejezethez: a Nagyszínpad toplistája.
-// Előtte: a concerts.csv beolvasása a concerts listába (11.1 feladat).
+// Kapott program a 14. fejezethez: a Nagyszínpad toplistája.
+// Előtte: a concerts.csv beolvasása a concerts listába (14.1 feladat).
 
 var top = concerts
     .Where(c => c.Stage == "Nagyszínpad")

@@ -1,4 +1,4 @@
-// Kapott program a 08. fejezethez: túranapló. Egy túra adatai három sorban állnak.
+// Kapott program a 09. fejezethez: túranapló. Egy túra adatai három sorban állnak.
 #nullable disable
 using System.Globalization;
 

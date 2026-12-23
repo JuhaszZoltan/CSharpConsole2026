@@ -3,6 +3,11 @@
   (a .md-ben szöveges drótváz marad, a PDF-ben ábra lesz)
 - <!-- pdf-only ... -->  → a megjegyzés tartalma csak a PDF-ben jelenik meg
 - <!-- pdf-page-break -->  → új oldal a PDF-ben (a .md-ben nem látszik)
+- <!-- színek: 1:1-11 cián; 2:32-37 sárga -->  közvetlenül egy ```text blokk előtt → a blokk a PDF-ben színes
+  (sor:első-utolsó oszlop, 1-től számozva; a megjegyzést a színrögzítő írja a program tényleges futásából).
+  Kézzel írható alak is van: <!-- szín: cián: 1. feladat|2. feladat; piros: Nincs ilyen vonat. -->
+  (a felsorolt szövegek minden előfordulása színt kap). A megjegyzés végére írt [sötét] sötét hátteret ad.
+  A .md-ben a blokk egyszínű marad.
 - <!-- pdf-cover-begin --> ... <!-- pdf-cover-end -->  → fedőlap (::: {.cover}, külön oldalon)
 - a "**Szint:**" vagy "**Megoldható:**" kezdetű sor (a kiegészítők feladatfeje) .meta jelölést kap
 - a "| **Becsült idő** |" táblázatsort elhagyja: az időbecslés a tanárnak szól, a .md-ben marad, a diák-PDF-be nem kerül
@@ -23,6 +28,101 @@ s = re.sub(r'(?m)^\| \*\*Becsült idő\*\* \|.*\n', '', s)
 s = re.sub(r'(?m)^(\*\*(?:Szint|Megoldható):\*\* .*)$', r'[\1]{.meta}', s)
 s, n = re.subn(r'<!-- pdf-svg-begin: (\S+) -->.*?<!-- pdf-svg-end -->', r'![UI-vázlat](\1)', s, flags=re.S)
 s = re.sub(r'<!-- pdf-only\n(.*?)\n-->', r'\1', s, flags=re.S)
+# --- színes kimeneti minták -------------------------------------------------------------------------------------
+COLORS = {"zöld": "green", "piros": "red", "sárga": "yellow", "cián": "cyan", "szürke": "gray", "kék": "blue", "lila": "magenta"}
+TASK_START = re.compile(r"^(\s*\d+\. feladat:)")
+
+def _line_html(text, colors, a=0, b=None):
+    """A text[a:b] szakasz HTML-ben; colors: oszloponként a szín neve vagy None."""
+    import html
+    b = len(text) if b is None else b
+    out, x = [], a
+    while x < b:
+        c = colors[x] if x < len(colors) else None
+        e = x
+        while e + 1 < b and (colors[e + 1] if e + 1 < len(colors) else None) == c:
+            e += 1
+        piece = html.escape(text[x:e + 1], quote=False)
+        out.append(f'<span class="c-{c}">{piece}</span>' if c else piece)
+        x = e + 1
+    return "".join(out)
+
+def _con_block(lines, colors, dark):
+    """lines: a blokk sorai; colors: soronként oszloplista. A „N. feladat:” kezdetű sorok szerint feladatonként
+    külön blokk készül (ugyanaz, amit a build_pdf.js az egyszínű mintákkal tesz), hogy oldaltörés csak két feladat közé essen."""
+    starts = [i for i, l in enumerate(lines) if TASK_START.match(l)]
+    cls = "con" + (" dark" if dark else "")
+    if len(starts) < 2:
+        body = "\n".join(_line_html(l, c) for l, c in zip(lines, colors))
+        return f'<pre class="{cls}"><code>{body}</code></pre>'
+    groups = []
+    for i, l in enumerate(lines):
+        if TASK_START.match(l) or not groups:
+            groups.append([])
+        groups[-1].append(i)
+    parts = []
+    for g in groups:
+        first = g[0]
+        m = TASK_START.match(lines[first])
+        rows = []
+        if m:
+            n = len(m.group(1))
+            rows.append("<b>" + _line_html(lines[first], colors[first], 0, n) + "</b>" + _line_html(lines[first], colors[first], n))
+        else:
+            rows.append(_line_html(lines[first], colors[first]))
+        rows += [_line_html(lines[i], colors[i]) for i in g[1:]]
+        parts.append('<span class="task-out">' + "\n".join(rows) + "</span>")
+    return f'<pre class="{cls} task-output"><code>{"".join(parts)}</code></pre>'
+
+def color_samples(text):
+    src_lines = text.split("\n")
+    out, i = [], 0
+    head = re.compile(r"^((?:> ?)*)<!-- (színek|szín): (.*?)( \[sötét\])? -->$")
+    while i < len(src_lines):
+        m = head.match(src_lines[i])
+        if not m or i + 1 >= len(src_lines) or src_lines[i + 1] != m.group(1) + "```text":
+            out.append(src_lines[i]); i += 1
+            continue
+        prefix, kind, spec, dark = m.group(1), m.group(2), m.group(3), bool(m.group(4))
+        j = i + 2
+        body = []
+        while j < len(src_lines) and src_lines[j] != prefix + "```":
+            body.append(src_lines[j][len(prefix):] if src_lines[j].startswith(prefix) else src_lines[j].lstrip("> "))
+            j += 1
+        colors = [[None] * len(l) for l in body]
+        if kind == "színek":
+            for part in filter(None, (p.strip() for p in spec.split(";"))):
+                pm = re.match(r"^(\d+):(\d+)-(\d+) (\S+)$", part)
+                if not pm or pm.group(4) not in COLORS:
+                    sys.exit(f"hibás színmegjegyzés a(z) {i + 1}. sorban: {part!r}")
+                y, a, b, name = int(pm.group(1)), int(pm.group(2)), int(pm.group(3)), COLORS[pm.group(4)]
+                if not (1 <= y <= len(body)) or not (1 <= a <= b <= len(body[y - 1])):
+                    sys.exit(f"a színmegjegyzés kilóg a blokkból a(z) {i + 1}. sorban: {part!r}")
+                for x in range(a - 1, b):
+                    colors[y - 1][x] = name
+        else:
+            rules = []
+            for part in spec.split(";"):
+                name, _, words = part.partition(":")
+                if name.strip() not in COLORS:
+                    sys.exit(f"ismeretlen szín a(z) {i + 1}. sorban: {name.strip()!r}")
+                rules += [(w.strip(), COLORS[name.strip()]) for w in words.split("|") if w.strip()]
+            rules.sort(key=lambda r: len(r[0]), reverse=True)
+            for y, l in enumerate(body):
+                for w, name in rules:
+                    at = l.find(w)
+                    while at != -1:
+                        if all(c is None for c in colors[y][at:at + len(w)]):
+                            colors[y][at:at + len(w)] = [name] * len(w)
+                        at = l.find(w, at + len(w))
+        block = _con_block(body, colors, dark)
+        out.append(prefix + "```{=html}")
+        out += [prefix + l for l in block.split("\n")]
+        out.append(prefix + "```")
+        i = j + 1
+    return "\n".join(out)
+
+s = color_samples(s)
 PAGE_BREAK = '<div class="page-break"></div>'
 s = s.replace('<!-- pdf-page-break -->', PAGE_BREAK)
 s = s.replace('<!-- pdf-cover-begin -->', '::: {.cover}').replace('<!-- pdf-cover-end -->', ':::')

@@ -1,5 +1,5 @@
 #nullable disable
-// Kapott program a 15. fejezethez: jegypénztár.
+// Kapott program a 17. fejezethez: jegypénztár.
 List<Ticket> tickets =
 [
     new("felnőtt", 1),

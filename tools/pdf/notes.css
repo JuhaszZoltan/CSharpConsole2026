@@ -47,3 +47,17 @@ p.figure.diagram img { border: none; max-width: 100%; }
 .cover-two .cover-inst-right { align-items: flex-end; text-align: right; }
 .cover-two .cover-inst img { height: 78pt; width: auto; }
 .cover-two .cover-inst p { font-size: 11pt; }
+
+/* Színes kimeneti minta (collection_preprocess.py: <!-- színek: … --> vagy <!-- szín: … --> a ```text blokk előtt) */
+.con .c-green { color: #1a7f37; font-weight: 700; }
+.con .c-red { color: #c4281c; font-weight: 700; }
+.con .c-yellow { color: #8a5a00; font-weight: 700; }
+.con .c-cyan { color: #0b6e88; font-weight: 700; }
+.con .c-blue { color: #1f55c4; font-weight: 700; }
+.con .c-magenta { color: #9a2c9a; font-weight: 700; }
+.con .c-gray { color: #767676; }
+pre.dark, pre.dark.task-output .task-out { background: #1b1d21 !important; border-color: #1b1d21 !important; color: #dcdcdc; print-color-adjust: exact; }
+pre.dark.task-output { background: none !important; border: 0 !important; }
+pre.dark code { color: #dcdcdc; }
+.dark .c-green { color: #4ec95f; } .dark .c-red { color: #ff7b6e; } .dark .c-yellow { color: #f2cf4a; } .dark .c-cyan { color: #5cd6e8; }
+.dark .c-blue { color: #7aa7ff; } .dark .c-magenta { color: #e08ae0; } .dark .c-gray { color: #9a9a9a; }

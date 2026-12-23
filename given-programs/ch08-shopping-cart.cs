@@ -1,4 +1,4 @@
-// Kapott program a 7. fejezethez: bevásárlókosár.
+// Kapott program a 8. fejezethez: bevásárlókosár.
 // Az osztály itt a Program.cs végén áll, hogy egy fájlban legyen; a saját programodban tedd külön fájlba.
 #nullable disable
 List<CartItem> cart = [];

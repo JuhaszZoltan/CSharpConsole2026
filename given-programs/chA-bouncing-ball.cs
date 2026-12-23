@@ -1,5 +1,5 @@
 #nullable disable
-// Kapott program az Extra A fejezethez: pattogó labda. Leállítás: bármelyik billentyű.
+// Kapott program a Kiegészítő A fejezetéhez: pattogó labda. Leállítás: bármelyik billentyű.
 const int Width = 40;
 const int Height = 12;
 const int DelayMs = 50;

@@ -2,6 +2,21 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [Kiadatlan]
+
+A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág a 0.17-et tartalmazza.
+
+### Módosítva
+
+- Új fejezetrend, 23 fejezet. A régi 07–08. fejezet a 08–09., a kivételkezelés (régi 16.1–16.3) a 10., az osztályok mélyebben (régi 14.) a 11., a LINQ (régi 09–13.) a 12–16., az öröklődés (régi 15.1–15.3, 15.6) a 17., az interfész (régi 15.4–15.5) a 18., a tesztelhető kód (régi 16.4–16.7) a 19., a vizsgafelkészítés (régi 17.) a 23. fejezet lett. A régi 14.6 „Konferencia” feladat a 16.5. Új fejezetek helye: 07 (programozási tételek 2.), 20 (adatbázis-kezelés), 21 (futásidő, keresés, rendezés, rekurzió), 22 (adatszerkezetek). A teljes megfeleltetés a README „Régi és új számozás” táblázatában van.
+- A hivatkozások, a kapott programok fájlneve (`given-programs/chNN-…`), az adatfájlok leírása (`data/README.md`) és az adatgenerátorok megjegyzései az új számokat követik. A generátorok új neve: `tools/gen_data_1.py`, `tools/gen_data_2.py`.
+- Az Extra A fejezet külön füzet lett: `csharp-console-extras.md`; a `tools/build.sh` mindkét PDF-et elkészíti.
+
+### Hozzáadva
+
+- PDF: a minta kimenetek színesek lehetnek. A színeket a blokk előtti `<!-- színek: … -->` megjegyzés adja meg, amelyet a `tools/conshot.py` a program tényleges futásából rögzít.
+- Ellenőrzők: `tools/check_refs.py` (a fejezet- és feladathivatkozások létezőre mutatnak-e, melyik mutat előre) és `tools/check_order.py` (egy nyelvi eszköz csak a tanítása után szerepel-e a kódokban).
+
 ## [0.17] – 2026-12-23
 
 Elkészült a hiányzó három fejezet és a szorgalmi Extra A, így mind a 17 fejezet kész; a lektorálás hátravan.

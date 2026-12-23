@@ -1,6 +1,6 @@
 #nullable disable
-// Kapott program a 16. fejezethez: adományok összesítése. Lefut, nem jelez hibát, mégis rossz eredményt ír ki.
-// Adatfájl: donations.csv (16.1 feladat).
+// Kapott program a 10. fejezethez: adományok összesítése. Lefut, nem jelez hibát, mégis rossz eredményt ír ki.
+// Adatfájl: donations.csv (10.1 feladat).
 const string FilePath = "..\\..\\..\\data\\donations.csv";
 
 int count = 0;

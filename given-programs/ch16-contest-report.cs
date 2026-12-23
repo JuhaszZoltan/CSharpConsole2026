@@ -10,8 +10,8 @@ while (!reader.EndOfStream)
     contestants.Add(new Contestant { Name = parts[0], Language = parts[1], Points = int.Parse(parts[2]) });
 }
 
-// Kapott program a 13. fejezethez: versenyjegyzőkönyv. Lefordul és lefut, de négy sora rossz eredményt ír ki.
-// Előtte: a coding-contest.csv beolvasása a contestants listába (13.2 feladat).
+// Kapott program a 16. fejezethez: versenyjegyzőkönyv. Lefordul és lefut, de négy sora rossz eredményt ír ki.
+// Előtte: a coding-contest.csv beolvasása a contestants listába (16.2 feladat).
 
 double average = contestants.Sum(c => c.Points) / contestants.Count;
 Console.WriteLine($"Átlagos pontszám: {average:F1}");

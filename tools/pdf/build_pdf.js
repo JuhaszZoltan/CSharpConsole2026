@@ -14,7 +14,7 @@ const SCALE = 0.9;
   // A kimeneti minta (kódblokk) feladatonként külön blokkba kerül, hogy oldaltörés csak két feladat közé eshessen.
   await page.evaluate(() => {
     const start = /^\s*\d+\. feladat:/;
-    for (const code of document.querySelectorAll('pre > code')) {
+    for (const code of document.querySelectorAll('pre:not(.con) > code')) {   // a színes mintákat az előfeldolgozó már felbontotta
       const lines = code.textContent.replace(/\n$/, '').split('\n');
       if (lines.filter(l => start.test(l)).length < 2) continue;
       const groups = [];

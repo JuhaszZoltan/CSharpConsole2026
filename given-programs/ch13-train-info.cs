@@ -21,8 +21,8 @@ while (!reader.EndOfStream)
     });
 }
 
-// Kapott program a 10. fejezethez: információs pult.
-// Előtte: a trains.csv beolvasása a trains listába (9.1 feladat).
+// Kapott program a 13. fejezethez: információs pult.
+// Előtte: a trains.csv beolvasása a trains listába (12.1 feladat).
 
 Console.Write("Járatszám: ");
 string number = Console.ReadLine();

@@ -21,8 +21,8 @@ while (!reader.EndOfStream)
     });
 }
 
-// Kapott program a 09. fejezethez: a pályaudvar napi adatai ciklusokkal.
-// Előtte: a trains.csv beolvasása a trains listába (9.1 feladat).
+// Kapott program a 12. fejezethez: a pályaudvar napi adatai ciklusokkal.
+// Előtte: a trains.csv beolvasása a trains listába (12.1 feladat).
 
 int longTrains = 0;
 foreach (Train train in trains)

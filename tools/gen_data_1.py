@@ -1,5 +1,5 @@
-# Adatgenerátor a CLI-jegyzet 08–13. fejezetéhez. Rögzített seed, kitalált adatok.
-# Futtatás a jegyzet gyökeréből: python tools/gen_data_08_13.py
+# Adatgenerátor a jegyzet 09. és 12–15. fejezetéhez (fájlkezelés, LINQ 1–4.). Rögzített seed, kitalált adatok.
+# Futtatás a jegyzet gyökeréből: python tools/gen_data_1.py
 import random, datetime
 SEED = 20261210
 OUT = 'data/'
@@ -8,18 +8,18 @@ def write(name, lines):
     with open(OUT + name, 'w', encoding='utf-8', newline='') as f:
         f.write('\n'.join(lines) + '\n')
 
-# ---------- 8.1 choir.txt ----------
+# ---------- 9.1 choir.txt ----------
 random.seed(SEED + 1)
 choir = ['Antal Boróka', 'Bartos Levente', 'Csernus Hanga', 'Dobos Áron', 'Erdei Zsófia', 'Fodor Máté',
          'Gulyás Emese', 'Halmos Kristóf', 'Illés Dorka', 'Juhos Benedek', 'Kádár Lilla', 'Lantos Vince']
 write('choir.txt', choir)
 
-# ---------- 8.2 pool-temperatures.txt ----------
+# ---------- 9.2 pool-temperatures.txt ----------
 random.seed(SEED + 2)
 temps = [21.5, 22.0, 22.4, 23.1, 23.9, 24.0, 24.6, 25.2, 25.8, 26.3, 26.3, 25.1, 24.2, 23.6, 22.8, 23.0, 23.7, 24.4, 25.0, 25.5, 24.9]
 write('pool-temperatures.txt', ['Tóparti strand, a víz hőmérséklete reggel 8 órakor, 2026. július 1–21.'] + [f'{t:.1f}' for t in temps])
 
-# ---------- 8.3, 8.6 boardgames.csv ----------
+# ---------- 9.3, 9.6 boardgames.csv ----------
 random.seed(SEED + 3)
 games = [
     ('Kincses Sziget', 2, 4, 45, 8990, 7.8), ('Várépítők', 2, 5, 90, 14990, 8.4), ('Űrkikötő', 1, 4, 120, 21990, 8.9),
@@ -31,7 +31,7 @@ games = [
 ]
 write('boardgames.csv', ['Cim,MinFo,MaxFo,Perc,Ar_Ft,Ertekeles'] + [f'{c},{a},{b},{p},{ar},{e:.1f}' for c, a, b, p, ar, e in games])
 
-# ---------- 8.4 market-prices.csv (fejléc nélkül, pontosvessző, tizedesvessző, szóközök, üres sor) ----------
+# ---------- 9.4 market-prices.csv (fejléc nélkül, pontosvessző, tizedesvessző, szóközök, üres sor) ----------
 random.seed(SEED + 4)
 market = [('paradicsom', 'kg', '899,5', 'nem'), ('paprika', 'kg', '1190', 'nem'), ('újhagyma', 'csomó', '349,9', 'igen'),
           ('tojás', 'db', '89,5', 'igen'), ('alma', 'kg', '549', 'igen'), ('burgonya', 'kg', '399,9', 'nem'),
@@ -44,7 +44,7 @@ for i, (t, e, a, b) in enumerate(market):
     if i == 4: lines.append('')
 write('market-prices.csv', lines)
 
-# ---------- 8.5 rentals.csv ----------
+# ---------- 9.5 rentals.csv ----------
 random.seed(SEED + 5)
 tools = [('ütvefúró', 3500), ('betonkeverő', 6000), ('magasnyomású mosó', 4500), ('láncfűrész', 5500), ('alumíniumlétra', 2000),
          ('csempevágó', 3000), ('parkettacsiszoló', 9000), ('utánfutó', 8000), ('lombszívó', 2500), ('festékszóró', 4000)]
@@ -74,7 +74,7 @@ rent = [  # (eszköz index, kiadás, visszahozás)
 write('rentals.csv', ['Azonosito,Eszkoz,Kiadas,Visszahozas,NapiDij_Ft'] +
       [f'K{i + 101},{tools[t][0]},{a.isoformat()},{b.isoformat()},{tools[t][1]}' for i, (t, a, b) in enumerate(rent)])
 
-# ---------- 8.7 calls.csv ----------
+# ---------- 9.8 calls.csv ----------
 random.seed(SEED + 6)
 DT = datetime.datetime
 mob = ['06 20 000 0101', '06 30 000 0202', '06 70 000 0303', '06 20 000 0404', '06 30 000 0505']
@@ -107,13 +107,13 @@ calls.sort(key=lambda c: c[1])
 write('calls.csv', ['Hivott,Kezdet,Veg'] +
       [f'{n},{s:%Y-%m-%d %H:%M:%S},{s + datetime.timedelta(seconds=l):%Y-%m-%d %H:%M:%S}' for n, s, l in calls])
 
-# ---------- 8. fejezet vége: quiz-scores.csv (összefoglaló), hikes.txt (kapott program) ----------
+# ---------- 9. fejezet vége: quiz-scores.csv (összefoglaló), hikes.txt (kapott program) ----------
 write('quiz-scores.csv', ['Nev,Pont', 'Ács Lili,34', 'Bodó Máté,21', 'Cser Anna,40', 'Dudás Bence,24', 'Erős Kata,25', 'Füzi Dani,12', 'Gál Emma,38', 'Hegyi Zalán,25'])
 hikes = [('Sas-hegyi körtúra', '2026-04-11', 12.5), ('Malom-völgy', '2026-04-25', 8.0), ('Kilátó-ösvény', '2026-05-09', 21.3),
          ('Tóparti séta', '2026-05-30', 5.2), ('Gerinctúra', '2026-06-13', 17.8), ('Barlang-kör', '2026-06-27', 21.3)]
 write('hikes.txt', [x for n, d, k in hikes for x in (n, d, f'{k:.1f}')])
 
-# ---------- 9–10. fejezet: trains.csv ----------
+# ---------- 12–13. fejezet: trains.csv ----------
 random.seed(SEED + 7)
 price = {'Szeged': 4290, 'Debrecen': 4990, 'Pécs': 5290, 'Győr': 3190, 'Miskolc': 4390, 'Kecskemét': 2590, 'Szolnok': 2390,
          'Székesfehérvár': 1590, 'Sopron': 4990, 'Nyíregyháza': 5490, 'Békéscsaba': 4690, 'Eger': 3390, 'Vác': 790, 'Cegléd': 1790,
@@ -148,7 +148,7 @@ full = [r for r in rows if r[2] == 'Pécs'][-1]
 full[6] = full[5] * 80
 write('trains.csv', ['Jaratszam,Tipus,Celallomas,Indulas,Vagany,Kocsik,Utasok,Jegyar_Ft,Keses_perc'] + [','.join(map(str, r)) for r in rows])
 
-# ---------- 9.6 theatre.csv ----------
+# ---------- 12.6 theatre.csv ----------
 random.seed(SEED + 8)
 rooms = {'Nagyterem': 320, 'Kamaraterem': 96, 'Stúdió': 48}
 plays = [('A molnár lánya', 'dráma', 'Nagyterem', 5900), ('Három kívánság', 'mesejáték', 'Kamaraterem', 2900),
@@ -167,7 +167,7 @@ for day, pi in sched:
 th[4][5] = 320; th[13][5] = 96; th[23][5] = 48; th[8][5] = 19; th[16][5] = 19
 write('theatre.csv', ['Datum,Cim,Mufaj,Terem,Ferohely,EladottJegy,Jegyar_Ft'] + [','.join(map(str, r)) for r in th])
 
-# ---------- 10.7 matches.csv ----------
+# ---------- 13.7 matches.csv ----------
 random.seed(SEED + 9)
 teams = ['Tiszakanyar SE', 'Bükkalja FC', 'Rétköz SK', 'Homokhát SC', 'Vadvirág TE', 'Kőhíd FC']
 # körmérkőzés oda-vissza: 10 forduló, fordulónként 3 mérkőzés
@@ -193,7 +193,7 @@ ms[17][4:7] = [5, 4, 1240]   # a legtöbb gól, és az egyetlen 1000 fő feletti
 ms[22][6] = 1000             # pontosan 1000 néző: nem "több mint 1000"
 write('matches.csv', ['Fordulo,Datum,Hazai,Vendeg,HazaiGol,VendegGol,Nezok'] + [','.join(map(str, r)) for r in ms])
 
-# ---------- 11–12. fejezet: concerts.csv, stages.csv ----------
+# ---------- 14–15. fejezet: concerts.csv, stages.csv ----------
 random.seed(SEED + 10)
 acts = [  # (előadó, műfaj, ország)
     ('Hajnali Járat', 'rock', 'HU'), ('Kék Bolygó', 'pop', 'HU'), ('Szélkakas', 'népzene', 'HU'), ('Parázs', 'rock', 'HU'),
@@ -231,7 +231,7 @@ top[3][7] = top[2][7]   # holtverseny a nézőszám szerinti 3–4. helyen
 write('concerts.csv', ['Nap,Kezdes,Szinpad,Eloado,Mufaj,Orszag,Hossz_perc,Nezok'] + [','.join(map(str, r)) for r in cons])
 write('stages.csv', ['Szinpad,Befogadokepesseg,Fedett', 'Nagyszínpad,12000,nem', 'Tóparti színpad,4000,nem', 'Akusztik sátor,800,igen', 'Gyerekszínpad,300,igen'])
 
-# ---------- 11.8 used-cars.csv ----------
+# ---------- 14.8 used-cars.csv ----------
 random.seed(SEED + 11)
 models = [('Suzuki', 'Swift'), ('Suzuki', 'Vitara'), ('Opel', 'Astra'), ('Opel', 'Corsa'), ('Skoda', 'Octavia'), ('Skoda', 'Fabia'),
           ('Toyota', 'Yaris'), ('Toyota', 'Corolla'), ('Ford', 'Focus'), ('Volkswagen', 'Golf'), ('Dacia', 'Duster'), ('Kia', 'Ceed')]
@@ -256,7 +256,7 @@ oldest = sorted(range(len(cars)), key=lambda i: cars[i][2])[:2]
 cars[oldest[0]][5] = cars[oldest[1]][5] = 890_000  # holtverseny a legolcsóbbnál
 write('used-cars.csv', ['Marka,Modell,Evjarat,Km,Uzemanyag,Ar_Ft,Telephely'] + [','.join(map(str, r)) for r in cars])
 
-# ---------- 12.8 election.csv ----------
+# ---------- 15.8 election.csv ----------
 random.seed(SEED + 12)
 fam = ['Balla', 'Cseh', 'Deák', 'Egri', 'Fehér', 'Gergely', 'Hajdú', 'Jakab', 'Kelemen', 'Lukács', 'Major', 'Nemes', 'Oláh', 'Pál', 'Rigó', 'Sipos', 'Tar', 'Udvardi', 'Vadász', 'Zsigmond']
 giv = ['Ábel', 'Bori', 'Csongor', 'Dorina', 'Emma', 'Flóra', 'Gergő', 'Hanna', 'Imre', 'Janka', 'Kende', 'Luca', 'Milán', 'Nóra', 'Olivér', 'Panna', 'Rozi', 'Soma', 'Tímea', 'Zalán']
