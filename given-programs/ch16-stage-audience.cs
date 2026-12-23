@@ -20,7 +20,7 @@ while (!reader.EndOfStream)
     });
 }
 
-// Kapott program a 15. fejezethez: nézőszámok színpadonként, szótárral.
+// Kapott program a 16. fejezethez: nézőszámok színpadonként, szótárral.
 // Előtte: a concerts.csv beolvasása a concerts listába (14.1 feladat).
 
 Dictionary<string, int> audienceByStage = [];

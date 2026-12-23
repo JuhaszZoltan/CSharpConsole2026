@@ -14,14 +14,14 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch08-shopping-cart.cs` | 08 – bevásárlókosár | – | – |
 | `ch09-hikes.cs` | 09 – túranapló | `hikes.txt` | – |
 | `ch10-donations.cs` | 10 – elnyelt hiba | `donations.csv` | – |
-| `ch11-parking-garage.cs` | 11 – parkolóház | – | `ParkingGarage` (a fájl végén) |
 | `ch12-station.cs` | 12 – a pályaudvar adatai ciklussal | `trains.csv` | `Train` |
 | `ch13-train-info.cs` | 13 – járatinformáció | `trains.csv` | `Train` |
 | `ch14-top-list.cs` | 14 – a Nagyszínpad toplistája | `concerts.csv` | `Concert` |
-| `ch15-stage-audience.cs` | 15 – nézőszámok színpadonként | `concerts.csv` | `Concert` |
-| `ch16-contest-report.cs` | 16 – versenyjegyzőkönyv | `coding-contest.csv` | `Contestant` |
-| `ch17-ticket-office.cs` | 17 – jegypénztár | – | `Ticket` (a fájl végén) |
-| `ch23-unfinished.cs` | 23 – félbemaradt megoldás (szándékosan nem fordul le) | `used-cars.csv` | `UsedCar` (a fájl végén) |
+| `ch16-stage-audience.cs` | 16 – nézőszámok színpadonként | `concerts.csv` | `Concert` |
+| `ch17-contest-report.cs` | 17 – versenyjegyzőkönyv | `coding-contest.csv` | `Contestant` |
+| `ch20-parking-garage.cs` | 20 – parkolóház | – | `ParkingGarage` (a fájl végén) |
+| `ch23-ticket-office.cs` | 23 – jegypénztár | – | `Ticket` (a fájl végén) |
+| `ch29-unfinished.cs` | 29 – félbemaradt megoldás (szándékosan nem fordul le) | `used-cars.csv` | `UsedCar` (a fájl végén) |
 | `chA-bouncing-ball.cs` | Kiegészítő A – pattogó labda | – | – |
 
-A `Train`, a `Concert` és a `Contestant` osztályt a fejezet egyik feladatában (12.1, 14.1, 16.2) te írod meg. Ha a tulajdonságaidnak más nevet adtál, mint a jegyzet, a kapott program nem fordul le: ilyenkor használd az itt lévő `Train.cs`, `Concert.cs`, illetve `Contestant.cs` fájlt.
+A `Train`, a `Concert` és a `Contestant` osztályt a fejezet egyik feladatában (12.1, 14.1, 17.2) te írod meg. Ha a tulajdonságaidnak más nevet adtál, mint a jegyzet, a kapott program nem fordul le: ilyenkor használd az itt lévő `Train.cs`, `Concert.cs`, illetve `Contestant.cs` fájlt.

@@ -1,4 +1,4 @@
-# Adatgenerátor a jegyzet 09. és 12–15. fejezetéhez (fájlkezelés, LINQ 1–4.). Rögzített seed, kitalált adatok.
+# Adatgenerátor a jegyzet 09., 12–14. és 16. fejezetéhez (fájlkezelés, LINQ). Rögzített seed, kitalált adatok.
 # Futtatás a jegyzet gyökeréből: python tools/gen_data_1.py
 import random, datetime
 SEED = 20261210
@@ -193,7 +193,7 @@ ms[17][4:7] = [5, 4, 1240]   # a legtöbb gól, és az egyetlen 1000 fő feletti
 ms[22][6] = 1000             # pontosan 1000 néző: nem "több mint 1000"
 write('matches.csv', ['Fordulo,Datum,Hazai,Vendeg,HazaiGol,VendegGol,Nezok'] + [','.join(map(str, r)) for r in ms])
 
-# ---------- 14–15. fejezet: concerts.csv, stages.csv ----------
+# ---------- 14–16. fejezet: concerts.csv, stages.csv ----------
 random.seed(SEED + 10)
 acts = [  # (előadó, műfaj, ország)
     ('Hajnali Járat', 'rock', 'HU'), ('Kék Bolygó', 'pop', 'HU'), ('Szélkakas', 'népzene', 'HU'), ('Parázs', 'rock', 'HU'),
@@ -231,7 +231,7 @@ top[3][7] = top[2][7]   # holtverseny a nézőszám szerinti 3–4. helyen
 write('concerts.csv', ['Nap,Kezdes,Szinpad,Eloado,Mufaj,Orszag,Hossz_perc,Nezok'] + [','.join(map(str, r)) for r in cons])
 write('stages.csv', ['Szinpad,Befogadokepesseg,Fedett', 'Nagyszínpad,12000,nem', 'Tóparti színpad,4000,nem', 'Akusztik sátor,800,igen', 'Gyerekszínpad,300,igen'])
 
-# ---------- 14.8 used-cars.csv ----------
+# ---------- 14.7 used-cars.csv ----------
 random.seed(SEED + 11)
 models = [('Suzuki', 'Swift'), ('Suzuki', 'Vitara'), ('Opel', 'Astra'), ('Opel', 'Corsa'), ('Skoda', 'Octavia'), ('Skoda', 'Fabia'),
           ('Toyota', 'Yaris'), ('Toyota', 'Corolla'), ('Ford', 'Focus'), ('Volkswagen', 'Golf'), ('Dacia', 'Duster'), ('Kia', 'Ceed')]
@@ -256,7 +256,7 @@ oldest = sorted(range(len(cars)), key=lambda i: cars[i][2])[:2]
 cars[oldest[0]][5] = cars[oldest[1]][5] = 890_000  # holtverseny a legolcsóbbnál
 write('used-cars.csv', ['Marka,Modell,Evjarat,Km,Uzemanyag,Ar_Ft,Telephely'] + [','.join(map(str, r)) for r in cars])
 
-# ---------- 15.8 election.csv ----------
+# ---------- 16.8 election.csv ----------
 random.seed(SEED + 12)
 fam = ['Balla', 'Cseh', 'Deák', 'Egri', 'Fehér', 'Gergely', 'Hajdú', 'Jakab', 'Kelemen', 'Lukács', 'Major', 'Nemes', 'Oláh', 'Pál', 'Rigó', 'Sipos', 'Tar', 'Udvardi', 'Vadász', 'Zsigmond']
 giv = ['Ábel', 'Bori', 'Csongor', 'Dorina', 'Emma', 'Flóra', 'Gergő', 'Hanna', 'Imre', 'Janka', 'Kende', 'Luca', 'Milán', 'Nóra', 'Olivér', 'Panna', 'Rozi', 'Soma', 'Tímea', 'Zalán']

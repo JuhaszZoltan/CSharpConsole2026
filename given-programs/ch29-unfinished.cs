@@ -1,6 +1,6 @@
 #nullable disable
-// Kapott program a 23. fejezethez: félbemaradt megoldás. Nem fordul le; a feladat az, hogy tíz percen belül működjön.
-// Adatfájl: used-cars.csv (14.8 feladat). Az osztály a rövidség kedvéért a fájl végén van.
+// Kapott program a 29. fejezethez: félbemaradt megoldás. Nem fordul le; a feladat az, hogy tíz percen belül működjön.
+// Adatfájl: used-cars.csv (14.7 feladat). Az osztály a rövidség kedvéért a fájl végén van.
 const string FilePath = "..\\..\\..\\data\\used-cars.csv";
 
 List<UsedCar> cars = [];

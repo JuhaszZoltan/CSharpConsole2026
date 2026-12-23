@@ -1,12 +1,12 @@
 # C# konzolos programozás
 
-Jegyzet és feladatgyűjtemény a C# nyelv alapjaitól a szakmai vizsga konzolos programozási feladatáig. Azoknak szól, akik programoztak már valamilyen nyelven, de C#-ot még nem láttak: az első fejezetek újra elővesznek minden alapot, utána jönnek a programozási tételek, az osztályok és az adatfájlok, a lekérdezések (LINQ), az öröklődés, a tesztelhető kód és az adatbázis, az algoritmusok és az adatszerkezetek, végül a vizsgafelkészítés.
+Jegyzet és feladatgyűjtemény a C# nyelv alapjaitól a szakmai vizsga konzolos programozási feladatáig. Azoknak szól, akik programoztak már valamilyen nyelven, de C#-ot még nem láttak: az első fejezetek újra elővesznek minden alapot, utána jönnek a programozási tételek, az osztályok és az adatfájlok, a lekérdezések (LINQ), az objektumorientált programozás (egységbe zárás, öröklődés, polimorfizmus), a tesztelhető kód és az adatbázis, az algoritmusok és az adatszerkezetek, végül a vizsgafelkészítés.
 
 **Verzió:** [0.17](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.17) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest
 
-> **Ez a munkaág (`revision`) a következő kiadást készíti elő.** A fejezetek új rendben állnak (23 fejezet), több fejezet átdolgozás alatt van vagy még készül. A kiadott változat a `main` ágon és a kiadások között található.
+> **Ez a munkaág (`revision`) a következő kiadást készíti elő.** A fejezetek új rendben állnak (29 fejezet), több fejezet átdolgozás alatt van vagy még készül. A kiadott változat a `main` ágon és a kiadások között található.
 
 ## Jegyzet
 
@@ -24,25 +24,33 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | átdolgozás&nbsp;alatt |
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | átdolgozás&nbsp;alatt |
 |  | 10 | Kivételkezelés | átdolgozás&nbsp;alatt |
-|  | 11 | Osztályok mélyebben: egységbe zárás, statikus tagok, felsorolás | átdolgozás&nbsp;alatt |
-| IV. Lekérdezések | 12 | LINQ 1.: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
-|  | 13 | LINQ 2.: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |
-|  | 14 | LINQ 3.: kiválogatás, leképezés, rendezés | átdolgozás&nbsp;alatt |
-|  | 15 | LINQ 4.: csoportosítás és szótár | átdolgozás&nbsp;alatt |
-|  | 16 | LINQ 5.: vizsgaszintű feladatsorok | átdolgozás&nbsp;alatt |
-| V. Öröklődés | 17 | Öröklődés és polimorfizmus | átdolgozás&nbsp;alatt |
-|  | 18 | Interfész | átdolgozás&nbsp;alatt |
-| VI. Nagyobb programok | 19 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |
-|  | 20 | Adatbázis-kezelés (SQLite) | készül |
-| VII. Algoritmusok és adatszerkezetek | 21 | Futásidő, keresés, rendezés, rekurzió | készül |
-|  | 22 | Adatszerkezetek | készül |
-| VIII. Vizsga | 23 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
+|  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | készül |
+| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
+|  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |
+|  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | átdolgozás&nbsp;alatt |
+|  | 15 | Több sorozatból egy: halmazműveletek | készül |
+|  | 16 | Sorozatból csoportok: csoportosítás és szótár | átdolgozás&nbsp;alatt |
+|  | 17 | Vizsgaszintű feladatsorok | átdolgozás&nbsp;alatt |
+| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | átdolgozás&nbsp;alatt |
+|  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | átdolgozás&nbsp;alatt |
+|  | 20 | Statikus tagok és osztályok | átdolgozás&nbsp;alatt |
+|  | 21 | Öröklődés: ősosztály és leszármazott | átdolgozás&nbsp;alatt |
+|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | átdolgozás&nbsp;alatt |
+|  | 23 | Polimorfizmus: egy lista, sokféle objektum | átdolgozás&nbsp;alatt |
+|  | 24 | Interfész: polimorfizmus közös ős nélkül | átdolgozás&nbsp;alatt |
+| VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |
+|  | 26 | Adatbázis-kezelés (SQLite) | készül |
+| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | készül |
+|  | 28 | Adatszerkezetek | készül |
+| VIII. Vizsga | 29 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
+
+**Rövid út a vizsgáig.** A 29. fejezet vizsgaszintű feladatsorai a 01–06., a 08–09., a 12–14. és a 16–17. fejezet törzsfeladataira építenek. Ha kevés az idő, ezekkel kezdd; a többi fejezet ezt mélyíti el, és a szakma többi részére készít fel.
 
 A szorgalmi feladatok (konzolgrafika és játékok) külön füzetben vannak: [csharp-console-extras.md](csharp-console-extras.md).
 
 A célokat és az alapelveket (tiszta kód és elnevezés, miért .NET 10, miért modern C#, felkészítés a tesztelésre) a jegyzet elején „A jegyzetről: célok és elvek” rész foglalja össze.
 
-A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 23. fejezet végén ellenőrzőlista és villámkérdések). A 16. fejezetben két, a 23.-ban három teljes, pontozott feladatsor van. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
+A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 29. fejezet végén ellenőrzőlista és villámkérdések). A 17. fejezetben két, a 29.-ben három teljes, pontozott feladatsor van. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
 
 ## Mappaszerkezet
 
@@ -57,8 +65,8 @@ CSharpConsole2026/
 ├── img/                      az iskolák címere a borítóhoz és a jegyzet ábrái (fig-….svg)
 ├── tools/
 │   ├── build.sh              a két PDF újraépítése egy lépésben
-│   ├── gen_data_1.py         a 09. és a 12–15. fejezet adatfájljainak előállítása rögzített seeddel
-│   ├── gen_data_2.py         a 10., a 16., a 19. és a 23. fejezet adatfájljainak előállítása rögzített seeddel
+│   ├── gen_data_1.py         a 09., a 12–14. és a 16. fejezet adatfájljainak előállítása rögzített seeddel
+│   ├── gen_data_2.py         a 10., a 17., a 25. és a 29. fejezet adatfájljainak előállítása rögzített seeddel
 │   ├── conshot.py            minta kimenet rögzítése egy program tényleges futásából, a színekkel együtt
 │   ├── check_refs.py         ellenőrzés: minden fejezet- és feladathivatkozás létezőre mutat-e
 │   ├── check_order.py        ellenőrzés: egy nyelvi eszköz csak a tanítása után szerepel-e
@@ -79,7 +87,7 @@ A `<!-- pdf-… -->` megjegyzések csak a PDF-építést vezérlik, a Markdown n
 
 ## A feladatok kipróbálása
 
-Kell hozzá a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) és a Visual Studio (a *.NET desktop development* munkaterheléssel) vagy más C#-szerkesztő. Külön telepítendő csomag (NuGet package) egyik feladathoz sem kell; a 19.3 feladat xUnit-tesztjei a Visual Studio *xUnit Test Project* sablonjával készülnek.
+Kell hozzá a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) és a Visual Studio (a *.NET desktop development* munkaterheléssel) vagy más C#-szerkesztő. Külön telepítendő csomag (NuGet package) egyik feladathoz sem kell; a 25.3 feladat xUnit-tesztjei a Visual Studio *xUnit Test Project* sablonjával készülnek.
 
 Minden feladat új konzolos projekt (*Console App*, .NET 10). Ahol a feladat adatfájlt olvas, a fájlt a `data` mappából a saját projekted `data` mappájába kell másolnod; a 9.1 feladat lépésről lépésre megmutatja, hogyan.
 
@@ -101,7 +109,7 @@ A jegyzet ellenőrzése: `python tools/check_refs.py csharp-console-notes.md` (h
 
 A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét követi (MAJOR.MINOR.PATCH), egy jegyzetre alkalmazva:
 
-- **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a huszonhárom fejezet elkészült és lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
+- **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a huszonkilenc fejezet elkészült és lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
 - **MINOR:** az elkészült fejezetek száma (a 0.17-ben az akkori 17 fejezet volt kész). Új feladat vagy a feladatok számozását megváltoztató átrendezés esetén, új fejezet nélkül, a PATCH nő.
 - **PATCH:** javítás, pontosítás, tördelés, a meglévő feladatok módszerének igazítása, új feladat vagy átszámozás, új fejezet nélkül.
 
