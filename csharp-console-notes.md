@@ -66,7 +66,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | Rész | Fejezet | Téma | Állapot |
 |---|---|---|---|
 | I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
-|  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | átdolgozás&nbsp;alatt |
+|  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
 |  | 03 | Tömb, lista, érték- és referenciatípus | átdolgozás&nbsp;alatt |
 |  | 04 | Szövegek | átdolgozás&nbsp;alatt |
 |  | 05 | Metódusok | átdolgozás&nbsp;alatt |
@@ -974,8 +974,8 @@ Bővebben: [A C# története](https://learn.microsoft.com/dotnet/csharp/whats-ne
 
 | | |
 |---|---|
-| **Témakör** | elágazás (`if`, `else if`, `else`); összehasonlító és logikai operátorok (`&&`, `\|\|`, `!`); `switch` kifejezés és utasítás, relációs minta; feltételes operátor (`?:`); számlálós ciklus (`for`), elöl- és hátultesztelő ciklus (`while`, `do`–`while`); bemenet ellenőrzése ciklusban; véletlenszám (`Random.Shared`); egymásba ágyazott ciklusok; hibakeresés töréspontokkal |
-| **Előfeltétel** | 01. fejezet: változók és típusok, `TryParse`, formázott kiírás |
+| **Témakör** | elágazás (`if`, `else if`, `else`); összehasonlító és logikai operátorok (`&&`, `\|\|`, `!`); `switch` kifejezés és utasítás, relációs minta; feltételes operátor (`?:`); számlálós ciklus (`for`), elöl- és hátultesztelő ciklus (`while`, `do`–`while`); a változó hatóköre; bemenet ellenőrzése ciklusban; véletlenszám (`Random.Shared`); egymásba ágyazott ciklusok; a hiba három fajtája, hibakeresés töréspontokkal |
+| **Előfeltétel** | 01. fejezet: változók és típusok, `TryParse`, formázott és színes kiírás |
 | **Törzsfeladatok** | 2.1, 2.2, 2.3, 2.4, 2.5, 2.7 |
 | **Becsült idő** | kb. 10 tanóra |
 | **Forrás** | a 2.1, 2.2, 2.4, 2.5, 2.6 és 2.8 feladat, a kapott program és a gyakorló feladatok Molnár Judit Zita feladatai alapján készültek |
@@ -997,10 +997,13 @@ Pontszám (0–100): «73»
 Jegy: 4 (jó)
 ```
 
+<!-- színek: 2:1-34 piros -->
 ```text
 Pontszám (0–100): «101»
 A pontszám 0 és 100 között legyen.
 ```
+
+A hibaüzenet piros.
 
 > **Új elem: elágazás és összehasonlítás**
 >
@@ -1058,7 +1061,7 @@ A pontszám 0 és 100 között legyen.
 **Működés:**
 
 1. Kérd be a pontszámot szövegként.
-2. Ha nem egész szám, vagy nem 0 és 100 közötti, írj hibaüzenetet (`if`, `else if`).
+2. Ha nem egész szám, vagy nem 0 és 100 közötti, írj piros hibaüzenetet (`if`, `else if`).
 3. Egyébként határozd meg a jegyet `switch` kifejezéssel, relációs mintákkal.
 4. A jegyből egy második `switch` kifejezés készítse el a szöveget, és írd ki mindkettőt.
 
@@ -1071,8 +1074,8 @@ A pontszám 0 és 100 között legyen.
 | 42, illetve 43 | 1 (elégtelen), illetve 2 (elégséges) |
 | 57, 58 és 72 | 2, 3 és 3 |
 | 0 és 100 | 1 (elégtelen) és 5 (jeles) |
-| 101 és −1 | `A pontszám 0 és 100 között legyen.` |
-| `hetven` | `Ez nem egész szám: hetven` |
+| 101 és −1 | `A pontszám 0 és 100 között legyen.` (pirossal) |
+| `hetven` | `Ez nem egész szám: hetven` (pirossal) |
 | A relációs mintákat növekvő sorrendbe írod (`>= 43` először) | fordítási hiba: `CS8510: The pattern is unreachable`. A `>= 58` sorhoz sosem jutna el a program, mert minden ilyen pontszámot már a `>= 43` sor elvisz |
 
 **Továbbfejlesztési lehetőségek:**
@@ -1111,6 +1114,7 @@ A DateTime.IsLeapYear szerint: False
 > - A `&&` erősebben köt, mint a `||`, ahogy a szorzás az összeadásnál. A zárójel itt nem kötelező, de olvashatóbbá teszi a feltételt, ezért kiírjuk.
 > - A feltétel eredménye `bool`: eltehető egy beszédes nevű változóba, és később többször is használható.
 > - A `&&` és a `||` **rövidzáras** (short-circuit): ha az eredmény a bal oldalból már eldől, a jobb oldalt ki sem értékeli. Ezért írható le az 1.7 feladatban egymás után több `TryParse`.
+> - A `DateTime.IsLeapYear(year)` a .NET kész metódusa: megmondja egy évszámról, hogy szökőév-e. Itt arra való, hogy a saját eredményedet összevesd vele.
 
 > **Új elem: feltételes operátor (`?:`)**
 >
@@ -1184,7 +1188,7 @@ Legalább 5 km-es edzés: 3
 >
 > Visszaszámlálás: `for (int i = 3; i >= 1; i--)` → 3, 2, 1.
 >
-> A ciklusváltozó (`i`) csak a cikluson belül létezik. Ha a ciklus után kiírnád, fordítási hiba: `CS0103: The name 'i' does not exist in the current context`.
+> **Hatókör** (scope): egy változó csak abban a blokkban használható, amelyben létrehoztad, a blokk záró kapcsos zárójeléig. A ciklusváltozó (`i`) hatóköre a ciklus: ha a ciklus után kiírnád, fordítási hiba (`CS0103: The name 'i' does not exist in the current context`). Ugyanez igaz arra a változóra is, amelyet a ciklusmagban vagy egy `if` ágában hozol létre.
 >
 > Bővebben: [for utasítás](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements#the-for-statement)
 
@@ -1201,7 +1205,7 @@ Legalább 5 km-es edzés: 3
 >     }
 > ```
 >
-> A gyűjtőváltozót (`total`) és a számlálót (`longRuns`) a ciklus **előtt** hozod létre. Ha a ciklusmagba tennéd, minden körben újra nulláról indulna.
+> A gyűjtőváltozót (`total`) és a számlálót (`longRuns`) a ciklus **előtt** hozod létre. Ha a ciklusmagba tennéd, minden körben újra nulláról indulna, és a ciklus után nem is létezne: a hatóköre a ciklusmag volna.
 
 **Működés:**
 
@@ -1219,7 +1223,7 @@ Legalább 5 km-es edzés: 3
 | 3 edzés: 5; 4,9; 5,0 | 14,9 km, átlag 5,0 km, 2 hosszú edzés |
 | 0 edzés | `Összesen: 0,0 km`, az átlag nem jelenik meg, `Legalább 5 km-es edzés: 0` |
 | A ciklus feltétele `i < count` | eggyel kevesebb távot kér |
-| A `double total = 0;` sort a ciklusba teszed | fordítási hiba a ciklus utáni kiírásnál (`CS0103`): a `total` csak a cikluson belül létezik |
+| A `double total = 0;` sort a ciklusba teszed | fordítási hiba a ciklus utáni kiírásnál (`CS0103`): a `total` hatóköre a ciklusmag, azon kívül nem létezik |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -1235,6 +1239,7 @@ Legalább 5 km-es edzés: 3
 
 **Minta kimenet:**
 
+<!-- színek: 2:3-35 piros; 4:3-35 piros; 6:3-35 piros; 9:3-34 piros; 11:3-34 piros -->
 ```text
 Hány napra kéred (1–14)? «0»
   1 és 14 közötti egész számot írj!
@@ -1250,6 +1255,8 @@ Hány darabot (1–5)? «0»
 Hány darabot (1–5)? «2»
 2 db, 7 napra: 49 000 Ft
 ```
+
+A hibaüzenetek pirosak.
 
 > **Új elem: hátultesztelő ciklus (`do`–`while`)**
 >
@@ -1268,7 +1275,7 @@ Hány darabot (1–5)? «2»
 > ```
 >
 > - A ciklusmag **legalább egyszer** lefut, a feltétel a kör **végén** dől el. Bekérésnél pont ez kell: előbb kérdezni kell, aztán lehet eldönteni, jó-e a válasz.
-> - A `days` és a `valid` a ciklus **előtt** jön létre, mert a ciklus után is használod őket. Ezért az `out days` előtt nincs `int`.
+> - A `days` és a `valid` a ciklus **előtt** jön létre, mert a ciklus után is használod őket; a ciklusmagban létrehozott változót már a ciklus feltétele sem látná, mert az a blokkon kívül áll (hatókör, 2.3). Ezért az `out days` előtt nincs `int`.
 > - A `while (!valid);` végén pontosvessző áll.
 
 > **Új elem: elöltesztelő ciklus (`while`)**
@@ -1293,8 +1300,8 @@ Hány darabot (1–5)? «2»
 **Működés:**
 
 1. Konstans: a napidíj (`decimal`).
-2. Kérd be a napok számát `do`–`while` ciklussal; hibás válasznál írj hibaüzenetet.
-3. Kérd be a darabszámot `while` ciklussal.
+2. Kérd be a napok számát `do`–`while` ciklussal; hibás válasznál írj piros hibaüzenetet.
+3. Kérd be a darabszámot `while` ciklussal; a hibaüzenet itt is piros.
 4. Számold ki és írd ki a díjat ezres tagolással.
 
 **Ellenőrizd:**
@@ -1322,6 +1329,7 @@ Hány darabot (1–5)? «2»
 
 **Minta kimenet** (a gondolt szám itt 37):
 
+<!-- színek: 6:3-19 piros; 12:1-31 zöld -->
 ```text
 Tipp (1–50): «25»
   A gondolt szám nagyobb.
@@ -1336,6 +1344,8 @@ Tipp (1–50): «36»
 Tipp (1–50): «37»
 Eltaláltad: 37. Tippek száma: 5
 ```
+
+A hibaüzenet piros, a találat sora zöld.
 
 > **Új elem: véletlenszám**
 >
@@ -1354,9 +1364,9 @@ Eltaláltad: 37. Tippek száma: 5
 1. Két konstans: a legkisebb és a legnagyobb szám (1 és 50).
 2. A gondolt szám véletlenszerű; teszteléshez egyelőre 37.
 3. Ciklus, amíg a tipp nem egyezik a gondolt számmal. A ciklus előtt a tipp legyen 0, hogy a feltétel elsőre igaz legyen.
-4. Hibás bemenetnél írj hibaüzenetet; ez nem számít tippnek.
+4. Hibás bemenetnél írj piros hibaüzenetet; ez nem számít tippnek.
 5. Jó formájú tippnél növeld a számlálót, és írd ki, nagyobb vagy kisebb a gondolt szám.
-6. A ciklus után írd ki a gondolt számot és a tippek számát.
+6. A ciklus után írd ki zölddel a gondolt számot és a tippek számát.
 
 **Ellenőrizd** (a gondolt szám: 37):
 
@@ -1378,17 +1388,25 @@ Eltaláltad: 37. Tippek száma: 5
 
 ## 2.6 Szorzótábla
 
-**Cél:** a program kiírja a 10 × 10-es szorzótáblát rendezett oszlopokban.
+**Cél:** a program kiírja a 10 × 10-es szorzótáblát rendezett oszlopokban, a négyzetszámokat (1, 4, 9, …, 100) sárgával kiemelve.
 
 **Minta kimenet:**
 
+<!-- színek: 1:4-4 sárga; 2:8-8 sárga; 3:12-12 sárga; 4:15-16 sárga; 5:19-20 sárga; 6:23-24 sárga; 7:27-28 sárga; 8:31-32 sárga; 9:35-36 sárga; 10:38-40 sárga -->
 ```text
    1   2   3   4   5   6   7   8   9  10
    2   4   6   8  10  12  14  16  18  20
    3   6   9  12  15  18  21  24  27  30
-...
+   4   8  12  16  20  24  28  32  36  40
+   5  10  15  20  25  30  35  40  45  50
+   6  12  18  24  30  36  42  48  54  60
+   7  14  21  28  35  42  49  56  63  70
+   8  16  24  32  40  48  56  64  72  80
+   9  18  27  36  45  54  63  72  81  90
   10  20  30  40  50  60  70  80  90 100
 ```
+
+A sárga számok az átlóban állnak: ott a sor és az oszlop sorszáma egyezik.
 
 > **Új elem: egymásba ágyazott ciklusok**
 >
@@ -1412,15 +1430,17 @@ Eltaláltad: 37. Tippek száma: 5
 1. Konstans: a tábla mérete (10).
 2. Két egymásba ágyazott `for` ciklus a fenti minta szerint.
 3. Minden szám 4 karakter széles, jobbra igazítva.
+4. Az átló számai sárgák: a kiírás előtt állítsd be a színt, ha `row == column`, a kiírás után állítsd vissza az alapszínt.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| Futtatás | 10 sor, minden sorban 10 szám; az utolsó szám `100`, a jobb oldali oszlop egy vonalban |
+| Futtatás | 10 sor, minden sorban 10 szám; az utolsó szám `100`, a jobb oldali oszlop egy vonalban; az átló tíz száma sárga |
 | A `{row * column,4}` helyett `{row * column}` | a számok összefolynak (`12345678910`) |
 | A `Console.WriteLine();` a belső ciklusba kerül | minden szám külön sorba kerül (100 sor) |
 | A `Size` értéke 5 | 5 × 5-ös tábla, az utolsó szám 25 |
+| Kimarad a `Console.ResetColor();` | az első számtól kezdve az egész tábla sárga |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -1481,9 +1501,19 @@ A javított program öt jegyet kér, és az 5, 4, 3, 5, 4 jegyekre `Az átlag: 4
 >
 > Bővebben: [Hibakeresés kezdőknek](https://learn.microsoft.com/visualstudio/debugger/debugging-absolute-beginners), [Töréspontok](https://learn.microsoft.com/visualstudio/debugger/using-breakpoints)
 
+> **Jó tudni: a hiba három fajtája**
+>
+> | Fajta | Mikor derül ki? | Példa | Mi segít? |
+> |---|---|---|---|
+> | **Fordítási hiba** (compile error) | fordításkor: a program el sem indul | hiányzó pontosvessző, elgépelt név (1.1) | az Error List első sora |
+> | **Futási hiba** (runtime error) | futás közben: a program kivétellel leáll | `int.Parse("öt")`, egész szám osztása nullával (1.6) | a bemenet ellenőrzése (`TryParse`, feltétel) |
+> | **Logikai hiba** (logic error) | magától sehol: a program lefut, csak rossz eredményt ad | ennek a feladatnak a két hibája | tesztesetek előre ismert eredménnyel; hibakereső |
+>
+> A logikai hibát a legnehezebb észrevenni, mert semmi nem jelzi. Ezért áll minden feladat végén Ellenőrizd táblázat: olyan bemenettel próbálod ki a programot, amelynek előre tudod az eredményét.
+
 **Működés:**
 
-1. Készíts új projektet, másold be a programot, és futtasd le a fenti jegyekkel. Nézd meg: hány jegyet kér, és mennyi az átlag?
+1. Készíts új projektet, másold be a programot, és futtasd le a fenti jegyekkel. Nézd meg: hány jegyet kér, és mennyi az átlag? A program lefordul, és nem áll le: a hibája logikai hiba.
 2. Tegyél töréspontot a `sum += grade;` sorra, és indítsd F5-tel. Az első jegy beírása után a program megáll. Nézd meg a Locals ablakban a `grade`, a `sum` és az `i` értékét.
 3. Nyomj F10-et, és figyeld, hogyan változik a `sum`. F5-tel menj tovább körről körre, és figyeld az `i` értékét. Hányadik körnél ér véget a ciklus? Miért?
 4. Vedd le a töréspontot (F9), és tegyél egyet az `average` számolása utáni sorra. A Watch ablakba írd be: `sum / GradeCount` és `(double)sum / GradeCount`. Miben különbözik a kettő?
@@ -1514,6 +1544,7 @@ A számok: összeadásnál 1 és 50 között; kivonásnál szintén, de az eredm
 
 **Minta kimenet** (a számok minden futásban mások):
 
+<!-- szín: cián: Alapműveletek gyakorlása; zöld: helyes; piros: helytelen (jó válasz: 70); sárga: Eredmény: 9/10, nagyon jó -->
 ```text
 Alapműveletek gyakorlása
   1. Összeadás
@@ -1534,7 +1565,7 @@ Válassz menüpontot (1–4): «1»
 Eredmény: 9/10, nagyon jó
 ```
 
-A `helyes` zöld, a `helytelen` piros színnel jelenik meg.
+A cím cián, a `helyes` zöld, a `helytelen` piros, az eredmény sora sárga.
 
 > **Új elem: `switch` utasítás**
 >
@@ -1553,43 +1584,35 @@ A `helyes` zöld, a `helytelen` piros színnel jelenik meg.
 > }
 > ```
 >
-> A `switch` kifejezés (2.1) egy **értéket** ad. Ha esetenként több utasítást kell végrehajtani, a `switch` **utasítás** (switch statement) kell. Minden `case` ága `break`-kel zárul. Ha egyik ág sem illeszkedik, és van `default:` ág, az fut le.
+> - A `switch` kifejezés (2.1) egy **értéket** ad. Ha esetenként több utasítást kell végrehajtani, a `switch` **utasítás** (switch statement) kell.
+> - Minden `case` ága `break`-kel zárul: ez jelzi, hol ér véget az ág. Kötelező, mert C#-ban egy ág nem folytatódhat a következőben; ha elhagyod, fordítási hiba (`CS0163`).
+> - Ez a `break` a `switch` része: csak az ágat zárja le. Ha a `switch` egy ciklusban áll, a ciklus megy tovább a következő körrel.
+> - Ha egyik ág sem illeszkedik, és van `default:` ág, az fut le.
 >
 > Bővebben: [switch utasítás](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/selection-statements#the-switch-statement)
-
-> **Új elem: színes kiírás**
->
-> ```csharp
-> Console.ForegroundColor = ConsoleColor.Green;
-> Console.WriteLine("    helyes");
-> Console.ResetColor();
-> ```
->
-> A beállított szín a következő kiírásokra érvényes, amíg vissza nem állítod (`ResetColor`). A háttérszín: `Console.BackgroundColor`.
->
-> Bővebben: [Console.ForegroundColor](https://learn.microsoft.com/dotnet/api/system.console.foregroundcolor)
 
 **Működés:**
 
 1. Konstans: a feladatok száma (10).
-2. Írd ki a menüt, és kérd be a választást szövegként. Ha nem `1`, `2`, `3` vagy `4`, a program búcsúzzon el, és lépjen ki.
+2. Írd ki a címet ciánnal, alá a menüt, és kérd be a választást szövegként. Ha nem `1`, `2`, `3` vagy `4`, a program piros üzenettel búcsúzzon el, és érjen véget: minden további lépés az `else` ágba kerül.
 3. Ciklus tízszer: a `switch` utasítás a választás szerint előállítja a két számot, a műveleti jelet és a helyes eredményt.
    - Kivonásnál a második szám legfeljebb akkora, mint az első: `b = Random.Shared.Next(1, a + 1);`.
    - Osztásnál előbb az osztót és az eredményt sorsold ki, az osztandó a kettő szorzata.
-4. Írd ki a feladatot sorszámmal, és kérd be a választ. Ha a válasz egész szám, és egyezik az eredménnyel, zölden írd ki, hogy helyes, és növeld a számlálót; egyébként pirossal, hogy helytelen, a jó válasszal együtt.
-5. A ciklus után írd ki az eredményt és az értékelést (`switch` kifejezés).
+4. Írd ki a feladatot sorszámmal, és kérd be a választ. Ha a válasz egész szám, és egyezik az eredménnyel, zölden írd ki, hogy helyes, és növeld a számlálót; egyébként pirossal, hogy helytelen, a jó válasszal együtt. A szín beállítása és visszaállítása ugyanaz, mint az 1.2 feladatban.
+5. A ciklus után írd ki sárgával az eredményt és az értékelést (`switch` kifejezés).
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| Menüpontnak `5`, `0` vagy `x` | `Nincs ilyen menüpont. Viszlát!`, és a program véget ér |
+| Menüpontnak `5`, `0` vagy `x` | `Nincs ilyen menüpont. Viszlát!` (pirossal), és a program véget ér |
 | Mind a tíz válasz jó | `Eredmény: 10/10, kitűnő` |
 | Egy válasz helyett `hetven` | a program nem áll le; helytelen, `9/10, nagyon jó` |
 | Két válasznál csak Enter | `8/10, jó` |
 | Kivonás, többször lefuttatva | az eredmény soha nem negatív (lehet 0) |
 | Osztás, többször lefuttatva | az osztandó legfeljebb 100, az eredmény mindig egész |
 | Egy válasz után nincs `ResetColor()` | a következő feladat szövege is színes marad |
+| Az első `case` ág végéről elhagyod a `break;` sort | fordítási hiba: `CS0163: Control cannot fall through from one case label to another` |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -1602,11 +1625,13 @@ A `helyes` zöld, a `helytelen` piros színnel jelenik meg.
 ## Összefoglalás
 
 - Elágazás: `if`, `else if`, `else`; legfeljebb egy ág fut le. Összehasonlítás: `==`, `!=`, `<`, `<=`, `>`, `>=`; logikai műveletek: `&&`, `||`, `!` (rövidzárasak).
-- `switch` kifejezés: egy értékből másik érték; relációs minta (`>= 88 => 5`), `_` minden másra; az első illeszkedő sor nyer. `switch` utasítás: esetenként több utasítás, `case … break;`.
+- `switch` kifejezés: egy értékből másik érték; relációs minta (`>= 88 => 5`), `_` minden másra; az első illeszkedő sor nyer. `switch` utasítás: esetenként több utasítás, `case … break;`; a `break` itt az ágat zárja le.
 - Feltételes operátor: `feltétel ? ha igaz : ha hamis`.
-- `for`: kezdés; feltétel; léptetés. A ciklusváltozó csak a ciklusban létezik. Gyűjtőváltozó és számláló a ciklus előtt.
+- `for`: kezdés; feltétel; léptetés. Gyűjtőváltozó és számláló a ciklus előtt.
+- Hatókör: a változó abban a blokkban létezik, amelyben létrehoztad. A ciklusváltozó és a ciklusmag változói a ciklus után nem használhatók.
 - `while`: a feltétel a kör előtt; `do`–`while`: a kör után, a mag legalább egyszer lefut. Bemenet ellenőrzése: `do`–`while` és `TryParse`.
 - Véletlenszám: `Random.Shared.Next(min, max)`, a `max` nem jár bele. Teszteléshez rögzített érték.
+- A hiba három fajtája: fordítási (a program el sem indul), futási (leáll), logikai (lefut, de rossz eredményt ad).
 - Hibakeresés: töréspont (F9), indítás (F5), léptetés (F10, F11), leállítás (Shift+F5); Locals és Watch ablak.
 
 A fejezet mintái egy programban:
@@ -1721,6 +1746,20 @@ for (int i = 0; i < 5; i++)
 Console.WriteLine($"B: {count}");
 ```
 
+**4.** Mit ír ki a program? És mi történik, ha a két megjegyzésbe tett sor elől kitörlöd a `//` jelet?
+
+```csharp
+int total = 0;
+for (int i = 1; i <= 3; i++)
+{
+    int square = i * i;
+    total += square;
+}
+Console.WriteLine($"A: {total}");
+// Console.WriteLine($"B: {square}");
+// Console.WriteLine($"C: {i}");
+```
+
 ## Kapott program: PIN-kód
 
 A `ch02-pin.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
@@ -1771,14 +1810,15 @@ else
 3. Az utolsó rossz próbálkozás után ne írja ki, hogy „Még 0 próbálkozás”, csak a záró üzenetet.
 4. Ha a beírt kód nem 4 karakter hosszú, a program szóljon (`A PIN-kód 4 számjegyből áll.`). Ez is próbálkozásnak számít.
 5. Feloldáskor írja ki, hányadik próbálkozásra sikerült.
+6. A feloldás üzenete zöld, a záró hibaüzenet piros legyen.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | Az eredeti program, négy rossz PIN | négyszer kérdez; az utolsó üzenet `Még -1 próbálkozás.` |
-| A módosított program, három rossz PIN | háromszor kérdez, a harmadik után csak `Hibás PIN-kód, csak a 112 hívható!` |
-| `1111`, `4321` | `A telefon feloldva (2. próbálkozásra).` |
+| A módosított program, három rossz PIN | háromszor kérdez, a harmadik után csak `Hibás PIN-kód, csak a 112 hívható!` (pirossal) |
+| `1111`, `4321` | `A telefon feloldva (2. próbálkozásra).` (zölddel) |
 | `1111`, `2222`, `4321` | feloldva a 3. próbálkozásra: az utolsó lehetőség is érvényes |
 | `123`, `1111`, `2222` | az első után `A PIN-kód 4 számjegyből áll.`; a harmadik után a záró üzenet |
 
@@ -1787,11 +1827,11 @@ else
 1. **Bekérés ellenőrzéssel.** Írj egy-egy `do`–`while` ciklust, amely addig kér, amíg (a) 10 és 50 közötti; (b) háromjegyű pozitív; (c) páros; (d) 3-mal és 5-tel is osztható; (e) 5-tel vagy 7-tel osztható egész számot nem kap.
 2. **Napok és hónapok.** Kérd be egy nap sorszámát (1–7), és írd ki a nevét (hétfő, …, vasárnap); kérd be egy hónap sorszámát (1–12), és írd ki a nevét. Más számra `Hibás adat` legyen a válasz (`switch` kifejezés, `_`).
 3. **Településtípus.** Kérd be egy település nevét és lélekszámát. Írd ki a típusát: 5000 alatt község, 20 000 alatt kisváros, 100 000 alatt középváros, 1 000 000 alatt nagyváros, egyébként metropolisz. 0 vagy negatív lélekszámra `Hibás adat`.
-4. **Számológép.** Kérj be két számot és egy műveleti jelet (`+`, `-`, `*`, `/`), és írd ki az eredményt (`switch` kifejezés a műveleti jelre). Nullával osztásnál és ismeretlen műveleti jelnél hibaüzenet jelenjen meg.
+4. **Számológép.** Kérj be két számot és egy műveleti jelet (`+`, `-`, `*`, `/`), és írd ki az eredményt (`switch` kifejezés a műveleti jelre). Nullával osztásnál és ismeretlen műveleti jelnél piros hibaüzenet jelenjen meg.
 5. **Vásárlás.** Kérd be egy termék egységárát, a kívánt darabszámot és azt, mennyi pénzed van. Ha elég, írd ki, mennyi marad; ha nem, írd ki, hány darabra elég a pénzed.
 6. **Apa és fia.** Kérj be két életkort 10 és 90 között (hibás bemenetnél újra). Nem tudni, melyik az apáé: a nagyobb. Írd ki, hány éves volt az apa, amikor a fia született; ha 18-nál fiatalabb vagy 50-nél idősebb, írd mellé: `bár ez nehezen hihető`.
 7. **Páros számok.** Kérj be egy pozitív `a` számot, majd egy `b` számot, amely legalább 10-zel nagyobb `a`-nál (mindkettőt ellenőrzéssel). Írd ki az `[a; b]` intervallum páros számait egy sorba.
-8. **Kockadobások.** Dobj 600-szor egy kockával (`Random.Shared.Next(1, 7)`), és írd ki, hányszor jött ki a hatos, és hányszor páros szám. Futtasd többször: mennyire térnek el az eredmények a várhatótól (100 és 300)?
+8. **Kockadobások.** Dobj 600-szor egy kockával (`Random.Shared.Next(1, 7)`), és írd ki (a két számot sárgával), hányszor jött ki a hatos, és hányszor páros szám. Futtasd többször: mennyire térnek el az eredmények a várhatótól (100 és 300)?
 9. **Számháromszög.** Kérj be egy `n` számot (1–9), és írd ki a mintát egymásba ágyazott ciklusokkal (`n` = 4 esetén):
 
    ```text
@@ -1807,6 +1847,7 @@ else
 >
 > - **Határértékek:** a feladat szövegében figyeld a „legalább”, „több mint”, „legfeljebb”, „között” szavakat, és ezek szerint válassz a `>=` és a `>` között. Az Ellenőrizd táblázatok határeseteit (87 és 88 pont) a vizsgán magadnak kell végiggondolnod.
 > - **Besorolás:** a vizsgafeladatokban jellemzően előfordul, hogy egy értéket kategóriába kell sorolni (pontszám, ár vagy életkor alapján). Erre a `switch` kifejezés relációs mintákkal a legrövidebb és a legolvashatóbb.
+> - **Logikai hiba:** a fordítási hibát a Visual Studio megmutatja, a futási hibánál a program leáll; a rossz eredményt viszont csak te veheted észre. Számolj utána kézzel egy-két értéknek, mielőtt továbblépsz.
 > - **Hibakeresés:** ha a program rossz eredményt ad, ne találgass és ne írj át mindent: tegyél töréspontot, lépkedj, és nézd meg a változókat. Ez a leggyorsabb út a hibához.
 > - **Végtelen ciklus:** ha a program „lefagy”, a ciklus feltétele sosem lesz hamis. Shift+F5 leállítja; utána nézd meg, mi változik a ciklusmagban.
 

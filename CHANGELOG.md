@@ -12,6 +12,7 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - A hivatkozások, a kapott programok fájlneve (`given-programs/chNN-…`), az adatfájlok leírása (`data/README.md`) és az adatgenerátorok megjegyzései az új számokat követik. A generátorok új neve: `tools/gen_data_1.py`, `tools/gen_data_2.py`.
 - Az Extra A fejezet külön füzet lett: `csharp-console-extras.md`; a `tools/build.sh` mindkét PDF-et elkészíti.
 - 01. fejezet: színes kiírás már az 1.2 feladattól (a minták és a megoldások színt kaptak: keret, fejléc, kiemelt eredmény, hibaüzenet); a számtípusok teljes táblázata és a bővítő átalakítás (1.3); mi van a projekt mappájában (1.1); a szerkesztő négy eszköze (1.2); negyedik „Mit ír ki?” kérdés; a fejezet végén kitekintő a C# és a .NET történetéről és a fejlesztési modellekről.
+- 02. fejezet: a hatókör néven nevezve (2.3, 2.4); a hiba három fajtája (2.7); a `switch` utasítás `break`-jének magyarázata (2.8); színek a hibaüzenetekben és a 2.5, 2.6, 2.8 feladatban (a 2.6 szorzótáblája kiemeli a négyzetszámokat); a 2.8 színdoboza kikerült (a színt az 1.2 tanítja); negyedik „Mit ír ki?” kérdés a hatókörről.
 
 ### Hozzáadva
 
