@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" width="680" height="252" role="img" aria-label="A buborékrendezés első köre öt elemen: a szomszédos párok összehasonlítása balról jobbra; a kör végére a legnagyobb elem az utolsó helyre kerül.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506b"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5d6878"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .lab { font-size: 12px; fill: #1b2330; }
+      .val { font-size: 13px; fill: #1b2330; text-anchor: middle; }
+      .dim { font-size: 13px; fill: #5d6878; text-anchor: middle; }
+      .box { fill: #ffffff; stroke: #5d6878; stroke-width: 1; }
+      .done { fill: #f3f5f8; stroke: #d9dee6; stroke-width: 1; }
+      .hot { fill: #e6f0f4; stroke: #14506b; stroke-width: 1.4; }
+      .flow { fill: none; stroke: #5d6878; stroke-width: 1.2; }
+      .ref { fill: none; stroke: #14506b; stroke-width: 1.4; }
+      .dash { fill: none; stroke: #14506b; stroke-width: 1.4; stroke-dasharray: 5 3; }
+    </style>
+  </defs>
+  <text class="sans note" x="184" y="22" text-anchor="end">lépés</text>
+  <text class="sans note" x="200" y="22">a tömb</text>
+  <text class="sans note" x="476" y="22">a kiemelt pár összehasonlítása</text>
+  <text class="sans lab" x="184" y="52" text-anchor="end">1. összehasonlítás</text>
+  <rect class="hot" x="200" y="32" width="50" height="30"/>
+  <text class="mono val" x="225" y="51.5" font-weight="700">7</text>
+  <rect class="hot" x="250" y="32" width="50" height="30"/>
+  <text class="mono val" x="275" y="51.5" font-weight="700">3</text>
+  <rect class="box" x="300" y="32" width="50" height="30"/>
+  <text class="mono val" x="325" y="51.5">9</text>
+  <rect class="box" x="350" y="32" width="50" height="30"/>
+  <text class="mono val" x="375" y="51.5">5</text>
+  <rect class="box" x="400" y="32" width="50" height="30"/>
+  <text class="mono val" x="425" y="51.5">2</text>
+  <text class="sans lab" x="476" y="52">7 &gt; 3: csere</text>
+  <text class="sans lab" x="184" y="96" text-anchor="end">2. összehasonlítás</text>
+  <rect class="box" x="200" y="76" width="50" height="30"/>
+  <text class="mono val" x="225" y="95.5">3</text>
+  <rect class="hot" x="250" y="76" width="50" height="30"/>
+  <text class="mono val" x="275" y="95.5" font-weight="700">7</text>
+  <rect class="hot" x="300" y="76" width="50" height="30"/>
+  <text class="mono val" x="325" y="95.5" font-weight="700">9</text>
+  <rect class="box" x="350" y="76" width="50" height="30"/>
+  <text class="mono val" x="375" y="95.5">5</text>
+  <rect class="box" x="400" y="76" width="50" height="30"/>
+  <text class="mono val" x="425" y="95.5">2</text>
+  <text class="sans lab" x="476" y="96">7 &lt; 9: marad</text>
+  <text class="sans lab" x="184" y="140" text-anchor="end">3. összehasonlítás</text>
+  <rect class="box" x="200" y="120" width="50" height="30"/>
+  <text class="mono val" x="225" y="139.5">3</text>
+  <rect class="box" x="250" y="120" width="50" height="30"/>
+  <text class="mono val" x="275" y="139.5">7</text>
+  <rect class="hot" x="300" y="120" width="50" height="30"/>
+  <text class="mono val" x="325" y="139.5" font-weight="700">9</text>
+  <rect class="hot" x="350" y="120" width="50" height="30"/>
+  <text class="mono val" x="375" y="139.5" font-weight="700">5</text>
+  <rect class="box" x="400" y="120" width="50" height="30"/>
+  <text class="mono val" x="425" y="139.5">2</text>
+  <text class="sans lab" x="476" y="140">9 &gt; 5: csere</text>
+  <text class="sans lab" x="184" y="184" text-anchor="end">4. összehasonlítás</text>
+  <rect class="box" x="200" y="164" width="50" height="30"/>
+  <text class="mono val" x="225" y="183.5">3</text>
+  <rect class="box" x="250" y="164" width="50" height="30"/>
+  <text class="mono val" x="275" y="183.5">7</text>
+  <rect class="box" x="300" y="164" width="50" height="30"/>
+  <text class="mono val" x="325" y="183.5">5</text>
+  <rect class="hot" x="350" y="164" width="50" height="30"/>
+  <text class="mono val" x="375" y="183.5" font-weight="700">9</text>
+  <rect class="hot" x="400" y="164" width="50" height="30"/>
+  <text class="mono val" x="425" y="183.5" font-weight="700">2</text>
+  <text class="sans lab" x="476" y="184">9 &gt; 2: csere</text>
+  <text class="sans lab" x="184" y="228" text-anchor="end">a kör után</text>
+  <rect class="box" x="200" y="208" width="50" height="30"/>
+  <text class="mono val" x="225" y="227.5">3</text>
+  <rect class="box" x="250" y="208" width="50" height="30"/>
+  <text class="mono val" x="275" y="227.5">7</text>
+  <rect class="box" x="300" y="208" width="50" height="30"/>
+  <text class="mono val" x="325" y="227.5">5</text>
+  <rect class="box" x="350" y="208" width="50" height="30"/>
+  <text class="mono val" x="375" y="227.5">2</text>
+  <rect class="done" x="400" y="208" width="50" height="30"/>
+  <text class="mono val" x="425" y="227.5" font-weight="700">9</text>
+  <text class="sans lab" x="476" y="228">a kör vége: a 9 a helyén van</text>
+</svg>

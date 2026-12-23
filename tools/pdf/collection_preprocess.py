@@ -3,6 +3,7 @@
   (a .md-ben szöveges drótváz marad, a PDF-ben ábra lesz)
 - <!-- pdf-only ... -->  → a megjegyzés tartalma csak a PDF-ben jelenik meg
 - <!-- pdf-page-break -->  → új oldal a PDF-ben (a .md-ben nem látszik)
+- <!-- pdf-breakable -->  → a blokk (hosszú táblázat vagy doboz) oldalak között törhet; dobozban a cím utáni sorba kerül
 - <!-- színek: 1:1-11 cián; 2:32-37 sárga -->  közvetlenül egy ```text blokk előtt → a blokk a PDF-ben színes
   (sor:első-utolsó oszlop, 1-től számozva; a megjegyzést a színrögzítő írja a program tényleges futásából).
   Kézzel írható alak is van: <!-- szín: cián: 1. feladat|2. feladat; piros: Nincs ilyen vonat. -->
@@ -150,7 +151,8 @@ def keep_blocks(text):
             out.append(body)          # elválasztó, oldaltörés és fejezetcím (új oldal) blokk nélkül
         elif "<!-- pdf-breakable -->" in body:
             # hosszú, táblázatos referencia-blokk: a táblázat sorai között törhet (a fejléc ismétlődik)
-            out.append("::: {.flow}\n" + body.replace("<!-- pdf-breakable -->\n", "") + "\n:::")
+            # a jelző dobozban (idézetblokkban) is állhat: ilyenkor a doboz törhet a belső blokkjai között
+            out.append("::: {.flow}\n" + re.sub(r"(?m)^(?:> ?)*<!-- pdf-breakable -->\n", "", body) + "\n:::")
         elif body.startswith(("## Összefoglalás", "## Mit ír ki?")):
             # fejezetvégi összefoglaló és kódolvasás: a kódblokkjuk törhet (notes.css, .summary)
             out.append("::: {.keep .summary}\n" + body + "\n:::")

@@ -71,7 +71,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 04 | Szövegek | lektorálásra&nbsp;vár |
 |  | 05 | Metódusok | lektorálásra&nbsp;vár |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat | lektorálásra&nbsp;vár |
-|  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | készül |
+|  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | lektorálásra&nbsp;vár |
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | átdolgozás&nbsp;alatt |
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | átdolgozás&nbsp;alatt |
 |  | 10 | Kivételkezelés | átdolgozás&nbsp;alatt |
@@ -4519,6 +4519,14 @@ A hibás válasz utáni újrakérdezés piros (a `ReadInt` írja), a leggyakorib
 
 **Cél:** egy futóverseny nyolc versenyzőjének neve és ideje (másodpercben) két tömbben van. A program kiírja az időket növekvő és csökkenő sorrendben, a dobogósok idejét és a mediánt, végül a teljes eredménylistát névvel, perc:másodperc alakban, a dobogósok sorát kiemelve.
 
+Az adatok:
+
+```csharp
+string[] runners = ["Kovács Lili", "Antal Máté", "Bodnár Zsófi", "Erdős Bence",
+    "Dénes Panna", "Fekete Ádám", "Gál Rita", "Hegedűs Ákos"];
+int[] times = [762, 715, 801, 715, 698, 845, 733, 770];   // másodperc
+```
+
 **Minta kimenet:**
 
 <!-- színek: 5:1-14 cián; 6:2-24 sárga; 7:2-24 sárga; 8:2-24 sárga -->
@@ -4563,7 +4571,7 @@ Az eredménylista címsora cián, a három dobogós sora sárga.
 
 **Működés:**
 
-1. A nevek és az idők két tömbben (gyűjteménykifejezéssel).
+1. A nevek és az idők két tömbben (a fenti adatok).
 2. Másold az időket listába, rendezd, írd ki; a dobogó az első három elem, a medián a 4. és az 5. átlaga.
 3. Fordítsd meg a listát, és írd ki újra.
 4. Az eredménylistához másold le mindkét tömböt, és rendezd őket együtt: `Array.Sort(resultTimes, resultNames)`.
@@ -4891,8 +4899,1175 @@ Console.WriteLine($"-10 °C alatt először: {day + 1}. nap");
 
 # 07 – Programozási tételek 2.: több sorozat, rendezés; ugróutasítások
 
-<!-- revízió: készül -->
-*Új fejezet, a revízió során készül el.*
+| | |
+|---|---|
+| **Témakör** | szétválogatás; metszet, unió és különbség ciklussal; összefuttatás (két rendezett sorozatból egy); buborékrendezés korai megállással; minimumkiválasztásos rendezés; összehasonlítások és cserék száma, stabil rendezés; a strukturált programozás tétele (Böhm–Jacopini); ugróutasítások: `break`, `continue`, korai `return`, őrfeltétel, végtelen ciklus kijárattal; a `goto` említése |
+| **Előfeltétel** | 06. fejezet: a tételek, megálló ciklus (6.3), szélsőérték (6.2), kiválogatás (6.5), beépített rendezés (6.7); 05. fejezet: metódusok, tuple (5.4), csere és tömb mint paraméter (5.5), lista mint visszatérési érték (5.6); 03. fejezet: lista, `Contains` (3.2), másolat (3.5) |
+| **Törzsfeladatok** | 7.1, 7.2, 7.3, 7.4, 7.6, 7.7 |
+| **Becsült idő** | kb. 10 tanóra |
+
+A 06. fejezet tételei egyetlen sorozatról szóltak: egy tömbből vagy listából lett egy szám, egy válasz vagy egy új lista. Ebben a fejezetben két dolog jön hozzá. Az első: tételek, amelyek **több sorozattal** dolgoznak. Egy sorozatból kettő lesz (szétválogatás), kettőből egy (metszet, unió, különbség, összefuttatás). A második: a **rendezés** belülről. A 6.7-ben a beépített `Sort` rendezett helyetted; most két rendezést saját kezűleg megírsz, és megszámolod, mennyi munkával járnak.
+
+A fejezet végén, a 7.7 feladatban lezárul egy szakasz. Eddig minden ciklusnak egy kijárata volt (a feltétele), és minden metódusnak egy `return` utasítása (a végén). A 7.7 megmutatja, miért volt ez így, mit mond erről a strukturált programozás tétele, és bemutatja az **ugróutasításokat** (`break`, `continue`, korai `return`), amelyekkel ugyanezek a tételek sokszor rövidebben írhatók le. Onnantól a jegyzet is használja őket.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Buborékos rendezés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/buborekos-rendezes/), [Minimum kiválasztásos rendezés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/minimum-kivalasztasos-rendezes/).
+
+---
+
+## 7.1 Ki ír pótdolgozatot?
+
+**Cél:** egy 12 fős csoport dolgozatát 40 pontból pontozták; a nevek és a pontszámok két tömbben vannak. A dolgozat 16 ponttól megfelelt; aki ennél kevesebbet ért el, pótdolgozatot ír. A program két csoportra bontja a névsort, mindkettőt kiírja a pontszámokkal, ellenőrzi, hogy senki sem maradt ki, és megadja a két csoport átlagát.
+
+Az adatok:
+
+```csharp
+string[] names = ["Balogh Emma", "Csonka Dávid", "Dudás Lilla", "Farkas Noel", "Gergely Hanna", "Halász Milán",
+    "Illés Zoé", "Jakab Botond", "Kardos Luca", "Lakatos Áron", "Major Flóra", "Nyári Zalán"];
+int[] points = [31, 12, 27, 16, 38, 9, 22, 15, 40, 19, 7, 25];
+```
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-17 zöld; 10:1-24 piros -->
+```text
+Megfelelt (8 fő):
+  Balogh Emma    31
+  Dudás Lilla    27
+  Farkas Noel    16
+  Gergely Hanna  38
+  Illés Zoé      22
+  Kardos Luca    40
+  Lakatos Áron   19
+  Nyári Zalán    25
+Pótdolgozatot ír (4 fő):
+  Csonka Dávid   12
+  Halász Milán    9
+  Jakab Botond   15
+  Major Flóra     7
+Ellenőrzés: 8 + 4 = 12
+A megfeleltek átlaga: 27,2 pont
+A pótdolgozatot írók átlaga: 10,8 pont
+```
+
+A „Megfelelt” címsor zöld, a „Pótdolgozatot ír” címsor piros.
+
+> **Új elem: szétválogatás**
+>
+> ```csharp
+> List<int> passed = [];                       // a megfeleltek indexei
+> List<int> retake = [];                       // a pótdolgozatot írók indexei
+> for (int i = 0; i < points.Length; i++)
+> {
+>     if (points[i] >= PassLimit)
+>     {
+>         passed.Add(i);
+>     }
+>     else
+>     {
+>         retake.Add(i);
+>     }
+> }
+> ```
+>
+> - A **szétválogatás** (partition) a kiválogatás (6.5) testvére. A kiválogatás egy listát épít azokból az elemekből, amelyekre igaz a feltétel; a szétválogatás kettőt: az egyikbe az kerül, amire igaz, a másikba az, amire nem.
+> - Egy bejárás, egy `if`–`else`: minden elem **pontosan az egyik** listába kerül. Ezért a két lista elemszámának összege mindig az eredeti elemszám. Ez jó ellenőrzés: írd is ki.
+> - Miért nem két kiválogatás (előbb a `>= 16`, aztán a `< 16`)? Mert akkor két feltételt kell egyeztetned, és egy elírásnál (`> 16` és `< 16`) valaki kimarad, vagy mindkét listába bekerül. Az `else` ág ezt kizárja.
+> - A listákba itt az elemek **indexe** kerül, nem a pontszám: az indexszel a név és a pont is elérhető (`names[i]`, `points[i]`). Ha csak egyetlen adat kell, mehet a listába maga az érték.
+> - Kettőnél több csoport: `if`–`else if`–`else` lánc, csoportonként egy lista; az utolsó `else` fogja fel a maradékot.
+
+**Működés:**
+
+1. Konstans: a megfelelés határa (16). A nevek és a pontok két tömbben.
+2. Szétválogatás egy ciklusban, két indexlistába.
+3. Írd ki a két csoportot: a címsorban a létszám (zöld és piros: `WriteLineColored`, 5.1), alatta a nevek és a pontok (a név 14 karakteren balra, a pont 2 karakteren jobbra igazítva).
+4. Ellenőrző sor: a két létszám és az összegük.
+5. Írj `void PrintAverage(string label, List<int> indexes, int[] points)` metódust, amely egy csoport átlagát írja ki egy tizedesre; ha a csoport üres, ezt írja ki: `nincs ilyen tanuló`. Hívd meg mindkét csoportra.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti adatok | a minta kimenet: `8 + 4 = 12` |
+| A szétválogatás helyett két kiválogatást írsz, `> 16` és `< 16` feltétellel | `7 + 4 = 11`: Farkas Noel (16 pont) egyik listába sem került be. Az ellenőrző sor rögtön megmutatja |
+| A határ 5 pont (`PassLimit = 5`) | `Megfelelt (12 fő)`, `Pótdolgozatot ír (0 fő)`, `12 + 0 = 12`; a második átlag helyén: `nincs ilyen tanuló` |
+| A határ 5 pont, és a `PrintAverage` metódusból kiveszed az üres csoport vizsgálatát | `A pótdolgozatot írók átlaga: NaN pont`: a 0,0 osztva 0-val nem szám (not a number). Hibaüzenet nincs, ezért kell az üres esetet külön kezelni |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Három csoport: 32 ponttól „kiváló”, 16 ponttól „megfelelt”, alatta „pótdolgozatot ír” (három lista, `if`–`else if`–`else`). Az ellenőrző sor ekkor `2 + 6 + 4 = 12`.
+- Mindkét csoportot pontszám szerint növekvő sorrendben írd ki. Ehhez nem kell a csoportokat rendezni: rendezd a két tömböt együtt a szétválogatás **előtt** (`Array.Sort(points, names)`, 6.7). A szétválogatás megtartja az elemek egymás közti sorrendjét, így mindkét csoport rendezett lesz.
+- A határt a program kérje be (`ReadInt`, 5.1).
+
+---
+
+## 7.2 Szakkörök
+
+**Cél:** két szakkör névsora két listában van. A program kiírja, kik járnak mindkét szakkörre, kik járnak legalább az egyikre (mindenki egyszer szerepel), kik járnak csak robotikára, és kik csak sakkra. A végén ellenőrzi a létszámokat.
+
+Az adatok:
+
+```csharp
+List<string> robotics = ["Anna", "Bence", "Csilla", "Dani", "Emese", "Feri", "Gréta"];
+List<string> chess = ["Bence", "Hanna", "Dani", "Imre", "Gréta", "Janka"];
+```
+
+**Minta kimenet:**
+
+<!-- színek: 7:1-36 zöld -->
+```text
+Robotika (7): Anna, Bence, Csilla, Dani, Emese, Feri, Gréta
+Sakk (6): Bence, Hanna, Dani, Imre, Gréta, Janka
+Mindkettőre jár (3): Bence, Dani, Gréta
+Legalább az egyikre jár (10): Anna, Bence, Csilla, Dani, Emese, Feri, Gréta, Hanna, Imre, Janka
+Csak robotikára jár (4): Anna, Csilla, Emese, Feri
+Csak sakkra jár (3): Hanna, Imre, Janka
+Ellenőrzés: 7 + 6 − 3 = 10, rendben.
+```
+
+Az ellenőrző sor zöld, ha a létszámok stimmelnek, és piros, ha nem.
+
+> **Új elem: metszet, unió, különbség**
+>
+> <!-- pdf-breakable -->
+> ![A két szakkör névsora két halmaz. A metszet a közös rész, az unió a kettő együtt, a különbség az egyik a másik nélkül.](img/fig-07-sets.svg)
+>
+> ```csharp
+> static List<string> Intersection(List<string> first, List<string> second)
+> {
+>     List<string> result = [];
+>     foreach (string item in first)
+>     {
+>         if (second.Contains(item))               // eldöntés: benne van a másikban is?
+>         {
+>             result.Add(item);
+>         }
+>     }
+>     return result;
+> }
+> ```
+>
+> - **Metszet** (intersection): ami mindkét sorozatban benne van. Kiválogatás (6.5) az elsőből, a feltétele egy eldöntés (6.3) a másodikon: „benne van-e?”. Az eldöntést itt a lista `Contains` metódusa (3.2) végzi; belül ugyanaz a megálló ciklus fut, amelyet a 6.3-ban megírtál.
+> - **Különbség** (difference): ami az elsőben benne van, a másodikban nincs. Ugyanez a ciklus, tagadott feltétellel: `!second.Contains(item)`. Itt számít a sorrend: a „csak robotika” és a „csak sakk” két külön hívás, felcserélt argumentumokkal.
+> - **Unió** (union): ami legalább az egyikben benne van, de minden elem csak egyszer. Az eredmény az első lista másolatával indul (`[.. first]`, 3.5), és a másodikból csak az kerül hozzá, ami még nincs benne: `if (!result.Contains(item))`.
+> - Ezek a tételek **halmazként** kezelik a sorozatot: azt feltételezik, hogy egy listán belül nincs ismétlődés (lásd az 5. gyakorló feladatot).
+> - Ellenőrzés: az unió elemszáma a két lista elemszámának összege, mínusz a metszet elemszáma (az összeg a közös elemeket kétszer számolja).
+> - Mennyi munka ez? Minden `Contains` egy keresés a másik listában. Egy 7 és egy 6 elemű listánál ez észrevehetetlen; két 10 000 elemű listánál már akár 100 millió összehasonlítás. Nagy adatra erre külön adatszerkezet való (halmaz, 22. fejezet); a LINQ kész metódusokat is ad ugyanerre (14.7).
+
+**Működés:**
+
+1. A két névsor két listában.
+2. Írd meg a három metódust: `Intersection`, `Union`, `Difference`. Mindegyik két listát kap, és új listát ad vissza (5.6). Írd föléjük megjegyzésben, mit adnak vissza (5.7).
+3. A főprogram négy hívással állítja elő a négy listát (a különbséget kétszer, felcserélt argumentumokkal), és kiírja őket a létszámmal együtt.
+4. Az ellenőrző sor: ha a két létszám összege mínusz a közös létszám megegyezik az unió létszámával, zöld sor `rendben.` végződéssel, különben piros sor `ez hibás!` végződéssel.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti adatok | a minta kimenet: 3 közös név, 10 név összesen, 4 és 3 „csak” |
+| A sakk névsorában `"Bence"` helyett `"bence"` | `Mindkettőre jár (2): Dani, Gréta`; az összes név 11, köztük `Bence` és `bence` is: a `Contains` megkülönbözteti a kis- és nagybetűt |
+| Az `Union` metódusból kiveszed a `Contains` vizsgálatot | `Legalább az egyikre jár (13)`: Bence, Dani és Gréta kétszer szerepel; az ellenőrző sor piros: `7 + 6 − 3 = 13, ez hibás!` |
+| A „csak robotika” hívásában felcseréled a két argumentumot | a „Csak robotikára jár” sorban a csak sakkra járók állnak (3 név): a különbségnél számít a sorrend |
+| A sakk névsora üres (`List<string> chess = [];`) | a metszet üres, az unió és a „csak robotika” a teljes robotikanévsor; `7 + 0 − 0 = 7, rendben.` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Kik járnak **pontosan az egyik** szakkörre? (A két különbség együtt; a létszámuk az unió és a metszet létszámának különbsége.)
+- Van egy harmadik szakkör is (rajz). Kik járnak mindháromra? A metszet eredménye is lista, tehát újra átadható: `Intersection(Intersection(robotics, chess), drawing)`.
+- Kérj be egy nevet, és írd ki, melyik szakkörre jár: mindkettőre, csak az egyikre (melyikre?), vagy egyikre sem.
+
+---
+
+## 7.3 Közös menetrend
+
+**Cél:** két buszvonal (A és B) ugyanabból a megállóból indul. A reggeli indulásaik időrendben, percben megadva (éjféltől számolva) két tömbben vannak. A program kiírja a két vonal indulásait óra:perc alakban, majd a megálló közös menetrendjét: az összes indulást időrendben, a vonal betűjével. Megadja, hány összehasonlítással készült el a közös lista, és mikor kell a leghosszabb ideig várni a következő buszra.
+
+Az adatok:
+
+```csharp
+int[] lineA = [425, 445, 465, 485, 505];               // indulások percben, éjféltől számolva
+int[] lineB = [430, 440, 460, 465, 480, 510, 530];
+```
+
+**Minta kimenet:**
+
+<!-- színek: 3:1-16 cián; 17:1-44 sárga -->
+```text
+A vonal: 7:05 7:25 7:45 8:05 8:25
+B vonal: 7:10 7:20 7:40 7:45 8:00 8:30 8:50
+Közös menetrend:
+  7:05 A
+  7:10 B
+  7:20 B
+  7:25 A
+  7:40 B
+  7:45 A
+  7:45 B
+  8:00 B
+  8:05 A
+  8:25 A
+  8:30 B
+  8:50 B
+Összehasonlítások száma: 10
+A leghosszabb várakozás: 20 perc (8:05 után)
+```
+
+A „Közös menetrend:” címsor cián, az utolsó sor sárga.
+
+> **Új elem: összefuttatás**
+>
+> <!-- pdf-breakable -->
+> ![Összefuttatás menet közben. Mindkét sorozatnak saját indexe van; a két mutatott elem közül a kisebb kerül át a közös listába, és csak annak az indexe lép tovább.](img/fig-07-merge.svg)
+>
+> ```csharp
+> int a = 0;                                             // hol tartok az A vonalban
+> int b = 0;                                             // hol tartok a B vonalban
+> while (a < lineA.Length && b < lineB.Length)           // amíg mindkét listában van elem
+> {
+>     if (lineA[a] <= lineB[b])
+>     {
+>         times.Add(lineA[a]);
+>         a++;
+>     }
+>     else
+>     {
+>         times.Add(lineB[b]);
+>         b++;
+>     }
+> }
+> ```
+>
+> Amikor az egyik sorozat elfogyott, a másik maradéka következik:
+>
+> ```csharp
+> while (a < lineA.Length)                               // ami az A vonalból maradt
+> {
+>     times.Add(lineA[a]);
+>     a++;
+> }
+> while (b < lineB.Length)                               // ami a B vonalból maradt
+> {
+>     times.Add(lineB[b]);
+>     b++;
+> }
+> ```
+>
+> - **Összefuttatás** (más néven összefésülés, merge): két **rendezett** sorozatból egy rendezett sorozat, egyetlen bejárással. Két index halad, mindkettő csak előre: mindig a két mutatott elem közül a kisebb megy át, és csak az ő indexe lép.
+> - Az első ciklus addig megy, amíg **mindkét** sorozatban van még elem. Amikor az egyik elfogy, a másik maradéka már rendezett, és minden eleme legalább akkora, mint az eddigiek: a két maradékmásoló ciklus egyszerűen átteszi. A kettő közül legfeljebb az egyik fut le; a másik feltétele rögtön hamis.
+> - Az `<=` dönti el, mi történik egyenlőségnél: itt az A vonal busza kerül előre.
+> - Miért nem „összeöntöm a kettőt, és `Sort`”? Úgy is jó az eredmény, de a rendezés nem használja ki, hogy a két rész már rendezett. Az összefuttatás legfeljebb *n* + *m* − 1 összehasonlítással végez (itt 5 + 7 − 1 = 11; a mintában 10 kellett). Ha az adatok eleve rendezve érkeznek (menetrend, eredménylista, naplófájl), ez a természetes megoldás.
+> - Ha a két sorozat halmaz, és a közös elem csak egyszer kell (rendezett unió), az egyenlőség külön ágat kap: az elem egyszer kerül át, és mindkét index lép (7. gyakorló feladat).
+> - A bemenet rendezettsége **előfeltétel**: ha valamelyik sorozat nincs rendezve, az eredmény sem lesz az, és a program nem szól.
+
+**Működés:**
+
+1. Írj `string Clock(int minutes)` egysoros metódust (5.2), amely a percekből óra:perc szöveget készít (`7:05`; a perc két számjegyen: `:00`), és `string Timetable(int[] departures)` metódust, amely egy vonal indulásait egy sorba fűzi. Írd ki velük a két vonalat.
+2. A közös menetrend két párhuzamos listába kerül: `times` (az indulás perce) és `lines` (a vonal betűje, `List<char>`). Amikor egy indulást átteszel, a betűjét is add hozzá a másik listához.
+3. Az összefuttatás három ciklusa; az elsőben számold az összehasonlításokat.
+4. Írd ki a közös menetrendet (a címsor cián) és az összehasonlítások számát.
+5. A leghosszabb várakozás két szomszédos indulás különbségének maximuma (szomszédos elemek: 6.4). Írd ki sárgával, hány perc, és melyik indulás után.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti adatok | a minta kimenet: 12 indulás, 10 összehasonlítás |
+| Az `<=` helyett `<` | a két 7:45-ös indulás sorrendje megfordul: előbb a B, utána az A |
+| Elhagyod a két maradékmásoló ciklust | a menetrend 10 indulásból áll, a 8:30 és a 8:50 hiányzik: amikor az A vonal elfogyott, a B-ben még két indulás volt |
+| Az A vonal első két indulását felcseréled (`[445, 425, …]`) | a közös menetrend nincs időrendben (`7:10 7:20 7:25 7:05 7:40 …`), hibaüzenet nélkül |
+| A B vonal üres (`int[] lineB = [];`) | a menetrend az A vonal öt indulása, 0 összehasonlítással: az első ciklus egyszer sem fut le, mindent a maradékmásolás végez el |
+| A leghosszabb várakozásnál `>` helyett `>=` | `20 perc (8:30 után)`: két 20 perces szünet van, és így az utolsót kapod, nem az elsőt |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd meg az összefuttatást metódusként: `List<int> Merge(List<int> first, List<int> second)`. Ezzel három vonal is összefuttatható: előbb az A és a B, aztán az eredmény és a C.
+- Ha két busz ugyanabban a percben indul, a menetrend egy sorba írja őket: `7:45 A, B`.
+- Kérj be egy időpontot (óra, perc), és írd ki a következő indulást (keresés a közös menetrendben: az első olyan indulás, amely nem korábbi a megadott időnél). Ha aznap reggel már nincs több busz, azt írd ki.
+
+---
+
+## 7.4 Rendezés közelről
+
+**Cél:** a 6.7 futóversenyének adataiból (nevek és idők két tömbben) a program most saját rendezéssel állítja elő az eredménylistát. A rendezés menetét körönként kiírja, a végén megadja, hány kör, hány összehasonlítás és hány csere kellett.
+
+Az adatok:
+
+```csharp
+string[] runners = ["Kovács Lili", "Antal Máté", "Bodnár Zsófi", "Erdős Bence",
+    "Dénes Panna", "Fekete Ádám", "Gál Rita", "Hegedűs Ákos"];
+int[] times = [762, 715, 801, 715, 698, 845, 733, 770];   // másodperc
+```
+
+**Minta kimenet:**
+
+<!-- színek: 7:1-51 sárga; 8:1-14 cián -->
+```text
+Kiinduló sorrend: 762 715 801 715 698 845 733 770
+1. kör: 715 762 715 698 801 733 770 845   (5 csere)
+2. kör: 715 715 698 762 733 770 801 845   (4 csere)
+3. kör: 715 698 715 733 762 770 801 845   (2 csere)
+4. kör: 698 715 715 733 762 770 801 845   (1 csere)
+5. kör: 698 715 715 733 762 770 801 845   (0 csere)
+Rendezve 5 kör alatt: 25 összehasonlítás, 12 csere.
+Eredménylista:
+ 1. Dénes Panna    11:38
+ 2. Antal Máté     11:55
+ 3. Erdős Bence    11:55
+ 4. Gál Rita       12:13
+ 5. Kovács Lili    12:42
+ 6. Hegedűs Ákos   12:50
+ 7. Bodnár Zsófi   13:21
+ 8. Fekete Ádám    14:05
+```
+
+Az összesítő sor sárga, az „Eredménylista:” címsor cián.
+
+> **Új elem: buborékrendezés**
+>
+> <!-- pdf-breakable -->
+> ![A buborékrendezés első köre öt számon. A szomszédos párok balról jobbra következnek; ha a bal oldali a nagyobb, helyet cserélnek. A kör végére a legnagyobb elem a helyére kerül.](img/fig-07-bubble-pass.svg)
+>
+> ```csharp
+> int end = times.Length - 1;                 // eddig tart a rendezetlen rész
+> bool swapped = true;
+> while (end > 0 && swapped)                  // megáll, ha egy körben nem volt csere
+> {
+>     swapped = false;
+>     for (int i = 0; i < end; i++)           // egy kör: szomszédos párok
+>     {
+>         if (times[i] > times[i + 1])
+>         {
+>             (times[i], times[i + 1]) = (times[i + 1], times[i]);
+>             (runners[i], runners[i + 1]) = (runners[i + 1], runners[i]);
+>             swapped = true;
+>         }
+>     }
+>     end--;                                  // a kör legnagyobb eleme a helyére került
+> }
+> ```
+>
+> - A **buborékrendezés** (bubble sort) szomszédos elemeket hasonlít össze, és megcseréli őket, ha rossz sorrendben állnak (csere: 5.5). Egy **kör** végigmegy a rendezetlen részen; közben a legnagyobb elem lépésről lépésre a végére vándorol, ahogy a buborék száll fel a vízben.
+> - Minden kör után eggyel rövidebb a rendezetlen rész (`end--`): a tömb végén már a helyükön állnak a legnagyobb elemek.
+> - **Korai megállás:** ha egy körben egyetlen csere sem volt, minden szomszédos pár jó sorrendben áll, vagyis a tömb rendezett (ez a 6. fejezet 9. gyakorló feladatának kérdése). Ezt figyeli a `swapped` változó. A külső ciklus feltétele ezért összetett, mint a megálló keresésé (6.3): van még rendezetlen rész, **és** az előző körben volt csere.
+> - Két összetartozó tömbnél ami az egyikben helyet cserél, annak a másikban is cserélnie kell, különben a nevek elválnak az időktől (6.7).
+> - A feltétel `>`, nem `>=`: az egyenlő elemek nem cserélnek helyet. Ettől a rendezés **stabil** (stable): az azonos idejű versenyzők az eredeti sorrendjükben maradnak. Antal Máté az eredeti listán Erdős Bence előtt állt, és az eredménylistán is előtte áll.
+> - A munka mennyisége az adatok sorrendjétől függ. Rendezett tömbre egy kör elég (*n* − 1 összehasonlítás, csere nélkül). Fordított sorrendű tömbre *n* − 1 kör kell, összesen *n*·(*n* − 1)/2 összehasonlítással és legfeljebb ugyanennyi cserével; 8 elemnél ez 28.
+> - A gyakorlatban a beépített `Sort` a jó választás (6.7): gyorsabb, és nem kell megírni. A saját rendezés arra való, hogy lásd, mi történik egy rendezés belsejében. A 21. fejezet megméri a különbséget, és gyorsabb módszereket is mutat.
+>
+> Bővebben: [Buborékos rendezés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/buborekos-rendezes/)
+
+**Működés:**
+
+1. A két tömb a fenti adatokkal. Írd ki a kiinduló sorrendet.
+2. Három számláló: összehasonlítások, cserék, körök. A külső ciklus megálló ciklus, a belső számlálós.
+3. Minden kör végén írd ki a tömb állapotát és a kör cseréinek számát.
+4. A rendezés után sárgával az összesítés, ciánnal a címsor, majd az eredménylista (helyezés, név, idő perc:másodperc alakban, ahogy a 6.7-ben).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti adatok | a minta kimenet: 5 kör, 25 összehasonlítás, 12 csere; az eredménylista megegyezik a 6.7 listájával |
+| Az 5. kör | 0 csere: ebből tudja a program, hogy kész. A 4. kör után a tömb már rendezett volt, de ezt csak egy csere nélküli kör bizonyítja |
+| A `swapped` figyelése nélkül (`while (end > 0)`) | 7 kör, 28 összehasonlítás, 12 csere: az eredmény ugyanaz, a 6. és a 7. kör fölösleges |
+| A `>` helyett `>=` | 7 kör, 28 összehasonlítás, 16 csere: a két 715-ös minden körben helyet cserél, ezért a korai megállás sosem következik be |
+| A nevek cseréjét elhagyod | az idők rendezettek, a nevek az eredeti sorrendben maradnak: az első sor `Kovács Lili 11:38` |
+| Már rendezett idők: `[698, 715, 715, 733, 762, 770, 801, 845]` | 1 kör, 7 összehasonlítás, 0 csere |
+| Fordított sorrend: `[845, 801, 770, 762, 733, 715, 715, 698]` | 7 kör, 28 összehasonlítás, 27 csere (a két 715-ös nem cserél helyet) |
+| A belső ciklus feltétele `i < end` helyett `i <= end` | az első körben `IndexOutOfRangeException`: a `times[i + 1]` kilóg a tömbből |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Rendezz csökkenő sorrendbe: egyetlen jelet kell megváltoztatnod.
+- Rendezd a versenyzőket név szerint. Két szöveget a `CompareTo` hasonlít össze (4. fejezet, „Mit ír ki?”, 3. blokk): `runners[i].CompareTo(runners[i + 1]) > 0`, ha az első az ábécében a második után áll.
+- Emeld a rendezést metódusba: `void BubbleSort(int[] times, string[] names)`. A tömb referenciatípus (3.5), ezért a metódus a hívó tömbjeit rendezi; visszaadnia semmit sem kell.
+
+---
+
+## 7.5 A legkisebb előre
+
+**Cél:** ugyanazokat az időket a program most minimumkiválasztásos rendezéssel rakja sorba, és lépésenként kiírja a tömböt. A végén összeveti a munka mennyiségét a buborékrendezésével.
+
+**Minta kimenet:**
+
+<!-- színek: 10:1-47 sárga; 11:1-48 sárga -->
+```text
+Kiinduló sorrend: 762 715 801 715 698 845 733 770
+1. lépés: 698 715 801 715 762 845 733 770   (a legkisebb helye: 5.)
+2. lépés: 698 715 801 715 762 845 733 770   (a legkisebb helye: 2.)
+3. lépés: 698 715 715 801 762 845 733 770   (a legkisebb helye: 4.)
+4. lépés: 698 715 715 733 762 845 801 770   (a legkisebb helye: 7.)
+5. lépés: 698 715 715 733 762 845 801 770   (a legkisebb helye: 5.)
+6. lépés: 698 715 715 733 762 770 801 845   (a legkisebb helye: 8.)
+7. lépés: 698 715 715 733 762 770 801 845   (a legkisebb helye: 7.)
+
+Minimumkiválasztás: 28 összehasonlítás, 4 csere
+Buborékrendezés:    25 összehasonlítás, 12 csere
+```
+
+A két összesítő sor sárga.
+
+> **Új elem: minimumkiválasztásos rendezés**
+>
+> <!-- pdf-breakable -->
+> ![Minimumkiválasztásos rendezés öt számon. Minden lépés megkeresi a hátralevő rész legkisebb elemét, és kicseréli a rész első elemével. A halvány elemek már a helyükön állnak.](img/fig-07-selection.svg)
+>
+> ```csharp
+> for (int start = 0; start < times.Length - 1; start++)
+> {
+>     int minIndex = start;                                 // szélsőérték (6.2) a hátralevő részen
+>     for (int i = start + 1; i < times.Length; i++)
+>     {
+>         if (times[i] < times[minIndex])
+>         {
+>             minIndex = i;
+>         }
+>     }
+>     if (minIndex != start)                                // ha nincs a helyén: egyetlen csere
+>     {
+>         (times[start], times[minIndex]) = (times[minIndex], times[start]);
+>         (runners[start], runners[minIndex]) = (runners[minIndex], runners[start]);
+>     }
+> }
+> ```
+>
+> - A **minimumkiválasztásos rendezés** (selection sort) a szélsőérték tételére (6.2) épül: megkeresi a legkisebb elemet, és az első helyre cseréli; aztán a maradék legkisebb elemét a második helyre; és így tovább. Az utolsó elem magától kerül a helyére, ezért a külső ciklus csak `Length - 1`-ig megy.
+> - Itt mindkét ciklus számlálós: előre tudni, hányszor futnak le. Korai megállás nincs, mert a legkisebb elemet csak úgy lehet megtalálni, ha a hátralevő rész minden elemét megnézed.
+> - Az összehasonlítások száma ezért **mindig** ugyanannyi: (*n* − 1) + (*n* − 2) + … + 1 = *n*·(*n* − 1)/2. Nyolc elemnél 28, akármilyen sorrendben érkeznek az adatok.
+> - Cseréből viszont kevés kell: lépésenként legfeljebb egy, összesen legfeljebb *n* − 1. A buborékrendezés ugyanide sok kis cserével jut el. Ha a csere drága (nagy adatokat kell mozgatni), ez számít.
+> - Ez a rendezés **nem stabil**: a távoli csere átugorhat egy azonos értékű elemet, és megfordíthatja kettejük sorrendjét (lásd az ellenőrző táblázat utolsó sorát).
+>
+> Bővebben: [Minimum kiválasztásos rendezés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/minimum-kivalasztasos-rendezes/)
+
+**Működés:**
+
+1. A kiinduló adatok a 7.4 két tömbje. Készíts mindkettőről másolatot (`[.. times]`, 3.5), és a másolatokat rendezd buborékrendezéssel egy metódusban, amely a két számlálóját tuple-ként adja vissza (5.4): `(int Comparisons, int Swaps) BubbleSort(int[] times, string[] names)`. A 7.4 ciklusát emeld át, a kiírások nélkül.
+2. A minimumkiválasztás a főprogramban fut az eredeti tömbökön, két számlálóval. Minden lépés után írd ki a tömböt és azt, hányadik helyen volt a legkisebb elem.
+3. A végén a két összesítő sor, sárgával.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti adatok | a minta kimenet: 28 összehasonlítás és 4 csere; a buborékrendezésnél 25 és 12 |
+| A 2., az 5. és a 7. lépés | a tömb nem változik: a legkisebb elem a helyén volt, csere nem kellett. Ezért lett a 7 lépésből csak 4 csere |
+| A `minIndex != start` vizsgálat nélkül | a rendezés ugyanúgy helyes, de 7 cserét számol: három lépés az elemet önmagával cseréli |
+| Már rendezett idők | minimumkiválasztás: 28 összehasonlítás, 0 csere; buborékrendezés: 7 és 0 |
+| Fordított sorrend: `[845, 801, 770, 762, 733, 715, 715, 698]` | minimumkiválasztás: 28 összehasonlítás, 5 csere; buborékrendezés: 28 és 27 |
+| Csak három versenyző: idők `[715, 715, 698]`, nevek `["Antal Máté", "Erdős Bence", "Dénes Panna"]` | minimumkiválasztással a sorrend Dénes, Erdős, Antal; buborékrendezéssel Dénes, Antal, Erdős. A két 715-ös sorrendje a minimumkiválasztásnál megfordult: ez a rendezés nem stabil |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Maximumkiválasztás: a hátralevő rész **legnagyobb** elemét keresd, és a rész végére cseréld.
+- Rendezz csökkenő sorrendbe (itt is egyetlen jel változik).
+- Emeld metódusba ezt a rendezést is, a buborékrendezés mintájára, és próbáld ki mindkettőt nagyobb adaton (8. gyakorló feladat).
+
+---
+
+## 7.6 Két iskola versenye
+
+**Cél:** két iskola (A és B) közös tanulmányi versenyt rendezett. A versenyzők neve és pontszáma (legfeljebb 100 pont) iskolánként két-két tömbben van. A program közös eredménylistát készít pontszám szerint csökkenő sorrendben, kiemeli a döntősöket (legalább 70 pont), megadja a döntősök és a többiek létszámát, majd a tavalyi döntősök névsorával összevetve kiírja: ki volt tavaly is döntős, ki az új döntős, és ki volt tavaly döntős, de idén nem.
+
+Az adatok:
+
+```csharp
+string[] namesA = ["Bíró Kata", "Deák Olivér", "Fodor Nóra", "Győri Máté", "Lengyel Dóra", "Pintér Ákos"];
+int[] pointsA = [64, 88, 71, 52, 93, 70];
+string[] namesB = ["Barta Vince", "Csernus Lili", "Hajdú Bálint", "Kelemen Sára",
+    "Orosz Gergő", "Sipos Janka", "Vörös Tamás"];
+int[] pointsB = [77, 45, 93, 68, 81, 59, 74];
+List<string> lastYearFinalists = ["Lengyel Dóra", "Hajdú Bálint", "Győri Máté",
+    "Sipos Janka", "Deák Olivér"];
+```
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-20 cián; 2:2-24 sárga; 3:2-24 sárga; 4:2-24 sárga; 5:2-24 sárga; 6:2-24 sárga; 7:2-24 sárga; 8:2-24 sárga; 9:2-24 sárga -->
+```text
+Közös eredménylista:
+ 1. Lengyel Dóra   A  93
+ 2. Hajdú Bálint   B  93
+ 3. Deák Olivér    A  88
+ 4. Orosz Gergő    B  81
+ 5. Barta Vince    B  77
+ 6. Vörös Tamás    B  74
+ 7. Fodor Nóra     A  71
+ 8. Pintér Ákos    A  70
+ 9. Kelemen Sára   B  68
+10. Bíró Kata      A  64
+11. Sipos Janka    B  59
+12. Győri Máté     A  52
+13. Csernus Lili   B  45
+Döntős (legalább 70 pont): 8 fő, nem jutott be: 5 fő
+Tavaly is döntős volt: Lengyel Dóra, Hajdú Bálint, Deák Olivér
+Új döntős: Orosz Gergő, Barta Vince, Vörös Tamás, Fodor Nóra, Pintér Ákos
+Tavaly döntős volt, idén nem: Győri Máté, Sipos Janka
+```
+
+A címsor cián, a döntősök sora sárga.
+
+Ez a fejezet záró feladata: új elem nincs benne, a fejezet tételei kapcsolódnak össze. Mielőtt kódolsz, írd fel, melyik lépéshez melyik tétel kell, és melyik lépés eredményére épül a következő.
+
+**Működés:**
+
+1. Írj `void SortDescending(int[] points, string[] names)` metódust: buborékrendezés (7.4) csökkenő sorrendbe, a neveket együtt mozgatva. Rendezd vele mindkét iskola két tömbjét.
+2. Futtasd össze a két rendezett listát (7.3) három párhuzamos listába: név, az iskola betűje, pontszám. Csökkenő sorrendnél a **nagyobb** elem megy át előbb; egyenlőségnél az A iskola versenyzője (`>=`).
+3. Válogasd szét a közös lista neveit (7.1): döntősök és a többiek.
+4. Írd ki az eredménylistát: a címsor cián, a döntősök sora sárga; alatta a két létszám.
+5. A tavalyi névsorral: metszet és két különbség (7.2). Az `Intersection` és a `Difference` metódust változtatás nélkül átveheted.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti adatok | a minta kimenet: 13 versenyző, 8 döntős |
+| A létszámok | 8 + 5 = 13 = 6 + 7: sem a szétválogatásnál, sem az összefuttatásnál nem veszhet el senki |
+| Az 1. és a 2. hely | Lengyel Dóra (A) és Hajdú Bálint (B), mindketten 93 ponttal: egyenlőségnél az A iskola versenyzője áll elöl |
+| Az összefuttatásban `>=` helyett `<=` | a lista nincs sorrendben: előbb az A iskola mind a hat versenyzője jön (93, 88, 71, 70, 64, 52 ponttal), utána a B iskoláé. A növekvő sorrend feltétele csökkenő adatokon nem működik |
+| A döntő határa 94 pont | `Döntős (legalább 94 pont): 0 fő, nem jutott be: 13 fő`; az első két névsor üres, a harmadik mind az öt tavalyi döntőst felsorolja |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Holtversenynél a versenyzők azonos helyezést kapnak: `1.`, `1.`, `3.`.
+- Iskolánként hány döntős van? (Megszámlálás a közös listán; itt 4 és 4.)
+- Melyik iskolának jobb az átlaga? És a döntősök átlaga?
+
+---
+
+## 7.7 Ugyanaz, rövidebben
+
+**Cél:** a program öt ismert kérdésre kétféleképpen válaszol: az eddigi, zárt formájú megoldással és annak rövidebb, ugróutasítást használó párjával, és soronként ellenőrzi, hogy a két változat ugyanazt adja-e. Végül egy új formájú bekérő metódussal bekér egy életkort, és megkeresi a 6.3 ranglistáján.
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-62 zöld; 2:1-62 zöld; 3:1-62 zöld; 4:1-62 zöld; 5:1-76 zöld; 7:1-33 piros; 8:1-33 piros; 9:1-27 zöld -->
+```text
+Az első 10 éves indexe: zártan 52, ugróutasítással 52: egyezik
+Az első 81 éves indexe: zártan -1, ugróutasítással -1: egyezik
+Van-e 14 év alatti: zártan True, ugróutasítással True: egyezik
+Prímek száma 1000-ig: zártan 168, ugróutasítással 168: egyezik
+A nagykorúak életkorának összege: zártan 4153, ugróutasítással 4153: egyezik
+Melyik életkort keresed (8–80)? «abc»
+8 és 80 közötti egész számot írj: «99»
+8 és 80 közötti egész számot írj: «15»
+Van 15 éves, helyezése: 38.
+```
+
+Az egyező sorok zöldek (ha a két változat eltérne, a sor piros lenne). A hibás bemenet utáni újrakérdezés piros; az utolsó sor zöld, ha van találat, és piros, ha nincs.
+
+> **Jó tudni: a strukturált programozás tétele**
+>
+> <!-- pdf-breakable -->
+> Minden program, amelyet eddig írtál, háromféle építőelemből állt:
+>
+> - **egymásután** (szekvencia): utasítások sorban, egymás után;
+> - **elágazás** (szelekció): `if`–`else`, `switch`;
+> - **ciklus** (iteráció): `while`, `do`–`while`, `for`, `foreach`.
+>
+> ![A három építőelem folyamatábrán, és mellettük egy ciklus break utasítással. Az első háromnak egy bejárata és egy kijárata van; a negyediknek két kijárata.](img/fig-07-structures.svg)
+>
+> 1966-ban két olasz matematikus, Corrado Böhm és Giuseppe Jacopini bebizonyította, hogy ez a három elem **elég**: bármilyen algoritmus megírható csak velük (ha kell, néhány segédváltozóval, amilyen a 7.4 `swapped` változója). Ez a **strukturált programozás tétele**, más néven Böhm–Jacopini-tétel. Két évvel később Edsger W. Dijkstra híressé vált levele („Go To Statement Considered Harmful”, 1968) azt mondta ki, ami ebből a gyakorlatban következik: a programban ide-oda ugráló `goto` utasításra nincs szükség, és nélküle a kód követhetőbb.
+>
+> A három elem közös tulajdonsága, hogy mindegyiknek **egy bejárata és egy kijárata** van. Ezért lehet őket építőkockaként egymás után fűzni és egymásba rakni, és ezért lehet egy programrészről a többi ismerete nélkül gondolkodni. Ha ismered egy ciklus feltételét, tudod, mi igaz utána: a megálló ciklus (6.3) után vagy találat van, vagy elfogytak az elemek, és az index megmondja, melyik.
+>
+> A jegyzet eddigi programjai szándékosan mind ilyenek voltak: minden ciklusból csak a feltételén át lehetett kijutni, és minden metódus az utolsó sorában adott vissza értéket. Ezt hívjuk itt **zárt formának**.
+
+> **Új elem: ugróutasítások**
+>
+> <!-- pdf-breakable -->
+> | Utasítás | Mit csinál? |
+> |---|---|
+> | `break;` | azonnal kilép a ciklusból; a program a ciklus utáni első utasítással folytatódik |
+> | `continue;` | átugorja a ciklusmag hátralevő részét, és a következő körrel folytatja (`for` ciklusban előbb a léptetés fut le, utána a feltétel vizsgálata) |
+> | <code>return&nbsp;érték;</code> | a metódus azonnal véget ér, és visszaadja az értéket. Nem csak a metódus utolsó sorában állhat: ez a **korai `return`**. `void` metódusban érték nélkül áll: `return;` |
+>
+> - Egymásba ágyazott ciklusokban a `break` és a `continue` mindig arra a **legbelső** ciklusra vonatkozik, amelyikben áll. A `return` az egész metódusból kilép, akárhány ciklus mélyén van.
+> - **Őrfeltétel** (guard clause): a metódus elején álló vizsgálat, amely a különleges esetet (hibás paraméter, üres lista) korai `return` utasítással elintézi, hogy utána már csak az általános esettel kelljen foglalkozni.
+> - **Végtelen ciklus kijárattal:** `while (true) { … }`. A feltétele sosem hamis, ezért csak a ciklusmagban álló `break` vagy `return` vezet ki belőle. Akkor használják, ha a kilépés a ciklusmag **közepén** dől el (bekérés, ellenőrzés, és csak utána a folytatás).
+> - Vigyázz a `continue` utasítással `while` ciklusban: ha a léptetés (`i++`) a ciklusmag végén áll, a `continue` azt is átugorja, és a ciklus végtelenné válik. `for` ciklusban a léptetés a fejben van, az mindig lefut.
+> - A `switch` utasítás ágait záró `break` (2.8) más: az csak az ágat zárja le, a `switch` attól még egy bejáratú és egy kijáratú elágazás marad.
+> - A `goto` (ugrás egy címkével megjelölt sorra) ma is része a nyelvnek, de a mai C# kódban szinte soha nem fordul elő. Ebben a jegyzetben sem lesz.
+> - **Miért „ugró”?** Mert megtöri az „egy bejárat, egy kijárat” rendet. A `break` utasítással a ciklusnak két kijárata lesz (a feltétele és a `break`), a korai `return` utasítással a metódusnak több. A ciklus után már nem elég a feltételét ismerned ahhoz, hogy tudd, miért ért véget.
+> - **Miért használja mégis a szakma?** Mert rövid ciklusban és rövid metódusban a kód így gyakran jobban olvasható: nem kell segédváltozó és összetett feltétel, az őrfeltétel után pedig eltűnik egy behúzási szint. A mai C# kódok többségében (a .NET saját forráskódjában is) ezt a formát látod, ezért olvasnod mindenképp tudnod kell.
+>
+> Bővebben: [Ugróutasítások](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/jump-statements)
+
+**A két forma egymás mellett.** Bal oldalon az eddigi, zárt megoldás áll, jobb oldalon ugyanaz ugróutasítással. Mindegyik pár ugyanazt az eredményt adja; a feladat programja éppen ezt ellenőrzi.
+
+<table class="compare">
+<tr><th>Zárt forma</th><th>Ugróutasítással</th></tr>
+<tr><td colspan="2"><strong>Keresés</strong> (6.3, 5.2): korai <code>return</code></td></tr>
+<tr>
+<td valign="top">
+
+```csharp
+static int IndexOf(int[] numbers, int value)
+{
+    int i = 0;
+    while (i < numbers.Length
+        && numbers[i] != value)
+    {
+        i++;
+    }
+    return i < numbers.Length ? i : -1;
+}
+```
+
+</td>
+<td valign="top">
+
+```csharp
+static int IndexOf(int[] numbers, int value)
+{
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        if (numbers[i] == value)
+        {
+            return i;        // megvan: kész
+        }
+    }
+    return -1;               // nincs ilyen
+}
+```
+
+</td>
+</tr>
+<tr><td colspan="2"><strong>Eldöntés</strong> (6.3): <code>break</code></td></tr>
+<tr>
+<td valign="top">
+
+```csharp
+int i = 0;
+while (i < ages.Length && ages[i] >= 14)
+{
+    i++;
+}
+bool hasChild = i < ages.Length;
+```
+
+</td>
+<td valign="top">
+
+```csharp
+bool hasChild = false;
+foreach (int age in ages)
+{
+    if (age < 14)
+    {
+        hasChild = true;
+        break;               // ki a ciklusból
+    }
+}
+```
+
+</td>
+</tr>
+<tr><td colspan="2"><strong>Prímvizsgálat</strong> (5.6): őrfeltétel és korai <code>return</code></td></tr>
+<tr>
+<td valign="top">
+
+```csharp
+static bool IsPrime(int n)
+{
+    int d = 2;
+    while (d * d <= n && n % d != 0)
+    {
+        d++;
+    }
+    return n >= 2 && d * d > n;
+}
+```
+
+</td>
+<td valign="top">
+
+```csharp
+static bool IsPrime(int n)
+{
+    if (n < 2)
+    {
+        return false;        // őrfeltétel
+    }
+    for (int d = 2; d * d <= n; d++)
+    {
+        if (n % d == 0)
+        {
+            return false;    // van osztója
+        }
+    }
+    return true;
+}
+```
+
+</td>
+</tr>
+<tr><td colspan="2"><strong>Feltételes összegzés</strong> (6.3): <code>continue</code></td></tr>
+<tr>
+<td valign="top">
+
+```csharp
+int sum = 0;
+foreach (int age in ages)
+{
+    if (age >= 18)
+    {
+        sum += age;
+    }
+}
+```
+
+</td>
+<td valign="top">
+
+```csharp
+int sum = 0;
+foreach (int age in ages)
+{
+    if (age < 18)
+    {
+        continue;            // jön a következő
+    }
+    sum += age;
+}
+```
+
+</td>
+</tr>
+<tr><td colspan="2"><strong>Bekérés ellenőrzéssel</strong> (5.1): végtelen ciklus, a kijárat a <code>return</code></td></tr>
+<tr>
+<td valign="top">
+
+```csharp
+Console.Write(prompt);
+int number;
+while (!int.TryParse(Console.ReadLine(),
+    out number)
+    || number < min || number > max)
+{
+    Console.Write("Újra: ");
+}
+return number;
+```
+
+</td>
+<td valign="top">
+
+```csharp
+Console.Write(prompt);
+while (true)
+{
+    if (int.TryParse(Console.ReadLine(),
+        out int number)
+        && number >= min && number <= max)
+    {
+        return number;       // jó a válasz
+    }
+    Console.Write("Újra: ");
+}
+```
+
+</td>
+</tr>
+</table>
+
+Mit érdemes észrevenni a párokon?
+
+- **Keresés:** a jobb oldali változatban nincs összetett feltétel, és nem kell a ciklus után megvizsgálni, miért ért véget: ha a ciklus végigfutott, nincs találat. Ezért ez a korai `return` leggyakoribb helye.
+- **Eldöntés:** a `break` változata hosszabb, és segédváltozó is kell hozzá. Ha ugyanezt metódusba teszed, a `break` helyére `return true;` kerül, a ciklus után pedig `return false;` áll: úgy már rövidebb.
+- **Prímvizsgálat:** a zárt változat utolsó sorát végig kell gondolni; a jobb oldali szinte felolvasható: „2-nél kisebb szám nem prím; ha van osztója, nem prím; különben prím”.
+- **Feltételes összegzés:** itt a `continue` semmit sem tesz jobbá; az egyszerű `if` a világosabb. A `continue` akkor hasznos, ha a ciklusmag elején több kizáró feltétel áll, és utána hosszú feldolgozás következik.
+- **Bekérés:** a zárt változat feltétele azt írja le, mikor **rossz** a válasz (tagadás, „vagy”); a jobb oldali azt, mikor **jó** („és”). Sokan ezt könnyebben olvassák. A `number` változót itt a ciklusmagban, az `out int number` hozza létre.
+
+**Működés:**
+
+1. A ranglista a 6.3 tömbje (100 életkor, 2026-os mag).
+2. Írd meg a négy metóduspárt. Hogy a két változat egy programban élhessen, a zárt változat neve `Closed`, az ugróutasításosé `Jump` végződést kap (csak ebben a feladatban): `IndexOfClosed` és `IndexOfJump`; `HasChildClosed` és `HasChildJump`; `IsPrimeClosed` és `IsPrimeJump`; `SumOfAdultsClosed` és `SumOfAdultsJump`. A prímvizsgálathoz írj egy-egy megszámlálót is, amely megadja, hány prím van 1000-ig.
+3. Írj `void Check(string label, string closed, string jump)` metódust: kiírja a címkét és a két eredményt; zölddel `egyezik` végződéssel, ha azonosak, pirossal `ELTÉR` végződéssel, ha nem.
+4. Írd meg a `ReadIntJump` metódust végtelen ciklussal. A piros újrakérdezés ugyanaz, mint az 5.1 `ReadInt` metódusában.
+5. Kérj be vele egy életkort, és keresd meg az `IndexOfJump` metódussal; a −1 azt jelenti, hogy nincs ilyen.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A 2026-os maggal; a bemenet `abc`, 99, majd 15 | a minta kimenet: mind az öt sor egyezik |
+| Életkornak 9-et adsz meg | `Nincs 9 éves a ranglistán.` (pirossal) |
+| Az `IsPrimeJump` metódusból kiveszed az őrfeltételt | `Prímek száma 1000-ig: zártan 168, ugróutasítással 169: ELTÉR` (pirossal): az 1 is prímnek számít |
+| A `SumOfAdultsJump` metódusban `continue` helyett `break` | `zártan 4153, ugróutasítással 275: ELTÉR`: az összegzés az első kiskorúnál (a 6. játékosnál) abbamarad |
+| A `HasChildJump` metódusból kiveszed a `break;` sort | az eredmény ugyanaz (`True`), de a ciklus a találat után is végigmegy mind a 100 elemen |
+| Az `IndexOfJump` metódus végéről kiveszed a `return -1;` sort | fordítási hiba: `CS0161` (nem minden úton ad vissza értéket) |
+| A `return i;` sor alá, ugyanabba a blokkba még egy kiírást teszel | figyelmeztetés: `CS0162: Unreachable code detected`. A sor sosem fut le |
+| A `ReadIntJump` metódusból kiveszed a `return number;` sort | a program lefordul, de a bekérésből nincs kiút: bármit írsz, újra kérdez. Shift+F5 állítja le (2.4) |
+
+> **Jó tudni: melyiket mikor?**
+>
+> - **Őrfeltétel a metódus elején:** jó. A különleges eset rögtön eldől, a metódus többi része egy szinttel kijjebb kerül.
+> - **Korai `return` rövid kereső vagy eldöntő metódusban:** jó. „Megvan, kész.”
+> - **`break` rövid ciklusban, egyetlen helyen:** rendben van. Ha több kellene, vagy a ciklus hosszú, emeld ki a ciklust metódusba (és a `break` helyére `return` kerül), vagy írd a feltételt a ciklus fejébe.
+> - **`continue`:** ritkán kell; egy `if` többnyire ugyanolyan világos.
+> - **`while (true)`:** csak akkor, ha a kilépés a ciklusmag közepén dől el, és a kijárat első ránézésre látszik.
+> - Ha egy ciklusról vagy metódusról nem tudod gyorsan megmondani, hol érhet véget, túl sok benne az ugrás.
+
+A jegyzet **mostantól** ott használ ugróutasítást, ahol a kód ettől rövidebb vagy világosabb; ahol a zárt forma ugyanolyan jó, az marad. Te is választhatsz: a zárt forma mindig helyes megoldás, és ha bizonytalan vagy, azzal nem tévedsz. Ha egy feladat kifejezetten az egyik formát kéri, azt használd.
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd át az 5.2 `MonthNumber` metódusát korai `return` utasítással, és vedd fel a párost az ellenőrző sorok közé.
+- Írd meg mindkét formában a 6.8 „első ismétlődés” keresését (az első hely, ahol két egymás utáni elem egyforma).
+- Írd meg a `HasChildJump` metódust `break` nélkül, két `return` utasítással. Melyik változatot olvasod a legkönnyebben a háromból?
+
+---
+
+## Összefoglalás
+
+| Tétel | A kérdés | Miből? | A lényege | Eredmény |
+|---|---|---|---|---|
+| szétválogatás | Melyik csoportba tartozik? | egy sorozat | egy bejárás, `if`–`else`: az egyik vagy a másik listába `Add` | két lista; az elemszámuk összege az eredeti |
+| metszet | Mi van meg mindkettőben? | két sorozat | kiválogatás az elsőből: ami a másodikban is benne van | új lista |
+| különbség | Mi van meg csak az elsőben? | két sorozat | kiválogatás az elsőből: ami a másodikban nincs benne | új lista |
+| unió | Mi van meg legalább az egyikben? | két sorozat | az első másolata, és a másodikból az, ami még nincs benne | új lista, ismétlődés nélkül |
+| összefuttatás | Mi a kettő együtt, sorrendben? | két rendezett sorozat | két index; mindig a kisebb elem megy át; a végén a maradék | rendezett lista |
+| buborékrendezés | Mi a sorrend? | egy tömb | szomszédos párok cseréje körönként; megáll, ha egy körben nincs csere | helyben rendez; stabil |
+| minimumkiválasztásos rendezés | Mi a sorrend? | egy tömb | a hátralevő rész legkisebb elemét a rész elejére cseréli | helyben rendez; kevés csere; nem stabil |
+
+- A tételek **egymásra épülnek**: a metszet kiválogatás, amelynek a feltétele egy eldöntés; a minimumkiválasztás szélsőérték és csere; a buborékrendezés megállása a „rendezett-e?” kérdés.
+- **Ellenőrizd a létszámot:** szétválogatásnál a két rész együtt az egész; összefuttatásnál az eredmény hossza a két hossz összege; az unió elemszáma a két elemszám összege, mínusz a metszeté.
+- **A rendezés munkája** *n* elemre: a buborékrendezés rendezett adaton *n* − 1 összehasonlítással végez, a legrosszabb esetben *n*·(*n* − 1)/2 kell; a minimumkiválasztás mindig *n*·(*n* − 1)/2 összehasonlítást és legfeljebb *n* − 1 cserét végez. Valódi programban a beépített `Sort` rendez (6.7).
+- **Strukturált programozás:** egymásután, elágazás, ciklus; mindegyiknek egy bejárata és egy kijárata van, és ez a három elég minden algoritmushoz (Böhm–Jacopini-tétel).
+- **Ugróutasítások:** `break` (ki a ciklusból), `continue` (a következő körre), korai `return` (ki a metódusból), `while (true)` (a kijárat a ciklusmagban van). Rövid kódban olvashatóbbá tehetik a programot; a zárt forma mindig helyes.
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+int[] morning = [3, 8, 12, 15];                          // két rendezett sorozat
+int[] evening = [5, 8, 20];
+
+List<int> even = [];                                     // szétválogatás: egy listából kettő
+List<int> odd = [];
+foreach (int number in morning)
+{
+    if (number % 2 == 0)
+    {
+        even.Add(number);
+    }
+    else
+    {
+        odd.Add(number);
+    }
+}
+Console.WriteLine($"Párosak: {string.Join(" ", even)}; páratlanok: {string.Join(" ", odd)}");
+
+List<int> common = [];                                   // metszet: mindkettőben benne van
+List<int> eveningList = [.. evening];
+foreach (int number in morning)
+{
+    if (eveningList.Contains(number))
+    {
+        common.Add(number);
+    }
+}
+Console.WriteLine($"Közös: {string.Join(" ", common)}");
+
+List<int> merged = [];                                   // összefuttatás: két index
+int i = 0;
+int j = 0;
+while (i < morning.Length && j < evening.Length)
+{
+    if (morning[i] <= evening[j])
+    {
+        merged.Add(morning[i]);
+        i++;
+    }
+    else
+    {
+        merged.Add(evening[j]);
+        j++;
+    }
+}
+while (i < morning.Length)                               // a maradék
+{
+    merged.Add(morning[i]);
+    i++;
+}
+while (j < evening.Length)
+{
+    merged.Add(evening[j]);
+    j++;
+}
+Console.WriteLine($"Összefuttatva: {string.Join(" ", merged)}");
+
+int[] numbers = [9, 4, 7, 1];                            // minimumkiválasztásos rendezés
+for (int start = 0; start < numbers.Length - 1; start++)
+{
+    int minIndex = start;
+    for (int k = start + 1; k < numbers.Length; k++)
+    {
+        if (numbers[k] < numbers[minIndex])
+        {
+            minIndex = k;
+        }
+    }
+    (numbers[start], numbers[minIndex]) = (numbers[minIndex], numbers[start]);
+}
+Console.WriteLine($"Rendezve: {string.Join(" ", numbers)}");
+
+int firstBig = -1;                                       // keresés ugróutasítással (7.7)
+foreach (int number in merged)
+{
+    if (number > 10)
+    {
+        firstBig = number;
+        break;
+    }
+}
+Console.WriteLine($"Az első 10-nél nagyobb: {firstBig}");
+```
+
+A program kimenete:
+
+```text
+Párosak: 8 12; páratlanok: 3 15
+Közös: 8
+Összefuttatva: 3 5 8 8 12 15 20
+Rendezve: 1 4 7 9
+Az első 10-nél nagyobb: 12
+```
+
+## Mit ír ki?
+
+Előbb gondold végig papíron, utána futtasd le.
+
+**1.**
+
+```csharp
+int[] p = [2, 6, 9];
+int[] q = [1, 6, 7, 10];
+List<int> m = [];
+int i = 0;
+int j = 0;
+int steps = 0;
+while (i < p.Length && j < q.Length)
+{
+    steps++;
+    if (p[i] <= q[j])
+    {
+        m.Add(p[i]);
+        i++;
+    }
+    else
+    {
+        m.Add(q[j]);
+        j++;
+    }
+}
+Console.WriteLine($"A: {string.Join(" ", m)}");
+Console.WriteLine($"B: {steps} {i} {j}");
+```
+
+**2.**
+
+```csharp
+int[] a = [6, 2, 8, 4, 1];
+int swaps = 0;
+for (int k = 0; k < a.Length - 1; k++)
+{
+    if (a[k] > a[k + 1])
+    {
+        (a[k], a[k + 1]) = (a[k + 1], a[k]);
+        swaps++;
+    }
+}
+Console.WriteLine($"A: {string.Join(" ", a)}");
+Console.WriteLine($"B: {swaps}");
+int minIndex = 0;
+for (int k = 1; k < a.Length; k++)
+{
+    if (a[k] < a[minIndex])
+    {
+        minIndex = k;
+    }
+}
+(a[0], a[minIndex]) = (a[minIndex], a[0]);
+Console.WriteLine($"C: {string.Join(" ", a)}");
+```
+
+**3.**
+
+```csharp
+List<string> x = ["dió", "alma", "füge"];
+List<string> y = ["füge", "eper", "dió", "mák"];
+List<string> r = [];
+foreach (string s in x)
+{
+    if (!y.Contains(s))
+    {
+        r.Add(s);
+    }
+}
+foreach (string s in y)
+{
+    if (!x.Contains(s))
+    {
+        r.Add(s);
+    }
+}
+Console.WriteLine($"A: {string.Join(" ", r)}");
+Console.WriteLine($"B: {x.Count + y.Count - r.Count}");
+```
+
+**4.**
+
+```csharp
+int sum = 0;
+for (int n = 1; n <= 10; n++)
+{
+    if (n % 3 == 0)
+    {
+        continue;
+    }
+    if (n > 7)
+    {
+        break;
+    }
+    sum += n;
+}
+Console.WriteLine($"A: {sum}");
+int count = 0;
+for (int row = 1; row <= 3; row++)
+{
+    for (int col = 1; col <= 3; col++)
+    {
+        if (col == row)
+        {
+            break;
+        }
+        count++;
+    }
+}
+Console.WriteLine($"B: {count}");
+Console.WriteLine($"C: {Find([4, 9, 2], 9)} {Find([4, 9, 2], 5)}");
+
+static string Find(int[] numbers, int value)
+{
+    foreach (int number in numbers)
+    {
+        if (number == value)
+        {
+            return "van";
+        }
+    }
+    return "nincs";
+}
+```
+
+Az 1. blokk `A` sorából hiányzik egy szám. Melyik, és mit kellene a ciklus után írni, hogy bekerüljön? A 4. blokk `B` soránál figyeld meg, melyik ciklusból lép ki a `break`.
+
+## Kapott program: két csapat pontjai
+
+A `ch07-team-points.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+
+```csharp
+// Kapott program a 7. fejezethez: két csapat pontjai.
+#nullable disable
+int[] teamA = [12, 15, 15, 21, 30];
+int[] teamB = [9, 15, 18, 22, 27, 35];
+
+List<int> merged = [];
+int i = 0;
+int j = 0;
+while (true)
+{
+    if (i == teamA.Length || j == teamB.Length)
+    {
+        break;
+    }
+    if (teamA[i] < teamB[j])
+    {
+        merged.Add(teamA[i]);
+        i++;
+        continue;
+    }
+    merged.Add(teamB[j]);
+    j++;
+}
+Console.WriteLine($"Összefuttatva ({merged.Count} db): {string.Join(" ", merged)}");
+
+List<int> common = [];
+foreach (int a in teamA)
+{
+    foreach (int b in teamB)
+    {
+        if (a == b)
+        {
+            common.Add(a);
+            break;
+        }
+    }
+}
+Console.WriteLine($"Közös pontszámok: {string.Join(" ", common)}");
+```
+
+**Előbb értsd meg:**
+
+1. A két csapatnak összesen 11 pontszáma van, a program mégis csak 10 számot futtat össze. Melyik hiányzik, és miért?
+2. Hány kijárata van az első ciklusnak, és hol? Mit csinál benne a `continue`?
+3. A közös pontszámok között a 15 kétszer szerepel. Miért? Melyik ciklusból lép ki a `break`, és melyik megy tovább?
+4. Egyenlő pontszámnál melyik csapat eleme kerül előbb az összefuttatott listába?
+
+**Módosítsd:**
+
+1. Írd át az összefuttatást zárt formára (összetett feltételű `while`, benne `if`–`else`), és pótold a maradék átmásolását.
+2. A közös pontszámokat a `Contains` segítségével állítsd elő, ismétlődés nélkül, a belső ciklus és a `break` helyett.
+3. Írd ki azokat a pontszámokat is, amelyek csak az A csapatnál fordulnak elő (különbség).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | `Összefuttatva (10 db): 9 12 15 15 15 18 21 22 27 30`, `Közös pontszámok: 15 15` |
+| Az eredeti programból kiveszed a `continue;` sort | 11 szám, de nem sorrendben: `9 12 15 15 18 15 22 21 27 30 35`. A `continue` nélkül egy körben az A és a B csapat eleme is átkerül |
+| A módosított program | `Összefuttatva (11 db): 9 12 15 15 15 18 21 22 27 30 35`, `Közös pontszámok: 15`, `Csak az A csapatnál: 12 21 30` |
+
+## Gyakorló feladatok
+
+1. **Párosak és páratlanok.** Tölts fel egy 30 elemű tömböt 1 és 100 közötti véletlen számokkal (2026-os mag), és válogasd szét őket két listába egy bejárással. Írd ki mindkét listát rendezve, az elemszámukkal együtt. (Ellenőrzés: 17 páros és 13 páratlan szám.)
+2. **Három korcsoport.** A 6.3 ranglistájának életkorait válogasd szét három listába: gyerek (14 év alatti), fiatalkorú (14–17 éves), felnőtt. Írd ki a három létszámot és csoportonként a legidősebbet. (Ellenőrzés: 9, 7 és 84 fő.)
+3. **Közös osztók.** Írj `List<int> Divisors(int n)` metódust, amely egy szám összes osztóját adja vissza növekvő sorrendben (5.6), majd két bekért szám osztólistájából állítsd elő a közös osztókat (metszet). A legnagyobb közös osztó a metszet utolsó eleme. (84 és 126 közös osztói: 1, 2, 3, 6, 7, 14, 21, 42.)
+4. **Lottótalálatok.** A nyerőszámok a programban vannak: `[7, 15, 26, 83, 90]`. Kérj be öt különböző tippet 1 és 90 között (`ReadInt`, 5.1; ha egy szám már szerepelt, kérd újra, 3.3). Írd ki a találatokat (metszet) és a számukat, a be nem jött tippeket (különbség), és azokat a nyerőszámokat, amelyeket nem találtál el (a másik különbség).
+5. **Ismétlődés nélkül.** Egy rendezvény két napján a belépők neve egy-egy listába került; aki többször ment ki és be, többször szerepel. Írj `List<string> Distinct(List<string> items)` metódust, amely minden névből csak az első előfordulást tartja meg (az unió ötlete: csak az kerül az eredménybe, ami még nincs benne). Hány különböző látogató volt az első napon, a másodikon, és a két napon együtt? Hányan voltak ott mindkét napon?
+6. **Két osztály pontjai.** Két osztály dolgozatpontjai növekvő sorrendben, két listában vannak. Írj `List<int> Merge(List<int> first, List<int> second)` metódust, amely összefuttatja őket. Próbáld ki úgy is, hogy az egyik lista üres, és úgy is, hogy az egyik lista minden eleme kisebb a másik minden eleménél. Hány összehasonlítás kell ebben az utóbbi esetben?
+7. **Közös elemek két indexszel.** Ha két lista rendezett, és egyikben sincs ismétlődés, a metszetükhöz nem kell `Contains`. Két index halad, ahogy az összefuttatásnál: ha a két mutatott elem egyenlő, az közös elem (bekerül az eredménybe, és mindkét index lép); különben a kisebbik elem indexe lép. Írd meg, és számold az összehasonlításokat. Próbáld ki a 3 és az 5 többszörösein 60-ig (20 és 12 elem): a metszet `15 30 45 60`, 28 összehasonlítással. Legfeljebb hány összehasonlítás kellene a 7.2 módszerével? Írd meg ugyanígy az uniót is: az egyenlő elem csak egyszer kerül át.
+8. **Rendezések versenye.** Emeld metódusba a minimumkiválasztásos rendezést is úgy, hogy a számlálóit tuple-ként adja vissza (ahogy a 7.5 `BubbleSort` metódusa). Tölts fel egy 100 elemű tömböt véletlen kétjegyű számokkal (`random.Next(10, 100)`, 2026-os mag), és rendezd egy-egy másolatát a két módszerrel. (Ellenőrzés: buborékrendezés 4884 összehasonlítás és 2312 csere; minimumkiválasztás 4950 összehasonlítás és 95 csere.) Próbáld ki már rendezett és fordított sorrendű tömbön is. Melyik módszer mikor jár jobban?
+9. **Oda és vissza.** Az alábbi programrészlet számokat kér be 0 végjelig, és a pozitívakat összegzi. Írd át zárt formára: `break`, `continue` és `while (true)` nélkül (a kérdést a ciklus előtt is fel kell tenni, 2.4). Aztán a másik irány: a 6. fejezet 9. gyakorló feladatának `IsSorted` metódusát írd meg korai `return` utasítással. Mindkét esetben ellenőrizd, hogy a két változat ugyanazt adja.
+
+    ```csharp
+    int sum = 0;
+    while (true)
+    {
+        int number = ReadInt("Szám (0: vége): ", -100, 100);
+        if (number == 0)
+        {
+            break;
+        }
+        if (number < 0)
+        {
+            continue;
+        }
+        sum += number;
+    }
+    Console.WriteLine($"A pozitív számok összege: {sum}");
+    ```
+
+10. **Keresd meg!** A 7.3 két maradékmásoló ciklusa egy-egy sorral is kiváltható. Nyisd meg a [List&lt;T&gt; osztály](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1) leírását, és keresd meg azt a metódust, amely egy lista végére egy másik gyűjtemény **összes** elemét hozzáfűzi, és azt, amelyik a lista egy szakaszát (kezdőindex és darabszám) új listaként adja vissza. Írd át velük a 6. gyakorló feladat `Merge` metódusát. Mit ad vissza a második metódus, ha a kezdőindex éppen a lista elemszáma, a darabszám pedig 0? Mi történik, ha a szakasz kilóg a listából?
+
+> **Vizsgaszemmel.**
+>
+> - **Két lista összevetése:** a „ki szerepel mindkettőben”, „ki hiányzik”, „ki új” kérdés metszet és különbség. Írd a kérdés mellé a tétel nevét, és a végén ellenőrizd a létszámokat.
+> - **Két csoport:** ha a feladat két részre bontja az adatokat, egy bejárás és `if`–`else` kell; a két létszám összege az összes elem.
+> - **Rendezés:** a vizsgafeladathoz jellemzően elég a beépített rendezés (`Sort`, `Array.Sort`, később a LINQ `OrderBy` metódusa). Saját rendezést akkor írj, ha a feladat kifejezetten azt kéri.
+> - **Ugróutasítás:** a feladat jellemzően az eredményt kéri, nem a formát. Azt a formát használd, amelyikben biztos vagy. A tipikus hibák: a `break` a belső ciklusból lép ki, nem a külsőből; a `continue` átugorja a léptetést; a korai `return` után kimarad egy kiírás, amely a metódus végén állt.
+> - **Előfeltétel:** az összefuttatás (és később a bináris keresés) rendezett adatot vár. Ha a feladat nem mondja ki, hogy az adat rendezett, ne építs rá.
 
 <!-- pdf-page-break -->
 

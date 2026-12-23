@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="A három vezérlési szerkezet folyamatábrája: egymásután, elágazás és ciklus, mindegyiknek egy bejárata és egy kijárata van; a negyedik ábrán a break második kijáratot nyit a ciklusból.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506b"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5d6878"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .lab { font-size: 12px; fill: #1b2330; }
+      .val { font-size: 13px; fill: #1b2330; text-anchor: middle; }
+      .dim { font-size: 13px; fill: #5d6878; text-anchor: middle; }
+      .box { fill: #ffffff; stroke: #5d6878; stroke-width: 1; }
+      .done { fill: #f3f5f8; stroke: #d9dee6; stroke-width: 1; }
+      .hot { fill: #e6f0f4; stroke: #14506b; stroke-width: 1.4; }
+      .flow { fill: none; stroke: #5d6878; stroke-width: 1.2; }
+      .ref { fill: none; stroke: #14506b; stroke-width: 1.4; }
+      .dash { fill: none; stroke: #14506b; stroke-width: 1.4; stroke-dasharray: 5 3; }
+    </style>
+  </defs>
+  <text class="sans title" x="85" y="22" text-anchor="middle">egymásután</text>
+  <text class="sans note" x="85" y="38" text-anchor="middle">(szekvencia)</text>
+  <circle cx="85" cy="52" r="3.5" fill="#5d6878"/>
+  <path class="flow" d="M 85 52 L 85 86" marker-end="url(#arrow-ink)"/>
+  <rect class="box" x="39" y="88" width="92" height="26" rx="2"/>
+  <text class="sans note" x="85" y="105" text-anchor="middle">utasítás</text>
+  <path class="flow" d="M 85 114 L 85 148" marker-end="url(#arrow-ink)"/>
+  <rect class="box" x="39" y="150" width="92" height="26" rx="2"/>
+  <text class="sans note" x="85" y="167" text-anchor="middle">utasítás</text>
+  <path class="flow" d="M 85 176 L 85 210" marker-end="url(#arrow-ink)"/>
+  <rect class="box" x="39" y="212" width="92" height="26" rx="2"/>
+  <text class="sans note" x="85" y="229" text-anchor="middle">utasítás</text>
+  <path class="flow" d="M 85 238 L 85 271" marker-end="url(#arrow-ink)"/>
+  <circle cx="85" cy="276" r="3.5" fill="#5d6878"/>
+  <text class="sans title" x="250" y="22" text-anchor="middle">elágazás</text>
+  <text class="sans note" x="250" y="38" text-anchor="middle">(szelekció)</text>
+  <circle cx="250" cy="52" r="3.5" fill="#5d6878"/>
+  <path class="flow" d="M 250 52 L 250 82" marker-end="url(#arrow-ink)"/>
+  <path class="box" d="M 250 84 L 290 104 L 250 124 L 210 104 z"/>
+  <text class="sans note" x="250" y="108" text-anchor="middle">feltétel</text>
+  <path class="flow" d="M 210 104 L 202 104 L 202 158" marker-end="url(#arrow-ink)"/>
+  <path class="flow" d="M 290 104 L 298 104 L 298 158" marker-end="url(#arrow-ink)"/>
+  <text class="sans note" x="196" y="136" text-anchor="end">igaz</text>
+  <text class="sans note" x="304" y="136">hamis</text>
+  <rect class="box" x="166" y="160" width="72" height="26" rx="2"/>
+  <text class="sans note" x="202" y="177" text-anchor="middle">egyik ág</text>
+  <rect class="box" x="262" y="160" width="72" height="26" rx="2"/>
+  <text class="sans note" x="298" y="177" text-anchor="middle">másik ág</text>
+  <path class="flow" d="M 202 186 L 202 226 L 298 226 L 298 186"/>
+  <path class="flow" d="M 250 226 L 250 271" marker-end="url(#arrow-ink)"/>
+  <circle cx="250" cy="276" r="3.5" fill="#5d6878"/>
+  <text class="sans title" x="410" y="22" text-anchor="middle">ciklus</text>
+  <text class="sans note" x="410" y="38" text-anchor="middle">(iteráció)</text>
+  <circle cx="410" cy="52" r="3.5" fill="#5d6878"/>
+  <path class="flow" d="M 410 52 L 410 82" marker-end="url(#arrow-ink)"/>
+  <path class="box" d="M 410 84 L 450 104 L 410 124 L 370 104 z"/>
+  <text class="sans note" x="410" y="108" text-anchor="middle">feltétel</text>
+  <path class="flow" d="M 410 124 L 410 158" marker-end="url(#arrow-ink)"/>
+  <text class="sans note" x="416" y="144">igaz</text>
+  <rect class="box" x="364" y="160" width="92" height="26" rx="2"/>
+  <text class="sans note" x="410" y="177" text-anchor="middle">ciklusmag</text>
+  <path class="flow" d="M 410 186 L 410 208 L 348 208 L 348 104 L 368 104" marker-end="url(#arrow-ink)"/>
+  <path class="flow" d="M 450 104 L 476 104 L 476 271" marker-end="url(#arrow-ink)"/>
+  <text class="sans note" x="482" y="136">hamis</text>
+  <circle cx="476" cy="276" r="3.5" fill="#5d6878"/>
+  <text class="sans title" x="580" y="22" text-anchor="middle">ciklus break-kel</text>
+  <text class="sans note" x="580" y="38" text-anchor="middle">két kijárat</text>
+  <circle cx="580" cy="52" r="3.5" fill="#5d6878"/>
+  <path class="flow" d="M 580 52 L 580 82" marker-end="url(#arrow-ink)"/>
+  <path class="box" d="M 580 84 L 620 104 L 580 124 L 540 104 z"/>
+  <text class="sans note" x="580" y="108" text-anchor="middle">feltétel</text>
+  <path class="flow" d="M 580 124 L 580 158" marker-end="url(#arrow-ink)"/>
+  <text class="sans note" x="586" y="144">igaz</text>
+  <rect class="box" x="534" y="160" width="92" height="26" rx="2"/>
+  <text class="sans note" x="580" y="177" text-anchor="middle">ciklusmag</text>
+  <path class="flow" d="M 580 186 L 580 208 L 518 208 L 518 104 L 538 104" marker-end="url(#arrow-ink)"/>
+  <path class="flow" d="M 620 104 L 646 104 L 646 271" marker-end="url(#arrow-ink)"/>
+  <text class="sans note" x="652" y="136">hamis</text>
+  <circle cx="646" cy="276" r="3.5" fill="#5d6878"/>
+  <path class="dash" d="M 608 186 L 608 271" marker-end="url(#arrow)"/>
+  <circle cx="608" cy="276" r="3.5" fill="#14506b"/>
+  <text class="mono note" x="602" y="236" text-anchor="end" fill="#14506b" font-weight="700">break</text>
+  <text class="sans note" x="75" y="55" text-anchor="end">be</text>
+  <text class="sans note" x="240" y="55" text-anchor="end">be</text>
+  <text class="sans note" x="400" y="55" text-anchor="end">be</text>
+  <text class="sans note" x="570" y="55" text-anchor="end">be</text>
+  <text class="sans note" x="75" y="280" text-anchor="end">ki</text>
+  <text class="sans note" x="240" y="280" text-anchor="end">ki</text>
+  <text class="sans note" x="466" y="280" text-anchor="end">ki</text>
+  <text class="sans note" x="656" y="280">ki</text>
+  <text class="sans note" x="598" y="280" text-anchor="end">ki</text>
+</svg>

@@ -17,11 +17,14 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - 04. fejezet: új 4.8 feladat haladóknak (reguláris kifejezés: rendszámok és időpontok kigyűjtése, bemenet ellenőrzése mintával); a 4.6 helyben megtanítja a legnagyobb megjegyzését (nem utal előre a 6. fejezetre); az 1. és a 2. gyakorló feladat összevonva, a 10. az első „Keresd meg!” feladat (dokumentációból kikeresendő metódus); színek a mintákban.
 - 05. fejezet: a keresés és a prímvizsgálat zárt formában (ciklus, amely megáll a találatnál; egy `return` a metódus végén); saját `WriteLineColored` metódus váltja a kézzel állított színeket; a metódus hatóköre néven nevezve; „Mikor írj megjegyzést?” doboz; a „Mit ír ki?” negyedik blokkja; a 2. és a 3. gyakorló feladat összevonva, a 10. „Keresd meg!” feladat (`Math` osztály).
 - 06. fejezet: új cím (Programozási tételek 1.: egy sorozat); a keresés, az eldöntés és a „mind” megálló ciklussal (6.3, 6.8, tételtábla, mintaprogram, „Mit ír ki?”, kapott program megoldása); a 6.7 a beépített rendezésé (két tömb együtt, medián), a buborékrendezés a 7.4-be kerül; a 2., a 9. és a 10. gyakorló feladat új (a régiek a 07. fejezetbe mennek), a 10. „Keresd meg!” feladat (`Array` osztály); színek.
+- 6.7: a feladat adatai (a futók neve és ideje) kódblokkban is szerepelnek.
 
 ### Hozzáadva
 
+- 07. fejezet (új): Programozási tételek 2. Szétválogatás (7.1); metszet, unió és különbség ciklussal (7.2); összefuttatás (7.3); buborékrendezés korai megállással (7.4); minimumkiválasztásos rendezés, az összehasonlítások és a cserék száma (7.5); záró feladat (7.6); a strukturált programozás tétele és az ugróutasítások, a zárt és az ugróutasításos forma egymás mellett (7.7). Öt ábra, összefoglalás mintaprogrammal, „Mit ír ki?”, kapott program (`ch07-team-points.cs`), tíz gyakorló feladat.
 - PDF: a minta kimenetek színesek lehetnek. A színeket a blokk előtti `<!-- színek: … -->` megjegyzés adja meg, amelyet a `tools/conshot.py` a program tényleges futásából rögzít.
 - Ábrák: SVG-fájlok az `img` mappában (`fig-NN-….svg`), a jegyzetben képként hivatkozva; a PDF-ben a kép alatt megjelenik a leírása.
+- PDF: a hosszú, ábrás doboz oldalak között törhet (`<!-- pdf-breakable -->` a doboz címe után); két kódváltozat egymás mellett táblázatban (`class="compare"`).
 - Ellenőrzők: `tools/check_refs.py` (a fejezet- és feladathivatkozások létezőre mutatnak-e, melyik mutat előre) és `tools/check_order.py` (egy nyelvi eszköz csak a tanítása után szerepel-e a kódokban).
 
 ## [0.17] – 2026-12-23

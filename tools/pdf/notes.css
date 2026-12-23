@@ -67,3 +67,15 @@ figure { margin: 8pt 0 6pt 0; }
 figure img, figure svg { max-width: 100%; height: auto; }
 figcaption { display: block; font-size: 8.5pt; line-height: 1.35; color: var(--muted); margin-top: 3pt; }
 blockquote figure { margin: 6pt 0 4pt 0; }
+
+/* hosszú doboz (<!-- pdf-breakable --> a dobozban): törhet, de csak a belső blokkjai között; a címe a tartalmával marad */
+.flow blockquote { break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.flow blockquote > p:first-child { break-after: avoid; }
+figure { break-inside: avoid; }
+
+/* két kódváltozat egymás mellett (7.7): két egyforma hasáb; a pár címsora a kódjával marad */
+table.compare { table-layout: fixed; }
+table.compare th, table.compare td { width: 50%; }
+table.compare tr:has(> td[colspan]) { break-after: avoid; }
+table.compare td[colspan] { border-bottom: 0; padding-top: 7pt; padding-bottom: 0; }
+table.compare pre, table.compare div.sourceCode { margin: 2pt 0; }

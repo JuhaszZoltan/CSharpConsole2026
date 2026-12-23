@@ -10,6 +10,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch04-monogram.cs` | 04 – monogram | – | – |
 | `ch05-test-scores.cs` | 05 – dolgozatpontok | – | – |
 | `ch06-winter-temperatures.cs` | 06 – téli hőmérsékletek | – | – |
+| `ch07-team-points.cs` | 07 – két csapat pontjai | – | – |
 | `ch08-shopping-cart.cs` | 08 – bevásárlókosár | – | – |
 | `ch09-hikes.cs` | 09 – túranapló | `hikes.txt` | – |
 | `ch10-donations.cs` | 10 – elnyelt hiba | `donations.csv` | – |

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" width="680" height="262" role="img" aria-label="Összefuttatás két indexszel: az a és a b index a két rendezett lista következő elemére mutat; mindig a kisebb kerül át a közös listába, és annak az indexe lép tovább.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506b"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5d6878"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .lab { font-size: 12px; fill: #1b2330; }
+      .val { font-size: 13px; fill: #1b2330; text-anchor: middle; }
+      .dim { font-size: 13px; fill: #5d6878; text-anchor: middle; }
+      .box { fill: #ffffff; stroke: #5d6878; stroke-width: 1; }
+      .done { fill: #f3f5f8; stroke: #d9dee6; stroke-width: 1; }
+      .hot { fill: #e6f0f4; stroke: #14506b; stroke-width: 1.4; }
+      .flow { fill: none; stroke: #5d6878; stroke-width: 1.2; }
+      .ref { fill: none; stroke: #14506b; stroke-width: 1.4; }
+      .dash { fill: none; stroke: #14506b; stroke-width: 1.4; stroke-dasharray: 5 3; }
+    </style>
+  </defs>
+  <text class="mono lab" x="98" y="50" text-anchor="end">lineA</text>
+  <rect class="done" x="110" y="30" width="62" height="30"/>
+  <text class="mono dim" x="141" y="49.5">7:05</text>
+  <rect class="done" x="172" y="30" width="62" height="30"/>
+  <text class="mono dim" x="203" y="49.5">7:25</text>
+  <rect class="hot" x="234" y="30" width="62" height="30"/>
+  <text class="mono val" x="265" y="49.5" font-weight="700">7:45</text>
+  <rect class="box" x="296" y="30" width="62" height="30"/>
+  <text class="mono val" x="327" y="49.5">8:05</text>
+  <rect class="box" x="358" y="30" width="62" height="30"/>
+  <text class="mono val" x="389" y="49.5">8:25</text>
+  <path class="ref" d="M 265 80 L 265 64" marker-end="url(#arrow)"/>
+  <text class="mono lab" x="265.0" y="93" text-anchor="middle" font-weight="700">a</text>
+  <text class="mono lab" x="98" y="132" text-anchor="end">lineB</text>
+  <rect class="done" x="110" y="112" width="62" height="30"/>
+  <text class="mono dim" x="141" y="131.5">7:10</text>
+  <rect class="done" x="172" y="112" width="62" height="30"/>
+  <text class="mono dim" x="203" y="131.5">7:20</text>
+  <rect class="done" x="234" y="112" width="62" height="30"/>
+  <text class="mono dim" x="265" y="131.5">7:40</text>
+  <rect class="hot" x="296" y="112" width="62" height="30"/>
+  <text class="mono val" x="327" y="131.5" font-weight="700">7:45</text>
+  <rect class="box" x="358" y="112" width="62" height="30"/>
+  <text class="mono val" x="389" y="131.5">8:00</text>
+  <rect class="box" x="420" y="112" width="62" height="30"/>
+  <text class="mono val" x="451" y="131.5">8:30</text>
+  <rect class="box" x="482" y="112" width="62" height="30"/>
+  <text class="mono val" x="513" y="131.5">8:50</text>
+  <path class="ref" d="M 327 162 L 327 146" marker-end="url(#arrow)"/>
+  <text class="mono lab" x="327.0" y="175" text-anchor="middle" font-weight="700">b</text>
+  <text class="mono lab" x="98" y="226" text-anchor="end">közös</text>
+  <rect class="done" x="110" y="206" width="62" height="30"/>
+  <text class="mono dim" x="141" y="225.5">7:05</text>
+  <rect class="done" x="172" y="206" width="62" height="30"/>
+  <text class="mono dim" x="203" y="225.5">7:10</text>
+  <rect class="done" x="234" y="206" width="62" height="30"/>
+  <text class="mono dim" x="265" y="225.5">7:20</text>
+  <rect class="done" x="296" y="206" width="62" height="30"/>
+  <text class="mono dim" x="327" y="225.5">7:25</text>
+  <rect class="done" x="358" y="206" width="62" height="30"/>
+  <text class="mono dim" x="389" y="225.5">7:40</text>
+  <rect x="420" y="206" width="62" height="30" fill="#ffffff" stroke="#14506b" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text class="mono val" x="451.0" y="225.5">?</text>
+  <text class="sans note" x="310.0" y="93">7:45 &lt;= 7:45, ezért az A vonal busza kerül át, és az a lép tovább</text>
+  <text class="sans note" x="496" y="218">ide kerül a kisebb;</text>
+  <text class="sans note" x="496" y="232">egyenlőnél az első listáé</text>
+</svg>
