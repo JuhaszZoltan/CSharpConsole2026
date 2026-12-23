@@ -161,7 +161,9 @@ def main():
     closed_until = None
     if "--closed-until" in args:
         a, b = args[args.index("--closed-until") + 1].split(".")
-        closed_until = notes.tasks[(int(a), int(b))].pos
+        key = (int(a), int(b))
+        # ha a feladat még nincs megírva, a fejezet végéig tart a zárt forma
+        closed_until = notes.tasks[key].pos if key in notes.tasks else (int(a), 10 ** 6)
     sol = args[args.index("--sol") + 1] if "--sol" in args else None
 
     taught, used = {}, {}           # elem -> (pos, sor, Section)
