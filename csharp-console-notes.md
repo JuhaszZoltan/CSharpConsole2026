@@ -65,7 +65,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |---|---|---|---|
 | I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
 |  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
-|  | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra&nbsp;vár |
+|  | 03 | Tömb, lista, szótár, érték- és referenciatípus | lektorálásra&nbsp;vár |
 |  | 04 | Szövegek | lektorálásra&nbsp;vár |
 |  | 05 | Metódusok | lektorálásra&nbsp;vár |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat | lektorálásra&nbsp;vár |
@@ -1938,19 +1938,19 @@ else
 
 <!-- pdf-page-break -->
 
-# 03 – Tömb, lista, érték- és referenciatípus
+# 03 – Tömb, lista, szótár, érték- és referenciatípus
 
 | | |
 |---|---|
-| **Témakör** | tömb (`int[]`, `string[]`), indexelés, `Length`, `foreach`; `Array.Sort`; lista (`List<T>`): `Add`, `Insert`, `Remove`, `Count`, `Contains`, `IndexOf`, `Sort`; a típusparaméter (`<T>`); `string.Join`; kétdimenziós tömb (`bool[,]`, `GetLength`); érték- és referenciatípus, verem, halom, szemétgyűjtés; párhuzamos listák |
+| **Témakör** | tömb (`int[]`, `string[]`), indexelés, `Length`, `foreach`; `Array.Sort`; lista (`List<T>`): `Add`, `Insert`, `Remove`, `Count`, `Contains`, `IndexOf`, `Sort`; a típusparaméter (`<T>`); `string.Join`; kétdimenziós tömb (`bool[,]`, `GetLength`); érték- és referenciatípus, verem, halom, szemétgyűjtés; párhuzamos listák; szótár (`Dictionary<TKey, TValue>`): kulcs és érték, `ContainsKey`, bejárás (`KeyValuePair`) |
 | **Előfeltétel** | 02. fejezet: elágazás, `for`, `do`–`while`, bekérés ellenőrzéssel |
-| **Törzsfeladatok** | 3.1, 3.2, 3.3, 3.5, 3.6 |
-| **Becsült idő** | kb. 8 tanóra |
-| **Forrás** | a 3.1, 3.2, 3.3, 3.6 és 3.7 feladat, valamint az 1–5. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
+| **Törzsfeladatok** | 3.1, 3.2, 3.3, 3.5, 3.6, 3.7 |
+| **Becsült idő** | kb. 9 tanóra |
+| **Forrás** | a 3.1, 3.2, 3.3, 3.6 és 3.8 feladat, valamint az 1–5. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
 
-Eddig minden adatnak saját változója volt. Ha öt ember magasságát kell eltárolni, öt változó még elmegy, de ötszáznál már nem. Ebben a fejezetben egy névvel sok adatot tárolsz: **tömbben** (array), ha előre tudod, hány adat lesz, és **listában** (list), ha nem. A fejezet közepén kiderül egy fontos dolog is: a tömb és a lista másképp viselkedik értékadáskor, mint egy szám.
+Eddig minden adatnak saját változója volt. Ha öt ember magasságát kell eltárolni, öt változó még elmegy, de ötszáznál már nem. Ebben a fejezetben egy névvel sok adatot tárolsz: **tömbben** (array), ha előre tudod, hány adat lesz, és **listában** (list), ha nem. A fejezet közepén kiderül egy fontos dolog is: a tömb és a lista másképp viselkedik értékadáskor, mint egy szám. A végén jön a **szótár** (dictionary): ebben az adatot nem a sorszáma, hanem egy általad választott kulcs alapján találod meg.
 
-**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Lista](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/lista/), [Alap típusok a C# nyelvben](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/alap-tipusok-a-c-nyelvben/).
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Lista](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/lista/), [Asszociatív tömb (Dictionary)](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/asszociativ-tomb-dictionary/), [Alap típusok a C# nyelvben](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/alap-tipusok-a-c-nyelvben/).
 
 ---
 
@@ -2427,7 +2427,105 @@ A gyorshajtók sora sárga. Ha nem volt gyorshajtó, az erről szóló sor zöld
 
 ---
 
-## 3.7 Szekrénysor
+## 3.7 Szótárfüzet
+
+**Cél:** angol–magyar szótárfüzet informatikai szavakkal. A füzetben négy szó már benne van. A program angol szót kér: ha ismeri, kiírja a jelentését; ha nem, megkérdezi, és megjegyzi. Üres sorra (Enter) kiírja a füzet teljes tartalmát.
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-32 cián; 5:3-34 sárga; 9:1-21 cián -->
+```text
+Angol–magyar szótárfüzet (4 szó)
+Angol szó (Enter: vége): «mouse»
+  mouse: egér
+Angol szó (Enter: vége): «printer»
+  Ezt még nem ismerem. Mit jelent? «nyomtató»
+Angol szó (Enter: vége): «printer»
+  printer: nyomtató
+Angol szó (Enter: vége): «»
+A füzetben 5 szó van:
+  keyboard   billentyűzet
+  mouse      egér
+  screen     képernyő
+  folder     mappa
+  printer    nyomtató
+```
+
+A cím és a lista fejsora cián, a visszakérdezés sárga.
+
+> **Új elem: szótár (`Dictionary<TKey, TValue>`)**
+>
+> <!-- pdf-breakable -->
+>
+> A listában az elemet a **sorszáma** (indexe) alapján éred el: `names[2]`. A **szótárban** (dictionary) a sorszám helyén egy általad választott **kulcs** (key) áll, és ahhoz tartozik az **érték** (value). Úgy működik, mint a szótárfüzet: a szó a kulcs, a jelentése az érték.
+>
+> ```csharp
+> Dictionary<string, string> meanings = [];      // a kulcs típusa string, az értéké is string
+> meanings["mouse"] = "egér";                    // új kulcs–érték pár
+> meanings["screen"] = "képernyő";
+>
+> Console.WriteLine(meanings["mouse"]);          // egér: az érték a kulcs alapján
+> Console.WriteLine(meanings.Count);             // 2: a párok száma
+> ```
+>
+> | Mit szeretnél? | Hogyan? |
+> |---|---|
+> | Új pár felvétele | `meanings["folder"] = "mappa";` |
+> | Meglévő érték átírása | ugyanígy: `meanings["mouse"] = "egér (eszköz)";` |
+> | Érték kiolvasása | `meanings["mouse"]` |
+> | Van-e ilyen kulcs? | `meanings.ContainsKey("mouse")` (`true` vagy `false`) |
+> | Pár törlése | `meanings.Remove("mouse");` |
+> | Hány pár van? | `meanings.Count` |
+>
+> - A típus neve után két típus áll: elöl a kulcsé, utána az értéké (a 3.2 feladat listájának egy típusparamétere volt, a szótárnak kettő van). A `Dictionary<string, int>` szótárban a kulcs szöveg, az érték egész szám.
+> - **A kulcs egyedi.** Egy kulcshoz egy érték tartozik; ha meglévő kulcsnak adsz értéket, a régi érték elvész.
+> - **Nem létező kulcs olvasása hiba.** Ha nincs `printer` kulcs, a `meanings["printer"]` leállítja a programot (`KeyNotFoundException`). Olvasás előtt kérdezz rá: `ContainsKey`.
+> - A kulcs betűre pontos: a `"mouse"` és a `"Mouse"` két külön kulcs.
+>
+> Bejárás: a szótár elemei **kulcs–érték párok**, a típusuk `KeyValuePair<TKey, TValue>`. A pár két része a `Key` és a `Value`:
+>
+> ```csharp
+> foreach (KeyValuePair<string, string> pair in meanings)
+> {
+>     Console.WriteLine($"{pair.Key}: {pair.Value}");
+> }
+> ```
+>
+> A szótár keresésre való, nem sorba rakásra: a bejárás sorrendjére ne építs (többnyire a felvétel sorrendje, de ezt a szótár nem ígéri).
+>
+> Bővebben: [Dictionary](https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2), [Asszociatív tömb (Dictionary)](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/asszociativ-tomb-dictionary/)
+
+> **Jó tudni: lista vagy szótár?**
+>
+> - **Lista** kell, ha az adatokat sorban tárolod és sorban járod be, vagy ha ugyanaz az adat többször is szerepelhet.
+> - **Szótár** kell, ha egy adatot egy másik alapján keresel: a szóhoz a jelentését, a névhez a pontszámot, a rendszámhoz a sebességet. A 3.6 két párhuzamos listájában egy autó sebességéhez előbb a rendszám sorszámát kellene megkeresni (`IndexOf`); a szótárban a rendszám maga a kulcs.
+
+**Működés:**
+
+1. Hozz létre egy `Dictionary<string, string>` szótárat, és vedd fel a négy szót: `keyboard` (billentyűzet), `mouse` (egér), `screen` (képernyő), `folder` (mappa).
+2. Írd ki a címet a szavak számával (`Count`).
+3. Ciklus: kérj be egy angol szót. Ha nem üres, és a szótár ismeri (`ContainsKey`), írd ki a jelentését. Ha nem ismeri, kérd be a jelentését, és vedd fel a szótárba.
+4. Üres sor után írd ki a szavak számát, majd `foreach` ciklussal az összes párt: a kulcsot 10 karakter szélesen, balra igazítva (`{pair.Key,-10}`).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta kimenet bemenetei | a `printer` elsőre ismeretlen, másodszorra már megvan; a végén 5 szó |
+| Elsőre Enter | a négy eredeti szó |
+| `Mouse` nagy kezdőbetűvel | a program nem ismeri, új szóként veszi fel; a végén a `mouse` és a `Mouse` is szerepel |
+| A `ContainsKey` vizsgálat nélkül, rögtön `meanings[word]`, ismeretlen szóval | a program leáll: `KeyNotFoundException: The given key 'printer' was not present in the dictionary.` |
+| A ciklus előtt még egy sor: `meanings["mouse"] = "egér (eszköz)";` | továbbra is 4 szó; a `mouse` jelentése az új |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki a szavakat ábécérendben: a kulcsokból készíts listát (`List<string> words = [.. meanings.Keys];`), rendezd, és a listán végigmenve olvasd ki a jelentéseket.
+- Kikérdező: sorsolj egy szót a kulcsok listájából, kérdezd meg a jelentését, és írd ki, jó volt-e a válasz.
+- Írd át a 3.6 feladatot szótárral: a kulcs a rendszám, az érték a sebesség. Mi történik, ha ugyanaz a rendszám kétszer halad el? Mikor jobb mégis a két lista?
+
+---
+
+## 3.8 Szekrénysor
 
 **Cél:** az iskola öltözőjében 100 szekrény áll sorban, mind zárva. Száz diák sorban végigmegy a szekrénysoron. Az 1. diák minden szekrényt kinyit. A 2. diák minden második szekrény állapotát megváltoztatja (ha nyitva van, bezárja, ha zárva, kinyitja), a 3. diák minden harmadikét, és így tovább, egészen a 100. diákig, aki csak a 100. szekrényhez nyúl. Melyik szekrények maradnak nyitva? Ez a fejezet záró feladata.
 
@@ -2483,6 +2581,7 @@ Nyitott szekrények: 10
 - Értéktípus (`int`, `double`, `bool`): az értékadás másol. Referenciatípus (tömb, lista, osztály): az értékadás a hivatkozást másolja, a két név ugyanarra az adatra mutat. Másolat: `[.. first]`. A `string` nem módosítható.
 - A változók a veremben vannak, a tömbök, a listák és az objektumok a halomban. Amire már semmi nem hivatkozik, azt a szemétgyűjtő felszabadítja.
 - Párhuzamos listák: azonos indexű elemek tartoznak össze. Működik, de könnyű elrontani; a 08. fejezetben az objektumlista váltja fel.
+- Szótár: `Dictionary<string, string> meanings = [];`, kulcshoz érték. Felvétel és átírás: `meanings["mouse"] = "egér";`, olvasás: `meanings["mouse"]`. A kulcs egyedi; nem létező kulcs olvasása hiba, előtte `ContainsKey`. Bejárás: `foreach (KeyValuePair<string, string> pair in meanings)`, benne `pair.Key` és `pair.Value`.
 
 A fejezet mintái egy programban:
 
@@ -2508,9 +2607,19 @@ Console.WriteLine($"scores[1] = {scores[1]}");    // 10 lett
 int[,] table = new int[2, 3];                     // kétdimenziós tömb: 2 sor, 3 oszlop
 table[1, 2] = 5;
 Console.WriteLine($"{table.GetLength(0)} × {table.GetLength(1)}, utolsó elem: {table[1, 2]}");
+
+Dictionary<string, int> scoreByName = [];         // szótár: kulcs a név, érték a pontszám
+for (int i = 0; i < names.Length; i++)
+{
+    scoreByName[names[i]] = scores[i];
+}
+if (scoreByName.ContainsKey("Csilla"))            // nem létező kulcs olvasása hiba lenne
+{
+    Console.WriteLine($"Csilla pontszáma: {scoreByName["Csilla"]}");
+}
 ```
 
-A program kimenete: `Megfelelt: 2 fő (Anna, Csilla)`, `scores[1] = 10`, `2 × 3, utolsó elem: 5`.
+A program kimenete: `Megfelelt: 2 fő (Anna, Csilla)`, `scores[1] = 10`, `2 × 3, utolsó elem: 5`, `Csilla pontszáma: 15`.
 
 ## Mit ír ki?
 
@@ -2567,6 +2676,22 @@ t = t + "fény";
 Console.WriteLine($"C: {s}");
 ```
 
+**4.**
+
+```csharp
+Dictionary<string, int> stock = [];
+stock["toll"] = 12;
+stock["füzet"] = 5;
+stock["toll"] = 9;
+stock["radír"] = stock["füzet"] + 1;
+Console.WriteLine($"A: {stock.Count}");
+Console.WriteLine($"B: {stock["toll"]}");
+Console.WriteLine($"C: {stock.ContainsKey("Toll")}");
+stock.Remove("füzet");
+Console.WriteLine($"D: {stock.Count} {stock.ContainsKey("füzet")}");
+Console.WriteLine($"E: {stock["radír"]}");
+```
+
 ## Kapott program: bevásárlólista
 
 A `ch03-shopping-list.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
@@ -2615,8 +2740,8 @@ Console.WriteLine($"Tej nélkül: {items.Count} tétel");
 4. **Átutalások.** Egy bank 12 napon át rögzíti az átutalások számát. Kérd be őket egy tömbbe, és írd ki a napi átlagot, valamint azt, hány napon volt az átlagnál több átutalás.
 5. **Internetezés.** Egy 10 fős csoport tagjainak neve egy tömbben van (gyűjteménykifejezéssel add meg), a napi internetezésük órában egy másik tömbben (0 és 9 közötti véletlen számok). Írd ki az átlagot, azt, hányan interneteznek két óránál többet, és hogy van-e, aki egyáltalán nem.
 6. **Torpedó.** Egy 10 × 10-es `bool[,]` tábla mezői kezdetben üresek (`false`). Helyezz el rajta véletlenszerűen 10 hajót (két hajó nem kerülhet ugyanarra a mezőre), és rajzold ki a táblát sor- és oszlopjelöléssel (`A`–`J`, `1`–`10`): a hajó jele `H`, az üres mezőé `.`. A jelölések ciánok, a hajók sárgák.
-7. **Lista műveletei.** Indulj a `["hétfő", "kedd", "csütörtök", "péntek"]` listából. Szúrd be a szerdát a helyére (`Insert`), fűzd a végére a szombatot és a vasárnapot, töröld a pénteket (`Remove`), és írd ki a listát minden lépés után. Melyik index lett a csütörtöké?
-8. **Fordított sorrend.** Kérj be számokat 0-ig egy listába, és írd ki őket fordított sorrendben, `for` ciklussal visszafelé haladva.
+7. **Lista műveletei.** Indulj a `["hétfő", "kedd", "csütörtök", "péntek"]` listából. Szúrd be a szerdát a helyére (`Insert`), fűzd a végére a szombatot és a vasárnapot, töröld a pénteket (`Remove`), és írd ki a listát minden lépés után. Melyik index lett a csütörtöké? A végén írd ki a napokat fordított sorrendben, `for` ciklussal visszafelé haladva.
+8. **Fővárosok.** Egy szótár kulcsa az ország, értéke a főváros; legalább hat párt adj meg a programban. Kérj be országokat üres sorig: ha a szótár ismeri, írd ki a fővárosát, ha nem, írd ki, hogy nincs a szótárban. A végén írd ki az összes párt `ország: főváros` formában és a párok számát.
 9. **Mi lett vele?** Írj programot, amely egy tömböt két külön változón keresztül módosít, és egy másolaton keresztül is. Írd ki az eredményt, és magyarázd el megjegyzésben, miért ez lett (3.5).
 10. **Hőmérsékleti napló.** Egy hét minden napján négyszer mérték a hőmérsékletet (`double[7, 4]`, a mérések legyenek a programban megadva). Írd ki naponként az átlagot és a napi legnagyobb ingadozást (a legnagyobb és a legkisebb mérés különbsége).
 
@@ -4237,11 +4362,11 @@ static string Grade(int score)
 
 | | |
 |---|---|
-| **Témakör** | ismételhető véletlen (`new Random(mag)`); a programozási tételek ciklussal: összegzés, átlag, megszámlálás; szélsőérték (érték és hely); keresés („van-e, és hol?”), eldöntés („van-e”, „mind”) és kiválasztás megálló ciklussal; kiválogatás és másolás új listába; feltételes szélsőérték; szomszédos elemek; gyakoriság tömbbel; beépített rendezés (`Sort`, `Reverse`, `Array.Sort`), medián |
-| **Előfeltétel** | 05. fejezet: metódusok, `ReadInt`, `WriteLineColored`, ciklus, amely megáll a találatnál (5.2); 03. fejezet: tömb, lista, `foreach`; 02. fejezet: ciklusok, bekérés ellenőrzéssel |
-| **Törzsfeladatok** | 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.8 |
-| **Becsült idő** | kb. 10 tanóra |
-| **Forrás** | a 6.1–6.6 és a 6.8 feladat, valamint az 1. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
+| **Témakör** | ismételhető véletlen (`new Random(mag)`); a programozási tételek ciklussal: összegzés, átlag, megszámlálás; szélsőérték (érték és hely); keresés („van-e, és hol?”), eldöntés („van-e”, „mind”) és kiválasztás megálló ciklussal; kiválogatás és másolás új listába; feltételes szélsőérték; szomszédos elemek; gyakoriság tömbbel és szótárral; beépített rendezés (`Sort`, `Reverse`, `Array.Sort`), medián |
+| **Előfeltétel** | 05. fejezet: metódusok, `ReadInt`, `WriteLineColored`, ciklus, amely megáll a találatnál (5.2); 03. fejezet: tömb, lista, szótár, `foreach`; 02. fejezet: ciklusok, bekérés ellenőrzéssel |
+| **Törzsfeladatok** | 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.9 |
+| **Becsült idő** | kb. 11 tanóra |
+| **Forrás** | a 6.1–6.6 és a 6.9 feladat, valamint az 1. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
 
 Sok programozási feladat ugyanarra a néhány kérdésre vezethető vissza: mennyi összesen, hány ilyen van, melyik a legnagyobb, van-e ilyen, hol van, melyek azok. Ezekre a kérdésekre bevált megoldási minták vannak: a **programozási tételek** (nevezetes algoritmusok; angolul az egyes algoritmusok nevén: summation, counting, maximum selection, linear search…). Mindegyiknek van egy állandó váza (kezdőérték, ciklus, feltétel, frissítés), és csak a feltétel vagy az adat változik.
 
@@ -4623,7 +4748,7 @@ A hibás válasz utáni újrakérdezés piros (a `ReadInt` írja), a leggyakorib
 > - Ha az értékek kis egész számok (jegyek, kockadobás), nem kell minden értéknek külön számláló: egy tömb a számlálók sora, és **az érték maga az index**. Öt `if` helyett egyetlen sor.
 > - A tömb mérete a legnagyobb érték + 1, ezért az index pontosan a jegy (az 1–5. elem); a 0. elem kimarad.
 > - A **leggyakoribb érték** (módusz) a gyakoriságtömb maximumának **indexe**.
-> - Ha az értékek nem kis számok (szavak, nevek, dátumok), a gyakoriságot szótárral (`Dictionary`) számoljuk; a 15. fejezetben látod.
+> - Ha az értékek nem kis számok (szavak, nevek, dátumok), a gyakoriságot szótárral (`Dictionary`) számoljuk: ez a következő feladat.
 
 **Működés:**
 
@@ -4648,7 +4773,96 @@ A hibás válasz utáni újrakérdezés piros (a `ReadInt` írja), a leggyakorib
 
 ---
 
-## 6.7 Sorba rakva
+## 6.7 Szavazás
+
+**Cél:** az osztály arról szavaz, hová menjen kirándulni. A program szavazatokat kér be (egy szavazat egy úti cél neve), üres sorra befejezi. Kiírja, hány szavazat érkezett hány úti célra, úti célonként a szavazatok számát csillagokkal, végül azt, melyik úti cél kapta a legtöbb szavazatot.
+
+**Minta kimenet:**
+
+<!-- színek: 15:1-28 sárga -->
+```text
+1. szavazat (Enter: vége): «Eger»
+2. szavazat (Enter: vége): «Pécs»
+3. szavazat (Enter: vége): «Eger»
+4. szavazat (Enter: vége): «Szeged»
+5. szavazat (Enter: vége): «Pécs»
+6. szavazat (Enter: vége): «Eger»
+7. szavazat (Enter: vége): «Sopron»
+8. szavazat (Enter: vége): «Eger»
+9. szavazat (Enter: vége): «»
+Szavazatok: 8, úti célok: 4
+Eger     **** (4)
+Pécs     ** (2)
+Szeged   * (1)
+Sopron   * (1)
+A legtöbb szavazat: Eger (4)
+```
+
+Az eredmény sora sárga. Ha senki nem szavazott, az erről szóló sor piros.
+
+> **Új elem: megszámlálás szótárral**
+>
+> <!-- pdf-breakable -->
+>
+> A 6.6-ban a jegy maga volt a számláló indexe. Ha az érték szöveg (város, név, műfaj), nincs mit indexnek használni: a számlálók tömbje helyett **szótár** kell (3.7). A kulcs az, amit számolsz, a hozzá tartozó érték a darabszám.
+>
+> ```csharp
+> Dictionary<string, int> votes = [];      // kulcs: az úti cél, érték: a szavazatok száma
+> …
+> if (votes.ContainsKey(vote))
+> {
+>     votes[vote]++;                       // volt már ilyen: eggyel több
+> }
+> else
+> {
+>     votes[vote] = 1;                     // új úti cél: ez az első szavazata
+> }
+> ```
+>
+> - A minta mindig **kétágú**, mert nem létező kulcs értékét nem lehet növelni: a `votes[vote]++` előbb kiolvasná az értéket, és az hiba (3.7).
+> - A szótár `Count` tulajdonsága a **különböző** úti célok száma, nem a szavazatoké. A szavazatokat külön számláló számolja.
+> - A **legtöbb szavazat** szélsőérték-kiválasztás (6.2), csak most a szótár párjain mész végig: a pár `Value` részét hasonlítod, és a `Key` részét jegyzed meg.
+>
+> ```csharp
+> string winner = "";
+> int winnerVotes = 0;                     // a szótárban minden darabszám legalább 1, ezért a 0 jó kezdőérték
+> foreach (KeyValuePair<string, int> pair in votes)
+> {
+>     if (pair.Value > winnerVotes)
+>     {
+>         winner = pair.Key;
+>         winnerVotes = pair.Value;
+>     }
+> }
+> ```
+
+**Működés:**
+
+1. Hozz létre egy `Dictionary<string, int>` szótárat és egy számlálót a szavazatoknak.
+2. Bekérés `do`–`while` ciklussal (`Trim`): ha a szavazat nem üres, számold meg a szótárban a kétágú mintával, és növeld a számlálót.
+3. Ha nem volt szavazat, írd ki pirossal. Különben írd ki a szavazatok és az úti célok számát.
+4. Egy `foreach` ciklusban írd ki az úti célokat csillagokkal (a kulcs 8 karakter szélesen, balra igazítva), és közben keresd meg a legtöbb szavazatot kapott úti célt.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A minta bemenete | 8 szavazat, 4 úti cél; Eger nyer 4 szavazattal |
+| Elsőre Enter | pirossal: `Senki nem szavazott.` |
+| `Pécs`, `Eger`, `Eger`, `Pécs` | holtverseny 2–2: a bejárásban előbb álló `Pécs` az eredmény (a feltétel `>`) |
+| A minta utolsó szavazata `eger` (kisbetűvel) | 5 úti cél: az `Eger` (3) és az `eger` (1) két külön kulcs |
+| Az `if` és az `else` ág helyett csak `votes[vote]++;` | az első szavazatnál leáll: `KeyNotFoundException` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Holtversenynél írd ki az összes legtöbb szavazatot kapott úti célt (előbb a legnagyobb érték, utána kiválogatás).
+- A kis- és a nagybetű ne számítson: a szavazatot alakítsd egységes formára, mielőtt a szótárba kerül (például `ToUpper()`), hogy az `Eger` és az `eger` egy kulcs legyen.
+- Írd ki az eredményt ábécérendben (a kulcsok listája rendezve, 3.7).
+- Írd ki az úti célok mellé a szavazatok százalékos arányát is.
+
+---
+
+## 6.8 Sorba rakva
 
 **Cél:** egy futóverseny nyolc versenyzőjének neve és ideje (másodpercben) két tömbben van. A program kiírja az időket növekvő és csökkenő sorrendben, a dobogósok idejét és a mediánt, végül a teljes eredménylistát névvel, perc:másodperc alakban, a dobogósok sorát kiemelve.
 
@@ -4728,7 +4942,7 @@ Az eredménylista címsora cián, a három dobogós sora sárga.
 
 ---
 
-## 6.8 Kockadobás-statisztika
+## 6.9 Kockadobás-statisztika
 
 **Cél:** a program 120 kockadobást szimulál (2026-os maggal), kiírja a dobásokat egy sorban, majd a gyakoriságukat, és válaszol: van-e olyan szám, amely pontosan az összes dobás hatodában jött ki; melyik jött ki a legtöbbször és melyik a legkevesebbszer; minden számot legalább 10-szer dobott-e; volt-e két egymás utáni egyforma dobás, és ha igen, hol először.
 
@@ -4789,7 +5003,8 @@ Ez a fejezet záró feladata: az eddigi tételek egy adatsoron. Mielőtt kódols
 | kiválasztás | Hol van? (biztosan van) | `i = 0` | `while (nem ilyen)`: `i++` | `i` |
 | kiválogatás | Melyek azok? | üres lista | ha feltétel: `Add` | új lista |
 | másolás | Mindegyik átalakítva | üres lista | `Add(átalakítás)` | új lista |
-| gyakoriság | Melyikből hány? | `new int[max + 1]` | `freq[x]++` | tömb |
+| gyakoriság tömbbel | Melyikből hány? (kis egész számok) | `new int[max + 1]` | `freq[x]++` | tömb |
+| gyakoriság szótárral | Melyikből hány? (szavak, nevek) | üres szótár | ha van ilyen kulcs: `counts[x]++`, különben `counts[x] = 1` | szótár |
 
 - A tételek **egymásba építhetők**: feltételes összegzés (csak a nagykorúak), feltételes szélsőérték (csak a csúcsok között, −1 = még nincs), szélsőérték a gyakoriságtömbön (módusz).
 - **Üres adatsor:** átlag, szélsőérték és kiválasztás előtt nézd meg, van-e egyáltalán elem.
@@ -4845,6 +5060,21 @@ foreach (int p in points)
 }
 good.Sort();                                    // rendezés
 Console.WriteLine($"Legalább 15 pont, növekvő sorrendben: {string.Join(", ", good)}");
+
+string[] groups = ["A", "B", "A", "C", "A", "B"];
+Dictionary<string, int> headcount = [];         // gyakoriság szótárral: kulcs a csoport, érték a létszám
+foreach (string g in groups)
+{
+    if (headcount.ContainsKey(g))
+    {
+        headcount[g]++;                         // volt már ilyen kulcs
+    }
+    else
+    {
+        headcount[g] = 1;                       // új kulcs
+    }
+}
+Console.WriteLine($"Csoportok: {headcount.Count}, az A csoport létszáma: {headcount["A"]}");
 ```
 
 A program kimenete:
@@ -4853,6 +5083,7 @@ A program kimenete:
 Összeg: 81, megfelelt: 4, legjobb: 20 (4. dolgozat)
 Van teljes pontszám: True; első bukás: 3. dolgozat
 Legalább 15 pont, növekvő sorrendben: 15, 18, 20
+Csoportok: 3, az A csoport létszáma: 3
 ```
 
 ## Mit ír ki?
@@ -4948,6 +5179,28 @@ foreach (int x in c)
 Console.WriteLine($"C: {string.Join(" ", f)}");
 ```
 
+**4.**
+
+```csharp
+string[] colors = ["kék", "zöld", "kék", "piros", "kék", "zöld"];
+Dictionary<string, int> counts = [];
+foreach (string color in colors)
+{
+    if (counts.ContainsKey(color))
+    {
+        counts[color]++;
+    }
+    else
+    {
+        counts[color] = 1;
+    }
+}
+Console.WriteLine($"A: {counts.Count}");
+Console.WriteLine($"B: {counts["kék"]}");
+Console.WriteLine($"C: {counts["piros"] + counts["zöld"]}");
+Console.WriteLine($"D: {counts.ContainsKey("sárga")}");
+```
+
 ## Kapott program: téli hőmérsékletek
 
 A `ch06-winter-temperatures.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
@@ -5015,7 +5268,7 @@ Console.WriteLine($"-10 °C alatt először: {day + 1}. nap");
 4. **Leghosszabb növekvő szakasz.** Egy 20 elemű véletlen számsorban keresd meg a leghosszabb, szigorúan növekvő, egymás utáni elemekből álló szakaszt. Írd ki a kezdetét és a hosszát.
 5. **Prímek kiválogatása.** Tölts fel egy 50 elemű tömböt 1 és 200 közötti véletlen számokkal, és válogasd ki a prímeket egy listába az 5.6 `IsPrime` metódusával. Van-e köztük 100-nál nagyobb?
 6. **Kiválasztás vagy keresés?** Egy tömbben 20 véletlen szám van 1 és 100 között. Keresd meg az első 7-tel osztható számot (keresés), majd az első olyat, amely nagyobb a tömb legkisebb eleménél (kiválasztás). Miért biztos, hogy a másodiknál van találat? Biztos-e?
-7. **Magánhangzóval kezdődik.** Kérj be szavakat üres sorig. Hány szó kezdődik magánhangzóval? Van-e köztük palindrom (4. fejezet, 7. gyakorló feladat)? Válogasd ki a 3 betűnél rövidebb szavakat.
+7. **Magánhangzóval kezdődik.** Kérj be szavakat üres sorig. Hány szó kezdődik magánhangzóval? Van-e köztük palindrom (4. fejezet, 7. gyakorló feladat)? Válogasd ki a 3 betűnél rövidebb szavakat. Végül számold meg szótárral, melyik szó hányszor szerepelt, és írd ki azokat, amelyeket többször is beírtak.
 8. **Betűgyakoriság.** Kérj be egy angol nyelvű mondatot, és számold meg a betűk gyakoriságát egy 26 elemű tömbben (az index: `c - 'a'`, kisbetűsítve; ami nem `a`–`z`, kimarad). Írd ki a leggyakoribb betűt, és az összes előforduló betűt a darabszámával.
 9. **Rendezett-e?** Írj `bool IsSorted(int[] numbers)` metódust, amely eldönti, hogy a tömb növekvő sorrendben van-e (a „mind” tétel szomszédos elemekre: nincs olyan hely, ahol egy elem kisebb az előzőnél). Ha a tömb nincs rendezve, a főprogram írja ki az első helyet, ahol a sorrend megtörik. Próbáld ki egy véletlen tömbön rendezés előtt és után, és egy egyelemű tömbön is.
 10. **Keresd meg!** A tömbökre is van beépített keresés. Nyisd meg az [Array osztály](https://learn.microsoft.com/dotnet/api/system.array) leírását, és keresd meg azt a metódust, amelyik megadja egy érték **első** előfordulásának indexét egy tömbben, és a párját, amelyik az **utolsóét**. Mit adnak vissza, ha az érték nincs a tömbben? Válaszold meg velük a 6.3 ranglistáján: hányadik helyen áll az első és az utolsó 8 éves, és van-e 81 éves? Vesd össze az eredményt a saját ciklusodéval. Miért nem jók ezek a metódusok a „van-e 14 év alatti” kérdésre?
@@ -5035,11 +5288,11 @@ Console.WriteLine($"-10 °C alatt először: {day + 1}. nap");
 | | |
 |---|---|
 | **Témakör** | szétválogatás; metszet, unió és különbség ciklussal; összefuttatás (két rendezett sorozatból egy); buborékrendezés korai megállással; minimumkiválasztásos rendezés; összehasonlítások és cserék száma, stabil rendezés; a strukturált programozás tétele (Böhm–Jacopini); ugróutasítások: `break`, `continue`, korai `return`, őrfeltétel, végtelen ciklus kijárattal; a `goto` említése |
-| **Előfeltétel** | 06. fejezet: a tételek, megálló ciklus (6.3), szélsőérték (6.2), kiválogatás (6.5), beépített rendezés (6.7); 05. fejezet: metódusok, tuple (5.4), csere és tömb mint paraméter (5.5), lista mint visszatérési érték (5.6); 03. fejezet: lista, `Contains` (3.2), másolat (3.5) |
+| **Előfeltétel** | 06. fejezet: a tételek, megálló ciklus (6.3), szélsőérték (6.2), kiválogatás (6.5), beépített rendezés (6.8); 05. fejezet: metódusok, tuple (5.4), csere és tömb mint paraméter (5.5), lista mint visszatérési érték (5.6); 03. fejezet: lista, `Contains` (3.2), másolat (3.5) |
 | **Törzsfeladatok** | 7.1, 7.2, 7.3, 7.4, 7.6, 7.7 |
 | **Becsült idő** | kb. 10 tanóra |
 
-A 06. fejezet tételei egyetlen sorozatról szóltak: egy tömbből vagy listából lett egy szám, egy válasz vagy egy új lista. Ebben a fejezetben két dolog jön hozzá. Az első: tételek, amelyek **több sorozattal** dolgoznak. Egy sorozatból kettő lesz (szétválogatás), kettőből egy (metszet, unió, különbség, összefuttatás). A második: a **rendezés** belülről. A 6.7-ben a beépített `Sort` rendezett helyetted; most két rendezést saját kezűleg megírsz, és megszámolod, mennyi munkával járnak.
+A 06. fejezet tételei egyetlen sorozatról szóltak: egy tömbből vagy listából lett egy szám, egy válasz vagy egy új lista. Ebben a fejezetben két dolog jön hozzá. Az első: tételek, amelyek **több sorozattal** dolgoznak. Egy sorozatból kettő lesz (szétválogatás), kettőből egy (metszet, unió, különbség, összefuttatás). A második: a **rendezés** belülről. A 6.8-ban a beépített `Sort` rendezett helyetted; most két rendezést saját kezűleg megírsz, és megszámolod, mennyi munkával járnak.
 
 A fejezet végén, a 7.7 feladatban lezárul egy szakasz. Eddig minden ciklusnak egy kijárata volt (a feltétele), és minden metódusnak egy `return` utasítása (a végén). A 7.7 megmutatja, miért volt ez így, mit mond erről a strukturált programozás tétele, és bemutatja az **ugróutasításokat** (`break`, `continue`, korai `return`), amelyekkel ugyanezek a tételek sokszor rövidebben írhatók le. Onnantól a jegyzet is használja őket.
 
@@ -5128,7 +5381,7 @@ A „Megfelelt” címsor zöld, a „Pótdolgozatot ír” címsor piros.
 **Továbbfejlesztési lehetőségek:**
 
 - Három csoport: 32 ponttól „kiváló”, 16 ponttól „megfelelt”, alatta „pótdolgozatot ír” (három lista, `if`–`else if`–`else`). Az ellenőrző sor ekkor `2 + 6 + 4 = 12`.
-- Mindkét csoportot pontszám szerint növekvő sorrendben írd ki. Ehhez nem kell a csoportokat rendezni: rendezd a két tömböt együtt a szétválogatás **előtt** (`Array.Sort(points, names)`, 6.7). A szétválogatás megtartja az elemek egymás közti sorrendjét, így mindkét csoport rendezett lesz.
+- Mindkét csoportot pontszám szerint növekvő sorrendben írd ki. Ehhez nem kell a csoportokat rendezni: rendezd a két tömböt együtt a szétválogatás **előtt** (`Array.Sort(points, names)`, 6.8). A szétválogatás megtartja az elemek egymás közti sorrendjét, így mindkét csoport rendezett lesz.
 - A határt a program kérje be (`ReadInt`, 5.1).
 
 ---
@@ -5327,7 +5580,7 @@ A „Közös menetrend:” címsor cián, az utolsó sor sárga.
 
 ## 7.4 Rendezés közelről
 
-**Cél:** a 6.7 futóversenyének adataiból (nevek és idők két tömbben) a program most saját rendezéssel állítja elő az eredménylistát. A rendezés menetét körönként kiírja, a végén megadja, hány kör, hány összehasonlítás és hány csere kellett.
+**Cél:** a 6.8 futóversenyének adataiból (nevek és idők két tömbben) a program most saját rendezéssel állítja elő az eredménylistát. A rendezés menetét körönként kiírja, a végén megadja, hány kör, hány összehasonlítás és hány csere kellett.
 
 Az adatok:
 
@@ -5388,10 +5641,10 @@ Az összesítő sor sárga, az „Eredménylista:” címsor cián.
 > - A **buborékrendezés** (bubble sort) szomszédos elemeket hasonlít össze, és megcseréli őket, ha rossz sorrendben állnak (csere: 5.5). Egy **kör** végigmegy a rendezetlen részen; közben a legnagyobb elem lépésről lépésre a végére vándorol, ahogy a buborék száll fel a vízben.
 > - Minden kör után eggyel rövidebb a rendezetlen rész (`end--`): a tömb végén már a helyükön állnak a legnagyobb elemek.
 > - **Korai megállás:** ha egy körben egyetlen csere sem volt, minden szomszédos pár jó sorrendben áll, vagyis a tömb rendezett (ez a 6. fejezet 9. gyakorló feladatának kérdése). Ezt figyeli a `swapped` változó. A külső ciklus feltétele ezért összetett, mint a megálló keresésé (6.3): van még rendezetlen rész, **és** az előző körben volt csere.
-> - Két összetartozó tömbnél ami az egyikben helyet cserél, annak a másikban is cserélnie kell, különben a nevek elválnak az időktől (6.7).
+> - Két összetartozó tömbnél ami az egyikben helyet cserél, annak a másikban is cserélnie kell, különben a nevek elválnak az időktől (6.8).
 > - A feltétel `>`, nem `>=`: az egyenlő elemek nem cserélnek helyet. Ettől a rendezés **stabil** (stable): az azonos idejű versenyzők az eredeti sorrendjükben maradnak. Antal Máté az eredeti listán Erdős Bence előtt állt, és az eredménylistán is előtte áll.
 > - A munka mennyisége az adatok sorrendjétől függ. Rendezett tömbre egy kör elég (*n* − 1 összehasonlítás, csere nélkül). Fordított sorrendű tömbre *n* − 1 kör kell, összesen *n*·(*n* − 1)/2 összehasonlítással és legfeljebb ugyanennyi cserével; 8 elemnél ez 28.
-> - A gyakorlatban a beépített `Sort` a jó választás (6.7): gyorsabb, és nem kell megírni. A saját rendezés arra való, hogy lásd, mi történik egy rendezés belsejében. A 21. fejezet megméri a különbséget, és gyorsabb módszereket is mutat.
+> - A gyakorlatban a beépített `Sort` a jó választás (6.8): gyorsabb, és nem kell megírni. A saját rendezés arra való, hogy lásd, mi történik egy rendezés belsejében. A 21. fejezet megméri a különbséget, és gyorsabb módszereket is mutat.
 >
 > Bővebben: [Buborékos rendezés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/buborekos-rendezes/)
 
@@ -5400,13 +5653,13 @@ Az összesítő sor sárga, az „Eredménylista:” címsor cián.
 1. A két tömb a fenti adatokkal. Írd ki a kiinduló sorrendet.
 2. Három számláló: összehasonlítások, cserék, körök. A külső ciklus megálló ciklus, a belső számlálós.
 3. Minden kör végén írd ki a tömb állapotát és a kör cseréinek számát.
-4. A rendezés után sárgával az összesítés, ciánnal a címsor, majd az eredménylista (helyezés, név, idő perc:másodperc alakban, ahogy a 6.7-ben).
+4. A rendezés után sárgával az összesítés, ciánnal a címsor, majd az eredménylista (helyezés, név, idő perc:másodperc alakban, ahogy a 6.8-ban).
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A fenti adatok | a minta kimenet: 5 kör, 25 összehasonlítás, 12 csere; az eredménylista megegyezik a 6.7 listájával |
+| A fenti adatok | a minta kimenet: 5 kör, 25 összehasonlítás, 12 csere; az eredménylista megegyezik a 6.8 listájával |
 | Az 5. kör | 0 csere: ebből tudja a program, hogy kész. A 4. kör után a tömb már rendezett volt, de ezt csak egy csere nélküli kör bizonyítja |
 | A `swapped` figyelése nélkül (`while (end > 0)`) | 7 kör, 28 összehasonlítás, 12 csere: az eredmény ugyanaz, a 6. és a 7. kör fölösleges |
 | A `>` helyett `>=` | 7 kör, 28 összehasonlítás, 16 csere: a két 715-ös minden körben helyet cserél, ezért a korai megállás sosem következik be |
@@ -5858,7 +6111,7 @@ A jegyzet **mostantól** ott használ ugróutasítást, ahol a kód ettől rövi
 **Továbbfejlesztési lehetőségek:**
 
 - Írd át az 5.2 `MonthNumber` metódusát korai `return` utasítással, és vedd fel a párost az ellenőrző sorok közé.
-- Írd meg mindkét formában a 6.8 „első ismétlődés” keresését (az első hely, ahol két egymás utáni elem egyforma).
+- Írd meg mindkét formában a 6.9 „első ismétlődés” keresését (az első hely, ahol két egymás utáni elem egyforma).
 - Írd meg a `HasChildJump` metódust `break` nélkül, két `return` utasítással. Melyik változatot olvasod a legkönnyebben a háromból?
 
 ---
@@ -5877,7 +6130,7 @@ A jegyzet **mostantól** ott használ ugróutasítást, ahol a kód ettől rövi
 
 - A tételek **egymásra épülnek**: a metszet kiválogatás, amelynek a feltétele egy eldöntés; a minimumkiválasztás szélsőérték és csere; a buborékrendezés megállása a „rendezett-e?” kérdés.
 - **Ellenőrizd a létszámot:** szétválogatásnál a két rész együtt az egész; összefuttatásnál az eredmény hossza a két hossz összege; az unió elemszáma a két elemszám összege, mínusz a metszeté.
-- **A rendezés munkája** *n* elemre: a buborékrendezés rendezett adaton *n* − 1 összehasonlítással végez, a legrosszabb esetben *n*·(*n* − 1)/2 kell; a minimumkiválasztás mindig *n*·(*n* − 1)/2 összehasonlítást és legfeljebb *n* − 1 cserét végez. Valódi programban a beépített `Sort` rendez (6.7).
+- **A rendezés munkája** *n* elemre: a buborékrendezés rendezett adaton *n* − 1 összehasonlítással végez, a legrosszabb esetben *n*·(*n* − 1)/2 kell; a minimumkiválasztás mindig *n*·(*n* − 1)/2 összehasonlítást és legfeljebb *n* − 1 cserét végez. Valódi programban a beépített `Sort` rendez (6.8).
 - **Strukturált programozás:** egymásután, elágazás, ciklus; mindegyiknek egy bejárata és egy kijárata van, és ez a három elég minden algoritmushoz (Böhm–Jacopini-tétel).
 - **Ugróutasítások:** `break` (ki a ciklusból), `continue` (a következő körre), korai `return` (ki a metódusból), `while (true)` (a kijárat a ciklusmagban van). Rövid kódban olvashatóbbá tehetik a programot; a zárt forma mindig helyes.
 
@@ -6410,7 +6663,7 @@ Triton      Neptunusz       354 759     2 707
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írd ki a Jupiter holdjait távolság szerint növekvő sorrendben (a 6.7 buborékrendezése objektumlistán: a `Distance` alapján hasonlíts, és az objektumokat cseréld).
+- Írd ki a Jupiter holdjait távolság szerint növekvő sorrendben (a 7.4 buborékrendezése objektumlistán: a `Distance` alapján hasonlíts, és az objektumokat cseréld).
 - Melyik hold kering a bolygójához a legközelebb?
 
 ---
@@ -6894,7 +7147,7 @@ class CartItem
 ## Gyakorló feladatok
 
 1. **Téglalapok.** Készíts `Rectangle` osztályt (`Width`, `Height`, `Left`, `Top`) `Area()` és `Perimeter()` metódussal. Hozz létre 5 véletlen méretű téglalapot (szélesség 1–40, magasság 1–20), írd ki az adataikat, és add meg a legnagyobb kerületűt és a legnagyobb területűt.
-2. **Pályázat sorrendben.** A 8.3 iskoláit írd ki pontszám szerint csökkenő sorrendben (buborékrendezés az objektumlistán, 6.7).
+2. **Pályázat sorrendben.** A 8.3 iskoláit írd ki pontszám szerint csökkenő sorrendben (buborékrendezés az objektumlistán, 7.4).
 3. **Holdak sorrendben.** A 8.2 égitestjei közül válogasd ki a Jupiter holdjait egy új listába, rendezd távolság szerint, és írd ki őket.
 4. **Készletérték.** A 8.5 termékeihez írj `int StockValue()` metódust (egységár × készlet). Melyik termék készlete ér a legtöbbet? Szállítónként mennyi a készlet értéke? (Szállítónként: a szállítók tömbjén menj végig, és mindegyikre összegezz.)
 5. **Diákok jegyei.** Készíts `Student` osztályt névvel és a jegyek listájával (`List<int> Grades { get; set; } = [];`), és `double Average()` metódussal. Hozz létre négy diákot jegyekkel, és írd ki a legjobb átlagút. Mi történik, ha egy diáknak nincs jegye?
