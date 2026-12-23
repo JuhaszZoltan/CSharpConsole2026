@@ -4,6 +4,24 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 
 ## [Kiadatlan]
 
+Elkészült a hiányzó három fejezet és a szorgalmi Extra A, így mind a 17 fejezet kész; a lektorálás hátravan.
+
+### Hozzáadva
+
+- 13. fejezet: LINQ 5.: vizsgaszintű feladatsorok: négy vegyes feladat (tankolás, programozási verseny, névnapok, meteorok), két teljes, 30 pontos feladatsor (futóverseny, csomagautomata), „Milyen kérdésre mi a válasz?” táblázat, összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch13-contest-report.cs`), tíz gyakorló feladat.
+- 16. fejezet: Kivételkezelés és tesztelhető kód: hét feladat (hiányzó fájl, hibás sorok, saját szabály `throw`-val, a sor értelmezésének helye: konstruktor, `Parse` és külön osztály, a bekérés, a számolás és a kiírás szétválasztása, első xUnit-tesztek, kvízjáték), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/ch16-donations.cs`), tíz gyakorló feladat.
+- 17. fejezet: Vizsgafelkészítés: az első tíz perc, részpontok mentése, három teljes, 15 pontos, 55 perces feladatsor (naperőmű, rádió, madárgyűrűzés) pontozással és időtervvel, ellenőrzőlista, nem forduló kapott program (`given-programs/ch17-unfinished.cs`), tíz villámkérdés.
+- Extra A: Konzolgrafika és játékok: hat szorgalmi feladat (csillagos ég, mozgó név, keretek, futam, lombhullás, csillaggyűjtő játék), összefoglalás, „Mit ír ki?”, kapott program (`given-programs/chA-bouncing-ball.cs`), tíz gyakorló feladat.
+- 14–15. fejezet végén összefoglalás mintaprogrammal, egy-egy új „Mit ír ki?” kérdés, kapott program (`given-programs/ch14-parking-garage.cs`, `ch15-ticket-office.cs`), tíz-tíz gyakorló feladat és „Vizsgaszemmel”.
+- Tizenhárom új adatfájl és a generátoruk (`tools/gen_data_13_17.py`).
+
+### Módosítva
+
+- 14–15. fejezet: az adatfájlok (`cars.csv`, `talks.csv`, `vehicles.csv`, `animals.csv`) oszlopnevei magyarok, ékezet nélkül, mint a többi fájlban; a `vehicles.csv` járműtípusai is magyarok (`személyautó`, `teherautó`, `motor`). Az adatok és a feladatok eredményei nem változtak.
+- Kódminták: az elágazások és ciklusok törzse mindenhol kapcsos zárójelben.
+- PDF: nincs többé üres oldal a fejezetek előtt.
+- Borító: a két iskola címere, a centrumok és az iskolák neve a saját címerük alatt.
+
 ## [0.14] – 2026-12-09
 
 Elkészült az alapozó rész (01–07. fejezet), így 14 fejezet kész; a verziószám ettől kezdve az elkészült fejezetek számát mutatja. Bekerültek a v0.3 független átnézésének javításai is.

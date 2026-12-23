@@ -1,0 +1,185 @@
+# Adatgenerátor a jegyzet 13., 16. és 17. fejezetéhez. Rögzített seed, kitalált adatok.
+# Futtatás a jegyzet gyökeréből: python tools/gen_data_13_17.py
+import random, datetime
+SEED = 20261223
+OUT = 'data/'
+DT, TD = datetime.datetime, datetime.timedelta
+
+def write(name, lines):
+    with open(OUT + name, 'w', encoding='utf-8', newline='') as f:
+        f.write('\n'.join(lines) + '\n')
+
+FAM = ['Bárdos', 'Csorba', 'Derzsi', 'Fazekas', 'Galambos', 'Hajnal', 'Jánosik', 'Kelemen', 'Lengyel', 'Major',
+       'Nyerges', 'Ormos', 'Pálfi', 'Regős', 'Somlai', 'Temesi', 'Ungvári', 'Vajda', 'Zádor', 'Zentai']
+WOMEN = ['Alíz', 'Csilla', 'Dalma', 'Enikő', 'Flóra', 'Hajna', 'Ilka', 'Janka', 'Kinga', 'Liza', 'Nóra', 'Orsolya', 'Rita', 'Tünde', 'Zita']
+MEN = ['Ákos', 'Botond', 'Csaba', 'Dénes', 'Endre', 'Farkas', 'Gellért', 'Huba', 'Iván', 'Keve', 'Lóránt', 'Márk', 'Nándor', 'Simon', 'Vilmos']
+
+def people(n):
+    pool = [(f'{a} {b}', 'nő') for a in FAM for b in WOMEN] + [(f'{a} {b}', 'férfi') for a in FAM for b in MEN]
+    return random.sample(pool, n)
+
+# ---------- 13.1 fuel-log.csv ----------
+random.seed(SEED + 1)
+plates = ['AA KR-104', 'AB LE-218', 'AC PO-377', 'AD ZS-052', 'AE MN-640', 'AF TT-815', 'AG VI-903', 'AH BO-431', 'AI CS-566', 'AK HA-729',
+          'JTR-184', 'KLM-902', 'LVA-317', 'MRB-455', 'NCE-871', 'PDG-206', 'RSK-693', 'SHO-538']
+fuel_of = {p: f for p, f in zip(plates, ['95-ös benzin'] * 7 + ['gázolaj'] * 7 + ['100-as benzin'] * 2 + ['LPG'] * 2)}
+stops, t = [], DT(2026, 10, 1, 6, 12)
+while t < DT(2026, 11, 30, 22, 0):
+    p = random.choice(plates)
+    stops.append([t, p, fuel_of[p], round(random.uniform(18, 58), 1)])
+    t += TD(minutes=random.randint(500, 1500))
+    if t.hour < 5: t = t.replace(hour=5 + random.randint(0, 5))
+# egy autó egy napon kétszer (három ilyen eset), és egy éjfélen átnyúló pár (nem ugyanaz a nap)
+def again(i, minutes, liters):
+    b = stops[i]; stops.append([b[0] + TD(minutes=minutes), b[1], b[2], liters])
+again(9, 214, 12.5); again(30, 97, 8.0); again(52, 341, 20.4)
+stops.append([DT(2026, 11, 14, 23, 41), 'AD ZS-052', fuel_of['AD ZS-052'], 31.0])
+stops.append([DT(2026, 11, 15, 0, 6), 'AD ZS-052', fuel_of['AD ZS-052'], 9.5])
+stops.sort(key=lambda s: s[0])
+assert len({s[0] for s in stops}) == len(stops)
+write('fuel-log.csv', ['Idopont,Rendszam,Uzemanyag,Liter'] + [f'{a:%Y-%m-%d %H:%M},{b},{c},{d:.1f}' for a, b, c, d in stops])
+
+# ---------- 13.2 coding-contest.csv (pontosvessző) ----------
+random.seed(SEED + 2)
+langs = ['Python'] * 13 + ['C#'] * 11 + ['Java'] * 6 + ['C++'] * 4 + ['JavaScript'] * 3 + ['Go'] + ['Rust']
+random.shuffle(langs)
+pts = [random.randint(18, 97) for _ in langs]
+best = max(pts); others = [i for i, l in enumerate(langs) if l == 'C#']
+cs = max(others, key=lambda i: pts[i]); second = next(i for i in others if i != cs); pts[second] = pts[cs]   # holtverseny a C#-osok élén
+pts[pts.index(79)] = 80                       # pontosan a 80 pontos határon
+write('coding-contest.csv', ['Nev;Nyelv;Pont'] + [f'{n};{l};{p}' for (n, _), l, p in zip(people(len(langs)), langs, pts)])
+
+# ---------- 13.3 name-days.txt (a három téli hónap; a naptár nyilvános adat) ----------
+DEC = 'Elza|Melinda, Vivien|Ferenc, Olívia|Borbála, Barbara|Vilma|Miklós|Ambrus|Mária|Natália|Judit|Árpád|Gabriella|Luca, Otília|Szilárda|Valér|Etelka, Aletta|Lázár, Olimpia|Auguszta|Viola|Teofil|Tamás|Zénó|Viktória|Ádám, Éva|Eugénia|István|János|Kamilla|Tamás, Tamara|Dávid|Szilveszter'
+JAN = 'Fruzsina|Ábel|Genovéva, Benjámin|Titusz, Leona|Simon|Boldizsár|Attila, Ramóna|Gyöngyvér|Marcell|Melánia|Ágota|Ernő|Veronika|Bódog|Lóránt, Loránd|Gusztáv|Antal, Antónia|Piroska|Sára, Márió|Fábián, Sebestyén|Ágnes|Vince, Artúr|Zelma, Rajmund|Timót|Pál|Vanda, Paula|Angelika|Károly, Karola|Adél|Martina, Gerda|Marcella'
+FEB = 'Ignác|Karolina, Aida|Balázs|Ráhel, Csenge|Ágota, Ingrid|Dorottya, Dóra|Tódor, Rómeó|Aranka|Abigél, Alex|Elvira|Bertold, Marietta|Lívia, Lídia|Ella, Linda|Bálint, Valentin|Kolos, Georgina|Julianna, Lilla|Donát|Bernadett|Zsuzsanna|Aladár, Álmos|Eleonóra|Gerzson|Alfréd|Mátyás|Géza|Edina|Ákos, Bátor|Elemér'
+lines = []
+for m, names, days in ((12, DEC, 31), (1, JAN, 31), (2, FEB, 28)):
+    names = names.split('|'); assert len(names) == days
+    lines += [f'{m:02}.{d:02} {n}' for d, n in enumerate(names, 1)]
+write('name-days.txt', lines)
+
+# ---------- 13.4 meteors.txt (egy óra észlelései, perc:másodperc, rendezetlenül) ----------
+random.seed(SEED + 4)
+while True:
+    secs = random.sample(range(3, 3597), 52)
+    s = sorted(secs)
+    if any(s[i + 2] - s[i] <= 3 for i in range(len(s) - 2)): continue
+    secs += [1127, 1128, 1130]                    # 18:47, 18:48, 18:50: pontosan 3 mp
+    secs += [2460, 2461, 2462, 2463]              # 41:00..41:03: két átfedő hármas
+    secs += [3010, 3012, 3014]                    # 50:10, 50:12, 50:14: 4 mp, nem számít
+    if len(set(secs)) != len(secs): continue
+    s = sorted(secs)
+    hits = [x for i, x in enumerate(s[:-2]) if s[i + 2] - x <= 3]
+    per = {}
+    for x in s: per[x // 60] = per.get(x // 60, 0) + 1
+    top = [k for k, v in per.items() if v == max(per.values())]
+    if hits == [1127, 2460, 2461] and len(top) == 2: break
+random.shuffle(secs)
+write('meteors.txt', [f'{x // 60:02}:{x % 60:02}' for x in secs])
+
+# ---------- 13.5 run-results.csv ----------
+random.seed(SEED + 5)
+clubs = ['Folyópart SE', 'Hegyi Zergék', 'Kék Futócipő', 'Városi Kocogók', '-', '-']
+rows = []
+for no, (name, sex) in enumerate(people(64), 101):
+    km = random.choice([5, 5, 10, 10, 10, 21])
+    pace = random.gauss(355 if sex == 'nő' else 330, 38)
+    rows.append([no, name, sex, random.randint(1958, 2011), random.choice(clubs), km, None if km > 5 and random.random() < .13 else round(pace * km)])
+rows[7][3] = 2012; rows[33][3] = 2012; rows[15][3] = 1951
+for r in (rows[7], rows[33], rows[15]):
+    if r[6] is None: r[6] = r[5] * 402
+[r for r in rows if r[5] == 21 and r[2] == 'férfi'][-1][6] = None      # a félmaratonon is legyen, aki feladta
+random.shuffle(rows)
+hms = lambda x: f'{x // 3600}:{x % 3600 // 60:02}:{x % 60:02}'
+write('run-results.csv', ['Rajtszam,Nev,Nem,SzuletesiEv,Klub,Tav_km,Ido'] + [','.join(map(str, r[:6])) + ',' + (hms(r[6]) if r[6] else 'feladta') for r in rows])
+fin = [r for r in rows if r[6]]
+for km in (5, 10, 21):
+    for sx in ('nő', 'férfi'):
+        ts = sorted(r[6] for r in fin if r[5] == km and r[2] == sx); assert len(ts) >= 3 and len(set(ts[:4])) == len(ts[:4]), (km, sx, ts)
+
+# ---------- 13.6 parcels.csv (pontosvessző) ----------
+random.seed(SEED + 6)
+rows = []
+t = DT(2026, 11, 2, 8, 5)
+for no in range(1, 81):
+    pick = t + TD(minutes=random.randint(35, 70 * 60))
+    rows.append([f'CS{no:03}', t, pick, random.choice('SSMMML'), random.choice([0, 0, 0, 3990, 5490, 8990, 12990, 24990])])
+    t += TD(minutes=random.randint(12, 230))
+    if t.hour >= 19 or t.hour < 7: t = (t + TD(hours=8 if t.hour >= 19 else 0)).replace(hour=7, minute=random.randint(10, 55)) + (TD(days=1) if t.hour >= 19 and (t + TD(hours=8)).day == t.day else TD())
+rows[12][2] = rows[12][1] + TD(hours=72)                       # pontosan 72 óra: még határidőn belül
+rows[25][2] = rows[25][1] + TD(hours=72, minutes=1)            # egy perccel túl
+rows[40][2] = rows[40][1] + TD(hours=96)                       # pontosan 24 óra késés
+rows[58][2] = rows[58][1] + TD(hours=121, minutes=10)          # a leghosszabb
+last = rows[-1][1]
+for r in rows:
+    if r[2] > last + TD(hours=6): r[2] = None
+rows[70][2] = None
+write('parcels.csv', ['Csomagszam;Erkezett;Atveve;Meret;Utanvet_Ft'] + [f'{a};{b:%Y-%m-%d %H:%M};{c.strftime("%Y-%m-%d %H:%M") if c else ""};{d};{e}' for a, b, c, d, e in rows])
+
+# ---------- 17.3 solar.csv ----------
+random.seed(SEED + 7)
+base = {'napos': (27, 34), 'felhős': (15, 25), 'borult': (6, 13), 'esős': (2, 8)}
+rows, d = [], datetime.date(2026, 6, 1)
+while d <= datetime.date(2026, 8, 31):
+    w = random.choice(['napos'] * 5 + ['felhős'] * 3 + ['borult'] * 1 + ['esős'] * 2)
+    rows.append([d, round(random.uniform(*base[w]), 1), round(random.uniform(9, 17) + (4 if d.weekday() > 4 else 0), 1), w]); d += TD(days=1)
+rows[20][2] = rows[20][1]                                      # egyenlő: nem hiány
+top = sorted(r[1] for r in rows)[-2:]; assert top[0] != top[1]
+write('solar.csv', ['Datum,Termeles_kWh,Fogyasztas_kWh,Idojaras'] + [f'{a},{b:.1f},{c:.1f},{e}' for a, b, c, e in rows])
+
+# ---------- 17.4 playlist.csv ----------
+random.seed(SEED + 8)
+songs = [('Borostyán', 'Hazafelé', 214, 1), ('Borostyán', 'Utolsó villamos', 187, 1), ('Kavicsok', 'Nyári szünet', 201, 1), ('Kavicsok', 'Papírhajó', 233, 1),
+         ('Réz Angéla', 'Üres peron', 242, 1), ('Négy Évszak', 'Hóesés', 260, 1), ('Zsebrádió', 'Holnapután', 178, 1), ('Zsebrádió', 'Két megálló', 195, 1),
+         ('The Paper Boats', 'Harbour Lights', 219, 0), ('The Paper Boats', 'Slow Train', 251, 0), ('Mira Holm', 'Northern Sky', 206, 0), ('Mira Holm', 'Glass', 183, 0),
+         ('Cobalt Street', 'Midnight Bus', 228, 0), ('Cobalt Street', 'Run Again', 192, 0), ('Los Faroles', 'Verano', 210, 0), ('Echo Garden', 'Seventeen', 239, 0),
+         ('Echo Garden', 'Open Window', 224, 0), ('Dana Reed', 'Letters', 247, 0), ('Dana Reed', 'Tomorrow Maybe', 198, 0), ('Velvet Moon', 'Satellites', 265, 0)]
+play, t, prev, i = [], DT(2026, 12, 1, 6, 0), None, 0
+while t < DT(2026, 12, 1, 12, 0):
+    s = random.choice(songs)
+    if prev and s[0] == prev[0] and i not in (17, 48): continue
+    if i in (17, 48): s = random.choice([x for x in songs if x[0] == prev[0] and x[1] != prev[1]] or [prev])
+    play.append((t, s)); prev = s; i += 1
+    t += TD(seconds=s[2] + random.choice([0, 0, 5, 40, 95, 180]))
+    if random.random() < .12: t += TD(minutes=3)
+write('playlist.csv', ['Kezdet,Eloado,Cim,Masodperc,Magyar'] + [f'{a:%H:%M:%S},{s[0]},{s[1]},{s[2]},{"igen" if s[3] else "nem"}' for a, s in play])
+
+# ---------- 17.5 ringing.csv ----------
+random.seed(SEED + 9)
+species = {'széncinege': (74, 18.0), 'kék cinege': (66, 11.0), 'vörösbegy': (72, 16.5), 'erdei pinty': (88, 22.0), 'tengelic': (79, 15.5), 'csuszka': (87, 23.0), 'zöldike': (87, 27.5)}
+places = ['Nádas', 'Patakpart', 'Tölgyes', 'Arborétum']
+birds = []
+for no in range(1, 58):
+    sp = random.choice(list(species) + ['széncinege', 'széncinege', 'kék cinege', 'vörösbegy'])
+    w, m = species[sp]; birds.append((f'HU{4100 + no * 7}', sp, w + random.randint(-3, 3), m + random.uniform(-1.6, 1.6), random.choice(places)))
+rows = []
+for k, b in enumerate(birds):
+    n = 4 if k in (6, 31) else 3 if k in (12, 40) else 2 if k % 5 == 0 else 1
+    for d in sorted(random.sample(range(0, 60), n)):
+        rows.append([b[0], b[1], datetime.date(2026, 9, 5) + TD(days=d), b[4] if random.random() < .8 else random.choice(places), b[2], round(b[3] + random.uniform(-.9, 1.2), 1)])
+random.shuffle(rows)
+m = sorted(r[5] for r in rows); assert m[-1] != m[-2]
+write('ringing.csv', ['Gyuruszam,Faj,Datum,Helyszin,Szarny_mm,Tomeg_g'] + [f'{a},{b},{c},{d},{e},{f:.1f}' for a, b, c, d, e, f in rows])
+
+# ---------- 16.1–16.3 donations.csv (szándékosan hibás sorokkal) ----------
+write('donations.csv', ['Nev;Datum;Osszeg_Ft', 'Bárdos Kinga;2026-11-02;5000', 'Csorba Huba;2026-11-02;2500', 'Derzsi Flóra;2026-11-03;10000',
+    'Fazekas Márk;2026-11-04;3000', 'Galambos Zita;2026-11-05;ötezer', 'Hajnal Ákos;2026-11-06;7500', 'Jánosik Nóra;2026-11-07;2000',
+    'Kelemen Dénes;2026-11-08', 'Lengyel Rita;2026-11-09;12000', 'Major Csaba;2026-11-10;4000', 'Nyerges Alíz;2026-11-31;3500',
+    'Ormos Keve;2026-11-12;1500', 'Pálfi Tünde;2026-11-13;-2000', 'Regős Vilmos;2026-11-14;6000', 'Somlai Janka;2026-11-15;8000'])
+
+# ---------- 16.4 albums.csv, albums-old.txt (ugyanaz az adat két alakban; a másodikban egy hibás sor) ----------
+write('albums.csv', ['Cim;Eloado;Ev;Perc', 'Hazafelé;Borostyán;2019;41', 'Papírhajó;Kavicsok;2021;38', 'Üres peron;Réz Angéla;2017;45',
+    'Harbour Lights;The Paper Boats;2023;52', 'Glass;Mira Holm;2020;36'])
+write('albums-old.txt', ['Négy Évszak - Hóesés (2009), 47 perc', 'Zsebrádió - Két megálló (2012), 39 perc', 'Cobalt Street - Midnight Bus, 44 perc', 'Velvet Moon - Satellites (2011), 61 perc'])
+
+# ---------- 16.7 quiz-questions.txt (két sor egy kérdés) ----------
+Q = [('Melyik évben volt a mohácsi csata?', 1526, 1, 'történelem'), ('Hány éle van egy kockának?', 12, 1, 'matematika'), ('Hány bit egy bájt?', 8, 1, 'informatika'),
+     ('Hány méter magas a Kékes?', 1014, 2, 'földrajz'), ('Melyik évben adták ki az Aranybullát?', 1222, 2, 'történelem'), ('Mennyi az oxigén rendszáma?', 8, 1, 'kémia'),
+     ('Hány fok egy háromszög belső szögeinek összege?', 180, 1, 'matematika'), ('Mi a HTTPS alapértelmezett portja?', 443, 2, 'informatika'), ('Hány játékosa van egyszerre a pályán egy labdarúgócsapatnak?', 11, 1, 'sport'),
+     ('Mennyi 2 a tizediken?', 1024, 2, 'matematika'), ('Melyik évben végezték ki az aradi vértanúkat?', 1849, 1, 'történelem'), ('Hány országgal határos Magyarország?', 7, 1, 'földrajz'),
+     ('Mennyi az arany rendszáma?', 79, 3, 'kémia'), ('Mennyi az 1-től 100-ig terjedő egész számok összege?', 5050, 3, 'matematika'), ('Hány méter hosszú a maratoni futás?', 42195, 2, 'sport'),
+     ('Melyik évben lépett először ember a Holdra?', 1969, 2, 'történelem'), ('Mennyi az 1010 kettes számrendszerbeli szám tízes számrendszerben?', 10, 2, 'informatika'), ('Hány vármegyéje van Magyarországnak?', 19, 1, 'földrajz'),
+     ('Melyik a legkisebb háromjegyű prímszám?', 101, 3, 'matematika'), ('Melyik évben foglalták vissza Budát a töröktől?', 1686, 3, 'történelem'), ('Mi az oldal nem található hiba HTTP-kódja?', 404, 1, 'informatika'),
+     ('Mennyi 12 négyzete?', 144, 1, 'matematika'), ('Hány méter magas a Mount Everest, egészre kerekítve?', 8849, 3, 'földrajz'), ('Hány különböző értéke lehet egy bájtnak?', 256, 2, 'informatika')]
+write('quiz-questions.txt', [x for q, a, p, t in Q for x in (q, f'{a} {p} {t}')])

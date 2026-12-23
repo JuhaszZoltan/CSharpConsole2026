@@ -40,3 +40,10 @@ p.figure.diagram img { border: none; max-width: 100%; }
 /* A fejezetvégi összefoglaló és a „Mit ír ki?” kódblokkja két oldalra törhet: így nem
    marad fél oldal üresen előtte. Legalább öt sor marad együtt a törés két oldalán. */
 .summary pre, .summary div.sourceCode { break-inside: auto; orphans: 5; widows: 5; }
+
+/* Borító két intézménnyel: a két címer egy magasságban, alattuk a saját nevük */
+.cover-school.cover-two { justify-content: space-between; align-items: flex-start; gap: 24pt; }
+.cover-two .cover-inst { display: flex; flex-direction: column; align-items: flex-start; gap: 8pt; }
+.cover-two .cover-inst-right { align-items: flex-end; text-align: right; }
+.cover-two .cover-inst img { height: 78pt; width: auto; }
+.cover-two .cover-inst p { font-size: 11pt; }

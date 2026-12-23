@@ -27,14 +27,20 @@ while (!reader.EndOfStream)
 int longTrains = 0;
 foreach (Train train in trains)
 {
-    if (train.Cars >= 8) longTrains++;
+    if (train.Cars >= 8)
+    {
+        longTrains++;
+    }
 }
 Console.WriteLine($"1. Legalább 8 kocsis szerelvények: {longTrains}");
 
 int fastPassengers = 0;
 foreach (Train train in trains)
 {
-    if (train.Type == "gyors") fastPassengers += train.Passengers;
+    if (train.Type == "gyors")
+    {
+        fastPassengers += train.Passengers;
+    }
 }
 Console.WriteLine($"2. A gyorsvonatok utasai: {fastPassengers}");
 
@@ -53,7 +59,10 @@ Console.WriteLine($"3. A személyvonatok átlagos jegyára: {(double)localSum / 
 int mostPassengers = trains[0].Passengers;
 foreach (Train train in trains)
 {
-    if (train.Passengers > mostPassengers) mostPassengers = train.Passengers;
+    if (train.Passengers > mostPassengers)
+    {
+        mostPassengers = train.Passengers;
+    }
 }
 Console.WriteLine($"4. A legtöbb utas egy vonaton: {mostPassengers}");
 
@@ -73,8 +82,14 @@ foreach (Train train in trains)
 {
     if (train.Delay > 0)
     {
-        if (train.Departure.Hour < 12) lateBeforeNoon++;
-        else lateAfterNoon++;
+        if (train.Departure.Hour < 12)
+        {
+            lateBeforeNoon++;
+        }
+        else
+        {
+            lateAfterNoon++;
+        }
     }
 }
 Console.WriteLine($"6. Késő járatok: délelőtt {lateBeforeNoon}, délután {lateAfterNoon}");

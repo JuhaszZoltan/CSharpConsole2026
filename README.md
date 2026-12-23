@@ -24,16 +24,16 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 | 10 | LINQ 2.: eldöntés, kiválasztás, keresés | lektorálásra vár |
 | 11 | LINQ 3.: kiválogatás, leképezés, rendezés | lektorálásra vár |
 | 12 | LINQ 4.: csoportosítás és szótár | lektorálásra vár |
-| 13 | LINQ 5.: vizsgaszintű feladatsorok | tervezett |
+| 13 | LINQ 5.: vizsgaszintű feladatsorok | lektorálásra vár |
 | 14 | Osztályok mélyebben: egységbe zárás, statikus tagok | lektorálásra vár |
 | 15 | Öröklődés, polimorfizmus, interfész | lektorálásra vár |
-| 16 | Kivételkezelés és tesztelhető kód | tervezett |
-| 17 | Vizsgafelkészítés | tervezett |
-| Extra A | Konzolgrafika és játékok | tervezett |
+| 16 | Kivételkezelés és tesztelhető kód | lektorálásra vár |
+| 17 | Vizsgafelkészítés | lektorálásra vár |
+| Extra A | Konzolgrafika és játékok | lektorálásra vár |
 
 A célokat és az alapelveket (tiszta kód és elnevezés, miért .NET 10, miért modern C#, felkészítés a tesztelésre) a jegyzet elején „A jegyzetről: célok és elvek” rész foglalja össze.
 
-A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A 08–12. fejezet végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
+A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 17. fejezet végén ellenőrzőlista és villámkérdések). A 13. fejezetben két, a 17.-ben három teljes, pontozott feladatsor van. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
 
 ## Mappaszerkezet
 
@@ -44,9 +44,11 @@ CSharpConsole2026/
 │   └── README.md             melyik fájl melyik feladathoz kell, és mit tesztelnek a sorai
 ├── given-programs/           a fejezetvégi „Kapott program” feladatok kiinduló programjai
 │   └── README.md             melyik fájl melyik fejezethez és adatfájlhoz tartozik
+├── img/                      az iskolák címere a borítóhoz
 ├── tools/
 │   ├── build.sh              a PDF újraépítése egy lépésben
 │   ├── gen_data_08_13.py     a 08–12. fejezet adatfájljainak előállítása rögzített seeddel
+│   ├── gen_data_13_17.py     a 13., a 16. és a 17. fejezet adatfájljainak előállítása rögzített seeddel
 │   └── pdf/
 │       ├── build_collection.sh       Markdown → HTML (pandoc) → PDF (Chromium)
 │       ├── collection_preprocess.py  PDF-előkészítés: fedőlap, oldaltörések, összetartozó blokkok
@@ -63,7 +65,7 @@ A `<!-- pdf-… -->` megjegyzések csak a PDF-építést vezérlik, a Markdown n
 
 ## A feladatok kipróbálása
 
-Kell hozzá a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) és a Visual Studio (a *.NET desktop development* munkaterheléssel) vagy más C#-szerkesztő. Külön telepítendő csomag (NuGet package) egyik feladathoz sem kell.
+Kell hozzá a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) és a Visual Studio (a *.NET desktop development* munkaterheléssel) vagy más C#-szerkesztő. Külön telepítendő csomag (NuGet package) egyik feladathoz sem kell; a 16.6 feladat xUnit-tesztjei a Visual Studio *xUnit Test Project* sablonjával készülnek.
 
 Minden feladat új konzolos projekt (*Console App*, .NET 10). Ahol a feladat adatfájlt olvas, a fájlt a `data` mappából a saját projekted `data` mappájába kell másolnod; a 8.1 feladat lépésről lépésre megmutatja, hogyan.
 
@@ -77,7 +79,7 @@ sh tools/build.sh
 
 Az eredmény a `csharp-console-notes.pdf`, amelyet a `.gitignore` kihagy a repóból.
 
-Az adatfájlok újra előállíthatók: `python tools/gen_data_08_13.py` (a repó gyökeréből futtatva, csak a standard library kell hozzá).
+Az adatfájlok újra előállíthatók: `python tools/gen_data_08_13.py` és `python tools/gen_data_13_17.py` (a repó gyökeréből futtatva, csak a standard library kell hozzá).
 
 ## Verziószámozás
 
@@ -91,7 +93,7 @@ A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 
 ## Közreműködők
 
-Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). A 14. fejezet, valamint az 1–8., a 11. és a 12. fejezet egyes feladatai (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
+Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). A 14. fejezet, valamint az 1–8., a 11–13. és a 16. fejezet egyes feladatai, továbbá az Extra A fejezet A.1–A.5 feladata (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
 
 Készült a [BMSZC Verebélÿ László Technikum](https://www.verebelyszki.hu/) | [NMSZC Szent-Györgyi Albert Technikum](https://szentgyorgyi-nmszc.hu/) számára.
 

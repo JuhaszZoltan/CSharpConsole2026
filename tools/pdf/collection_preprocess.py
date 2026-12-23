@@ -56,9 +56,10 @@ def keep_blocks(text):
             out.append("::: {.keep .summary}\n" + body + "\n:::")
         else:
             out.append("::: {.keep}\n" + body + "\n:::")
-    # a fejezetcím úgyis új oldalon kezdődik: az előtte álló elválasztó csak zavarná a tördelést
+    # a fejezetcím úgyis új oldalon kezdődik: az előtte álló oldaltörés üres oldalt adna, az elválasztó pedig
+    # csak zavarná a tördelést
     out = [b for i, b in enumerate(out)
-           if not (b.strip() == "---" and i + 1 < len(out) and out[i + 1].startswith("# "))]
+           if not (b.strip() in ("---", PAGE_BREAK) and i + 1 < len(out) and out[i + 1].startswith("# "))]
     # címsoros blokk (.head): ne maradjon egyedül az oldal alján, ha utána még tartalmi blokk jön
     for i in range(len(out) - 1):
         # csak rövid feladatfej (## cím + Cél): hosszú blokknál a tiltás a következő blokk belsejébe tolná a törést

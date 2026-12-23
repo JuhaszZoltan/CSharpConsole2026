@@ -1,0 +1,90 @@
+12.01 Elza
+12.02 Melinda, Vivien
+12.03 Ferenc, Olívia
+12.04 Borbála, Barbara
+12.05 Vilma
+12.06 Miklós
+12.07 Ambrus
+12.08 Mária
+12.09 Natália
+12.10 Judit
+12.11 Árpád
+12.12 Gabriella
+12.13 Luca, Otília
+12.14 Szilárda
+12.15 Valér
+12.16 Etelka, Aletta
+12.17 Lázár, Olimpia
+12.18 Auguszta
+12.19 Viola
+12.20 Teofil
+12.21 Tamás
+12.22 Zénó
+12.23 Viktória
+12.24 Ádám, Éva
+12.25 Eugénia
+12.26 István
+12.27 János
+12.28 Kamilla
+12.29 Tamás, Tamara
+12.30 Dávid
+12.31 Szilveszter
+01.01 Fruzsina
+01.02 Ábel
+01.03 Genovéva, Benjámin
+01.04 Titusz, Leona
+01.05 Simon
+01.06 Boldizsár
+01.07 Attila, Ramóna
+01.08 Gyöngyvér
+01.09 Marcell
+01.10 Melánia
+01.11 Ágota
+01.12 Ernő
+01.13 Veronika
+01.14 Bódog
+01.15 Lóránt, Loránd
+01.16 Gusztáv
+01.17 Antal, Antónia
+01.18 Piroska
+01.19 Sára, Márió
+01.20 Fábián, Sebestyén
+01.21 Ágnes
+01.22 Vince, Artúr
+01.23 Zelma, Rajmund
+01.24 Timót
+01.25 Pál
+01.26 Vanda, Paula
+01.27 Angelika
+01.28 Károly, Karola
+01.29 Adél
+01.30 Martina, Gerda
+01.31 Marcella
+02.01 Ignác
+02.02 Karolina, Aida
+02.03 Balázs
+02.04 Ráhel, Csenge
+02.05 Ágota, Ingrid
+02.06 Dorottya, Dóra
+02.07 Tódor, Rómeó
+02.08 Aranka
+02.09 Abigél, Alex
+02.10 Elvira
+02.11 Bertold, Marietta
+02.12 Lívia, Lídia
+02.13 Ella, Linda
+02.14 Bálint, Valentin
+02.15 Kolos, Georgina
+02.16 Julianna, Lilla
+02.17 Donát
+02.18 Bernadett
+02.19 Zsuzsanna
+02.20 Aladár, Álmos
+02.21 Eleonóra
+02.22 Gerzson
+02.23 Alfréd
+02.24 Mátyás
+02.25 Géza
+02.26 Edina
+02.27 Ákos, Bátor
+02.28 Elemér

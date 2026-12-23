@@ -16,5 +16,11 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch10-train-info.cs` | 10 – járatinformáció | `trains.csv` | `Train` |
 | `ch11-top-list.cs` | 11 – a Nagyszínpad toplistája | `concerts.csv` | `Concert` |
 | `ch12-stage-audience.cs` | 12 – nézőszámok színpadonként | `concerts.csv` | `Concert` |
+| `ch13-contest-report.cs` | 13 – versenyjegyzőkönyv | `coding-contest.csv` | `Contestant` |
+| `ch14-parking-garage.cs` | 14 – parkolóház | – | `ParkingGarage` (a fájl végén) |
+| `ch15-ticket-office.cs` | 15 – jegypénztár | – | `Ticket` (a fájl végén) |
+| `ch16-donations.cs` | 16 – elnyelt hiba | `donations.csv` | – |
+| `ch17-unfinished.cs` | 17 – félbemaradt megoldás (szándékosan nem fordul le) | `used-cars.csv` | `UsedCar` (a fájl végén) |
+| `chA-bouncing-ball.cs` | Extra A – pattogó labda | – | – |
 
-A `Train` és a `Concert` osztályt a fejezet első feladatában te írod meg. Ha a tulajdonságaidnak más nevet adtál, mint a jegyzet, a kapott program nem fordul le: ilyenkor használd az itt lévő `Train.cs`, illetve `Concert.cs` fájlt.
+A `Train`, a `Concert` és a `Contestant` osztályt a fejezet egyik feladatában (9.1, 11.1, 13.2) te írod meg. Ha a tulajdonságaidnak más nevet adtál, mint a jegyzet, a kapott program nem fordul le: ilyenkor használd az itt lévő `Train.cs`, `Concert.cs`, illetve `Contestant.cs` fájlt.

@@ -1,9 +1,10 @@
 # Adatfájlok
 
-Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM nélkül), a tizedesjel pont, az elválasztó `,` (kivétel: `market-prices.csv`, szándékosan). A személynevek, telefonszámok és rendszámok nem valódiak.
+Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM nélkül), a tizedesjel pont, az elválasztó `,` (kivétel, szándékosan: a `market-prices.csv`, a `coding-contest.csv`, a `parcels.csv`, a `donations.csv` és az `albums.csv` pontosvesszős). Az oszlopnevek magyarok, ékezet nélkül. A személynevek, telefonszámok és rendszámok nem valódiak.
 
-- 08–12. fejezet: `tools/gen_data_08_13.py` (seed: 20261210). Az oszlopnevek magyarok, ékezet nélkül.
-- 14–15. fejezet: korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában). Az oszlopnevek angolok.
+- 08–12. fejezet: `tools/gen_data_08_13.py` (seed: 20261210).
+- 13., 16. és 17. fejezet: `tools/gen_data_13_17.py` (seed: 20261223).
+- 14–15. fejezet: korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában).
 
 ## 08. fejezet: fájlkezelés
 
@@ -35,6 +36,17 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | `used-cars.csv` | 11.8 Használtautó-kereskedés | 34 autó; ár pontosan a határon (3 000 000 Ft), futás pontosan a határon (100 000 km), 2020-as évjárat a „2020 utáni” kérdéshez; holtverseny a legolcsóbbnál (890 000 Ft kétszer) |
 | `election.csv` | 12.8 Diákönkormányzati választás | 40 jelölt 8 körzetben; négy csoport és 10 független jelölt (`-`); holtverseny a legtöbb szavazatnál, két külön körzetben; körzeten belül nincs holtverseny; a nevek egyediek |
 
+## 13. fejezet: LINQ 5., feladatsorok
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `fuel-log.csv` | 13.1 Tankolás | egy benzinkút 90 tankolása két hónapban, időrendben; három autó ugyanazon a napon kétszer tankol; egy autó éjfél előtt és után is (két külön nap) |
+| `coding-contest.csv` | 13.2 Programozási verseny, a 13. fejezet kapott programja | 39 versenyző, `;` az elválasztó; holtverseny a legjobb C#-os eredménynél; két nyelv egyetlen versenyzővel (Go, Rust); egy versenyző pontosan 80 pontos (határérték) |
+| `name-days.txt` | 13.3 Névnapok | a három téli hónap 90 napja a hétköznapi naptár szerint (`hh.nn nevek`); egy vagy két név naponként; van név, amely két napon is szerepel |
+| `meteors.txt` | 13.4 Meteorok | egy óra 62 észlelése `perc:másodperc` alakban, **nem időrendben**; három olyan hármas, amely 3 másodpercen belül van (kettő átfedi egymást), és egy, amely 4 másodperces; holtverseny a legsűrűbb percnél |
+| `run-results.csv` | 13.5 Városi futóverseny | 64 induló három távon, a célba érkezéstől független sorrendben; van, aki feladta (`feladta` az idő helyén); klub nélküli indulók (`-`); két legfiatalabb (2012) és egy legidősebb (1951) |
+| `parcels.csv` | 13.6 Csomagautomata | 80 csomag, `;` az elválasztó; pontosan 72 óra (határidőn belül) és 72 óra 1 perc; pontosan 24 óra késés; át nem vett csomagok (üres mező); utánvét nélküli csomagok (0) |
+
 ## 14–15. fejezet: osztályok, öröklődés
 
 | Fájl | Feladat | Mit tesztelnek a sorok |
@@ -44,3 +56,22 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | `vehicles.csv` | 15.1–15.2 Járműpark, Flottadíj | 7 személyautó (5 és 9 ülés), 4 teherautó (3500 és 3501 kg a határ két oldalán), 3 motor (125 cm³ a határon); pontosan 8 éves (2018) és 8 évnél idősebb járművek |
 | `shapes.txt` | 15.3 Alakzatok | 3 kör, 3 téglalap, 3 négyzet; tizedespontos méretek (`2.5`, `0.5`, `3.5`) |
 | `animals.csv` | 15.6 Állatmenhely | 8 kutya, 6 macska, 3 nyúl; holtverseny a legidősebbnél (Bodri, Mirr: 2012); Csoki pontosan 365 napja, Répa 366, Bodri 363 napja érkezett; Pamacs ma (2026-12-01) |
+
+## 16. fejezet: kivételkezelés
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `donations.csv` | 16.1–16.3, a 16. fejezet kapott programja | 15 adomány, `;` az elválasztó, **szándékosan hibás sorokkal**: szöveg az összeg helyén (6. sor), hiányzó mező (9.), nem létező dátum, november 31. (12.), negatív összeg (14.) |
+| `albums.csv` | 16.4 Ki értelmezze a sort? | 5 album fejléccel, `;` az elválasztó |
+| `albums-old.txt` | 16.4 Ki értelmezze a sort? | ugyanaz az adat egy régi program szöveges alakjában; a 3. sorból hiányzik az évszám |
+| `quiz-questions.txt` | 16.7 Kvízmester | 24 kérdés, mindegyik két sorban (a kérdés; alatta a válasz, a pont és a témakör); minden válasz egész szám |
+
+## 17. fejezet: vizsgafelkészítés
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `solar.csv` | 17.3 Naperőmű a tetőn | egy nyár 92 napja; egy nap, amikor a termelés és a fogyasztás egyenlő (nem hiány); egyértelmű legjobb nap |
+| `playlist.csv` | 17.4 Délelőtt a rádióban | egy rádió 76 száma 6 és 12 óra között, időrendben; két hely, ahol ugyanaz az előadó követi önmagát; van szünet nélküli és szünetes átmenet |
+| `ringing.csv` | 17.5 Madárgyűrűzés | 78 befogás, **nem időrendben**; több madarat többször is megfogtak (legfeljebb négyszer), időnként másik helyszínen; egyértelmű legnehezebb madár |
+
+A 17. fejezet kapott programja és villámkérdései a korábbi fejezetek fájljait használják.
