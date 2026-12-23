@@ -71,7 +71,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat | lektorálásra&nbsp;vár |
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | lektorálásra&nbsp;vár |
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | lektorálásra&nbsp;vár |
-|  | 09 | Fájlkezelés: adatok beolvasása és mentése | átdolgozás&nbsp;alatt |
+|  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
 |  | 10 | Kivételkezelés | átdolgozás&nbsp;alatt |
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | készül |
 | IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
@@ -7291,15 +7291,15 @@ class CartItem
 
 | | |
 |---|---|
-| **Témakör** | szövegfájl beolvasása (`StreamReader`, `File.ReadAllLines`); a `data` mappa és a relatív útvonal; sor darabolása (`Split`) és átalakítása; objektumlista fájlból; tizedesjel és területi beállítás; dátum és idő (`DateTime`, `TimeSpan`); fájlba írás és hozzáfűzés (`StreamWriter`); karakterkódolás |
-| **Előfeltétel** | 08. fejezet: saját osztály, tulajdonság, objektumlista; 06. fejezet: programozási tételek ciklussal; 04. fejezet: `Split`, `Trim`; 03. fejezet: `List<T>` |
+| **Témakör** | szövegfájl beolvasása (`StreamReader`, `File.ReadAllLines`); a `data` mappa és a relatív útvonal; sor darabolása (`Split`) és átalakítása; objektumlista fájlból; tizedesjel és területi beállítás; dátum és idő (`DateTime`, `TimeSpan`); fájlba írás és hozzáfűzés (`StreamWriter`); karakterkódolás; kitekintő: mentés JSON-fájlba (`JsonSerializer`) |
+| **Előfeltétel** | 08. fejezet: saját osztály, tulajdonság, konstruktor, számított tulajdonság, objektumlista; 06. fejezet: programozási tételek ciklussal, megszámlálás szótárral; 05. fejezet: `WriteLineColored`; 04. fejezet: `Split`, `Trim`; 03. fejezet: `List<T>` |
 | **Törzsfeladatok** | 9.1, 9.2, 9.3, 9.5, 9.6 |
-| **Becsült idő** | kb. 10 tanóra |
+| **Becsült idő** | kb. 11 tanóra |
 | **Forrás** | a 9.8 feladat Molnár Judit Zita feladata alapján készült |
 
 Eddig minden adatot a billentyűzetről kértél be, vagy beírtál a programba. Egy valódi program adatai fájlban vannak: a program elindul, beolvassa őket, dolgozik velük, és az eredményt gyakran fájlba is menti. Ebben a fejezetben ezt a három lépést tanulod meg. A vizsgafeladatok konzolos része jellemzően ezzel kezdődik: ha a beolvasás nem megy, a többi részfeladathoz hozzá sem tudsz kezdeni.
 
-A fejezet feladataiban a kérdésekre még **ciklussal** válaszolsz (összegzés, megszámlálás, szélsőérték: 06. fejezet). A következő fejezetekben ugyanezeket a kérdéseket LINQ-val egy sorban írod majd le; ahhoz viszont már biztos kézzel kell beolvasnod.
+A fejezet feladataiban a kérdésekre még **ciklussal** válaszolsz (összegzés, megszámlálás, szélsőérték: 06. fejezet). A 12. fejezettől ugyanezeket a kérdéseket LINQ-val egy sorban írod majd le; ahhoz viszont már biztos kézzel kell beolvasnod. Ha a fájl hiányzik vagy hibás, a program egyelőre leáll: a 10. fejezetben megtanulod, hogyan kezeld ezt.
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Fájlkezelés bevezető](https://csharptutorial.hu/docs/hellovilag-hellocsharp/9-fajl-es-konyvtar-kezeles/fajlkezeles-bevezeto/), [Szöveges fájlkezelés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/9-fajl-es-konyvtar-kezeles/szoveges-fajlkezeles-textreader-es-writer-segitsegevel/), [Fájlok kezelése](https://csharptutorial.hu/docs/hellovilag-hellocsharp/9-fajl-es-konyvtar-kezeles/fajlok-kezelese/), [Encoding](https://csharptutorial.hu/docs/hellovilag-hellocsharp/9-fajl-es-konyvtar-kezeles/encoding/), [Dátumok kezelése, formázása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/datumok-kezelese-formazasa/), [Globalizáció](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/globalizacio/).
 
@@ -7315,6 +7315,7 @@ A fejezet feladataiban a kérdésekre még **ciklussal** válaszolsz (összegzé
 
 **Minta kimenet:**
 
+<!-- színek: 1:1-24 cián -->
 ```text
 A kórusnak 12 tagja van.
  1. Antal Boróka
@@ -7366,7 +7367,7 @@ A kórusnak 12 tagja van.
 
 1. Hozd létre a `data` mappát, és másold bele a `choir.txt` fájlt. Nyisd meg Visual Studióban, és nézd meg, mi van benne.
 2. Olvasd be a neveket egy `List<string>` listába a fenti minta szerint.
-3. Írd ki, hány tagja van a kórusnak (a lista `Count` tulajdonsága).
+3. Írd ki, hány tagja van a kórusnak (a lista `Count` tulajdonsága). A sor cián (`WriteLineColored`, 5.1).
 4. Írd ki a neveket sorszámozva. A sorszám két karakter széles legyen, jobbra igazítva: `{i + 1,2}`.
 
 **Ellenőrizd:**
@@ -7385,6 +7386,12 @@ A kórusnak 12 tagja van.
 - Kérj be egy nevet, és írd ki, tagja-e a kórusnak, és ha igen, hányadik a névsorban.
 - Írd ki a leghosszabb nevet és azt, hány tagnak kezdődik a vezetékneve ugyanazzal a betűvel, mint a tiéd.
 
+> **Háttér: miért fordított a perjel?**
+>
+> A webcímekben és a Unix-rendszereken (Linux, macOS) a mappákat sima perjel választja el: `data/choir.txt`. A Windows fordított perjele történeti örökség. Az MS-DOS első változata (1981) még nem ismert mappákat, a `/` jellel pedig a parancsok kapcsolóit jelölte (`DIR /W`). Amikor a 2.0-s változat 1983-ban bevezette a mappákat, a `/` már foglalt volt, ezért az elválasztó a hozzá leginkább hasonlító jel lett: a `\`. A Windows ezt örökölte.
+>
+> Elválasztóként a Windows a `/` jelet is elfogadja: a `"../../../data/choir.txt"` útvonal ugyanúgy működik, és ugyanez az alak Linuxon és macOS-en is jó. A Windows és a Visual Studio viszont mindenhol `\` jelet mutat, ezért a jegyzet is ezt használja.
+
 ---
 
 ## 9.2 Vízhőmérséklet
@@ -7393,6 +7400,7 @@ A kórusnak 12 tagja van.
 
 **Minta kimenet:**
 
+<!-- színek: 1:1-70 cián; 5:1-42 sárga -->
 ```text
 Tóparti strand, a víz hőmérséklete reggel 8 órakor, 2026. július 1–21.
 Mérések száma: 21
@@ -7433,7 +7441,7 @@ A legmelegebb reggel: július 10. (26,3 °C)
 2. A többi sort alakítsd `double` értékké, és gyűjtsd egy `List<double>` listába. A ciklus az 1 indextől indul.
 3. Számold ki ciklussal az átlagot, a legalább 24 fokos reggelek számát és a legmelegebb reggel **indexét**. A határ legyen konstans: `const double WarmLimit = 24;`.
 4. A legmelegebb reggel napja az index plusz 1. Ha két reggel egyformán meleg volt, az elsőt írd ki.
-5. Az átlagot és a hőmérsékletet egy tizedesjegyre írd ki: `{average:F1}`.
+5. Az átlagot és a hőmérsékletet egy tizedesjegyre írd ki: `{average:F1}`. A cím cián, a legmelegebb reggel sora sárga (`WriteLineColored`, 5.1).
 
 **Ellenőrizd:**
 
@@ -7462,7 +7470,7 @@ A fájl eleje:
 ```text
 Cim,MinFo,MaxFo,Perc,Ar_Ft,Ertekeles
 Kincses Sziget,2,4,45,8990,7.8
-Sárkányvadászok,1,5,60,13990,8.4
+Várépítők,2,5,90,14990,8.4
 ```
 
 **Minta kimenet:**
@@ -7605,13 +7613,15 @@ A legolcsóbb kilós termék: burgonya (399,90 Ft/kg)
 >
 > A főprogramban a beolvasás így egy sor: `items.Add(new MarketItem(line));`. Mindkét megoldás jó: az objektuminicializálónál a főprogram tudja, hogyan néz ki a fájl, itt az osztály. Egy programon belül válaszd az egyiket, és maradj annál.
 >
+> Ha minden adatot a konstruktor állít be, a tulajdonságok lehetnek csak olvashatók (`public string Name { get; }`, 8.2): a beolvasott adatot így később semmi nem írhatja át.
+>
 > A pénzösszegeket **`decimal`** típusban tároljuk: a `double` a tizedes törteket csak közelítőleg ábrázolja, a `decimal` pontosan. A `decimal` literál végére `m` betű kerül: `899.5m`.
 >
 > Bővebben: [decimal típus](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types), [konstruktor](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors)
 
 **Működés:**
 
-1. Készíts `MarketItem` osztályt: `Name`, `Unit` (mértékegység), `Price` (`decimal`), `IsOrganic` (`bool`: a negyedik mező `igen` vagy `nem`). A konstruktor egy sort kap.
+1. Készíts `MarketItem` osztályt: `Name`, `Unit` (mértékegység), `Price` (`decimal`), `IsOrganic` (`bool`: a negyedik mező `igen` vagy `nem`). A konstruktor egy sort kap, a tulajdonságok csak olvashatók.
 2. A főprogram olvassa be a fájlt. Az üres sorokat hagyja ki: `if (line.Trim() != "")`.
 3. Írd ki a termékek számát, majd táblázatosan a termékeket: a név 12 karakteren balra (`{item.Name,-12}`), az ár 10 karakteren jobbra, két tizedesjeggyel és ezres tagolással (`{item.Price,10:N2}`), a bio termékek sora végén `bio` felirat.
 4. Egyetlen ciklussal számold ki: hány bio termék van; mennyi a **kilóra mért** termékek átlagára; melyik a legolcsóbb kilós termék.
@@ -7632,7 +7642,13 @@ A legolcsóbb kilós termék: burgonya (399,90 Ft/kg)
 
 - A felhasználó megadja, mennyi pénze van; a program felsorolja, mely kilós termékekből tud legalább egy kilót venni.
 - Írd ki a bio és a nem bio kilós termékek átlagárát külön.
-- A konstruktor dobjon érthető hibát, ha a sorban nem négy mező van: `throw new FormatException($"Hibás sor: {line}");`.
+- Számold meg, és írd ki, hány üres sort hagyott ki a program.
+
+> **Háttér: vessző helyett pontosvessző**
+>
+> A CSV neve szerint vesszővel tagolt fájl (comma-separated values), mégis sok magyar CSV-fájlban pontosvessző áll. Az ok a tizedesvessző: ha a `899,5` számban vessző van, a vessző nem lehet egyúttal a mezők határa is. A magyar beállítású Windowsban ezért a listaelválasztó jel a pontosvessző, és az Excel ezzel menti a CSV-fájlt. Ugyanaz a táblázat egy angol beállítású gépről vesszővel és tizedesponttal kerül a fájlba.
+>
+> A formátum régebbi a személyi számítógépeknél, kötelező szabványa mégsincs: az RFC 4180 jelű leírás (2005) csak a leggyakoribb szokásokat foglalja össze. Ezért kell minden CSV-fájlt megnézni, mielőtt beolvasod.
 
 ---
 
@@ -7695,7 +7711,7 @@ K101,ütvefúró,2026-09-03,2026-09-03,3500
 2. Az osztály két **számított tulajdonságot** is kap (08. fejezet): `Days` (a megkezdett napok száma) és `Fee` (a fizetendő díj). Gondold végig: ha valaki még aznap visszahozza az eszközt, a két dátum különbsége 0 nap, pedig egy napot fizet.
 3. Olvasd be a fájlt egy `List<Rental>` listába.
 4. Válaszolj az 1–5. kérdésre: a kölcsönzések száma; az összes bevétel; a leghosszabb kölcsönzés (holtversenynél az első); hány eszközt adtak ki októberben; mely eszközöket hozták vissza szombaton vagy vasárnap.
-5. A 6. kérdésnél a felhasználó megad egy napot; a program felsorolja, mely eszközök voltak aznap kölcsönben (a kiadás és a visszahozás napját is beleértve). Ha egy sem: `Ezen a napon minden eszköz bent volt.` A bemenetet `DateTime.TryParse` ellenőrizze; ha nem dátum: `Ez nem dátum.`
+5. A 6. kérdésnél a felhasználó megad egy napot; a program felsorolja, mely eszközök voltak aznap kölcsönben (a kiadás és a visszahozás napját is beleértve). Ha egy sem: `Ezen a napon minden eszköz bent volt.` A bemenetet `DateTime.TryParse` ellenőrizze; ha nem dátum, piros sorban: `Ez nem dátum.` (`WriteLineColored`, 5.1)
 
 **Ellenőrizd:**
 
@@ -7712,9 +7728,15 @@ K101,ütvefúró,2026-09-03,2026-09-03,3500
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írd ki, melyik eszközfajta hozta a legtöbb bevételt.
+- Írd ki, melyik eszközfajta hozta a legtöbb bevételt. (A bevételt eszközönként szótár gyűjtheti: a kulcs az eszköz neve, az érték az összeg; 6.7.)
 - Írd ki, a hét melyik napján adták ki a legtöbb eszközt (egy hételemű tömb számlálónak; az index: `(int)date.DayOfWeek`).
 - Hány napig állt a raktárban a láncfűrész két kölcsönzés között?
+
+> **Háttér: a kétjegyű évszám ára**
+>
+> A múlt század programjai az évszámnak sokszor csak az utolsó két számjegyét tárolták: a tárhely drága volt, és a `74` egyértelműen 1974-et jelentett. A kilencvenes években derült ki, mekkora gond ez. A `00` évet a programok 1900-nak értették volna: egy 1999-ben kiadott és 2000-ben visszahozott eszköz kölcsönzése mínusz 99 évig tartott volna. A hiba „a 2000. év problémája” (Y2K) néven vált ismertté, és a világ cégei, hivatalai éveken át javították a programjaikat, hogy az ezredforduló baj nélkül teljen el.
+>
+> A tanulság ma is áll: a dátum ne szöveg és ne néhány számjegy legyen, hanem dátum típusú adat. A `DateTime` az 1. év első napjától a 9999. év utolsó napjáig minden napot ismer.
 
 ---
 
@@ -7724,6 +7746,7 @@ K101,ütvefúró,2026-09-03,2026-09-03,3500
 
 **Minta kimenet:**
 
+<!-- színek: 2:1-37 zöld -->
 ```text
 Beolvasva: 16 játék
 Mentve: 7 játék ide: budget-games.csv
@@ -7798,7 +7821,7 @@ Piaci Nap,2,4,30,6490,7.0
 2. A három fájl útvonala és az árhatár legyen konstans. A mappa külön konstans, a fájlnevek hozzáfűzve: `const string DataFolder = "..\\..\\..\\data\\";`.
 3. Írd a `budget-games.csv` fájlba a fejlécet, majd a legfeljebb 8000 Ft-os játékokat, ugyanolyan sorrendben és formában, mint az eredeti fájlban. Közben számold, hány játékot mentettél.
 4. A `log.txt` fájl végére fűzz egy sort: a futás időpontja (`DateTime.Now`), az árhatár és a mentett játékok száma.
-5. Írd ki a konzolra, hány játékot olvastál be, és hányat mentettél.
+5. Írd ki a konzolra, hány játékot olvastál be, és hányat mentettél. A mentésről szóló sor zöld (`WriteLineColored`, 5.1).
 
 **Ellenőrizd:**
 
@@ -7818,12 +7841,127 @@ Piaci Nap,2,4,30,6490,7.0
 - A mentett fájl új, hetedik oszlopot kap: az egy játékosra jutó ár a legnagyobb létszámnál, egész forintra kerekítve.
 - A program a végén olvassa vissza a mentett fájlt, és írja ki, hány sora van (`File.ReadAllLines`).
 
+> **Háttér: kocsi vissza, soremelés**
+>
+> A `WriteLine` a sor végére láthatatlan sorvégjelet ír. Windowson ez két karakter, és mindkettő az írógépek korából maradt ránk: a *kocsi vissza* (carriage return, CR, a 13-as kód) a sor elejére vitte vissza az írófejet, a *soremelés* (line feed, LF, a 10-es kód) egy sorral továbbította a papírt. A távgépíróknak mindkét parancs kellett, és az MS-DOS, majd a Windows megtartotta a párost (C#-szövegben `\r\n`). A Unix egyszerűsített: ott a sor végén egyedül az LF áll (`\n`), és így van ez ma Linuxon és macOS-en is.
+>
+> A `ReadLine` és a `File.ReadAllLines` mindkét változatot érti, ezért a programodnak mindegy, milyen gépen készült a fájl. A Windows Jegyzettömbje viszont csak 2018 óta jeleníti meg helyesen a Unix-sorvégű fájlokat: korábban az egész fájl egyetlen hosszú sornak látszott benne.
+
 ---
 
-## 9.7 Mentés JSON-ba
+## 9.7 Mentés JSON-ba (kitekintő)
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** kitekintés. A klub honlapját készítő csapat a játékok adatait nem CSV-, hanem **JSON**-fájlban kéri, mert a weboldalak ezt a formátumot értik. A program a 9.3 feladat nyilvántartását a `games.json` fájlba menti, majd ellenőrzésül vissza is olvassa.
+
+**Minta kimenet:**
+
+<!-- színek: 2:1-18 zöld -->
+```text
+Beolvasva a CSV-fájlból: 16 játék
+Mentve: games.json
+Visszaolvasva a JSON-fájlból: 16 játék
+Az első: Kincses Sziget (2–4 fő, 45 perc, 8 990 Ft, 7,8)
+Az utolsó: Szüret (1–5 fő, 90 perc, 21 990 Ft, 8,6)
+```
+
+A létrejövő `games.json` eleje:
+
+```json
+[
+  {
+    "Title": "Kincses Sziget",
+    "MinPlayers": 2,
+    "MaxPlayers": 4,
+    "Minutes": 45,
+    "Price": 8990,
+    "Rating": 7.8
+  },
+  {
+    "Title": "Várépítők",
+```
+
+> **Új elem: a JSON formátum**
+>
+> A **JSON** ugyanúgy szövegfájl, mint a CSV, de minden adat mellett ott áll a **neve** is, a szerkezetet pedig zárójelek mutatják:
+>
+> | Jel | Jelentése |
+> |---|---|
+> | `{ … }` | egy objektum: `"név": érték` párok, vesszővel elválasztva |
+> | `[ … ]` | lista: értékek (itt objektumok), vesszővel elválasztva |
+> | `"Kincses Sziget"` | szöveg, mindig idézőjelben; a nevek is idézőjelben állnak |
+> | `8990`, `7.8` | szám, idézőjel nélkül; a tizedesjel **mindig** pont |
+> | `true`, `false`, `null` | logikai érték, illetve „nincs érték” |
+>
+> A sortörés és a behúzás csak az olvasót segíti, a programnak nem számít. Fejléc nincs, mert minden objektum megnevezi a saját adatait. Ezért a JSON-fájl hosszabb, mint a CSV; cserébe a mezők sorrendje nem számít, és egy adat értéke újabb objektum vagy lista is lehet.
+
+> **Új elem: sorosítás (`JsonSerializer`)**
+>
+> <!-- pdf-breakable -->
+>
+> Objektumokból szöveget készíteni: ez a **sorosítás** (serialization). A szövegből újra objektumokat: ez a visszaalakítás (deserialization). A CSV-nél mindkettőt te írtad meg (`Split`, `Parse`, a sor összefűzése); a JSON-hoz a .NET kész eszközt ad.
+>
+> ```csharp
+> using System.Text.Json;
+>
+> string json = JsonSerializer.Serialize(games);                        // a listából szöveg
+> File.WriteAllText(JsonFile, json);                                    // a szöveg a fájlba
+>
+> string text = File.ReadAllText(JsonFile);                             // a fájl egyetlen szövegként
+> List<Game> loaded = JsonSerializer.Deserialize<List<Game>>(text);     // a szövegből lista
+> ```
+>
+> - A `JsonSerializer` az osztály **nyilvános tulajdonságaival** dolgozik: a fájlba a nevük kerül, visszaolvasáskor pedig a név alapján jut minden érték a helyére. Nincs `Split`, nincs `Parse`, és a tizedesjellel sem kell törődnöd.
+> - A `Deserialize` után csúcsos zárójelben adod meg, milyen típust kérsz vissza: itt játékok listáját.
+> - A `File.WriteAllText` egy szöveget ír a fájlba (ha a fájl megvan, felülírja), a `File.ReadAllText` a teljes fájlt egyetlen szövegként adja vissza. A `File.ReadAllLines` (9.2) rokonai: a fájlt maguk nyitják meg és zárják be, ezért nem kell hozzájuk `using`. Sorok tömbjét ugyanígy a `File.WriteAllLines` írja ki.
+> - A visszaolvasáshoz az osztálynak olyannak kell lennie, mint a `Game`: a tulajdonságai beállíthatók (`set`), és paraméter nélkül is létrehozható (8.2).
+>
+> Beállítás nélkül az egész lista egyetlen hosszú sor, az ékezetes betűk helyén pedig a kódjuk áll (az `á` helyett `\u00E1`). Ez is szabályos JSON, visszaolvasva ugyanazt adja, de ember nehezen olvassa. Két beállítás segít:
+>
+> ```csharp
+> using System.Text.Encodings.Web;
+> using System.Text.Unicode;
+>
+> JsonSerializerOptions options = new()
+> {
+>     WriteIndented = true,                                       // sortörések és behúzás
+>     Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),      // az ékezetes betűk betűként
+> };
+> string json = JsonSerializer.Serialize(games, options);
+> ```
+>
+> Bővebben: [JSON sorosítás C#-ban](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/how-to), [JsonSerializer](https://learn.microsoft.com/dotnet/api/system.text.json.jsonserializer), [a JSON leírása (angolul)](https://www.json.org/json-en.html)
+
+**Működés:**
+
+1. Új projektet készíts; a `Game` osztályt és a CSV beolvasását a 9.3 feladatból vedd át. Az útvonalak konstansok, a mappa külön konstans (9.6).
+2. Írd ki, hány játékot olvastál be.
+3. Sorosítsd a listát a két beállítással, és írd a szöveget a `games.json` fájlba. A mentésről szóló sor zöld (`WriteLineColored`, 5.1).
+4. Nyisd meg a `games.json` fájlt Visual Studióban, és vesd össze a `boardgames.csv` fájllal.
+5. Olvasd vissza a fájlt egy **másik** listába, és írd ki az elemszámát, az első és az utolsó elemét. Ha a két lista elemszáma egyezik, és a két játék adatai is stimmelnek, a mentés jó.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Futtatás | 16 játék beolvasva, 16 visszaolvasva; az első a Kincses Sziget, az utolsó a Szüret |
+| A `games.json` megnyitva | 130 sor: játékonként nyolc, az elején és a végén egy-egy szögletes zárójel |
+| A Piaci Nap értékelése a fájlban | `7`, nem `7.0` és nem `7,0`: a szám a legrövidebb alakjában, tizedesponttal kerül a fájlba. Visszaolvasva a program ugyanúgy `7,0`-t ír ki |
+| A `Serialize` hívásból kihagyod az `options` paramétert | a fájl egyetlen sor, a `Várépítők` helyén `V\u00E1r\u00E9p\u00EDt\u0151k` áll; a program kimenete mégis ugyanaz |
+| A mentés két sorát megjegyzésbe teszed, a fájlban az első `"Title"` nevet átírod `"Titel"`-re, és újra futtatsz | nincs hibaüzenet, de az első játék címe üres: az `Az első:` felirat után rögtön a zárójel következik. A program nem talált `Title` nevű adatot, az ismeretlen `Titel` adatot pedig szó nélkül kihagyta |
+| A fájlban kitörölsz egy sor végi vesszőt | `JsonException`. Az üzenet végén a `LineNumber` azt a sort adja meg, ahol az olvasás elakadt (a hiányzó vessző utáni sort), és 0-tól számoz |
+| A `Game` osztályból kitörlöd a `ToString()` metódust | a fájl ugyanaz marad: a metódus nem adat, nem kerül a fájlba (a konzolon viszont a két játék helyén csak a típus neve áll: `Game`) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Ha a `games.json` már létezik (`File.Exists(JsonFile)`), a program ne a CSV-fájlból, hanem abból dolgozzon.
+- Mentsd JSON-fájlba a 9.5 feladat kölcsönzéseit is. Nézd meg a fájlban, milyen alakban áll a dátum, és azt, hogy a számított `Days` és `Fee` tulajdonság is belekerült.
+- Mentsd JSON-fájlba a 9.4 feladat termékeit, majd próbáld visszaolvasni őket. Miért nem sikerül?
+
+> **Háttér: a felfedezett formátum**
+>
+> A JSON neve a *JavaScript Object Notation* rövidítése: a jelölés a JavaScript nyelvből való, ahol az objektumokat a programban is így írják le. Douglas Crockford amerikai programozó a 2000-es évek elején ismerte fel, hogy ugyanez a jelölés adatok küldésére is kiváló; nevet adott neki, és leírta a szabályait. Saját szavai szerint a formátumot nem feltalálta, hanem felfedezte, hiszen már létezett. A teljes leírás elfér egyetlen weboldalon.
+>
+> A JSON néhány év alatt háttérbe szorította a nála bonyolultabb XML-t a weboldalak és a kiszolgálók közötti adatcserében. Ma szinte minden webes szolgáltatás ezen a nyelven „beszél”, és a programok beállításait is gyakran JSON-fájl tárolja.
 
 ---
 
@@ -7895,9 +8033,27 @@ A `bill.txt` eleje és vége:
 >
 > Bővebben: [TimeSpan](https://learn.microsoft.com/dotnet/api/system.timespan), [Math.Ceiling](https://learn.microsoft.com/dotnet/api/system.math.ceiling)
 
+> **Jó tudni: számított tulajdonság több utasítással.** A `=>` jel után egyetlen kifejezés állhat (8.3). Ha a számításhoz elágazás kell, a tulajdonság törzset kap: a `get` blokkja olyan, mint egy paraméter nélküli metódus törzse, az értéket `return` adja vissza. A használata nem változik: `call.Type`, zárójel nélkül.
+>
+> ```csharp
+> public string Type
+> {
+>     get
+>     {
+>         string type = "vidéki";
+>         if (Number.StartsWith("06 20 ") || …)
+>         {
+>             type = "mobil";
+>         }
+>         // a budapesti számokhoz még egy ág kell
+>         return type;
+>     }
+> }
+> ```
+
 **Működés:**
 
-1. Készíts `Call` osztályt: `Number`, `Start`, `End`. A számolást számított tulajdonságok végzik: `Duration` (időtartam), `BilledMinutes` (megkezdett percek), `IsPeak` (csúcsidős-e), `Type` (`mobil`, `budapesti` vagy `vidéki`), `MinuteRate` (percdíj), `Fee` (a hívás díja). A díjak `decimal` típusúak.
+1. Készíts `Call` osztályt: `Number`, `Start`, `End`. A számolást számított tulajdonságok végzik: `Duration` (időtartam), `BilledMinutes` (megkezdett percek), `IsPeak` (csúcsidős-e), `Type` (`mobil`, `budapesti` vagy `vidéki`), `MinuteRate` (percdíj), `Fee` (a hívás díja). A `Type` és a `MinuteRate` kiszámításához elágazás kell (lásd a fenti „Jó tudni” dobozt). A díjak `decimal` típusúak.
 2. Olvasd be a fájlt, és írd ki a hívások számát.
 3. Egyetlen ciklussal számold ki a 2–6. feladat adatait: a hívások száma típusonként; a hívások teljes időtartama; a leghosszabb hívás; a csúcsidőben és azon kívül indított hívások száma; a fizetendő díj fillérre és egész forintra kerekítve.
 4. A 7. feladatban írd a `bill.txt` fájlba hívásonként: a kezdés időpontja, a hívott szám, a típus, a számlázott percek és a díj két tizedesjegyre, pontosvesszővel elválasztva. Az utolsó sor az összesítés.
@@ -7921,7 +8077,7 @@ A `bill.txt` eleje és vége:
 **Továbbfejlesztési lehetőségek:**
 
 - A felhasználó megad egy napot; a program kiírja az aznapi hívásokat és a napi díjat.
-- Melyik számot hívták a legtöbbször? (Segít egy második lista a már látott számokról; a 16. fejezetben erre jobb eszközt kapsz.)
+- Melyik számot hívták a legtöbbször? (Szótárral számold meg, melyik számot hányszor hívták: 6.7.)
 - Mennyit takarított volna meg a cég, ha minden mobilhívást csúcsidőn kívül indítanak?
 
 ---
@@ -7935,7 +8091,8 @@ A `bill.txt` eleje és vége:
 - Tizedespont: `CultureInfo.InvariantCulture`; tizedesvessző: `new CultureInfo("hu-HU")`. Íráskor ugyanaz kell, mint olvasáskor.
 - Dátum: `DateTime`; két dátum különbsége `TimeSpan`. A `Days`, `Hours` a részeket, a `TotalHours`, `TotalSeconds` az egészet adja.
 - Írás: `using StreamWriter writer = new(…);`; a `using` sosem maradhat el. Ha ugyanazt a fájlt a programban újra megnyitod, `using` blokk kell. Alapból felülír; hozzáfűzés: `append: true`.
-- Ami a fájlból kiszámítható (napok száma, díj), azt nem tároljuk külön, hanem számított tulajdonság adja.
+- Ami a fájlból kiszámítható (napok száma, díj), azt nem tároljuk külön, hanem számított tulajdonság adja. Ha a számításhoz elágazás kell, a tulajdonság törzset kap: `get { … return …; }`.
+- Kitekintő: a JSON-fájlban minden adat mellett ott a neve. Mentés: `File.WriteAllText(fájl, JsonSerializer.Serialize(lista, options))`; visszaolvasás: `JsonSerializer.Deserialize<List<Game>>(File.ReadAllText(fájl))`.
 
 A fejezet mintái egy programban (a `quiz-scores.csv` fejléce `Nev,Pont`):
 
@@ -8029,6 +8186,21 @@ using (StreamWriter second = new("out.txt", append: true))
 }
 ```
 
+**4.**
+
+```csharp
+DateTime start = DateTime.Parse("2026-09-01 23:40:00");
+DateTime end = DateTime.Parse("2026-09-02 01:10:30");
+TimeSpan span = end - start;
+Console.WriteLine($"A: {span.Days}");
+Console.WriteLine($"B: {span.Hours}");
+Console.WriteLine($"C: {span.Minutes}");
+Console.WriteLine($"D: {span.TotalMinutes}");
+Console.WriteLine($"E: {(int)span.TotalSeconds / 60}");
+Console.WriteLine($"F: {(int)Math.Ceiling(span.TotalSeconds / 60)}");
+Console.WriteLine($"G: {end.Day - start.Day}");
+```
+
 ## Kapott program: túranapló
 
 A `ch09-hikes.cs` fájl a jegyzet `given-programs` mappájában van, a hozzá tartozó `hikes.txt` a `data` mappában. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
@@ -8089,7 +8261,7 @@ Console.WriteLine($"Túrák száma: {count}");
 7. **Késedelmi díj.** A kölcsönzőben a 7 napnál hosszabb kölcsönzésre a 8. naptól másfélszeres napidíj jár. Mennyivel nőne így a `rentals.csv` alapján számolt bevétel?
 8. **Foglaltság.** A `rentals.csv` alapján írd ki szeptember minden napjára, hány eszköz volt kölcsönben.
 9. **Napi hívások.** A `calls.csv` alapján írd ki naponként a hívások számát és összes időtartamát. (A fájl időrendben van: figyeld, mikor vált a dátum.)
-10. **Saját adatfájl.** Készíts saját CSV-fájlt legalább 10 sorral és 4 mezővel egy téged érdeklő témáról (filmek, játékok, edzések). Írj hozzá osztályt, beolvasást és három kérdést.
+10. **Saját adatfájl.** Készíts saját CSV-fájlt legalább 10 sorral és 4 mezővel egy téged érdeklő témáról (filmek, játékok, edzések). Írj hozzá osztályt, beolvasást és három kérdést. Ha a 9.7 feladatot is megoldottad, a listát mentsd JSON-fájlba is.
 
 > **Vizsgaszemmel.** A vizsgafeladatok konzolos része jellemzően azzal indul, hogy egy kapott szövegfájlt be kell olvasnod egy saját osztály példányainak listájába. A többi részfeladat erre a listára épül.
 >

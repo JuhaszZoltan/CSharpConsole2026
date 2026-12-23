@@ -12,7 +12,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 |---|---|---|
 | `choir.txt` | 9.1 Kórustagok | 12 név, soronként egy; fejléc nincs |
 | `pool-temperatures.txt` | 9.2 Vízhőmérséklet | az első sor cím, utána 21 nap tizedespontos értéke; holtverseny a legmelegebb napnál (26.3 kétszer, egymás után) |
-| `boardgames.csv` | 9.3 Társasjátékok, 9.6 Mentés fájlba | 16 játék; ár a határ két oldalán (8000 és 8001 Ft), játékidő a határon (60 és 61 perc); holtverseny a legdrágábbnál (21 990 Ft kétszer); kétszemélyes játékok (`MinFo` = `MaxFo` = 2) |
+| `boardgames.csv` | 9.3 Társasjátékok, 9.6 Mentés fájlba, 9.7 Mentés JSON-ba | 16 játék; ár a határ két oldalán (8000 és 8001 Ft), játékidő a határon (60 és 61 perc); holtverseny a legdrágábbnál (21 990 Ft kétszer); kétszemélyes játékok (`MinFo` = `MaxFo` = 2) |
 | `market-prices.csv` | 9.4 Piaci árak | szándékosan „piszkos”: nincs fejléc, `;` az elválasztó, tizedesvessző, két sorban szóközök az elválasztó körül (újhagyma, méz), egy üres sor a fájl közepén |
 | `rentals.csv` | 9.5 Szerszámkölcsönző | 20 kölcsönzés; aznapi visszahozás (1 nap); hónaphatáron átnyúló kölcsönzés; október első és utolsó napja, november első napja; holtverseny a leghosszabbnál (8 nap kétszer); szombati és vasárnapi visszahozás |
 | `calls.csv` | 9.8 Hívásnapló | 40 hívás időrendben; a csúcsidő (7:00–18:00) mindkét határa másodpercre (6:59:59, 7:00:00, 17:59:59, 18:00:00); 59, 60 és 61 másodperces hívás a megkezdett percekhez; 1 másodperces hívás; pontosan 1 órás hívás (a leghosszabb); éjfélen átnyúló hívás; mobil-, budapesti és vidéki számok |
