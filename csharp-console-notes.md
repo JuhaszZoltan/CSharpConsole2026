@@ -104,6 +104,8 @@ Egy feladat felépítése:
 5. **Ellenőrizd**: próbáld ki ezeket az eseteket. Ha mind jól működik, kész vagy.
 6. **Továbbfejlesztési lehetőségek**: ötletek a program bővítésére, ha maradt időd.
 
+A sárgás hátterű **„Háttér”** dobozok olvasnivalók: honnan jön egy szó, egy jelölés vagy egy ötlet, ki találta ki, és miért így szokás. A feladatok megoldásához nem kellenek; arra valók, hogy lásd, mi van a kód mögött.
+
 A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána **„Mit ír ki?”** kérdések (a kódot fejben kell lefuttatnod), egy **kapott program**, amelyet előbb megértened, aztán módosítanod kell, végül **gyakorló feladatok**.
 
 ### Jelölések
@@ -127,7 +129,7 @@ A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána 
 
 | | |
 |---|---|
-| **Témakör** | Visual Studio (új projekt, a fő nézet), konzolos projekt, a projekt mappája, feltöltés GitHubra, fordítás és futtatás, fordítási hiba; kiírás (`Console.WriteLine`, `Console.Write`) és bekérés (`Console.ReadLine`); színes kiírás; a szerkesztő négy eszköze; változó és típus (`string`, `int`, `double`, `decimal`, `bool`), a számtípusok áttekintése, bővítő átalakítás; konstans; string interpoláció és formázott kiírás; egész osztás, maradék, típuskényszerítés, kerekítés; szám bekérése (`Parse`, `TryParse`); kitekintő: honnan jött a C#, mi a .NET, hogyan készül a szoftver |
+| **Témakör** | Visual Studio (új projekt, a fő nézet), konzolos projekt, a projekt mappája, feltöltés GitHubra, fordítás és futtatás, fordítási hiba; kiírás (`Console.WriteLine`, `Console.Write`) és bekérés (`Console.ReadLine`); színes kiírás; a szerkesztő négy eszköze; változó és típus (`string`, `int`, `double`, `decimal`, `bool`), a számtípusok áttekintése, bővítő átalakítás; konstans; string interpoláció és formázott kiírás; egész osztás, maradék, típuskényszerítés, kerekítés; szám bekérése (`Parse`, `TryParse`); háttér: a „Hello, World!”, a C# családfája, a bitek, a .NET, a szoftverfejlesztés modelljei |
 | **Előfeltétel** | nincs; jó, ha programoztál már valamilyen nyelven |
 | **Törzsfeladatok** | 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 |
 | **Becsült idő** | kb. 9 tanóra |
@@ -298,6 +300,12 @@ Ez az első programom.
 - Írd át a három `WriteLine` utasítást `Console.Write` utasításra. Mi változik?
 - Ha van GitHub-fiókod: töltsd fel a projektet a „Jó tudni: a projekt feltöltése GitHubra” doboz lépéseivel, és nézd meg a repót a böngészőben.
 
+> **Háttér: honnan jön a „Hello, World!”?**
+>
+> Szinte minden programozási nyelv tanulása ugyanazzal a programmal kezdődik: kiír egy köszönést. A szokás Brian Kernighan nevéhez fűződik. Az első ismert változat az ő 1972-es oktatóanyagában szerepel, amely a B nyelvről szólt. Igazán ismertté az 1978-ban megjelent *The C Programming Language* című könyv tette, amelyet Dennis Ritchie-vel, a C nyelv megalkotójával írt: a könyv első példája ennyit ír ki: `hello, world`.
+>
+> A program azóta próba is. Ha lefut, akkor a szerkesztő, a fordító és a futtatás rendben van a gépeden. A Visual Studio sablonja ezért kezdődik ezzel a sorral.
+
 ---
 
 ## 1.2 Névjegy
@@ -412,6 +420,27 @@ A keret cián, a név sora sárga; a többi sor alapszínű.
 - Írd ki a nevet csupa nagybetűvel is: `name.ToUpper()`.
 - Válassz saját színeket a névjegyhez. A háttér színét a `Console.BackgroundColor` állítja be.
 
+> **Háttér: a C# családfája**
+>
+> <!-- pdf-breakable -->
+>
+> A C# a C nyelvcsalád tagja: innen jön a kapcsos zárójel, a pontosvessző és a legtöbb műveleti jel. Ha később C, C++, Java vagy JavaScript kódot látsz, a formája ismerős lesz.
+>
+> | Év | Mi történt? |
+> |---|---|
+> | 1972 | **C** (Dennis Ritchie, Bell Labs): kapcsos zárójel, pontosvessző, `int`, `if`, `while` |
+> | 1985 | **C++** (Bjarne Stroustrup): a C osztályokkal és objektumokkal bővül |
+> | 1995 | **Java** (Sun Microsystems): a lefordított programot egy futtatókörnyezet hajtja végre, ezért ugyanaz a program többféle gépen is fut |
+> | 2002 | **C# 1.0** és a .NET Framework (Microsoft). A nyelv vezető tervezője Anders Hejlsberg, aki korábban a Turbo Pascalt és a Delphit készítette |
+> | 2007 | C# 3.0: megjelenik a LINQ (a jegyzet lekérdezésekről szóló fejezeteinek témája) |
+> | 2016 | .NET Core: a .NET nyílt forráskódú lesz, és a Windows mellett Linuxon és macOS-en is fut |
+> | 2020 | .NET 5 és C# 9: azóta minden novemberben új kiadás jön, a program pedig kezdődhet a `Program.cs` első sorában |
+> | 2025 | **.NET 10** és C# 14: ezt használja a jegyzet |
+>
+> A név a zenéből jön: a kereszt fél hanggal feljebb emeli a hangot, a C# tehát „egy lépéssel a C fölött” áll. Így ejtjük: *szí sárp*.
+>
+> Bővebben: [A C# története](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
+
 ---
 
 ## 1.3 Pénzváltó
@@ -493,6 +522,12 @@ Az utolsó sor sárga: ez a legfontosabb adat. A sok tizedesjegy furcsa, de ez i
 - Hány eurót kapsz 50 000 forintért, ha a kezelési költséget is ebből kell kifizetned?
 - Írd ki az `int.MaxValue` és a `long.MaxValue` értékét. Egyezik a táblázattal?
 
+> **Háttér: miért éppen 2 147 483 647?**
+>
+> A számítógép mindent **bitekben** tárol. Egy bit kétféle lehet: 0 vagy 1. Nyolc bit egy **bájt** (byte). Az `int` 32 bitet, vagyis 4 bájtot foglal, ezért 2³², azaz 4 294 967 296-féle értéket tud megkülönböztetni. Ennek a fele jut a negatív számokra, a másik fele a nullára és a pozitívokra: így lesz a legnagyobb `int` 2 147 483 647 (2³¹ − 1).
+>
+> Ez a határ a valóságban is előkerül. 2014-ben a YouTube nézettségszámlálója 32 bites volt, és a *Gangnam Style* című videó nézettsége átlépte a 2 147 483 647-et. A számlálót ezért 64 bitesre cserélték. A 64 bites egész a C#-ban a `long`: nagyjából 9 trillióig lehet vele számolni.
+
 ---
 
 ## 1.4 Zöldséges nyugta
@@ -559,6 +594,22 @@ A fejléc cián, az összesítő sor sárga.
 - Árulj egy negyedik terméket is.
 - Ha az összeg eléri az 5000 forintot, írj ki egy 5%-os kedvezmény sort és a fizetendő összeget.
 - Kérd be, mennyit fizet a vevő, és írd ki a visszajárót.
+
+> **Háttér: mi a .NET, és mi történik a programoddal?**
+>
+> A C# a nyelv, amelyen írsz. A .NET az, ami a programodat futtatja, és amiből építkezel. Három része van:
+>
+> - a **futtatókörnyezet** (runtime) elindítja a programot, és futás közben felügyeli;
+> - az **osztálykönyvtár** (class library) kész építőelemeket ad: ilyen a `Console`, a `Math` és a szövegek minden művelete;
+> - a **fejlesztőkészlet** (SDK) tartalmazza a fordítót.
+>
+> A fordító a `Program.cs` fájlból nem közvetlenül a processzor utasításait állítja elő, hanem egy **köztes kódot** (intermediate language, IL). Ez van a `bin` mappa `.dll` fájljában; a mellette lévő `.exe` csak elindítja. Indításkor a futtatókörnyezet a köztes kódot annak a gépnek az utasításaira fordítja, amelyiken éppen fut (JIT, just-in-time fordítás). Ezért futhat ugyanaz a lefordított program Windowson, Linuxon és macOS-en is.
+>
+> Az út tehát: **forráskód** (`Program.cs`) → fordító → **köztes kód** (`.dll`) → futtatókörnyezet → **a gép utasításai**.
+>
+> A .NET-re nem csak konzolos program készülhet: ugyanezzel a nyelvvel írható asztali (Windows Forms, WPF), webes (ASP.NET) és mobilalkalmazás (.NET MAUI) is, és a Unity játékmotor programnyelve is a C#.
+>
+> Bővebben: [Bevezetés a .NET-be](https://learn.microsoft.com/dotnet/core/introduction), [A .NET támogatási szabályzata](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
 
 ---
 
@@ -773,6 +824,19 @@ A hibaüzenet piros.
 - Kérd be a kulacs méretét is.
 - Számold ki, hány kalóriát égetnek el összesen, ha egy ember óránként átlagosan 450 kalóriát használ el.
 
+> **Háttér: hogyan készül a szoftver?**
+>
+> Egy igazi program nem egy ülésben születik. A munka lépései nagyjából mindig ugyanazok: a követelmények összegyűjtése (mit tudjon?), tervezés (hogyan épüljön fel?), megvalósítás (kódolás), tesztelés (jól működik-e?), üzembe helyezés, karbantartás. A fejlesztési modellek abban különböznek, hogyan követik egymást ezek a lépések.
+>
+> | Modell | A lényege | Mikor jó? |
+> |---|---|---|
+> | Vízesés (waterfall) | a lépések egyszer, egymás után következnek; a következő akkor indul, amikor az előző kész | ha a követelmények előre pontosan ismertek, és nem változnak |
+> | Spirál (spiral) | a program több körben készül; minden kör a kockázatok felmérésével indul, és egy kipróbálható változattal (prototípussal) zárul | nagy, kockázatos fejlesztéseknél |
+> | Agilis (agile) | rövid, néhány hetes körök; minden kör végén működő program áll, a megrendelő kipróbálja, és a visszajelzése alakítja a következő kört | ha a követelmények menet közben tisztulnak; a mai projektek többsége ilyen |
+> | Folyamatos integráció és szállítás (CI/CD) | minden módosítást automatikus fordítás és tesztelés követ; ami átment, rövid időn belül a felhasználókhoz kerülhet | ha a program gyakran frissül; az agilis munka kiegészítője |
+>
+> A jegyzet feladatai kicsiben ugyanezt az utat járják: a **Cél** a követelmény, a **Működés** a terv, a kódolás a megvalósítás, az **Ellenőrizd** táblázat a teszt, a **Továbbfejlesztési lehetőségek** a következő kör.
+
 ---
 
 ## Összefoglalás
@@ -961,50 +1025,6 @@ Console.WriteLine($"Fejenként: {total / people} Ft");
 > - **Fordítási hiba:** a vizsgán senki nem mondja meg, mi a baj. Olvasd el az Error List első sorát, és azzal kezdd.
 > - **Szín:** a vizsgafeladatok mintája jellemzően egyszínű. A szín ott ráadás: előbb a kimenet szövege és a számok legyenek pontosak.
 
-## Kitekintő: honnan jött a C#, mi a .NET, és hogyan készül a szoftver?
-
-Ez a rész olvasnivaló. A feladatokhoz nem kell, de segít elhelyezni, amit tanulsz.
-
-**A C# családfája.** A C# a C nyelvcsalád tagja: innen jön a kapcsos zárójel, a pontosvessző és a legtöbb műveleti jel. Ha később C, C++, Java vagy JavaScript kódot látsz, a formája ismerős lesz.
-
-| Év | Mi történt? |
-|---|---|
-| 1972 | **C** (Dennis Ritchie, Bell Labs): kapcsos zárójel, pontosvessző, `int`, `if`, `while` |
-| 1985 | **C++** (Bjarne Stroustrup): a C osztályokkal és objektumokkal bővül |
-| 1995 | **Java** (Sun Microsystems): a lefordított programot egy futtatókörnyezet hajtja végre, ezért ugyanaz a program többféle gépen is fut |
-| 2002 | **C# 1.0** és a .NET Framework (Microsoft). A nyelv vezető tervezője Anders Hejlsberg, aki korábban a Turbo Pascalt és a Delphit készítette |
-| 2007 | C# 3.0: megjelenik a LINQ (a 12–16. fejezet témája) |
-| 2016 | .NET Core: a .NET nyílt forráskódú lesz, és a Windows mellett Linuxon és macOS-en is fut |
-| 2020 | .NET 5 és C# 9: azóta minden novemberben új kiadás jön, a program pedig kezdődhet a `Program.cs` első sorában |
-| 2025 | **.NET 10** és C# 14: ezt használja a jegyzet |
-
-A név a zenéből jön: a kereszt fél hanggal feljebb emeli a hangot, a C# tehát „egy lépéssel a C fölött” áll. Így ejtjük: *szí sárp*.
-
-**Mi a .NET?** A C# a nyelv, amelyen írsz. A .NET az, ami a programodat futtatja, és amiből építkezel. Három része van:
-
-- a **futtatókörnyezet** (runtime) elindítja a programot, és futás közben felügyeli;
-- az **osztálykönyvtár** (class library) kész építőelemeket ad: ilyen a `Console`, a `Math` és a szövegek minden művelete;
-- a **fejlesztőkészlet** (SDK) tartalmazza a fordítót.
-
-A fordító a `Program.cs` fájlból nem közvetlenül a processzor utasításait állítja elő, hanem egy **köztes kódot** (intermediate language, IL). Ez van a `bin` mappa `.dll` fájljában; a mellette lévő `.exe` csak elindítja. Indításkor a futtatókörnyezet a köztes kódot annak a gépnek az utasításaira fordítja, amelyiken éppen fut (JIT, just-in-time fordítás). Ezért futhat ugyanaz a lefordított program Windowson, Linuxon és macOS-en is.
-
-Az út tehát: **forráskód** (`Program.cs`) → fordító → **köztes kód** (`.dll`) → futtatókörnyezet → **a gép utasításai**.
-
-A .NET-re nem csak konzolos program készülhet: ugyanezzel a nyelvvel írható asztali (Windows Forms, WPF), webes (ASP.NET) és mobilalkalmazás (.NET MAUI) is, és a Unity játékmotor programnyelve is a C#.
-
-**Hogyan készül a szoftver?** Egy igazi program nem egy ülésben születik. A munka lépései nagyjából mindig ugyanazok: a követelmények összegyűjtése (mit tudjon?), tervezés (hogyan épüljön fel?), megvalósítás (kódolás), tesztelés (jól működik-e?), üzembe helyezés, karbantartás. A fejlesztési modellek abban különböznek, hogyan követik egymást ezek a lépések.
-
-| Modell | A lényege | Mikor jó? |
-|---|---|---|
-| Vízesés (waterfall) | a lépések egyszer, egymás után következnek; a következő akkor indul, amikor az előző kész | ha a követelmények előre pontosan ismertek, és nem változnak |
-| Spirál (spiral) | a program több körben készül; minden kör a kockázatok felmérésével indul, és egy kipróbálható változattal (prototípussal) zárul | nagy, kockázatos fejlesztéseknél |
-| Agilis (agile) | rövid, néhány hetes körök; minden kör végén működő program áll, a megrendelő kipróbálja, és a visszajelzése alakítja a következő kört | ha a követelmények menet közben tisztulnak; a mai projektek többsége ilyen |
-| Folyamatos integráció és szállítás (CI/CD) | minden módosítást automatikus fordítás és tesztelés követ; ami átment, rövid időn belül a felhasználókhoz kerülhet | ha a program gyakran frissül; az agilis munka kiegészítője |
-
-A jegyzet feladatai kicsiben ugyanezt az utat járják: a **Cél** a követelmény, a **Működés** a terv, a kódolás a megvalósítás, az **Ellenőrizd** táblázat a teszt, a **Továbbfejlesztési lehetőségek** a következő kör.
-
-Bővebben: [A C# története](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history), [Bevezetés a .NET-be](https://learn.microsoft.com/dotnet/core/introduction), [A .NET támogatási szabályzata](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
-
 <!-- pdf-page-break -->
 
 # 02 – Elágazások és ciklusok; hibakeresés lépésenként
@@ -1121,6 +1141,12 @@ A hibaüzenet piros.
 - Írd ki azt is, hány pont hiányzott a következő jegyhez (jelesnél ne írj ki semmit).
 - A ponthatárok legyenek konstansok.
 
+> **Háttér: igaz vagy hamis: George Boole**
+>
+> Az `if` feltétele kétféle lehet: igaz (`true`) vagy hamis (`false`). Az ilyen értékekkel való számolást George Boole angol matematikus írta le a 19. század közepén; a fő műve 1854-ben jelent meg. Nála az „és”, a „vagy” és a „nem” ugyanolyan művelet, mint a számoknál az összeadás és a szorzás. Az ő nevét őrzi a `bool` típus.
+>
+> Boole még nem gondolhatott számítógépre. A kapcsolatot Claude Shannon amerikai mérnök találta meg 1937-ben: megmutatta, hogy a kapcsolókból épített áramkörök éppen Boole szabályai szerint működnek. A mai processzorok is ilyen igaz–hamis kapcsolók milliárdjaiból állnak.
+
 ---
 
 ## 2.2 Szökőév
@@ -1187,6 +1213,12 @@ A DateTime.IsLeapYear szerint: False
 - Kérd be a hónap sorszámát is, és írd ki, hány napos az a hónap abban az évben (`switch` kifejezés: `1 or 3 or 5 … => 31`).
 - Kérj be két évszámot, és írd ki, hány szökőév van közöttük (ehhez ciklus kell: 2.3).
 - Kérd be a születési dátumodat, és írd ki, hogy február 29-én születtél-e.
+
+> **Háttér: a szökőév szabálya és egy híres hiba**
+>
+> A szökőév mai szabálya 1582 óta érvényes: ekkor vezette be XIII. Gergely pápa a ma is használt naptárat. A Föld valamivel kevesebb, mint 365 és negyed nap alatt kerüli meg a Napot. Ha minden negyedik év szökőév volna, a naptár lassan elcsúszna az évszakokhoz képest. Ezért marad ki a százzal osztható évek közül az, amelyik 400-zal nem osztható: 1900 nem volt szökőév, 2000 az volt.
+>
+> A szabály második felét könnyű elfelejteni. Az 1980-as évek népszerű táblázatkezelője, a Lotus 1-2-3 az 1900-as évet szökőévnek vette. A Microsoft Excel átvette ezt a viselkedést, hogy a Lotus táblázatai benne is ugyanúgy működjenek. Az Excelben ezért ma is létezik 1900. február 29.
 
 ---
 
@@ -1267,6 +1299,12 @@ Legalább 5 km-es edzés: 3
 - Írd ki a leghosszabb edzést is (szélsőérték: a 06. fejezet témája, de már most megoldható).
 - Az edzések számánál és a távnál is kezeld a hibás bemenetet (2.4).
 - Írj visszaszámlálót: egy bekért számtól 1-ig írja ki a számokat, a végén `Rajt!`.
+
+> **Háttér: miért éppen `i` a ciklusváltozó neve?**
+>
+> A ciklusváltozót szinte mindenki `i`-nek hívja, pedig a jegyzet máshol beszédes neveket kér. A szokás két helyről ered. A matematikában az összegek és a sorozatok sorszámát régóta *i*, *j*, *k* jelöli. Az első elterjedt programozási nyelvben, az 1957-es FORTRAN-ban pedig az I, J, K, L, M vagy N betűvel kezdődő nevű változó magától egész szám lett; aki számlálót akart, ezek közül választott.
+>
+> A szabály azóta eltűnt, a szokás megmaradt. Rövid ciklusban az `i` mindenkinek érthető. Ha a ciklusváltozó többet jelent egy sorszámnál (például `row` és `column`, ha egy táblázat sorain és oszlopain mész végig), adj neki beszédes nevet.
 
 ---
 
@@ -1574,6 +1612,12 @@ A javított program öt jegyet kér, és az 5, 4, 3, 5, 4 jegyekre `Az átlag: 4
 
 - A töréspontra jobb gombbal kattintva feltételt adhatsz meg (*Conditions…*), például `i == 3`: a program csak akkor áll meg, ha a feltétel igaz. Próbáld ki.
 - Keresd meg ugyanígy a hibát a fejezet kapott programjában.
+
+> **Háttér: az első „bug”**
+>
+> A programhibát az egész világon *bug*nak, vagyis bogárnak hívják, a hibakeresés angol neve ezért *debugging*. A szó a mérnökök nyelvében régi: Thomas Edison már az 1870-es években így nevezte a találmányai apró hibáit.
+>
+> A leghíresebb bogár azonban igazi volt. 1947. szeptember 9-én a Harvard Egyetem Mark II nevű számítógépe hibásan működött, és a kezelői az egyik relében egy beszorult molylepkét találtak. Beragasztották a gép naplójába, és odaírták: „az első eset, amikor tényleg bogarat találtunk”. A történetet Grace Hopper tette ismertté, aki a gép csapatában dolgozott, és a programozás egyik úttörője volt. A naplólap ma egy washingtoni múzeumban látható.
 
 ---
 
@@ -1995,6 +2039,12 @@ Az utolsó előtti sor tanulsága: két, egymáshoz index alapján tartozó töm
 - Írd ki a táblázatot magasság szerint növekvő sorrendben úgy, hogy a nevek is velük mozogjanak: `Array.Sort(heights, names);` (a második tömböt az első szerint rendezi).
 - Hány diák magasabb az átlagnál?
 
+> **Háttér: miért 0 az első index?**
+>
+> Az emberek egytől számolnak, a C# tömbje nullától. Az ok a C nyelvből öröklődött: ott az index azt mondja meg, **hány elemnyit kell lépni** a tömb elejétől. Az első elemhez nem kell lépni, ezért az indexe 0; az utolsóé eggyel kisebb, mint az elemek száma.
+>
+> A nullától számolásnak van egy kényelmes következménye: a `for (int i = 0; i < n; i++)` ciklus pontosan `n` kört fut, és a feltételben maga az elemszám áll. Edsger Dijkstra holland informatikus 1982-ben rövid írásban érvelt amellett, hogy ez a legtisztább jelölés. Nem minden nyelv számol így: a Lua és a MATLAB tömbjeinek első indexe 1.
+
 ---
 
 ## 3.2 Névsor
@@ -2302,6 +2352,12 @@ Console.WriteLine($"7. first[0] = {first[0]}, second[0] = {second[0]}");
 
 - Készíts kétdimenziós tömböt, add értékül egy másik változónak, és módosíts egy elemét. Mit vársz?
 - Ez a különbség a metódusoknál (05. fejezet) lesz igazán fontos: ha egy metódus tömböt kap, és módosítja, a hívó is látja a változást. Jegyezd meg ezt a feladatot.
+
+> **Háttér: ki takarít a memóriában?**
+>
+> A régebbi nyelvekben (például a C-ben) a memória visszaadása a programozó dolga: amit lefoglalt, azt neki kell felszabadítania. Ha elfelejti, a program egyre több memóriát foglal; ez a memóriaszivárgás (memory leak). Ha túl korán teszi, a program olyan adathoz nyúl, amely már nincs ott.
+>
+> A szemétgyűjtést John McCarthy amerikai kutató találta ki 1959 körül, a Lisp nyelvhez: a futó program időnként maga keresi meg, mire nem hivatkozik már semmi, és azt a helyet újra felhasználja. Az ötlet sokáig lassúnak számított. Ma a legtöbb elterjedt nyelv így működik: a C#, a Java, a Python és a JavaScript is.
 
 ---
 
@@ -2667,6 +2723,12 @@ Mondattípus: kérdő
 - Számold meg a magánhangzókat is (`"aáeéiíoóöőuúüű".Contains(c)`).
 - Írd ki a leghosszabb szót.
 - Döntsd el, hogy a mondat nagybetűvel kezdődik-e (`char.IsUpper(sentence[0])`).
+
+> **Háttér: az ASCII-tól a Unicode-ig**
+>
+> A számítógép a betűket is számként tárolja; hogy melyik szám melyik betű, azt egy kódtábla mondja meg. Az 1963-as amerikai ASCII tábla 128 kódot tartalmazott: az angol ábécét, a számjegyeket, az írásjeleket és néhány vezérlőjelet. Ékezetes betű nem fért bele, ezért később minden nyelvterület saját kiegészítést kapott. A Nyugat-Európának szánt táblából hiányzott az ő és az ű: régi weboldalakon és feliratokban ezért áll néha „õ” az „ő”, és „û” az „ű” helyén.
+>
+> A megoldás a **Unicode** (1991): egyetlen közös tábla a világ minden írásának, ma már jóval több mint százezer jellel, az emojikkal együtt. A C# `char` és `string` típusa Unicode-ot használ, ezért működik gond nélkül az „árvíztűrő tükörfúrógép”. Fájlba leggyakrabban az UTF-8 nevű kódolással kerül a szöveg (a 09. fejezetben lesz róla szó); ezt Ken Thompson és Rob Pike tervezte 1992-ben.
 
 ---
 
@@ -3119,6 +3181,12 @@ Reggel 7:45-kor az ABC-123 állt a kapu előtt, 8:05-kor a RBX-456 és az AAAA-9
 - Írj mintát dátumra (`2026-12-23`) és telefonszámra (`06 30 123 4567`), és próbáld ki jó és rossz bemenettel.
 - Oldd meg mintával a 9. gyakorló feladatot (e-mail-cím) is. Melyik megoldás rövidebb, és melyik mondja meg, mi a hiba?
 
+> **Háttér: honnan jön a reguláris kifejezés?**
+>
+> A furcsa név a matematikából származik. Stephen Kleene amerikai matematikus az 1950-es években azt vizsgálta, milyen szövegmintákat képes felismerni egy egyszerű gép, és az így leírható mintákat nevezte „regulárisnak”. Tőle való a csillag jelölés is: a `*` azt jelenti, „akárhányszor”.
+>
+> A gyakorlatba Ken Thompson vitte át az ötletet: 1968-ban szövegszerkesztőbe építette a mintakeresést. Ebből született később a Unix `grep` parancsa, amely ma is fájlokban keres minta szerint. Azóta szinte minden programozási nyelv és szövegszerkesztő ismeri a reguláris kifejezést; a Visual Studio keresője is.
+
 ---
 
 ## Összefoglalás
@@ -3371,6 +3439,12 @@ A cím cián, a `Felülhet.` zöld, a `Sajnos nem ülhet fel.` és a hibás vál
 - Emeld ki a döntést egy `bool CanRide(int age, int height)` metódusba (5.3).
 - Írj `void PrintTitle(string title)` metódust, amely ciánnal kiírja a címet, alá az `=` jeleket. A főprogramban így egyetlen hívás marad: `PrintTitle("Hullámvasút – beléptetés");`.
 
+> **Háttér: az első alprogramok**
+>
+> A metódus ötlete majdnem egyidős a számítógéppel. Az 1949-ben elkészült cambridge-i EDSAC gép programozói hamar észrevették, hogy ugyanazokat a részeket (például a számok kiírását) újra meg újra megírják. David Wheeler megoldása: a közös részt egyszer kell megírni, a program bárhonnan „odaugorhat”, a végén pedig visszatér oda, ahonnan jött. A kész részeket lyukszalagon gyűjtötték; a kész programrészek gyűjteményét ma is könyvtárnak (library) hívjuk.
+>
+> Maurice Wilkes, David Wheeler és Stanley Gill 1951-ben könyvet írt a módszerről: ezt tartják az első programozási tankönyvnek. Amit ők alprogramnak (subroutine) hívtak, azt a különböző nyelvek ma eljárásnak, függvénynek vagy metódusnak nevezik.
+
 ---
 
 ## 5.2 Osztályzat és hónap
@@ -3449,6 +3523,12 @@ Az ismeretlen hónap sora piros.
 
 - Írj fordított irányú `string MonthName(int number)` metódust.
 - A `MonthNumber` fogadja el a rövidítést is (`jan`, `febr`, `márc`): elég, ha a hónap neve így kezdődik (`StartsWith`).
+
+> **Háttér: DRY, vagyis ne ismételd önmagad**
+>
+> A programozók egyik legismertebb jelszava a **DRY**: *Don't Repeat Yourself*, „ne ismételd önmagad”. Andrew Hunt és David Thomas fogalmazta meg *The Pragmatic Programmer* című, 1999-ben megjelent könyvében. Az elv szerint minden tudnivalónak egyetlen helye legyen a programban.
+>
+> Miért baj az ismétlés? Ha ugyanaz a számítás három helyen áll, és változik a szabály, mindhárom helyen át kell írni; amelyik kimarad, abból hiba lesz. A konstans és a metódus ugyanarra való: a szabályt egyszer írod le, és névvel hivatkozol rá. Ezért lett a kezelési költség konstans az 1.3 feladatban (`FeeRate`), és ezért került a szám bekérése a `ReadInt` metódusba (5.1).
 
 ---
 
@@ -4169,6 +4249,12 @@ Ebben a fejezetben a tételeket ciklussal írod meg, számokon és szavakon, hog
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Elemek előfordulásainak megszámolása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/elemek-elofordulasainak-megszamolasa/), [Legkisebb, legnagyobb elem kiválasztása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/legkisebb-legnagyobb-elem-kivalasztasa/), [Lineáris keresés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/linearis-kereses/).
 
+> **Háttér: mi az a „programozási tétel”?**
+>
+> A „programozási tétel” magyar szakszó: a hazai informatikaoktatásban így hívják a gyakran visszatérő feladattípusok bevált megoldási mintáit. A név az ELTE programozásoktatásából terjedt el, Szlávi Péter és Zsakó László tananyagai nyomán; azóta sok magyar tankönyv és tanár használja.
+>
+> Miért „tétel”? Mert mindegyik mintáról belátható, hogy a megadott feltételek mellett mindig helyes eredményt ad, ahogy egy matematikai tételről. Angolul nincs rá közös szó: ott az egyes algoritmusokat a saját nevükön emlegetik (summation, counting, linear search).
+
 ---
 
 ## 6.1 Kétjegyű számok
@@ -4240,6 +4326,12 @@ Ebben a fejezetben a tételeket ciklussal írod meg, számokon és szavakon, hog
 
 - Számold meg a páros és a páratlan számokat egyetlen ciklusban.
 - A számok kiírása 20-asával, soronként történjen (`i % 20 == 19` után sortörés).
+
+> **Háttér: Gauss és az egytől százig összeadott számok**
+>
+> Az összegzéshez nem mindig kell ciklus. A történet szerint Carl Friedrich Gauss, a későbbi nagy matematikus kisiskolás korában azt a feladatot kapta, hogy adja össze a számokat 1-től 100-ig. Pillanatok alatt kész lett: észrevette, hogy az első és az utolsó szám összege 101, a másodiké és az utolsó előttié is, és ilyen párból éppen 50 van. Az eredmény 50 · 101 = 5050.
+>
+> A tanulság a programozóknak is szól. A ciklus száz lépésben számol, a képlet (`n * (n + 1) / 2`) egyben. A számítógépnek száz lépés semmi, de százmilliárd már nem az: mielőtt ciklust írsz, érdemes megnézni, nincs-e a feladatnak rövidebb útja.
 
 ---
 
@@ -5225,6 +5317,12 @@ A „Közös menetrend:” címsor cián, az utolsó sor sárga.
 - Ha két busz ugyanabban a percben indul, a menetrend egy sorba írja őket: `7:45 A, B`.
 - Kérj be egy időpontot (óra, perc), és írd ki a következő indulást (keresés a közös menetrendben: az első olyan indulás, amely nem korábbi a megadott időnél). Ha aznap reggel már nincs több busz, azt írd ki.
 
+> **Háttér: összefuttatás lyukkártyákkal és Neumann János rendezése**
+>
+> Az összefuttatás régebbi, mint a számítógép. A 20. század első felében az adatokat lyukkártyán tárolták; a módszer Herman Hollerith nevéhez fűződik, és az 1890-es amerikai népszámláláshoz készült. Külön gépek szolgáltak arra, hogy két rendezett kártyaköteget egyetlen rendezett köteggé fésüljenek össze. A gép ugyanazt csinálta, amit a 7.3 feladat programja: megnézte a két köteg soron következő lapját, és a kisebbet engedte tovább.
+>
+> Neumann János 1945-ben erre az ötletre építette az egyik első programot, amelyet tárolt programú számítógépre szántak: egy rendezést. A lényege: ha két rendezett sorozatot gyorsan össze lehet fésülni, akkor egy rendezetlent úgy is rendezhetünk, hogy kettévágjuk, a két felét külön rendezzük, majd összefésüljük. Ez az **összefésülő rendezés** (merge sort).
+
 ---
 
 ## 7.4 Rendezés közelről
@@ -5322,6 +5420,12 @@ Az összesítő sor sárga, az „Eredménylista:” címsor cián.
 - Rendezz csökkenő sorrendbe: egyetlen jelet kell megváltoztatnod.
 - Rendezd a versenyzőket név szerint. Két szöveget a `CompareTo` hasonlít össze (4. fejezet, „Mit ír ki?”, 3. blokk): `runners[i].CompareTo(runners[i + 1]) > 0`, ha az első az ábécében a második után áll.
 - Emeld a rendezést metódusba: `void BubbleSort(int[] times, string[] names)`. A tömb referenciatípus (3.5), ezért a metódus a hívó tömbjeit rendezi; visszaadnia semmit sem kell.
+
+> **Háttér: miért „buborék”?**
+>
+> A név képet takar: a nagy elemek körről körre a sorozat vége felé vándorolnak, ahogy a buborék száll fel a vízben. A módszert 1956-ban írták le először, akkor még „cserélő rendezés” néven. A buborék szó az 1960-as évek elején jelent meg, és rajta ragadt.
+>
+> A buborékrendezés a leglassabb nevezetes rendezések közé tartozik, a gyakorlatban szinte soha nem használják. Donald Knuth, a programozás egyik legismertebb tankönyvírója szerint a fülbemászó nevén kívül alig szól mellette valami. Mégis szinte mindenhol tanítják, mert rövid, és jól látszik rajta, mit jelent rendezni: összehasonlítani és cserélni. A beépített `Sort` egészen más, sokkal gyorsabb módszerrel dolgozik.
 
 ---
 
