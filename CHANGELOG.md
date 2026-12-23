@@ -15,6 +15,7 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - 02. fejezet: a hatókör néven nevezve (2.3, 2.4); a hiba három fajtája (2.7); a `switch` utasítás `break`-jének magyarázata (2.8); színek a hibaüzenetekben és a 2.5, 2.6, 2.8 feladatban (a 2.6 szorzótáblája kiemeli a négyzetszámokat); a 2.8 színdoboza kikerült (a színt az 1.2 tanítja); negyedik „Mit ír ki?” kérdés a hatókörről.
 - 03. fejezet: a `List<T>` típusparaméterének jelentése (3.2); ábra a 3.5 feladathoz (érték és hivatkozás a memóriában), mellette a verem, a halom és a szemétgyűjtés; színek a mintákban és a megoldásokban; a 6. gyakorló feladat `char[,]` helyett `bool[,]` táblát használ (a `char` a 4. fejezet anyaga).
 - 04. fejezet: új 4.8 feladat haladóknak (reguláris kifejezés: rendszámok és időpontok kigyűjtése, bemenet ellenőrzése mintával); a 4.6 helyben megtanítja a legnagyobb megjegyzését (nem utal előre a 6. fejezetre); az 1. és a 2. gyakorló feladat összevonva, a 10. az első „Keresd meg!” feladat (dokumentációból kikeresendő metódus); színek a mintákban.
+- 05. fejezet: a keresés és a prímvizsgálat zárt formában (ciklus, amely megáll a találatnál; egy `return` a metódus végén); saját `WriteLineColored` metódus váltja a kézzel állított színeket; a metódus hatóköre néven nevezve; „Mikor írj megjegyzést?” doboz; a „Mit ír ki?” negyedik blokkja; a 2. és a 3. gyakorló feladat összevonva, a 10. „Keresd meg!” feladat (`Math` osztály).
 
 ### Hozzáadva
 

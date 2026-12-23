@@ -18,7 +18,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
 |  | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra&nbsp;vár |
 |  | 04 | Szövegek | lektorálásra&nbsp;vár |
-|  | 05 | Metódusok | átdolgozás&nbsp;alatt |
+|  | 05 | Metódusok | lektorálásra&nbsp;vár |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek ciklussal | átdolgozás&nbsp;alatt |
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | készül |
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | átdolgozás&nbsp;alatt |

@@ -27,21 +27,26 @@ static double Average(int[] numbers)
 
 static string Grade(int score)
 {
+    string grade;
     if (score >= 18)
     {
-        return "jeles";
+        grade = "jeles";
     }
-    if (score >= 15)
+    else if (score >= 15)
     {
-        return "jó";
+        grade = "jó";
     }
-    if (score >= 12)
+    else if (score >= 12)
     {
-        return "közepes";
+        grade = "közepes";
     }
-    if (score >= 9)
+    else if (score >= 9)
     {
-        return "elégséges";
+        grade = "elégséges";
     }
-    return "elégtelen";
+    else
+    {
+        grade = "elégtelen";
+    }
+    return grade;
 }
