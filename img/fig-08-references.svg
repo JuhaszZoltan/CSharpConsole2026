@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="A 8.4 feladat változói a program végén: a pen és a same változó, valamint a shelf lista 0. eleme ugyanarra a Product objektumra hivatkozik, az other egy másik, ugyanolyan nevű objektumra, a nothing semmire.">
+  <defs>
+    <marker id="arrow8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506b"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .name { font-size: 13px; fill: #1b2330; text-anchor: end; }
+      .val { font-size: 13px; fill: #1b2330; text-anchor: middle; }
+      .prop { font-size: 11px; fill: #5d6878; }
+      .pval { font-size: 13px; fill: #1b2330; }
+      .type { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .panel { fill: #f3f5f8; stroke: #d9dee6; stroke-width: 1; }
+      .box { fill: #ffffff; stroke: #5d6878; stroke-width: 1; }
+      .head { fill: #e6f0f4; stroke: #5d6878; stroke-width: 1; }
+      .ref { fill: none; stroke: #14506b; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <!-- verem -->
+  <rect class="panel" x="10" y="30" width="216" height="300" rx="4"/>
+  <text class="sans title" x="22" y="22">Verem (stack): a változók</text>
+
+  <text class="mono name" x="92" y="72">pen</text>
+  <rect class="box" x="104" y="52" width="100" height="30" rx="2"/>
+  <circle cx="154" cy="67" r="3.5" fill="#14506b"/>
+  <text class="mono name" x="92" y="110">same</text>
+  <rect class="box" x="104" y="90" width="100" height="30" rx="2"/>
+  <circle cx="154" cy="105" r="3.5" fill="#14506b"/>
+  <text class="mono name" x="92" y="148">shelf</text>
+  <rect class="box" x="104" y="128" width="100" height="30" rx="2"/>
+  <circle cx="154" cy="143" r="3.5" fill="#14506b"/>
+
+  <text class="mono name" x="92" y="212">other</text>
+  <rect class="box" x="104" y="192" width="100" height="30" rx="2"/>
+  <circle cx="154" cy="207" r="3.5" fill="#14506b"/>
+
+  <text class="mono name" x="92" y="264">nothing</text>
+  <rect class="box" x="104" y="244" width="100" height="30" rx="2"/>
+  <text class="mono val" x="154" y="264" fill="#5d6878">null</text>
+  <text class="mono name" x="92" y="302">weight</text>
+  <rect class="box" x="104" y="282" width="100" height="30" rx="2"/>
+  <text class="mono val" x="154" y="302">70</text>
+
+  <!-- halom -->
+  <rect class="panel" x="286" y="30" width="384" height="300" rx="4"/>
+  <text class="sans title" x="298" y="22">Halom (heap): az objektumok</text>
+
+  <!-- a lista -->
+  <text class="sans note" x="306" y="122">a lista</text>
+  <rect class="box" x="306" y="128" width="92" height="30" rx="2"/>
+  <text class="mono prop" x="314" y="147">[0]</text>
+  <circle cx="372" cy="143" r="3.5" fill="#14506b"/>
+
+  <!-- A objektum -->
+  <text class="sans note" x="466" y="46">egy objektum, három hivatkozás</text>
+  <rect class="head" x="466" y="52" width="184" height="24"/>
+  <text class="mono type" x="476" y="69">Product</text>
+  <rect class="box" x="466" y="76" width="184" height="78"/>
+  <text class="mono prop" x="476" y="95">Name</text>
+  <text class="mono pval" x="560" y="95">"toll"</text>
+  <text class="mono prop" x="476" y="119">UnitPrice</text>
+  <text class="mono pval" x="560" y="119" font-weight="700">350</text>
+  <text class="mono prop" x="476" y="143">Stock</text>
+  <text class="mono pval" x="560" y="143" font-weight="700">20</text>
+
+  <!-- B objektum -->
+  <text class="sans note" x="466" y="186">ugyanolyan név, de másik objektum</text>
+  <rect class="head" x="466" y="192" width="184" height="24"/>
+  <text class="mono type" x="476" y="209">Product</text>
+  <rect class="box" x="466" y="216" width="184" height="78"/>
+  <text class="mono prop" x="476" y="235">Name</text>
+  <text class="mono pval" x="560" y="235">"toll"</text>
+  <text class="mono prop" x="476" y="259">UnitPrice</text>
+  <text class="mono pval" x="560" y="259">300</text>
+  <text class="mono prop" x="476" y="283">Stock</text>
+  <text class="mono pval" x="560" y="283">0</text>
+
+  <!-- hivatkozások -->
+  <path class="ref" d="M 154 67 C 300 67, 380 70, 463 82" marker-end="url(#arrow8)"/>
+  <path class="ref" d="M 154 105 C 280 105, 380 96, 463 98" marker-end="url(#arrow8)"/>
+  <path class="ref" d="M 154 143 L 303 143" marker-end="url(#arrow8)"/>
+  <path class="ref" d="M 372 143 C 410 143, 430 122, 463 118" marker-end="url(#arrow8)"/>
+  <path class="ref" d="M 154 207 C 300 207, 380 240, 463 244" marker-end="url(#arrow8)"/>
+</svg>

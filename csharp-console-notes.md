@@ -70,7 +70,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 05 | Metódusok | lektorálásra&nbsp;vár |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat | lektorálásra&nbsp;vár |
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | lektorálásra&nbsp;vár |
-| III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | átdolgozás&nbsp;alatt |
+| III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | lektorálásra&nbsp;vár |
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | átdolgozás&nbsp;alatt |
 |  | 10 | Kivételkezelés | átdolgozás&nbsp;alatt |
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | készül |
@@ -6481,10 +6481,10 @@ Console.WriteLine($"Közös pontszámok: {string.Join(" ", common)}");
 
 | | |
 |---|---|
-| **Témakör** | saját osztály (`class`) külön fájlban; tulajdonság (`{ get; set; }`); példányosítás (`new`), objektuminicializáló; konstruktor; a `ToString` felüldefiniálása (`override`); metódus az osztályban; objektumlista és a programozási tételek; a változó hivatkozást tárol; `struct` és `class`; `null`, `NullReferenceException`; `int?` |
+| **Témakör** | saját osztály (`class`) külön fájlban, a `Program.cs` és az osztályfájlok; tulajdonság (`{ get; set; }`), csak olvasható tulajdonság (`{ get; }`); példányosítás (`new`), objektuminicializáló; konstruktor, alapértelmezett konstruktor; a `ToString` felüldefiniálása (`override`); metódus az osztályban, `this`; dokumentációs megjegyzés (`///`); objektumlista és a programozási tételek; a változó hivatkozást tárol; `null`, `NullReferenceException`; `int?` |
 | **Előfeltétel** | 06. fejezet: programozási tételek; 05. fejezet: metódusok; 03. fejezet: lista, érték- és referenciatípus (3.5), párhuzamos listák (3.6) |
 | **Törzsfeladatok** | 8.1, 8.2, 8.3, 8.4, 8.5, 8.6 |
-| **Becsült idő** | kb. 8 tanóra |
+| **Becsült idő** | kb. 9 tanóra |
 | **Forrás** | a 8.1, 8.2, 8.3 és 8.5 feladat, valamint az 1. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
 
 A 3.6-ban egy autó rendszáma és sebessége két külön listában volt, és könnyű volt összekeverni őket. Ebben a fejezetben saját **típust** készítesz: egy **osztályt** (class), amely egy dolog összes adatát egyben tartja. Egy termék neve, ára és készlete egy **objektumban** (object) van, és a program objektumok listájával dolgozik. Ez a fejezet az osztályt „adattartó dobozként” használja; a 18. fejezetben az objektum maga is vigyáz az adataira.
@@ -6499,6 +6499,7 @@ A 3.6-ban egy autó rendszáma és sebessége két külön listában volt, és k
 
 **Minta kimenet:**
 
+<!-- színek: 13:1-36 sárga -->
 ```text
 1. termék
   Név: «füzet»
@@ -6517,6 +6518,8 @@ Ugyanaz a szállító: igen
 ```
 
 > **Új elem: osztály és tulajdonság**
+>
+> <!-- pdf-breakable -->
 >
 > ```csharp
 > #nullable disable
@@ -6550,19 +6553,32 @@ Ugyanaz a szállító: igen
 >
 > Bővebben: [Osztályok](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/classes), [Tulajdonságok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/properties), [Objektuminicializálók](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers)
 
+<!-- revízió: készül (képernyőkép: Add New Item ablak) -->
+
 > **Új elem: egy osztály, egy fájl**
 >
 > Minden osztály a saját fájljába kerül, a fájl neve az osztály neve (`Product.cs`). Visual Studióban: *Solution Explorer → jobb klikk a projekten → Add → Class…*, a név `Product`.
+>
+> ![Helykitöltő: ide képernyőkép kerül az Add New Item ablakról (a Class sablon kijelölve, a név Product.cs).](img/placeholder-08-add-class.svg)
 >
 > - A fájl első sora itt is `#nullable disable`. Nélküle minden szöveges tulajdonságra figyelmeztetést kapsz: `CS8618: Non-nullable property 'Name' must contain a non-null value when exiting constructor.`
 > - A Visual Studio a fájlba jellemzően egy `namespace ProjektNeve` sort (névteret) és az osztály elé `internal` szót is ír. A jegyzet mintái névtér nélkül készülnek: töröld a `namespace` sort (és ha kapcsos zárójeles, a hozzá tartozó zárójeleket). Ha meghagyod, a `Program.cs` elejére (a `#nullable disable` után) kell egy `using ProjektNeve;` sor, különben a `Product` nevet a fordító nem találja: `CS0246: The type or namespace name 'Product' could not be found`.
 > - Az `internal` maradhat: a projekten belül ugyanúgy elérhető.
 
+> **Jó tudni: a `Program.cs` és az osztályfájlok**
+>
+> - A fordító a projekt **összes** `.cs` fájljából egyetlen programot készít. Mindegy, melyik fájlban van egy osztály: a `Program.cs` külön hivatkozás nélkül látja a `Product.cs` osztályát.
+> - A program a `Program.cs` első utasításánál indul. Osztályon kívül álló utasítás (legfelső szintű utasítás, 1.1) csak **egy** fájlban lehet. Ha a `Product.cs` fájlba az osztály elé egy `Console.WriteLine` sort írsz, a fordító szól: `CS8802: Only one compilation unit can have top-level statements.`
+> - Osztályt a `Program.cs` végére is írhatsz, de csak az utasítások és a saját metódusaid **után**. A jegyzet „Mit ír ki?” kérdései és a kapott programok így férnek el egy fájlban. Ha az osztály kerül előre: `CS8803: Top-level statements must precede namespace and type declarations.`
+> - Régebbi programokban és más sablonokban a fő program így néz ki: `class Program { static void Main(string[] args) { … } }`. Ez ugyanaz a program más formában: a `Program.cs` utasításaiból a fordító a háttérben éppen ilyen `Main` metódust készít. Innen van a hibakereső *Locals* ablakában látott `args` sor is (2.7).
+>
+> Bővebben: [Legfelső szintű utasítások](https://learn.microsoft.com/dotnet/csharp/fundamentals/program-structure/top-level-statements)
+
 **Működés:**
 
 1. Készítsd el a `Product` osztályt a fenti négy tulajdonsággal, külön fájlban.
 2. A `Program.cs`-ben írj `Product ReadProduct(int number)` metódust: bekéri egy termék adatait (az árat és a készletet a `ReadInt` metódussal, 5.1), és egy új `Product` objektumot ad vissza (`return new Product { … };`).
-3. Hívd meg kétszer, és az objektumok tulajdonságaival válaszolj a kérdésekre. Ha az árak egyformák, azt írd ki.
+3. Hívd meg kétszer, és az objektumok tulajdonságaival válaszolj a kérdésekre. Ha az árak egyformák, azt írd ki. A rendelési sor sárga (`WriteLineColored`, 5.1).
 4. A rendelési határ (5) legyen konstans.
 
 **Ellenőrizd:**
@@ -6577,7 +6593,7 @@ Ugyanaz a szállító: igen
 **Továbbfejlesztési lehetőségek:**
 
 - Írd ki a két termék készletének értékét (egységár × készlet), és hogy melyiké nagyobb.
-- Nézz utána a `record` típusnak (`record Product(string Name, int UnitPrice);`): mit ír ki a `Console.WriteLine` egy `record` objektumra, és mit ad két egyforma adatú `record` összehasonlítása `==`-vel? (9. gyakorló feladat)
+- Írd ki a két terméket ár szerint növekvő sorrendben. Ha a második az olcsóbb, cseréld meg a két változót: `(first, second) = (second, first);` (5.4). Mit cserél meg ez a sor: a termékek adatait, vagy azt, hogy melyik változó melyik objektumra mutat? (A választ a 8.4 adja meg.)
 
 ---
 
@@ -6587,6 +6603,7 @@ Ugyanaz a szállító: igen
 
 **Minta kimenet:**
 
+<!-- színek: 3:1-80 sárga -->
 ```text
 Égitestek száma: 17
 Átlagos átmérő: 24 763 km
@@ -6633,10 +6650,18 @@ Triton      Neptunusz       354 759     2 707
 > - A **konstruktor** (constructor) az osztály különleges metódusa: a `new` hívja meg, és az új objektum adatait állítja be. A neve az osztály neve, visszatérési típusa nincs (`void` sem).
 > - A paraméterek kisbetűsek (`name`), a tulajdonságok nagybetűsek (`Name`): `Name = name;` a paraméter értékét a tulajdonságba írja.
 > - Használata: `new CelestialBody("Hold", "Föld", 384400, 3474)`. Az argumentumok sorrendje a paraméterek sorrendje. Rövidebb, mint az inicializáló, és nem lehet egy adatot kifelejteni: a hiányzó argumentum fordítási hiba (`CS7036`).
-> - Ha az osztálynak van paraméteres konstruktora, a paraméter nélküli `new CelestialBody { … }` már nem működik (szintén `CS7036`). Válassz: konstruktor vagy inicializáló. A 09. fejezetben mindkettőt látod.
+> - Ha egy osztályba nem írsz konstruktort, a fordító ad neki egy paraméter nélkülit: ez az **alapértelmezett konstruktor** (default constructor). A 8.1-ben ezt hívta a `new()`. Amint írsz egy sajátot, az alapértelmezett megszűnik: a `new CelestialBody { … }` ezután fordítási hiba (szintén `CS7036`). Válassz: konstruktor vagy inicializáló. A 09. fejezetben mindkettőt látod; azt, hogy egy osztálynak több konstruktora is lehet, a 19. fejezet mutatja meg.
 > - A **távolság** `long`: a Neptunusz 4,5 milliárd km-re van, ez nem fér el `int`-ben (legfeljebb kb. 2,1 milliárd).
 >
 > Bővebben: [Konstruktorok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors)
+
+> **Jó tudni: csak olvasható tulajdonság.** Egy égitest neve a program futása alatt nem változik. Ha a tulajdonságból elhagyod a `set;` részt, **csak olvasható** lesz (read-only property):
+>
+> ```csharp
+> public string Name { get; }
+> ```
+>
+> Értéket ilyenkor egyedül a konstruktor adhat neki. Minden más értékadás fordítási hiba, az osztály saját metódusában is: `CS0200: Property or indexer 'CelestialBody.Name' cannot be assigned to -- it is read only`. Inicializálóval sem állítható be, ezért a csak olvasható tulajdonság és a konstruktor együtt jár. Amit a program később átír (készlet, kor, pontszám), az marad `{ get; set; }`. A jegyzet feladatai a 18. fejezetig többnyire `{ get; set; }` tulajdonságot írnak, mert az egyszerűbb; ott lesz szó arról, hogyan vigyáz egy objektum az adataira.
 
 > **Új elem: a `ToString` felüldefiniálása**
 >
@@ -6656,7 +6681,7 @@ Triton      Neptunusz       354 759     2 707
 
 1. Készítsd el a `CelestialBody` osztályt a négy tulajdonsággal, a konstruktorral és a `ToString` felüldefiniálásával.
 2. A `Program.cs`-ben hozd létre a listát gyűjteménykifejezéssel, minden elemet `new CelestialBody(…)` hívással.
-3. Egy ciklusban: az átmérők összegzése és a legnagyobb átmérőjű **objektum** (6.5: a szélsőérték maga az objektum, kezdőértéke az első).
+3. Egy ciklusban: az átmérők összegzése és a legnagyobb átmérőjű **objektum** (6.5: a szélsőérték maga az objektum, kezdőértéke az első). A legnagyobb égitest sora sárga.
 4. Kiválogatással írd ki a bolygók nevét, végül a bekért névre végezz megszámlálást (kisbetűsítve).
 
 **Ellenőrizd:**
@@ -6667,12 +6692,19 @@ Triton      Neptunusz       354 759     2 707
 | `Vénusz` | `A listában 0 égitest kering körülötte.` |
 | A `ToString` nélkül | `A legnagyobb: CelestialBody` |
 | `new CelestialBody("Merkúr", "Nap")` | fordítási hiba: `CS7036: There is no argument given that corresponds to the required parameter 'distance'…` |
+| A `Name` tulajdonság `{ get; }`, és a `Program.cs` végére: `bodies[0].Name = "Ceres";` | fordítási hiba: `CS0200` (csak olvasható); a konstruktor továbbra is beállítja a nevet |
 | A távolság `int` | fordítási hiba a Szaturnusznál, az Uránusznál és a Neptunusznál: a szám nem fér el `int`-ben |
 
 **Továbbfejlesztési lehetőségek:**
 
 - Írd ki a Jupiter holdjait távolság szerint növekvő sorrendben (a 7.4 buborékrendezése objektumlistán: a `Distance` alapján hasonlíts, és az objektumokat cseréld).
 - Melyik hold kering a bolygójához a legközelebb?
+
+> **Háttér: a teve és Pascal**
+>
+> A `CelestialBody` és a `Name` minden szava nagybetűvel kezdődik, a `name` paraméter kisbetűvel. A két írásmódnak neve is van. A **camelCase** (tevebetűs írás) a szó belsejében kiemelkedő nagybetűkről kapta a nevét: olyanok, mint a teve púpjai (`unitPrice`). A **PascalCase** a Pascal programozási nyelvre utal, amelynek programozói minden szót nagybetűvel kezdtek (`UnitPrice`).
+>
+> A PascalCase nevet a .NET tervezői adták. A 2000-es évek elején hosszan vitatkoztak arról, hogyan nevezzék el a keretrendszer sok ezer osztályát és metódusát, és a vitához nevet kellett adniuk az írásmódoknak. A csapat egyik kulcsembere Anders Hejlsberg volt, a C# tervezője, aki korábban a Turbo Pascalt készítette (1.2). A szabály, amelyet akkor rögzítettek, ma is él: típus, metódus és tulajdonság neve PascalCase, változóé és paraméteré camelCase.
 
 ---
 
@@ -6682,6 +6714,7 @@ Triton      Neptunusz       354 759     2 707
 
 **Minta kimenet:**
 
+<!-- színek: 1:1-31 cián; 8:1-44 sárga -->
 ```text
 Iskola                 Pontszám
 Tölgyfa Gimnázium         30,50
@@ -6714,6 +6747,7 @@ Holtverseny: a díjon 2 iskola osztozik, iskolánként 500 000 Ft.
 > - Az osztály metódusa az objektum **saját** adataival dolgozik: a `Students`, az `Average` és a többi annak az iskolának a tulajdonsága, amelyikre meghívod: `school.Score()`.
 > - Paramétert nem kell kapnia: amit tudnia kell, az az objektumban van. Ez a különbség az 5. fejezet metódusaihoz képest, amelyek mindent paraméterként kaptak.
 > - Itt nincs `static`: a metódus egy-egy objektumhoz tartozik.
+> - Azt az objektumot, amelyiken a metódus éppen dolgozik, a metóduson belül `this` néven is eléred: `this.Students` ugyanaz, mint a `Students`. Kiírni akkor kell, ha a metódus egy paramétere vagy változója ugyanazt a nevet viseli, mint az objektum adata. A jegyzet névadásával (`Name` a tulajdonság, `name` a paraméter) ilyen nem fordul elő, ezért a mintákban nem szerepel; mások kódjában gyakran látod.
 > - A számolás egy helyen van; ha a képlet változik, csak itt kell átírni.
 
 > **Jó tudni: számított tulajdonság.** Ha a metódus csak egy értéket számol a tulajdonságokból, tulajdonságként is leírhatod, `=>` jellel:
@@ -6724,12 +6758,31 @@ Holtverseny: a díjon 2 iskola osztozik, iskolánként 500 000 Ft.
 >
 > Ilyenkor zárójel nélkül használod, mint bármelyik tulajdonságot: `school.Score`. Ha mégis zárójelet írsz (`school.Score()`), a fordító `CS1955` hibát ad (*Non-invocable member 'School.Score' cannot be used like a method*). A két alak ugyanazt az eredményt adja; a 09. fejezettől a számított tulajdonság a gyakoribb.
 
+> **Jó tudni: dokumentációs megjegyzés (`///`)**
+>
+> Ha egy osztály vagy az osztály egy metódusa fölé három perjelet írsz, a Visual Studio kitölti a megjegyzés vázát:
+>
+> ```csharp
+> /// <summary>
+> /// A pályázati pontszám: létszám / 100 + átlag + 2 × matematika + 3 × informatika.
+> /// </summary>
+> /// <returns>A pontszám.</returns>
+> public double Score()
+> ```
+>
+> - A `<summary>` egy-két mondatban megmondja, **mit** ad a metódus (nem azt, hogyan számol). A paramétereket egy-egy `<param name="…">` sor, a visszatérési értéket a `<returns>` sor írja le.
+> - Ez több, mint egy sima megjegyzés: a Visual Studio megmutatja a szövegét a kódkiegészítés listájában (1.2), és akkor is, ha az egeret a metódus neve fölé viszed. A beépített metódusok leírása, amelyet eddig olvastál, ugyanígy készült.
+> - Osztályra és az osztály tagjaira való. A `Program.cs` végén álló metódusoknál (5. fejezet) nem működik; oda sima `//` megjegyzést írj (5.7).
+> - Nem kell mindenhova: a `Name` tulajdonság vagy a `ToString` magától érthető. Oda írd, ahol a név nem mond el mindent: képlet, mértékegység, különleges eset.
+>
+> Bővebben: [Dokumentációs megjegyzések](https://learn.microsoft.com/dotnet/csharp/language-reference/xmldoc/), [A `this` kulcsszó](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/this)
+
 **Működés:**
 
-1. Készítsd el a `School` osztályt (név, létszám, három átlag) és a `Score()` metódust.
+1. Készítsd el a `School` osztályt (név, létszám, három átlag) és a `Score()` metódust, fölötte dokumentációs megjegyzéssel.
 2. Hozd létre a listát objektuminicializálókkal (a fenti táblázat).
 3. Egy ciklusban írd ki a táblázatot, és keresd meg a legnagyobb pontszámot.
-4. Kiválogatással gyűjtsd ki a legnagyobb pontszámú iskolák nevét, és írd ki őket. Holtversenynél a díj megosztását is.
+4. Kiválogatással gyűjtsd ki a legnagyobb pontszámú iskolák nevét, és írd ki őket. Holtversenynél a díj megosztását is. A fejléc cián, a nyertesek sora sárga.
 
 **Ellenőrizd:**
 
@@ -6738,6 +6791,7 @@ Holtverseny: a díjon 2 iskola osztozik, iskolánként 500 000 Ft.
 | A fenti adatok | két nyertes, 30,50 ponttal; 500 000 Ft iskolánként |
 | A Platán informatikaátlaga 4,25 | egy nyertes (Tölgyfa Gimnázium), nincs holtverseny-sor |
 | A képletben `Students / 100` | egész osztás: a Szélmalom 29,25 pontot kap a 29,75 helyett |
+| A `Program.cs`-ben vidd az egeret a `Score` szó fölé | megjelenik a `<summary>` szövege |
 
 A valós számok `==` összehasonlítása kockázatos (5.3). Itt működik, mert az adatok negyedekre végződnek, és ezeket a `double` pontosan ábrázolja. Általános esetben az eltérés abszolút értékét hasonlítsd egy kis számhoz.
 
@@ -6769,10 +6823,8 @@ Console.WriteLine($"3. {pen.UnitPrice}");
 Restock(pen, 20);
 Console.WriteLine($"4. {pen.Stock}");
 
-Point a = new() { X = 1, Y = 2 };
-Point b = a;
-b.X = 5;
-Console.WriteLine($"5. {a.X} {b.X}");
+Replace(pen);
+Console.WriteLine($"5. {pen.Name}");
 
 Product nothing = null;
 Console.WriteLine($"6. {nothing == null}");
@@ -6781,53 +6833,63 @@ int? weight = null;
 Console.WriteLine($"7. {weight.HasValue}");
 weight = 70;
 Console.WriteLine($"8. {weight.HasValue} {weight}");
+```
 
+A program két metódusa a `Program.cs` végén áll; a `Product` osztály (`Name`, `UnitPrice`, `Stock`) külön fájlban van, mint a 8.1-ben.
+
+```csharp
 static void Restock(Product product, int amount)
 {
     product.Stock += amount;
 }
-```
 
-A `Product` osztály (`Name`, `UnitPrice`, `Stock`) és a `Point` struktúra külön fájlban van:
-
-```csharp
-#nullable disable
-struct Point
+static void Replace(Product product)
 {
-    public int X { get; set; }
-    public int Y { get; set; }
+    product = new Product { Name = "ceruza", UnitPrice = 120, Stock = 50 };
 }
 ```
 
-> **Új elem: a változó hivatkozást tárol; `struct`, `null`**
+> **Új elem: a változó hivatkozást tárol; `null`**
 >
-> - Az osztály **referenciatípus** (3.5): a `Product same = pen;` nem másol objektumot, hanem a második változó is ugyanarra az objektumra mutat. Amit az egyiken át módosítasz, a másikon át is látszik. Ugyanez igaz a listában tárolt objektumra és a metódusnak átadott objektumra (5.5).
+> <!-- pdf-breakable -->
+>
+> - Az osztály **referenciatípus** (3.5): a `Product same = pen;` nem másol objektumot, hanem a második változó is ugyanarra az objektumra mutat. Amit az egyiken át módosítasz, a másikon át is látszik. Ugyanez igaz a listában tárolt objektumra: a lista hivatkozásokat tárol, nem másolatokat.
+> - A metódus a hivatkozás **másolatát** kapja (5.5). A kapott objektumot módosíthatja, és ezt a hívó is látja (4. kérdés). Ha viszont a paraméterének új objektumot ad értékül (5. kérdés), azzal csak a saját másolatát állítja át: a hívó változója a régi objektumra mutat tovább.
 > - Két objektum `==` összehasonlítása azt nézi, **ugyanaz** az objektum-e, nem azt, hogy egyformák-e az adataik.
-> - A `struct` (struktúra) majdnem olyan, mint az osztály, de **értéktípus**: az értékadás az egész adatot lemásolja, mint egy `int`-nél. Kis, összetartozó adatokra (pont, szín, dátum) való. A `DateTime` és a `TimeOnly` is struktúra. Ebben a jegyzetben saját típusnak szinte mindig osztályt készítünk.
 > - A `null` azt jelenti: a változó nem mutat semmilyen objektumra. Osztály típusú változó lehet `null`; ha ilyenkor egy tulajdonságát kérdezed (`nothing.Name`), a program leáll: `NullReferenceException: Object reference not set to an instance of an object.`
-> - Struktúra és `int` nem lehet `null` (`Point p = null;` fordítási hiba: `CS0037`). Ha mégis jelezni kell, hogy „nincs érték”, a típus után `?` kerül: `int? weight = null;`. A `HasValue` megmondja, van-e értéke.
+> - Értéktípus (`int`, `double`, `bool`) nem lehet `null`: az `int n = null;` fordítási hiba (`CS0037`). Ha mégis jelezni kell, hogy „nincs érték” (a súlyt még nem mérték meg), a típus után `?` kerül: `int? weight = null;`. A `HasValue` megmondja, van-e értéke, a `Value` megadja (`weight.Value`).
 >
-> Bővebben: [Struktúrák](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct), [Null értékű értéktípusok](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/nullable-value-types), [Null típus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/null-tipus/)
+> ![A program változói a futás végén: a pen és a same változó, valamint a shelf lista 0. eleme ugyanarra az objektumra hivatkozik; az other egy másik, ugyanolyan nevű objektumra; a nothing semmire.](img/fig-08-references.svg)
+>
+> Saját típus is lehet értéktípus: ez a struktúra (`struct`), a 11. fejezet témája.
+>
+> Bővebben: [Null értékű értéktípusok](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/nullable-value-types), [Null típus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/null-tipus/)
 
 **Működés:**
 
 1. Írd le a nyolc tippedet indoklással.
-2. Készítsd el a projektet (`Product.cs`, `Point.cs`, `Program.cs`), és futtasd. Ahol tévedtél, olvasd el újra az „Új elem” dobozt.
+2. Készítsd el a projektet (`Product.cs`, `Program.cs`), és futtasd. Ahol tévedtél, keresd meg az ábrán, melyik változó melyik objektumra mutat.
 3. Írd a `Console.WriteLine($"6. …")` sor után: `Console.WriteLine(nothing.Name);`. Mi történik?
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A program | `1. 0`, `2. True False`, `3. 350`, `4. 20`, `5. 1 5`, `6. True`, `7. False`, `8. True 70` |
+| A program | `1. 0`, `2. True False`, `3. 350`, `4. 20`, `5. toll`, `6. True`, `7. False`, `8. True 70` |
 | `nothing.Name` kiírása | `NullReferenceException` |
-| `Point p = null;` | fordítási hiba: `CS0037: Cannot convert null to 'Point' because it is a non-nullable value type` |
-| A `Point` elé `struct` helyett `class` | `5. 5 5`: osztálynál a két változó ugyanarra az objektumra mutat |
+| `int n = null;` | fordítási hiba: `CS0037: Cannot convert null to 'int' because it is a non-nullable value type` |
+| A `Replace` metódusban az értékadás helyett `product.Name = "ceruza";` | `5. ceruza`: most a kapott objektumot módosítja, nem a saját hivatkozását |
 
 **Továbbfejlesztési lehetőségek:**
 
 - Írj `Product Copy(Product original)` metódust, amely új objektumot ad vissza ugyanazokkal az adatokkal. Ellenőrizd, hogy a másolat módosítása nem hat az eredetire.
 - Írj `bool SameData(Product a, Product b)` metódust, amely az adatokat hasonlítja össze.
+
+> **Háttér: a „milliárd dolláros tévedés”**
+>
+> A `null` hivatkozást Tony Hoare brit informatikus vezette be 1965-ben, az ALGOL W nyelv tervezésekor. Egyszerűnek tűnt: ha egy hivatkozás éppen nem mutat semmire, legyen erre egy külön érték. Több mint negyven évvel később, egy 2009-es előadásán Hoare ezt a „milliárd dolláros tévedésének” nevezte: úgy becsülte, hogy a `null` miatt leálló programok azóta legalább ennyi kárt okoztak. (Hoare nevéhez fűződik a gyorsrendezés is; azzal a 27. fejezetben találkozol.)
+>
+> A hiba ma is gyakori, a C#-ban `NullReferenceException` a neve. A nyelv tervezői ezért 2019-ben (C# 8) beépítettek egy ellenőrzést: a fordító figyelmeztet, ha egy hivatkozás `null` lehet ott, ahol nem számítasz rá. Ezt az ellenőrzést kapcsolja ki a jegyzet programjainak első sora, a `#nullable disable`, hogy kezdőként ne kelljen minden figyelmeztetéssel foglalkoznod. A 8.1 `CS8618` figyelmeztetése is ebből az ellenőrzésből jön.
 
 ---
 
@@ -6837,6 +6899,7 @@ struct Point
 
 **Minta kimenet:**
 
+<!-- színek: 16:1-14 cián; 17:3-43 sárga; 18:3-45 sárga; 19:3-38 sárga -->
 ```text
 füzet           1671 Ft   17 db  Tollhegy Bt.
 golyóstoll      1078 Ft    3 db  Bendegúz Bt.
@@ -6880,7 +6943,7 @@ Rendelni kell:
 
 1. A `Product` osztály: a négy tulajdonság, a két konstans, a két metódus és a `ToString` (a név 14 karakteren balra, az ár és a készlet jobbra igazítva).
 2. A `Program.cs`-ben a nevek és a szállítók tömbje; `foreach` ciklussal hozz létre minden névhez egy objektumot, és add a listához.
-3. Írd ki a listát (`Console.WriteLine(product)`), majd: legolcsóbb, átlagár, megszámlálás a bekért szállítóra, végül kiválogatás a `NeedsOrder` alapján.
+3. Írd ki a listát (`Console.WriteLine(product)`), majd: legolcsóbb, átlagár, megszámlálás a bekért szállítóra, végül kiválogatás a `NeedsOrder` alapján. A „Rendelni kell:” sor cián, a rendelendő tételek sárgák.
 
 **Ellenőrizd:**
 
@@ -6904,6 +6967,7 @@ Rendelni kell:
 
 **Minta kimenet** (részlet):
 
+<!-- színek: 1:1-72 cián; 4:1-29 zöld; 6:1-72 cián; 9:1-34 piros; 11:1-72 cián; 14:1-31 piros; 24:1-72 cián -->
 ```text
 1 – lista, 2 – kölcsönzés, 3 – visszahozás, 4 – statisztika, 0 – kilépés
 Választás: «2»
@@ -6940,7 +7004,7 @@ Ez a fejezet záró feladata: osztály konstruktorral, `ToString`-gel és állap
 
 1. A `Book` osztály: `Title`, `Author`, `Year`, `IsBorrowed`, `BorrowCount`; konstruktor a címmel, a szerzővel és az évvel; `ToString` (kölcsönzött könyvnél ` – kölcsönözve` a végén).
 2. `bool Borrow()`: ha a könyv kint van, `false`; különben kikölcsönzöttre állítja, növeli a számlálót, és `true`. `bool Return()` hasonlóan.
-3. A `Program.cs`-ben a lista és a menü: `do`–`while` ciklus, benne `switch` utasítás. A sorszámot a `ReadInt` kéri be (1-től a könyvek számáig), a könyv a `books[sorszám - 1]`.
+3. A `Program.cs`-ben a lista és a menü: `do`–`while` ciklus, benne `switch` utasítás. A sorszámot a `ReadInt` kéri be (1-től a könyvek számáig), a könyv a `books[sorszám - 1]`. A menü sora cián, a sikeres művelet üzenete zöld, az elutasításé piros.
 4. A statisztika egy ciklusban: megszámlálás (kint lévők) és szélsőérték (legtöbbször kölcsönzött). Ha még senki nem kölcsönzött, azt írd ki.
 
 **Ellenőrizd:**
@@ -6954,20 +7018,22 @@ Ez a fejezet záró feladata: osztály konstruktorral, `ToString`-gel és állap
 
 **Továbbfejlesztési lehetőségek:**
 
-- Új menüpont: keresés a szerző nevének részletére (`Contains`), a találatok sorszámmal (10. gyakorló feladat).
+- Új menüpont: keresés a szerző nevének részletére (`Contains`), a találatok sorszámmal (9. gyakorló feladat).
 - A könyvtár tárolja, ki kölcsönözte a könyvet (`Reader` tulajdonság), és egy olvasó legfeljebb két könyvet vihet el egyszerre.
 
 ---
 
 ## Összefoglalás
 
-- Osztály: saját típus, külön fájlban, első sora `#nullable disable`. Tulajdonság: `public string Name { get; set; }`.
+- Osztály: saját típus, külön fájlban, első sora `#nullable disable`. Tulajdonság: `public string Name { get; set; }`; csak olvasható: `{ get; }` (értéket a konstruktor ad neki).
+- A program a `Program.cs` utasításaival indul; osztály a projekt bármelyik fájljában lehet.
 - Objektum: `new`. Inicializálóval: `new() { Name = "toll", Stock = 10 }`; konstruktorral: `new Book("Tüskevár", "Fekete István", 1957)`.
-- Konstruktor: az osztály nevét viseli, nincs visszatérési típusa, a paramétereit a tulajdonságokba írja.
+- Konstruktor: az osztály nevét viseli, nincs visszatérési típusa, a paramétereit a tulajdonságokba írja. Ha nem írsz konstruktort, a fordító ad egy paraméter nélkülit.
 - `public override string ToString()`: az objektum szöveges alakja; a `Console.WriteLine(obj)` ezt hívja.
-- Az osztály metódusa (nem `static`) az objektum saját adataival dolgozik: `school.Score()`, `book.Borrow()`.
+- Az osztály metódusa (nem `static`) az objektum saját adataival dolgozik: `school.Score()`, `book.Borrow()`. A `this` az az objektum, amelyiken a metódus éppen dolgozik.
+- Dokumentációs megjegyzés: `/// <summary>…</summary>` az osztály vagy a metódus fölött; a Visual Studio megmutatja a szövegét.
 - Objektumlista: `List<Product>`, és rajta a 06. fejezet minden tétele; szélsőértéknél az objektumot jegyezd meg.
-- Az objektumváltozó hivatkozás: az értékadás nem másol, a `==` azt nézi, ugyanaz-e az objektum. A `struct` értéktípus, másolódik.
+- Az objektumváltozó hivatkozás: az értékadás nem másol, a `==` azt nézi, ugyanaz-e az objektum. A metódus a hivatkozás másolatát kapja: az objektumot módosíthatja, a hívó változóját nem állíthatja át.
 - `null`: nincs objektum; tagjának elérése `NullReferenceException`. Értéktípusnál `int?` jelzi, hogy hiányozhat az érték.
 
 A fejezet mintái egy programban (a `Pet` osztály a `Pet.cs` fájlban):
@@ -6976,8 +7042,8 @@ A fejezet mintái egy programban (a `Pet` osztály a `Pet.cs` fájlban):
 #nullable disable
 class Pet                                              // osztály: saját típus
 {
-    public string Name { get; set; }                   // tulajdonságok
-    public int Age { get; set; }
+    public string Name { get; }                        // csak olvasható tulajdonság
+    public int Age { get; set; }                       // átírható tulajdonság
 
     public Pet(string name, int age)                   // konstruktor
     {
@@ -6985,6 +7051,7 @@ class Pet                                              // osztály: saját típu
         Age = age;
     }
 
+    /// <summary>Kétévesnél fiatalabb-e az állat.</summary>
     public bool IsYoung() => Age < 2;                  // metódus az osztályban
 
     public override string ToString() => $"{Name} ({Age} éves)";   // szöveges alak
@@ -7025,7 +7092,7 @@ A program kimenete: `Legidősebb: Morzsa (7 éves)`, `Fiatal: 1`, `Cirmi most 2 
 
 ## Mit ír ki?
 
-Előbb gondold végig papíron, utána futtasd le. A blokkok osztályai (`Counter`, `Pet`, `PointS`, `PointC`) a kód alatt állnak; a `Program.cs` végén is lehetnek, a felső szintű utasítások után.
+Előbb gondold végig papíron, utána futtasd le. A blokkok osztályai (`Counter`, `Pet`, `Ticket`) a kód alatt állnak; a `Program.cs` végén is lehetnek, az utasítások és a metódusok után.
 
 **1.**
 
@@ -7075,25 +7142,71 @@ A `Pet` osztály ugyanaz, mint az összefoglalásban, `IsYoung` nélkül.
 **3.**
 
 ```csharp
-PointS p = new() { X = 1 };
-PointS q = p;
-q.X = 5;
-PointC r = new() { X = 1 };
-PointC s = r;
-s.X = 5;
-Console.WriteLine($"A: {p.X} {r.X}");
-PointC t = null;
-Console.WriteLine($"B: {t == null}");
+Pet p = new("Bodri", 3);
+Pet q = p;
+q = new Pet("Cirmi", 1);
+Console.WriteLine($"A: {p.Name} {q.Name}");
+Grow(p);
+Replace(p);
+Console.WriteLine($"B: {p.Name} {p.Age}");
+Pet t = null;
+Console.WriteLine($"C: {t == null} {p == q}");
 int? missing = null;
-Console.WriteLine($"C: {missing.HasValue} {missing == null}");
+Console.WriteLine($"D: {missing.HasValue} {missing == null}");
+missing = 0;
+Console.WriteLine($"E: {missing.HasValue} {missing + 1}");
 
-struct PointS
+static void Grow(Pet pet)
 {
-    public int X { get; set; }
+    pet.Age++;
 }
-class PointC
+
+static void Replace(Pet pet)
 {
-    public int X { get; set; }
+    pet = new Pet("Morzsa", 7);
+}
+```
+
+**4.**
+
+```csharp
+Ticket adult = new("felnőtt", 2400);
+Ticket student = new("diák", 1200);
+Console.WriteLine($"A: {adult}");
+Console.WriteLine($"B: {adult.PriceFor(2) + student.PriceFor(3)}");
+Console.WriteLine($"C: {student.PriceFor(Ticket.GroupSize)}");
+student.Price = 1000;
+Console.WriteLine($"D: {student} {student.PriceFor(1)}");
+Ticket[] tickets = [adult, student, adult];
+tickets[2].Price += 100;
+Console.WriteLine($"E: {tickets[0].Price} {tickets[0] == tickets[2]}");
+
+class Ticket
+{
+    public const int GroupSize = 10;
+
+    public string Kind { get; }
+    public int Price { get; set; }
+
+    public Ticket(string kind, int price)
+    {
+        Kind = kind;
+        Price = price;
+    }
+
+    public bool IsGroup(int count) => count >= GroupSize;
+
+    public int PriceFor(int count)
+    {
+        int total = Price * count;
+        if (IsGroup(count))
+        {
+            total = total * 90 / 100;
+        }
+        return total;
+    }
+
+    public override string ToString() => $"{Kind} jegy: {Price} Ft";
 }
 ```
 
@@ -7160,10 +7273,10 @@ class CartItem
 4. **Készletérték.** A 8.5 termékeihez írj `int StockValue()` metódust (egységár × készlet). Melyik termék készlete ér a legtöbbet? Szállítónként mennyi a készlet értéke? (Szállítónként: a szállítók tömbjén menj végig, és mindegyikre összegezz.)
 5. **Diákok jegyei.** Készíts `Student` osztályt névvel és a jegyek listájával (`List<int> Grades { get; set; } = [];`), és `double Average()` metódussal. Hozz létre négy diákot jegyekkel, és írd ki a legjobb átlagút. Mi történik, ha egy diáknak nincs jegye?
 6. **Dobókocka.** Készíts `Die` osztályt: `Sides` tulajdonság (alapból 6), `int Roll()` metódus, amely dob és meg is jegyzi a dobást (`LastRoll`), és `int RollCount` számláló. Dobj egy 6 és egy 20 oldalú kockával 10-10-szer.
-7. **Pontok.** Készíts `Point` struktúrát (`X`, `Y`) és `double DistanceFromOrigin()` metódust (`Math.Sqrt`). Tölts fel egy listát 10 véletlen ponttal (−10 és 10 között), és add meg az origótól legtávolabbi pontot.
+7. **Hőmérők.** Készíts `Sensor` osztályt: a `Place` (hol van a hőmérő) csak olvasható, a konstruktor állítja be; a `Temperature` típusa `double?`, és `null`, amíg nem mértek. A `ToString` mért értéknél `Udvar: 21,5 °C`, hiányzó értéknél `Pince: nincs adat` alakot adjon. Hozz létre négy hőmérőt, kettőnek adj értéket, írd ki mindet, végül a mért értékek átlagát (csak azokét, amelyeknek van értéke).
 8. **Névjegyek.** Készíts `Contact` osztályt (név, telefon, e-mail). A program kérjen be egy névrészletet, és írja ki az összes olyan névjegyet, amelynek nevében ez szerepel (kis- és nagybetűtől függetlenül); ha nincs találat, azt.
-9. **Osztály vagy record?** Írd meg a `Product` típust `record`-ként is (`record ProductRecord(string Name, int UnitPrice);`). Hozz létre két egyforma adatú objektumot mindkét típusból, és írd ki a `==` eredményét és az objektumot magát. Mi a különbség?
-10. **Könyvtár, folytatás.** A 8.6 programját egészítsd ki keresés menüponttal (szerző nevének részlete), és a lista mutassa, hányszor kölcsönözték az egyes könyveket.
+9. **Könyvtár, folytatás.** A 8.6 programját egészítsd ki keresés menüponttal (szerző nevének részlete), és a lista mutassa, hányszor kölcsönözték az egyes könyveket.
+10. **Keresd meg!** Egy szöveg háromféleképpen lehet „üres”: `null`, nulla hosszú (`""`), vagy csak szóközökből áll. Nyisd meg a [String osztály](https://learn.microsoft.com/dotnet/api/system.string) leírását, és keresd meg azt a metódust, amelyik mindhárom esetre igazat ad, és a párját, amelyik a csupa szóköz szövegre hamisat. Próbáld ki mindkettőt a három esetre és egy valódi névre (nyolc kiírás). Utána írd át a 8. gyakorló feladat (Névjegyek) bekérését úgy, hogy üres névrészletre újra kérjen. Megjegyzésben írd a program elejére: miért nem jó ilyen ellenőrzésre a `text.Length == 0` feltétel, ha a `text` értéke `null`?
 
 > **Vizsgaszemmel.**
 >
