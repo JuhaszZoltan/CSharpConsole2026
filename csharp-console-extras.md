@@ -20,8 +20,6 @@
 
 Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/)
 
-Az A.1–A.5 feladat **Molnár Judit Zita** feladatai alapján készült.
-
 Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu)
 
 </div>

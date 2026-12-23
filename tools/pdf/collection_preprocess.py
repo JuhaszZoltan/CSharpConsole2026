@@ -4,6 +4,7 @@
 - <!-- pdf-only ... -->  → a megjegyzés tartalma csak a PDF-ben jelenik meg
 - <!-- pdf-page-break -->  → új oldal a PDF-ben (a .md-ben nem látszik)
 - <!-- pdf-breakable -->  → a blokk (hosszú táblázat vagy doboz) oldalak között törhet; dobozban a cím utáni sorba kerül
+- a "> **Háttér" kezdetű doboz (elméleti, történeti olvasnivaló) .aside jelölést kap: a PDF-ben eltérő háttérszínű
 - <!-- színek: 1:1-11 cián; 2:32-37 sárga -->  közvetlenül egy ```text blokk előtt → a blokk a PDF-ben színes
   (sor:első-utolsó oszlop, 1-től számozva; a megjegyzést a színrögzítő írja a program tényleges futásából).
   Kézzel írható alak is van: <!-- szín: cián: 1. feladat|2. feladat; piros: Nincs ilyen vonat. -->
@@ -147,17 +148,18 @@ def keep_blocks(text):
     for c in chunks:
         body = "\n".join(c).strip("\n")
         if not body: continue
+        aside = " .aside" if re.match(r"> \*\*Háttér\b", body) else ""      # háttérdoboz: eltérő háttérszín
         if body.strip() in ("---", PAGE_BREAK) or body.startswith("# ") or body.startswith("::: {.cover}"):
             out.append(body)          # elválasztó, oldaltörés és fejezetcím (új oldal) blokk nélkül
         elif "<!-- pdf-breakable -->" in body:
             # hosszú, táblázatos referencia-blokk: a táblázat sorai között törhet (a fejléc ismétlődik)
             # a jelző dobozban (idézetblokkban) is állhat: ilyenkor a doboz törhet a belső blokkjai között
-            out.append("::: {.flow}\n" + re.sub(r"(?m)^(?:> ?)*<!-- pdf-breakable -->\n", "", body) + "\n:::")
+            out.append("::: {.flow" + aside + "}\n" + re.sub(r"(?m)^(?:> ?)*<!-- pdf-breakable -->\n", "", body) + "\n:::")
         elif body.startswith(("## Összefoglalás", "## Mit ír ki?")):
             # fejezetvégi összefoglaló és kódolvasás: a kódblokkjuk törhet (notes.css, .summary)
             out.append("::: {.keep .summary}\n" + body + "\n:::")
         else:
-            out.append("::: {.keep}\n" + body + "\n:::")
+            out.append("::: {.keep" + aside + "}\n" + body + "\n:::")
     # a fejezetcím úgyis új oldalon kezdődik: az előtte álló oldaltörés üres oldalt adna, az elválasztó pedig
     # csak zavarná a tördelést
     out = [b for i, b in enumerate(out)
@@ -167,10 +169,13 @@ def keep_blocks(text):
         # csak rövid feladatfej (## cím + Cél): hosszú blokknál a tiltás a következő blokk belsejébe tolná a törést
         # kódblokkot tartalmazó blokk nem fej: a tiltás a következő blokkal együtt új oldalra vinné
         if (out[i].startswith("::: {.keep}\n## ") and len(out[i]) < 700 and "```" not in out[i]
-                and out[i + 1].startswith("::: {.keep}")):
+                and out[i + 1].startswith("::: {.keep")):
             out[i] = out[i].replace("::: {.keep}", "::: {.keep .head}", 1)
     return "\n\n".join(out) + "\n"
 
 s = keep_blocks(s)
+# képernyőképek (img/shot-NN-….jpg): osztályt kapnak, mert a beágyazott képnek a PDF-ben már nincs fájlneve,
+# amelyre a stíluslap hivatkozhatna (méretek: notes.css)
+s = re.sub(r"(\]\(img/shot-(\d+)-[^)\s]*\))", r"\1{.shot .shot-\2}", s)
 open(dst, "w", encoding="utf-8").write(s)
 print(f"{n} ábra cserélve", file=sys.stderr)

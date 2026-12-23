@@ -20,8 +20,6 @@
 
 Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/)
 
-A 11. fejezet feladatainak többsége, valamint az 1–6., a 8–9., a 14–16. és a 19. fejezet egyes feladatai (a fejezetek elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
-
 Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu)
 
 </div>
@@ -91,22 +89,6 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 A szorgalmi feladatok (konzolgrafika és játékok) külön füzetben vannak: *C# konzolos programozás – Kiegészítő*.
 
-**Ha a 0.17-es kiadást ismered:** a fejezetek száma megváltozott, a feladatok szövege és sorrendje a fejezeten belül nem.
-
-<!-- régi számozás -->
-| 0.17 | Most |
-|---|---|
-| 01–06. fejezet | 01–06. fejezet |
-| 07. Saját típus | 08. fejezet |
-| 08. Fájlkezelés | 09. fejezet (a 8.7 feladat: 9.8) |
-| 09–13. LINQ 1–5. | 12–16. fejezet (a 13.5 és a 13.6 feladatsor: 16.6 és 16.7) |
-| 14. Osztályok mélyebben | 11. fejezet (a 14.5 feladat: 11.6; a 14.6 feladat: 16.5) |
-| 15. Öröklődés, polimorfizmus, interfész | 17. fejezet (15.1–15.3, a 15.6 feladat: 17.5) és 18. fejezet (15.4–15.5: 18.1–18.2) |
-| 16. Kivételkezelés és tesztelhető kód | 10. fejezet (16.1–16.3) és 19. fejezet (16.4–16.6: 19.1–19.3, a 16.7 feladat: 19.5) |
-| 17. Vizsgafelkészítés | 23. fejezet |
-| Extra A | külön füzet (Kiegészítő) |
-<!-- /régi számozás -->
-
 ## Hogyan használd?
 
 Minden feladat **egy-két új dolgot** hoz. Ezeket az **„Új elem”** dobozban találod rövid magyarázattal és egy kis kódmintával, közvetlenül a kódolás (a Működés) előtt. Ha előrébb jársz, mint az óra, olvasd el ezt a részt, és már haladhatsz is.
@@ -145,7 +127,7 @@ A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána 
 
 | | |
 |---|---|
-| **Témakör** | Visual Studio, konzolos projekt, a projekt mappája, fordítás és futtatás, fordítási hiba; kiírás (`Console.WriteLine`, `Console.Write`) és bekérés (`Console.ReadLine`); színes kiírás; a szerkesztő négy eszköze; változó és típus (`string`, `int`, `double`, `decimal`, `bool`), a számtípusok áttekintése, bővítő átalakítás; konstans; string interpoláció és formázott kiírás; egész osztás, maradék, típuskényszerítés, kerekítés; szám bekérése (`Parse`, `TryParse`); kitekintő: honnan jött a C#, mi a .NET, hogyan készül a szoftver |
+| **Témakör** | Visual Studio (új projekt, a fő nézet), konzolos projekt, a projekt mappája, feltöltés GitHubra, fordítás és futtatás, fordítási hiba; kiírás (`Console.WriteLine`, `Console.Write`) és bekérés (`Console.ReadLine`); színes kiírás; a szerkesztő négy eszköze; változó és típus (`string`, `int`, `double`, `decimal`, `bool`), a számtípusok áttekintése, bővítő átalakítás; konstans; string interpoláció és formázott kiírás; egész osztás, maradék, típuskényszerítés, kerekítés; szám bekérése (`Parse`, `TryParse`); kitekintő: honnan jött a C#, mi a .NET, hogyan készül a szoftver |
 | **Előfeltétel** | nincs; jó, ha programoztál már valamilyen nyelven |
 | **Törzsfeladatok** | 1.1, 1.2, 1.3, 1.4, 1.5, 1.6 |
 | **Becsült idő** | kb. 9 tanóra |
@@ -173,14 +155,38 @@ Ez az első programom.
 
 > **Új elem: új konzolos projekt**
 >
-> 1. Visual Studio → *Create a new project* → **Console App** (C#). A *Console App (.NET Framework)* nevű sablon a régi keretrendszeré, azt ne válaszd.
-> 2. *Configure your new project*: a **Project name** legyen beszédes; a dátumos-sorszámos formát az órán megbeszélt módon használd (például `CLI26120901`). A *Location* az a mappa, ahol a projektjeidet tartod.
-> 3. *Additional information*: a **Framework** legyen **.NET 10.0 (Long Term Support)**. A listában újabb verzió is lehet (például .NET 11.0), de a jegyzet a .NET 10-et használja. Ha a lapon van *Do not use top-level statements* jelölőnégyzet, maradjon üresen.
-> 4. *Create*.
+> 1. Indítsd el a Visual Studiót, és az indítóablakban válaszd a *Create a new project* pontot (az első képen az 1-es jelölő).
+> 2. A sablonok közül a **Console App** kell, amelyik alatt `C#` címke áll (második kép), utána *Next*. A *Console App (.NET Framework)* nevű sablon a régi keretrendszeré, azt ne válaszd.
+> 3. *Configure your new project*: a **Project name** mezőbe **te adsz nevet**, és a név legyen beszédes. A felkínált `ConsoleApp1` semmit nem mond arról, mi van a projektben; ennek a feladatnak a projektje például `HelloCSharp`. Ha az órán dátumos-sorszámos formában állapodtatok meg, azt használd (például `CLI26120901`). Szóköz és ékezetes betű ne legyen a névben. A *Location* az a mappa, ahol a projektjeidet tartod. Utána *Next*.
+> 4. *Additional information* (harmadik kép): a **Framework** legyen **.NET 10.0** (1). A listában újabb verzió is lehet (például .NET 11.0), de a jegyzet a .NET 10-et használja. A *Do not use top-level statements* jelölőnégyzet (2) maradjon üresen.
+> 5. *Create*.
 >
-> A Visual Studio a projekt köré egy **megoldást** (solution) is készít. Egy megoldásban több projekt is lehet; most egy van. A Solution Explorer ablakban látod a projekt fájljait; a programod a `Program.cs` fájlban van.
+> A Visual Studio a projekt köré egy **megoldást** (solution) is készít. Egy megoldásban több projekt is lehet; most egy van.
 >
 > Bővebben: [Ismerkedés a Visual Studióval, első C# programunk](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/ismerkedes-a-visual-studio-val-elso-c-programunk/), [Oktatóanyag: konzolalkalmazás készítése](https://learn.microsoft.com/visualstudio/get-started/csharp/tutorial-console)
+
+![A Visual Studio indítóablaka. Új projekthez a Create a new project pont kell (1). A bal oldalon később a legutóbb megnyitott projektjeid állnak: innen folytatod a munkát.](img/shot-01-start-window.jpg)
+
+![Sablonválasztás: a Console App nevű, C# címkés sablon kell (1). A bal oldali oszlopban a legutóbb használt sablonok állnak, nálad ez más lehet.](img/shot-02-new-project-template.jpg)
+
+![Az Additional information lap: a Framework .NET 10.0 (1), a Do not use top-level statements négyzet üres (2).](img/shot-03-new-project-additional.jpg)
+
+> **Jó tudni: a Visual Studio fő nézete**
+>
+> <!-- pdf-breakable -->
+>
+> ![A Visual Studio a megnyitott HelloCSharp projekttel. A számok magyarázata a táblázatban áll.](img/shot-04-main-view.jpg)
+>
+> | | Mi ez? | Mire való? |
+> |---|---|---|
+> | **1** | eszköztár, rajta a zöld ▶ gomb a projekt nevével | a ▶ gomb lefordítja és elindítja a programot |
+> | **2** | **szerkesztő** (editor) | itt írod a kódot; a fülön a megnyitott fájl neve áll (`Program.cs`) |
+> | **3** | **Solution Explorer** | a megoldás és a projekt fájljai; a fájlt dupla kattintás nyitja meg a szerkesztőben |
+> | **4** | alsó ablakok, köztük az **Error List** | itt jelennek meg a fordító hibaüzenetei |
+> | **5** | a szerkesztő állapotsora | *No issues found*, ha a fordító nem talál hibát; különben a hibák száma |
+>
+> - Az ablakok elrendezése gépenként más lehet, és át is rendezhető. Ha egy ablakot nem találsz, a *View* menüből megnyitod (*View → Solution Explorer*, *View → Error List*).
+> - Ha az elrendezés nagyon összekeveredett: *Window → Reset Window Layout*.
 
 > **Új elem: a program szerkezete**
 >
@@ -190,6 +196,8 @@ Ez az első programom.
 > // See https://aka.ms/new-console-template for more information
 > Console.WriteLine("Hello, World!");
 > ```
+>
+> Lehet, hogy nálad az első sor hiányzik, és csak a `Console.WriteLine` sor áll ott: ez a gépre telepített .NET-verziótól függ, a program ugyanaz.
 >
 > - A program az első sortól fut, felülről lefelé. Nincs körülötte más keret (top-level statements, „legfelső szintű utasítások”).
 > - A `//` után **megjegyzés** (comment) áll: a fordító nem veszi figyelembe, embereknek szól.
@@ -202,12 +210,19 @@ Ez az első programom.
 > **Új elem: fordítás és futtatás**
 >
 > - **Futtatás:** F5, vagy a zöld ▶ gomb az eszköztáron. A Visual Studio előbb **lefordítja** (compile) a programot: a **fordító** (compiler) ellenőrzi az egész kódot, és a számítógép számára futtatható alakra hozza. Csak hibátlan program indulhat el. A lefordított program a projekt `bin\Debug\net10.0` mappájába kerül.
-> - A konzolablak a program végén nyitva marad, amíg le nem nyomsz egy billentyűt. A Ctrl+F5 hibakeresés (debugging) nélkül indít; a hibakeresésről a 02. fejezetben lesz szó.
+> - A program külön ablakban, a **konzolablakban** fut. A kimenete után a Visual Studio még két sort ír oda: az egyik szerint a program véget ért (`exited with code 0`; a 0 azt jelenti, hogy hiba nélkül), a másik szerint az ablak bármelyik billentyűre bezárul (`Press any key to close this window . . .`). Ez a két sor nem a te programod kimenete.
+> - A Ctrl+F5 hibakeresés (debugging) nélkül indít; a hibakeresésről a 02. fejezetben lesz szó.
 > - **Fordítási hiba** (compile error): a hibás részt piros hullámos vonal húzza alá, és az **Error List** ablakban (*View → Error List*) megjelenik a hiba kódja (például `CS1002`), leírása és sora. A sorra duplán kattintva a Visual Studio odaugrik. Mindig az **első** hibával kezdd: egyetlen elírás több hibaüzenetet is okozhat.
 >
 > Bővebben: [Első programunk futtatása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/2-a-nyelv-alapjai/elso-programunk-futtatasa/)
 
+![A program kimenete a konzolablakban. Az első három sort a program írta, az utána következőket a Visual Studio teszi hozzá.](img/shot-06-console.jpg)
+
+![Két fordítási hiba. Fent a szerkesztő: piros hullámvonal jelzi a hiba helyét (a 2. sor végéről hiányzik a pontosvessző, a 3. sorban Writeline áll). Lent az Error List: a hiba kódja, leírása, fájlja és sora.](img/shot-05-error-list.jpg)
+
 > **Jó tudni: mi van a projekt mappájában?**
+>
+> <!-- pdf-breakable -->
 >
 > A Solution Explorerben kattints jobb gombbal a projekt nevére, és válaszd az *Open Folder in File Explorer* pontot: megnyílik a projekt mappája.
 >
@@ -219,7 +234,7 @@ Ez az első programom.
 > | `bin` mappa | a lefordított program; a futtatható fájl a `bin\Debug\net10.0` mappában van, a neve a projekt neve |
 > | `obj` mappa | a fordító munkafájljai |
 >
-> A projektfájl is szöveg (jobb gomb a projekt nevén → *Edit Project File*):
+> A projektfájl is szöveg (*Project → Edit Project File*):
 >
 > ```xml
 > <Project Sdk="Microsoft.NET.Sdk">
@@ -237,6 +252,24 @@ Ez az első programom.
 > - A `bin` és az `obj` mappát a Visual Studio minden fordításkor újra előállítja. Törölhetők, és ha a projektet átadod valakinek, ezeket nem kell elküldened. A többi fájl kell.
 >
 > Bővebben: [Megoldások és projektek a Visual Studióban](https://learn.microsoft.com/visualstudio/ide/solutions-and-projects-in-visual-studio)
+
+> **Jó tudni: a projekt feltöltése GitHubra**
+>
+> <!-- pdf-breakable -->
+>
+> A kész munkát érdemes GitHubra feltölteni: ott megmarad, bármelyik gépről eléred, és így be is adhatod. A részleteket külön jegyzet írja le (*Git és GitHub lépésről lépésre*); itt csak az első feltöltés lépései állnak.
+>
+> ![A Create a Git repository ablak. A repó neve a projekt neve (1), a láthatóság Private (2), a feltöltést a Create and Push gomb indítja (3).](img/shot-08-git-create-repo.jpg)
+>
+> 1. *Git → Create Git Repository…*
+> 2. Az **Account** sorban a saját GitHub-fiókod álljon. Ha még nem jelentkeztél be, itt megteheted (*Sign in…*).
+> 3. A **Repository name** (a képen 1) a projekt neve lesz. Ezért is számít a beszédes projektnév: a `ConsoleApp1` nevű repóról egy hét múlva te sem tudod, mi van benne.
+> 4. A **Visibility** (2) legyen *Private*, hacsak az órán másban nem állapodtatok meg.
+> 5. *Create and Push* (3). A gomb akkor kattintható, amikor a Visual Studio ellenőrizte a nevet. Ha ilyen nevű repód már van, a név alatt piros figyelmeztetés jelenik meg: akkor adj más nevet.
+>
+> Később, amikor változtattál a programon: a *Git Changes* ablakban (*View → Git Changes*) írd be röviden, mit változtattál, és a *Commit All* gomb melletti nyílra kattintva válaszd a *Commit All and Push* pontot.
+>
+> Bővebben: [Git és GitHub lépésről lépésre](https://github.com/JuhaszZoltan/GitHubGuide2026)
 
 **Működés:**
 
@@ -263,6 +296,7 @@ Ez az első programom.
 - Írd ki a nevedet egy keretben: a keret felső és alsó sora `+----------+`, a nevedet `|` jelek fogják közre.
 - Mi a kimenete a `Console.WriteLine(7 + 3);` és a `Console.WriteLine("7 + 3");` utasításnak? Előbb tippelj, aztán próbáld ki.
 - Írd át a három `WriteLine` utasítást `Console.Write` utasításra. Mi változik?
+- Ha van GitHub-fiókod: töltsd fel a projektet a „Jó tudni: a projekt feltöltése GitHubra” doboz lépéseivel, és nézd meg a repót a böngészőben.
 
 ---
 
@@ -338,14 +372,17 @@ A keret cián, a név sora sárga; a többi sor alapszínű.
 >
 > | Eszköz | Hogyan? | Mire jó? |
 > |---|---|---|
-> | Kódkiegészítés (IntelliSense) | gépelés közben lista jelenik meg, a kijelölt elemet a Tab beírja. Ha a lista eltűnt: Ctrl+Szóköz | nem kell fejből tudnod a neveket, és nem gépeled el őket |
-> | Átnevezés (*Rename*) | állj a névre, nyomd le kétszer egymás után a Ctrl+R-t, írd be az új nevet, Enter | a változó **minden** előfordulása átíródik; kézzel átírva könnyen kimarad egy |
-> | Formázás (*Format Document*) | Ctrl+K, majd Ctrl+D | rendbe teszi a behúzásokat és a szóközöket az egész fájlban |
+> | Kódkiegészítés (IntelliSense) | gépelés közben lista jelenik meg, a kijelölt elemet a Tab beírja; a lista mellett rövid leírás áll a kijelölt elemről. Ha a lista eltűnt: Ctrl+Szóköz, vagy *Edit → IntelliSense → List Members* | nem kell fejből tudnod a neveket, és nem gépeled el őket |
+> | Átnevezés (*Rename*) | állj a névre, *Edit → Refactor → Rename…*, írd be az új nevet, Enter. Billentyűvel: F2, vagy kétszer egymás után Ctrl+R | a változó **minden** előfordulása átíródik; kézzel átírva könnyen kimarad egy |
+> | Formázás (*Format Document*) | *Edit → Advanced → Format Document*. Billentyűvel: Ctrl+K, majd Ctrl+D; vagy Ctrl+E, majd D | rendbe teszi a behúzásokat és a szóközöket az egész fájlban |
 > | Ugrás a definícióra (*Go To Definition*) | állj a névre, F12 | megmutatja, hol hoztad létre a változót |
 >
-> Sokat gépeled majd: a `cw`, utána kétszer Tab beírja a `Console.WriteLine();` utasítást.
+> - A billentyűparancs attól függ, milyen beállítással indították el először a Visual Studiót a gépen. A tiédet a menüben látod, az utasítás neve mellett. Ha az egyik nem működik, próbáld a másikat, vagy használd a menüt.
+> - Sokat gépeled majd: a `cw`, utána kétszer Tab beírja a `Console.WriteLine();` utasítást.
 >
 > Bővebben: [IntelliSense](https://learn.microsoft.com/visualstudio/ide/using-intellisense), [Átnevezés](https://learn.microsoft.com/visualstudio/ide/reference/rename), [Billentyűparancsok](https://learn.microsoft.com/visualstudio/ide/default-keyboard-shortcuts-in-visual-studio)
+
+![Kódkiegészítés: a Console szó és a pont után megjelenő lista a Console tagjaival. A kijelölt elemről jobbra rövid leírás áll.](img/shot-07-intellisense.jpg)
 
 **Működés:**
 
@@ -1486,7 +1523,7 @@ A javított program öt jegyet kér, és az 5, 4, 3, 5, 4 jegyekre `Az átlag: 4
 >
 > | Mit akarsz? | Hogyan? |
 > |---|---|
-> | **Töréspont** (breakpoint) egy sorra | kattints a sor melletti szürke sávra, vagy állj a sorra, és nyomd meg az F9-et. Piros pötty jelenik meg. |
+> | **Töréspont** (breakpoint) egy sorra | kattints a sorszám előtti sávra, vagy állj a sorra, és nyomd meg az F9-et. Piros pötty jelenik meg. |
 > | Indítás hibakereséssel | F5. A program a töréspontnál **megáll**; a sárga nyíl azt a sort mutatja, amely **következik**, még nem futott le. |
 > | Egy sor végrehajtása | F10 (*Step Over*) |
 > | Belépés a sorban hívott saját metódusba | F11 (*Step Into*); az 5. fejezettől lesz rá szükség |
@@ -1496,10 +1533,14 @@ A javított program öt jegyet kér, és az 5, 4, 3, 5, 4 jegyekre `Az átlag: 4
 > Megálláskor a változók értékét így látod:
 >
 > - Vidd az egeret a kódban egy változó fölé: kis ablakban megjelenik az értéke.
-> - **Locals** ablak (*Debug → Windows → Locals*): az összes éppen létező változó, az értékükkel. A megváltozott érték pirossal jelenik meg.
-> - **Watch** ablak (*Debug → Windows → Watch → Watch 1*): ide te írsz be változót vagy kifejezést, például `sum / GradeCount`, és a program minden lépés után kiszámolja.
+> - **Locals** ablak: megálláskor alul, külön fülön találod (ha nincs ott: *Debug → Windows → Locals*). A program változóit mutatja az értékükkel; a megváltozott érték pirossal jelenik meg. Az a változó is ott áll, amelyikhez a program még nem ért el: addig 0 az értéke. Az `args` nevű sorral nincs dolgod.
+> - **Watch** ablak: a Locals melletti fül (*Debug → Windows → Watch → Watch 1*). Ide te írsz be változót vagy kifejezést, például `sum / GradeCount`, és a program minden lépés után kiszámolja.
 >
 > Bővebben: [Hibakeresés kezdőknek](https://learn.microsoft.com/visualstudio/debugger/debugging-absolute-beginners), [Töréspontok](https://learn.microsoft.com/visualstudio/debugger/using-breakpoints)
+
+![A program megállt, az első jegy 5 volt. A piros pötty a töréspont sorát jelöli (1). A sárga nyíl azt a sort mutatja, amelyik következik (2). Lent a Locals ablak: a sum az előbb változott 5-re, ezért piros (3).](img/shot-09-debug-locals.jpg)
+
+![A hibakereső gombjai az eszköztáron. Balról: Continue (F5), szünet, Stop Debugging (piros négyzet, Shift+F5), újraindítás; a jobb oldali csoportban a lefelé mutató nyíl a Step Into (F11), az ívelt nyíl a Step Over (F10), a felfelé mutató a Step Out.](img/shot-10-debug-toolbar.jpg)
 
 > **Jó tudni: a hiba három fajtája**
 >
@@ -3300,7 +3341,7 @@ A cím cián, a `Felülhet.` zöld, a `Sajnos nem ülhet fel.` és a hibás vál
 >
 > Bővebben: [Metódusok](https://learn.microsoft.com/dotnet/csharp/methods), [Felső szintű utasítások](https://learn.microsoft.com/dotnet/csharp/fundamentals/program-structure/top-level-statements)
 
-> **Jó tudni: metódus kiemelése (refaktorálás).** Ha egy kódrészletből utólag csinálnál metódust, a Visual Studio megteszi helyetted: jelöld ki a sorokat, nyomd meg a **Ctrl + .** billentyűt (Quick Actions and Refactorings), és válaszd az **Extract method** lehetőséget. A szükséges paramétereket és a visszatérési értéket magától kitalálja; a nevet utána írd át beszédesre (**Ctrl + R, Ctrl + R**: átnevezés minden előfordulásnál). A program működése nem változik, csak a szerkezete: ez a **refaktorálás** (refactoring).
+> **Jó tudni: metódus kiemelése (refaktorálás).** Ha egy kódrészletből utólag csinálnál metódust, a Visual Studio megteszi helyetted: jelöld ki a sorokat, kattints a sor elején megjelenő csavarhúzó ikonra, vagy nyomd meg a **Ctrl + .** billentyűt (Quick Actions and Refactorings), és válaszd az **Extract local function** pontot. A Visual Studio a `Program.cs` végén álló metódusokat *local function* néven emlegeti, ezért ez a pont neve; osztály belsejében (a 08. fejezettől) ugyanitt *Extract method* is áll. Az új metódus `NewMethod` néven jön létre; a szükséges paramétereket és a visszatérési értéket a Visual Studio magától kitalálja. A nevet utána írd át beszédesre (átnevezés: az 1.2 feladat táblázata). A program működése nem változik, csak a szerkezete: ez a **refaktorálás** (refactoring).
 >
 > Bővebben: [Metódus kiemelése](https://learn.microsoft.com/visualstudio/ide/reference/extract-method)
 
@@ -3815,7 +3856,7 @@ A 09. fejezetben a `DateTime` típus ezt egyszerűbben tudja (`DayOfYear`, `Date
 - Értéktípusú paraméter másolat; tömb és lista paraméter a hívó adatára mutat, a metódus módosíthatja. A `string` nem módosítható: az új szöveget vissza kell adni.
 - Színes sor egy hívással: `WriteLineColored(szöveg, szín)`.
 - Megjegyzés: a miértet és a határesetet írd le, ne azt, amit a kód amúgy is elmond.
-- Refaktorálás: kijelölés, **Ctrl + .**, *Extract method*; léptetés metódusba: **F11**.
+- Refaktorálás: kijelölés, **Ctrl + .**, *Extract local function*; léptetés metódusba: **F11**.
 
 > **Jó tudni: túlterhelés.** A beépített metódusoknak gyakran több változata van ugyanazzal a névvel, más paraméterekkel: `Math.Round(x)` és `Math.Round(x, 2)`, vagy a `Console.WriteLine` szöveggel, számmal, paraméter nélkül. Ez a **túlterhelés** (overloading). A `Program.cs` végére írt metódusoknál ez nem megy: két azonos nevű metódusra a fordító `CS0128` hibát ad (*A local variable or function named 'Area' is already defined in this scope*). Osztályban már írhatsz túlterhelt metódusokat; a 11. fejezetben több konstruktor is lesz ugyanabban az osztályban.
 
@@ -4100,7 +4141,7 @@ static string Grade(int score)
 6. **Egyező karakterek.** Írj metódust, amely két szöveget kap, és visszaadja, hány helyen áll bennük ugyanaz a karakter (a rövidebb hosszáig): `sátortábor` és `bátorság` → 5; `ágy` és `vágy` → 0.
 7. **Párosak előre.** Írj metódust, amely egy egész elemű tömbből új tömböt készít: elöl a páros elemek, utánuk a páratlanok, mindkét csoport az eredeti sorrendben. Az eredeti tömb ne változzon.
 8. **Prím, amely 1-re végződik.** Írj metódust, amely egy *n* pozitív egészhez (1–6) visszaadja az első olyan *n* jegyű prímszámot, amely 1-re végződik (az 5.6 `IsPrime` metódusával; a ciklus álljon meg az első találatnál). Mi legyen az eredmény *n* = 1 esetén?
-9. **Refaktorálás.** Vedd elő a 2.8 vagy a 4.1 feladat megoldását, és emeld ki belőle a jól elkülöníthető részeket metódusokba (**Ctrl + .**, *Extract method*). A színes sorokat a `WriteLineColored` írja. A főprogram végül néhány beszédes nevű hívásból álljon. Ellenőrizd, hogy a kimenet ugyanaz maradt.
+9. **Refaktorálás.** Vedd elő a 2.8 vagy a 4.1 feladat megoldását, és emeld ki belőle a jól elkülöníthető részeket metódusokba (**Ctrl + .**, *Extract local function*). A színes sorokat a `WriteLineColored` írja. A főprogram végül néhány beszédes nevű hívásból álljon. Ellenőrizd, hogy a kimenet ugyanaz maradt.
 10. **Keresd meg!** Nyisd meg a [Math osztály](https://learn.microsoft.com/dotnet/api/system.math) leírását, és keresd meg a metódusok között azt, amelyik egy számot két határ közé szorít (ha a szám kisebb az alsó határnál, az alsót, ha nagyobb a felsőnél, a felsőt adja vissza), és azt, amelyik egyszerre adja meg egy egész osztás hányadosát és maradékát. Az elsővel írd át a kapott program `AddBonus` metódusát úgy, hogy a pontszám 0 és 20 között maradjon, akkor is, ha a „pótpont” negatív (levonás). A másodikkal válts át másodperceket perc:másodperc alakra (200 másodperc → `3:20`). Ennek a metódusnak két változata van: az egyik tuple-t ad vissza, a másik `out` paramétert használ (5.4). Próbáld ki mindkettőt, és megjegyzésben írd a program elejére a két metódus nevét és paramétereit.
 
 > **Vizsgaszemmel.**
@@ -5455,7 +5496,7 @@ Van 15 éves, helyezése: 38.
 
 Az egyező sorok zöldek (ha a két változat eltérne, a sor piros lenne). A hibás bemenet utáni újrakérdezés piros; az utolsó sor zöld, ha van találat, és piros, ha nincs.
 
-> **Jó tudni: a strukturált programozás tétele**
+> **Háttér: a strukturált programozás tétele**
 >
 > <!-- pdf-breakable -->
 > Minden program, amelyet eddig írtál, háromféle építőelemből állt:

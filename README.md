@@ -44,25 +44,6 @@ A célokat és az alapelveket (tiszta kód és elnevezés, miért .NET 10, miér
 
 A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 23. fejezet végén ellenőrzőlista és villámkérdések). A 16. fejezetben két, a 23.-ban három teljes, pontozott feladatsor van. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
 
-## Régi és új számozás
-
-A 0.17-es kiadás után a fejezetek sorrendje megváltozott. Ami a 0.17-ben szerepelt, az így található meg:
-
-| 0.17 | Most | A feladatok száma |
-|---|---|---|
-| 01–06. fejezet | 01–06. fejezet | változatlan |
-| 07. Saját típus | 08. fejezet | 7.1–7.6 → 8.1–8.6 |
-| 08. Fájlkezelés | 09. fejezet | 8.1–8.6 → 9.1–9.6; 8.7 → 9.8 |
-| 09–12. LINQ 1–4. | 12–15. fejezet | a feladat sorszáma változatlan (9.3 → 12.3, 12.8 → 15.8) |
-| 13. LINQ 5. | 16. fejezet | 13.1–13.4 → 16.1–16.4; 13.5 → 16.6; 13.6 → 16.7 |
-| 14. Osztályok mélyebben | 11. fejezet | 14.1–14.4 → 11.1–11.4; 14.5 → 11.6; 14.6 → 16.5 |
-| 15. Öröklődés, polimorfizmus, interfész | 17. és 18. fejezet | 15.1–15.3 → 17.1–17.3; 15.6 → 17.5; 15.4 → 18.1; 15.5 → 18.2 |
-| 16. Kivételkezelés és tesztelhető kód | 10. és 19. fejezet | 16.1–16.3 → 10.1–10.3; 16.4–16.6 → 19.1–19.3; 16.7 → 19.5 |
-| 17. Vizsgafelkészítés | 23. fejezet | 17.1–17.5 → 23.1–23.5 |
-| Extra A | kiegészítő füzet | változatlan (A.1–A.6) |
-
-A kapott programok fájlneve az új fejezetszámot követi (például `ch09-station.cs` → `ch12-station.cs`).
-
 ## Mappaszerkezet
 
 ```text
@@ -128,7 +109,7 @@ A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 
 ## Közreműködők
 
-Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). A 11. fejezet feladatainak többsége, valamint az 1–6., a 8–9., a 14–16. és a 19. fejezet egyes feladatai, továbbá a kiegészítő füzet A.1–A.5 feladata (a fejezet elején, a **Forrás** sorban felsorolva) **Molnár Judit Zita** feladatai és gyűjtései alapján készültek.
+Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/). Ahol egy feladat más szerző feladatából indult ki, azt a fejezet jelzi.
 
 Készült a [BMSZC Verebélÿ László Technikum](https://www.verebelyszki.hu/) | [NMSZC Szent-Györgyi Albert Technikum](https://szentgyorgyi-nmszc.hu/) számára.
 

@@ -30,6 +30,14 @@ table, ul, ol { break-inside: avoid; }
 .flow thead { display: table-header-group; }
 .flow h2 { break-after: avoid; }
 
+/* háttérdoboz („> **Háttér: …**”): elméleti vagy történeti olvasnivaló; a többi doboztól eltérő, meleg háttérszín */
+.aside > blockquote { background: #fbf3df; border-left-color: #b98a2e; }
+.aside > blockquote > p:first-child > strong:first-child { color: #7a5612; }
+.aside > blockquote a { color: #7a5612; }
+.aside > blockquote pre { background: #fffdf7; }
+.aside > blockquote th { color: #7a6a4a; border-bottom-color: #7a5612; }
+.aside > blockquote td { border-bottom-color: #e6d9b8; }
+
 /* Szerzői blokk az első oldalon: szerény, kisbetűs */
 .credits { font-size: 8.5pt; color: #5d6878; margin: 4pt 0 10pt; }
 .credits p { margin: 0 0 2pt; }

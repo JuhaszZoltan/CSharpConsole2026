@@ -8,7 +8,7 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 
 ### Módosítva
 
-- Új fejezetrend, 23 fejezet. A régi 07–08. fejezet a 08–09., a kivételkezelés (régi 16.1–16.3) a 10., az osztályok mélyebben (régi 14.) a 11., a LINQ (régi 09–13.) a 12–16., az öröklődés (régi 15.1–15.3, 15.6) a 17., az interfész (régi 15.4–15.5) a 18., a tesztelhető kód (régi 16.4–16.7) a 19., a vizsgafelkészítés (régi 17.) a 23. fejezet lett. A régi 14.6 „Konferencia” feladat a 16.5. Új fejezetek helye: 07 (programozási tételek 2.), 20 (adatbázis-kezelés), 21 (futásidő, keresés, rendezés, rekurzió), 22 (adatszerkezetek). A teljes megfeleltetés a README „Régi és új számozás” táblázatában van.
+- Új fejezetrend, 23 fejezet. A régi 07–08. fejezet a 08–09., a kivételkezelés (régi 16.1–16.3) a 10., az osztályok mélyebben (régi 14.) a 11., a LINQ (régi 09–13.) a 12–16., az öröklődés (régi 15.1–15.3, 15.6) a 17., az interfész (régi 15.4–15.5) a 18., a tesztelhető kód (régi 16.4–16.7) a 19., a vizsgafelkészítés (régi 17.) a 23. fejezet lett. A régi 14.6 „Konferencia” feladat a 16.5. Új fejezetek helye: 07 (programozási tételek 2.), 20 (adatbázis-kezelés), 21 (futásidő, keresés, rendezés, rekurzió), 22 (adatszerkezetek).
 - A hivatkozások, a kapott programok fájlneve (`given-programs/chNN-…`), az adatfájlok leírása (`data/README.md`) és az adatgenerátorok megjegyzései az új számokat követik. A generátorok új neve: `tools/gen_data_1.py`, `tools/gen_data_2.py`.
 - Az Extra A fejezet külön füzet lett: `csharp-console-extras.md`; a `tools/build.sh` mindkét PDF-et elkészíti.
 - 01. fejezet: színes kiírás már az 1.2 feladattól (a minták és a megoldások színt kaptak: keret, fejléc, kiemelt eredmény, hibaüzenet); a számtípusok teljes táblázata és a bővítő átalakítás (1.3); mi van a projekt mappájában (1.1); a szerkesztő négy eszköze (1.2); negyedik „Mit ír ki?” kérdés; a fejezet végén kitekintő a C# és a .NET történetéről és a fejlesztési modellekről.
@@ -18,6 +18,8 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - 05. fejezet: a keresés és a prímvizsgálat zárt formában (ciklus, amely megáll a találatnál; egy `return` a metódus végén); saját `WriteLineColored` metódus váltja a kézzel állított színeket; a metódus hatóköre néven nevezve; „Mikor írj megjegyzést?” doboz; a „Mit ír ki?” negyedik blokkja; a 2. és a 3. gyakorló feladat összevonva, a 10. „Keresd meg!” feladat (`Math` osztály).
 - 06. fejezet: új cím (Programozási tételek 1.: egy sorozat); a keresés, az eldöntés és a „mind” megálló ciklussal (6.3, 6.8, tételtábla, mintaprogram, „Mit ír ki?”, kapott program megoldása); a 6.7 a beépített rendezésé (két tömb együtt, medián), a buborékrendezés a 7.4-be kerül; a 2., a 9. és a 10. gyakorló feladat új (a régiek a 07. fejezetbe mennek), a 10. „Keresd meg!” feladat (`Array` osztály); színek.
 - 6.7: a feladat adatai (a futók neve és ideje) kódblokkban is szerepelnek.
+- A Visual Studio lépései a 2026. decemberi változaton végigpróbálva és pontosítva: a projektnév megadása és a Framework mező (1.1); a sablon egy- vagy kétsoros változata (1.1); a konzolablak záró sorai (1.1); menüútvonal a billentyűparancsok mellett, mert azok a beállítástól függnek (1.2); a Locals és a Watch ablak helye (2.7); legfelső szintű utasításoknál a kiemelés neve *Extract local function* (5.1).
+- A forrásmegjelölés a fejezetek fejtáblájában áll, a borítóról lekerült.
 
 ### Hozzáadva
 
@@ -25,7 +27,14 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - PDF: a minta kimenetek színesek lehetnek. A színeket a blokk előtti `<!-- színek: … -->` megjegyzés adja meg, amelyet a `tools/conshot.py` a program tényleges futásából rögzít.
 - Ábrák: SVG-fájlok az `img` mappában (`fig-NN-….svg`), a jegyzetben képként hivatkozva; a PDF-ben a kép alatt megjelenik a leírása.
 - PDF: a hosszú, ábrás doboz oldalak között törhet (`<!-- pdf-breakable -->` a doboz címe után); két kódváltozat egymás mellett táblázatban (`class="compare"`).
+- Képernyőképek (`img/shot-NN-….jpg`): a Visual Studio indítóablaka, a sablonválasztás, az *Additional information* lap, a fő nézet számozott részekkel, fordítási hibák az Error Listben, a konzolablak és a *Create a Git repository* ablak (1.1); kódkiegészítés (1.2); megállás töréspontnál a Locals ablakkal és a hibakereső gombjai (2.7).
+- 1.1: „A Visual Studio fő nézete” és „A projekt feltöltése GitHubra” doboz.
+- PDF: háttérdoboz. Az a doboz, amelynek a címe „Háttér:” kezdetű, eltérő háttérszínt kap: ezek leíró, történeti részek, a feladatok megoldásához nem kellenek.
 - Ellenőrzők: `tools/check_refs.py` (a fejezet- és feladathivatkozások létezőre mutatnak-e, melyik mutat előre) és `tools/check_order.py` (egy nyelvi eszköz csak a tanítása után szerepel-e a kódokban).
+
+### Eltávolítva
+
+- Az előlapról a 0.17-es kiadáshoz viszonyító számozási táblázat, a README-ből a „Régi és új számozás” szakasz.
 
 ## [0.17] – 2026-12-23
 
