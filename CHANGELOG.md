@@ -16,6 +16,7 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - 03. fejezet: a `List<T>` típusparaméterének jelentése (3.2); ábra a 3.5 feladathoz (érték és hivatkozás a memóriában), mellette a verem, a halom és a szemétgyűjtés; színek a mintákban és a megoldásokban; a 6. gyakorló feladat `char[,]` helyett `bool[,]` táblát használ (a `char` a 4. fejezet anyaga).
 - 04. fejezet: új 4.8 feladat haladóknak (reguláris kifejezés: rendszámok és időpontok kigyűjtése, bemenet ellenőrzése mintával); a 4.6 helyben megtanítja a legnagyobb megjegyzését (nem utal előre a 6. fejezetre); az 1. és a 2. gyakorló feladat összevonva, a 10. az első „Keresd meg!” feladat (dokumentációból kikeresendő metódus); színek a mintákban.
 - 05. fejezet: a keresés és a prímvizsgálat zárt formában (ciklus, amely megáll a találatnál; egy `return` a metódus végén); saját `WriteLineColored` metódus váltja a kézzel állított színeket; a metódus hatóköre néven nevezve; „Mikor írj megjegyzést?” doboz; a „Mit ír ki?” negyedik blokkja; a 2. és a 3. gyakorló feladat összevonva, a 10. „Keresd meg!” feladat (`Math` osztály).
+- 06. fejezet: új cím (Programozási tételek 1.: egy sorozat); a keresés, az eldöntés és a „mind” megálló ciklussal (6.3, 6.8, tételtábla, mintaprogram, „Mit ír ki?”, kapott program megoldása); a 6.7 a beépített rendezésé (két tömb együtt, medián), a buborékrendezés a 7.4-be kerül; a 2., a 9. és a 10. gyakorló feladat új (a régiek a 07. fejezetbe mennek), a 10. „Keresd meg!” feladat (`Array` osztály); színek.
 
 ### Hozzáadva
 

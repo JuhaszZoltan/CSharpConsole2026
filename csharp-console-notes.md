@@ -70,7 +70,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra&nbsp;vár |
 |  | 04 | Szövegek | lektorálásra&nbsp;vár |
 |  | 05 | Metódusok | lektorálásra&nbsp;vár |
-| II. Algoritmusok ciklussal | 06 | Programozási tételek ciklussal | átdolgozás&nbsp;alatt |
+| II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat | lektorálásra&nbsp;vár |
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | készül |
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | átdolgozás&nbsp;alatt |
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | átdolgozás&nbsp;alatt |
@@ -4112,19 +4112,19 @@ static string Grade(int score)
 
 <!-- pdf-page-break -->
 
-# 06 – Programozási tételek ciklussal
+# 06 – Programozási tételek 1.: egy sorozat
 
 | | |
 |---|---|
-| **Témakör** | ismételhető véletlen (`new Random(mag)`); a programozási tételek ciklussal: összegzés, átlag, megszámlálás; szélsőérték (érték és hely); eldöntés („van-e”, „mind”) és kilépés a ciklusból (`break`); keresés („nincs” = −1); kiválasztás; kiválogatás és másolás új listába; feltételes szélsőérték; szomszédos elemek; gyakoriság tömbbel; rendezés (`Sort`, `Reverse`), buborékrendezés |
-| **Előfeltétel** | 05. fejezet: metódusok, `ReadInt`; 03. fejezet: tömb, lista, `foreach`; 02. fejezet: ciklusok, bekérés ellenőrzéssel |
+| **Témakör** | ismételhető véletlen (`new Random(mag)`); a programozási tételek ciklussal: összegzés, átlag, megszámlálás; szélsőérték (érték és hely); keresés („van-e, és hol?”), eldöntés („van-e”, „mind”) és kiválasztás megálló ciklussal; kiválogatás és másolás új listába; feltételes szélsőérték; szomszédos elemek; gyakoriság tömbbel; beépített rendezés (`Sort`, `Reverse`, `Array.Sort`), medián |
+| **Előfeltétel** | 05. fejezet: metódusok, `ReadInt`, `WriteLineColored`, ciklus, amely megáll a találatnál (5.2); 03. fejezet: tömb, lista, `foreach`; 02. fejezet: ciklusok, bekérés ellenőrzéssel |
 | **Törzsfeladatok** | 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.8 |
 | **Becsült idő** | kb. 10 tanóra |
 | **Forrás** | a 6.1–6.6 és a 6.8 feladat, valamint az 1. gyakorló feladat Molnár Judit Zita feladatai alapján készült |
 
 Sok programozási feladat ugyanarra a néhány kérdésre vezethető vissza: mennyi összesen, hány ilyen van, melyik a legnagyobb, van-e ilyen, hol van, melyek azok. Ezekre a kérdésekre bevált megoldási minták vannak: a **programozási tételek** (nevezetes algoritmusok; angolul az egyes algoritmusok nevén: summation, counting, maximum selection, linear search…). Mindegyiknek van egy állandó váza (kezdőérték, ciklus, feltétel, frissítés), és csak a feltétel vagy az adat változik.
 
-Ebben a fejezetben a tételeket ciklussal írod meg, számokon és szavakon, hogy a váz jól látsszon. A 09. fejezet objektumlistán használja őket, a 12–15. fejezet pedig megmutatja, hogyan írja le ugyanezt egy sorban a LINQ. Mindkettő erre a fejezetre épít.
+Ebben a fejezetben a tételeket ciklussal írod meg, számokon és szavakon, hogy a váz jól látsszon. A 07. fejezet több sorozatra és a rendezésre viszi tovább őket, a 09. fejezet objektumlistán használja, a 12–15. fejezet pedig megmutatja, hogyan írja le ugyanezt egy sorban a LINQ. Mind erre a fejezetre épít.
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Elemek előfordulásainak megszámolása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/elemek-elofordulasainak-megszamolasa/), [Legkisebb, legnagyobb elem kiválasztása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/legkisebb-legnagyobb-elem-kivalasztasa/), [Lineáris keresés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/linearis-kereses/).
 
@@ -4266,6 +4266,7 @@ A legtöbb nála magasabb diák (15 fő) a 18. sorszámú diák előtt áll.
 
 **Minta kimenet** (a számsor rövidítve):
 
+<!-- színek: 3:1-27 zöld -->
 ```text
 19 28 74 80 74 13 56 70 53 34 74 22 37 44 17 30 45 16 46 65 … 80 12 22 72 37 31 29
 
@@ -4276,43 +4277,34 @@ Mindenki elmúlt 12 éves: nem
 A nagykorúak (84 fő) átlagéletkora: 49,4 év
 ```
 
-> **Új elem: eldöntés, keresés, kilépés a ciklusból (`break`)**
+A keresés sora zöld, ha van találat, és piros, ha nincs.
+
+> **Új elem: keresés, eldöntés, kiválasztás**
 >
 > ```csharp
-> bool hasChild = false;                   // eldöntés: „van-e?”
-> foreach (int age in ages)
+> int position = 0;                                        // keresés: „van-e, és hol?”
+> while (position < ages.Length && ages[position] != 10)   // megáll a találatnál vagy a végén
 > {
->     if (age < 14)
->     {
->         hasChild = true;
->         break;                           // megvan: kilépés a ciklusból
->     }
+>     position++;
 > }
->
-> int position = -1;                       // keresés: „hol van?”, −1 = nincs
-> for (int i = 0; i < ages.Length; i++)
-> {
->     if (ages[i] == 10)
->     {
->         position = i;
->         break;
->     }
-> }
+> bool found = position < ages.Length;                     // eldöntés: a vége előtt állt meg?
 > ```
 >
-> - A `break` azonnal befejezi a ciklust; a program a ciklus utáni utasítással folytatódik. Ha már tudjuk a választ, fölösleges továbbmenni.
-> - **Eldöntés:** a jelzőváltozó (flag) `false`-ról indul, és az első találatnál `true` lesz.
-> - **„Mind ilyen?”** ugyanez fordítva: a jelző `true`-ról indul, és az első **ellenpéldánál** (`age < 12`) lesz `false`. „Mindenki elmúlt 12” = „nincs 12 évesnél fiatalabb”.
-> - **Keresés:** a „van-e, és ha igen, hol?” kérdés. Az index −1-ről indul, ez jelenti, hogy nincs ilyen (mint az `IndexOf`, 4.3). A ciklus után ezt **meg kell vizsgálni**, mielőtt az indexet használod.
-> - **Kiválasztás:** ha biztosan tudod, hogy van ilyen elem, a „nincs” ág elhagyható: `int i = 0; while (ages[i] != 10) { i++; }`. Ha mégsem lenne, a program `IndexOutOfRangeException`-nel leáll.
+> - Ez az 5.2 `MonthNumber` ciklusa, és most nevet kap: **keresés** (lineáris keresés, linear search). A ciklus addig lép, amíg van még elem, **és** a mostani nem az, amit keresünk. Utána a `position < ages.Length` megmondja, volt-e találat; ha volt, a `position` a helye.
+> - **Eldöntés** („van-e?”): ugyanez a ciklus, de csak az igen vagy a nem kell belőle: `bool hasChild = child < ages.Length;`.
+> - A ciklus feltételében a keresett tulajdonság **tagadása** áll: 14 év alattit keresünk, tehát addig lépünk, amíg `ages[child] >= 14`. Összetett tulajdonságnál a legegyszerűbb az egész elé `!` jelet írni: `!(ages[i] >= 14 && ages[i] < 18)`.
+> - **„Mind ilyen?”**: ellenpéldát keresünk. „Mindenki elmúlt 12” = „nincs 12 évesnél fiatalabb”. Ha a keresés a tömb végéig ért (`tooYoung == ages.Length`), nem volt ellenpélda.
+> - A találat helyét csak akkor használd, ha volt találat: ezt a ciklus után **meg kell vizsgálni**. Ha a helyet egy metódus adja vissza, a „nincs” jele a −1 (mint az `IndexOf`, 4.3).
+> - **Kiválasztás:** ha biztosan tudod, hogy van ilyen elem, a határ vizsgálata elhagyható: `int i = 0; while (ages[i] != 10) { i++; }`. Ha mégsem lenne, a program `IndexOutOfRangeException`-nel leáll.
+> - Miért nem megszámlálás? A „hány 14 év alatti van?” is megmondja, van-e ilyen, de mind a 100 elemet végignézi. A keresés az első találatnál megáll.
 >
-> Bővebben: [Lineáris keresés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/linearis-kereses/), [break utasítás](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/jump-statements#the-break-statement)
+> Bővebben: [Lineáris keresés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/linearis-kereses/)
 
 **Működés:**
 
 1. Töltsd fel és írd ki a tömböt (`random.Next(8, 81)`).
-2. Keresés: a 10 éves helyezése, vagy hogy nincs ilyen.
-3. Két eldöntés (kiskorú, fiatalkorú) és egy „mind” (mindenki elmúlt 12).
+2. Keresés: a 10 éves helyezése zöld sorban, vagy piros sorban az, hogy nincs ilyen (`WriteLineColored`, 5.1).
+3. Két eldöntés (kiskorú, fiatalkorú) és egy „mind” (mindenki elmúlt 12). Minden keresőciklus saját, beszédes nevű indexváltozót kap.
 4. Feltételes összegzés és megszámlálás egy ciklusban: a 18 évesek és idősebbek életkorának összege és száma, majd az átlaguk.
 
 **Ellenőrizd:**
@@ -4320,14 +4312,15 @@ A nagykorúak (84 fő) átlagéletkora: 49,4 év
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | A 2026-os maggal | a minta kimenet |
-| 10 helyett 81 évest keresel | `Nincs 81 éves.` |
-| A keresésből elhagyod a `break` sort | most ugyanaz az eredmény (egy 10 éves van), de a ciklus végigmegy mind a 100 elemen; több 10 évesnél az **utolsó** helyezését írná ki |
-| A „mind” jelzője `false`-ról indul | mindig `nem` a válasz, akkor is, ha mindenki elmúlt 12 |
-| A keresésnél a `position >= 0` vizsgálat nélkül írod ki a helyezést | 81 évesre `helyezése: 0.`: hibás válasz, hibaüzenet nélkül |
+| 10 helyett 81 évest keresel | `Nincs 81 éves.` (pirossal) |
+| A keresés után kiírod a `position` értékét | 52: a ciklusmag 52-szer futott le, a keresés az 53. elemnél megállt, a hátralevő 47 elemet meg sem nézte |
+| 81 évest keresel, és a ciklus feltételéből elhagyod a `position < ages.Length &&` részt | `IndexOutOfRangeException`: ez már kiválasztás, amely csak akkor jó, ha biztosan van találat |
+| 81 évest keresel, és a `position < ages.Length` vizsgálat nélkül írod ki a helyezést | `Van 81 éves, helyezése: 101.`: hibás válasz, hibaüzenet nélkül |
+| A „mind” kérdésnél `tooYoung == ages.Length` helyett `tooYoung < ages.Length` | a válasz megfordul (`igen`): így azt mondja meg, van-e ellenpélda |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írd ki az utolsó 10 évest is (keresés hátulról: `for (int i = ages.Length - 1; i >= 0; i--)`).
+- A ranglistán három 8 éves van. Írd ki az utolsó helyezését is: a keresés hátulról indul (`ages.Length - 1`), az index csökken, a határ `index >= 0`. (Az első a 21., az utolsó a 33. helyen áll.)
 - Írj `bool Any(int[] numbers, int min, int max)` metódust, amely eldönti, van-e a tömbben `min` és `max` közötti elem, és használd a kiskorú és a fiatalkorú kérdéshez.
 
 ---
@@ -4338,6 +4331,7 @@ A nagykorúak (84 fő) átlagéletkora: 49,4 év
 
 **Minta kimenet:**
 
+<!-- színek: 7:1-41 sárga -->
 ```text
 Mérések (m): 120 135 158 142 160 160 155 171 168 170 190 185 140 152 150
   csúcs: 3. mérés, 158 m
@@ -4347,6 +4341,8 @@ Mérések (m): 120 135 158 142 160 160 155 171 168 170 190 185 140 152 150
 Hegycsúcsok száma: 4
 A legalacsonyabb csúcs: 152 m (14. mérés)
 ```
+
+Az utolsó sor sárga.
 
 > **Új elem: szomszédos elemek és feltételes szélsőérték**
 >
@@ -4368,7 +4364,7 @@ A legalacsonyabb csúcs: 152 m (14. mérés)
 
 1. A méréseket gyűjteménykifejezéssel add meg (a fenti 15 érték), és írd ki őket.
 2. Egy ciklus a második elemtől az utolsó előttiig: ha az elem csúcs, írd ki, számold meg, és végezd el a feltételes minimumkeresést.
-3. A ciklus után írd ki a darabszámot és a legalacsonyabb csúcsot, vagy hogy nincs csúcs.
+3. A ciklus után írd ki a darabszámot és sárgával a legalacsonyabb csúcsot, vagy pirossal azt, hogy nincs csúcs (`WriteLineColored`, 5.1).
 
 **Ellenőrizd:**
 
@@ -4377,7 +4373,7 @@ A legalacsonyabb csúcs: 152 m (14. mérés)
 | A fenti mérések | 4 csúcs; a legalacsonyabb 152 m (14. mérés); a `160 160` fennsík nem csúcs, mert egyik eleme sem nagyobb mindkét szomszédjánál |
 | A ciklus `i = 0`-tól indul | `IndexOutOfRangeException`: az `elevations[i - 1]` a −1. elem |
 | A feltételből elhagyod a `lowestPeakIndex == -1 ||` részt | az első csúcsnál `IndexOutOfRangeException` |
-| Csupa növekvő mérés (`[100, 110, 120]`) | `Hegycsúcsok száma: 0`, `Nincs hegycsúcs a mérésekben.` |
+| Csupa növekvő mérés (`[100, 110, 120]`) | `Hegycsúcsok száma: 0`, pirossal: `Nincs hegycsúcs a mérésekben.` |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -4433,7 +4429,7 @@ Nagybetűvel: ALMA KÖRTE SZILVA BARACK MEGGY NARANCSSÁRGA SZŐLŐ
 **Működés:**
 
 1. Bekérés `do`–`while` ciklussal listába (mint a 3.2-ben).
-2. Ha nincs szó, írd ki, és ne számolj tovább. Különben egy ciklusban: a hosszak összegzése és a leghosszabb szó.
+2. Ha nincs szó, írd ki pirossal, és ne számolj tovább. Különben egy ciklusban: a hosszak összegzése és a leghosszabb szó.
 3. Kiválogatás az átlagnál hosszabb szavakra, másolás nagybetűsítve; mindkét listát írd ki `string.Join`-nal.
 
 **Ellenőrizd:**
@@ -4442,7 +4438,7 @@ Nagybetűvel: ALMA KÖRTE SZILVA BARACK MEGGY NARANCSSÁRGA SZŐLŐ
 |---|---|
 | A minta szavai | `narancssárga`, átlag 6,14; az átlagnál hosszabb csak a `narancssárga` |
 | `körte`, `szilva`, `barack` | leghosszabb: `szilva` (holtversenyben az első); átlag 5,67; átlagnál hosszabb: `szilva, barack` |
-| Elsőre Enter | `Nem írtál be szót.` (különben az `words[0]` leállna, az átlagnál pedig 0-val osztanál) |
+| Elsőre Enter | pirossal: `Nem írtál be szót.` (különben az `words[0]` leállna, az átlagnál pedig 0-val osztanál) |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -4457,6 +4453,7 @@ Nagybetűvel: ALMA KÖRTE SZILVA BARACK MEGGY NARANCSSÁRGA SZŐLŐ
 
 **Minta kimenet:**
 
+<!-- színek: 4:1-32 piros; 5:1-32 piros; 18:1-22 sárga -->
 ```text
 1. jegy (1–5, 0: vége): «5»
 2. jegy (1–5, 0: vége): «4»
@@ -4478,6 +4475,8 @@ Leggyengébb: 2, legjobb: 5
 A leggyakoribb jegy: 5
 ```
 
+A hibás válasz utáni újrakérdezés piros (a `ReadInt` írja), a leggyakoribb jegy sora sárga.
+
 > **Új elem: gyakoriság tömbbel**
 >
 > ```csharp
@@ -4496,7 +4495,7 @@ A leggyakoribb jegy: 5
 **Működés:**
 
 1. Bekérés `do`–`while` ciklussal listába, az 5.1 `ReadInt` metódusával (0 és 5 között). A 0 nem kerül a listába.
-2. Ha nincs jegy, írd ki. Különben egy ciklusban töltsd a gyakoriságtömböt, és összegezz.
+2. Ha nincs jegy, írd ki pirossal. Különben egy ciklusban töltsd a gyakoriságtömböt, és összegezz.
 3. A leggyengébb jegy az első olyan index 1-től felfelé, ahol a darabszám nem 0 (kiválasztás: biztosan van, mert van legalább egy jegy); a legjobb ugyanez 5-től lefelé.
 4. A gyakoriságot csillagokkal írd ki (`new string('*', db)`), és közben keresd meg a módusz indexét.
 
@@ -4505,7 +4504,7 @@ A leggyakoribb jegy: 5
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | A minta bemenete | 7 jegy, átlag 4,00; 2 és 5; leggyakoribb: 5 |
-| Elsőre `0` | `Nem vittél be jegyet.` |
+| Elsőre `0` | pirossal: `Nem vittél be jegyet.` |
 | Tizenkétszer `3` | a 12. után nem kérdez tovább; leggyengébb és legjobb: 3 |
 | `new int[6]` helyett `new int[5]` | az első 5-ösnél `IndexOutOfRangeException` |
 
@@ -4518,16 +4517,17 @@ A leggyakoribb jegy: 5
 
 ## 6.7 Sorba rakva
 
-**Cél:** egy futóverseny nyolc versenyzőjének neve és ideje (másodpercben) két tömbben van. A program kiírja az időket növekvő és csökkenő sorrendben, a dobogósok idejét és a mediánt, végül a teljes eredménylistát névvel, perc:másodperc alakban. Az eredménylistát saját rendezéssel készíti, és kiírja, hány cserére volt szükség.
+**Cél:** egy futóverseny nyolc versenyzőjének neve és ideje (másodpercben) két tömbben van. A program kiírja az időket növekvő és csökkenő sorrendben, a dobogósok idejét és a mediánt, végül a teljes eredménylistát névvel, perc:másodperc alakban, a dobogósok sorát kiemelve.
 
 **Minta kimenet:**
 
+<!-- színek: 5:1-14 cián; 6:2-24 sárga; 7:2-24 sárga; 8:2-24 sárga -->
 ```text
 Idők növekvő sorrendben: 698 715 715 733 762 770 801 845
 A dobogó idői: 698, 715, 715 mp
 Medián: 747,5 mp
 Csökkenő sorrendben: 845 801 770 762 733 715 715 698
-Eredménylista (buborékrendezés, 12 csere):
+Eredménylista:
  1. Dénes Panna    11:38
  2. Antal Máté     11:55
  3. Erdős Bence    11:55
@@ -4538,53 +4538,52 @@ Eredménylista (buborékrendezés, 12 csere):
  8. Fekete Ádám    14:05
 ```
 
+Az eredménylista címsora cián, a három dobogós sora sárga.
+
 > **Új elem: rendezés**
+>
+> ```csharp
+> List<int> sortedTimes = [.. times];              // másolat: az eredeti sorrend megmarad
+> sortedTimes.Sort();                              // növekvő sorrend, helyben
+> sortedTimes.Reverse();                           // megfordítva: csökkenő
+>
+> Array.Sort(resultTimes, resultNames);            // két tömb együtt: az idők szerint
+> ```
 >
 > - Beépített rendezés: `list.Sort()` (lista), `Array.Sort(array)` (tömb), növekvő sorrendbe, helyben. A csökkenő sorrendhez utána `list.Reverse()`.
 > - A rendezés az eredeti adatot módosítja. Ha az eredeti sorrend is kell, előbb másolj: `List<int> sorted = [.. times];` (3.5).
-> - A **medián** a rendezett sor középső eleme; páros elemszámnál a két középső átlaga.
-> - Két összetartozó tömböt együtt rendez az `Array.Sort(times, runners)` (3.1). Saját rendezésnél neked kell mindkettőben cserélni.
+> - Két összetartozó tömböt együtt rendez az `Array.Sort(times, runners)` (3.1): az első tömb szerint rendez, és a második elemeit ugyanúgy mozgatja.
+> - Rendezés után sok kérdés egyszerű: a legkisebb az első, a legnagyobb az utolsó elem (`sorted[0]`, `sorted[^1]`), a három legjobb az első három. A **medián** a rendezett sor középső eleme; páros elemszámnál a két középső átlaga.
+> - Ha csak a szélsőérték kell, ne rendezz: a 6.2 tétele egyetlen bejárással megadja.
+> - A beépített rendezés nem ígéri, hogy az egyforma értékek megtartják az eredeti sorrendjüket (holtverseny).
 >
-> **Buborékrendezés** (bubble sort): a szomszédos elemeket páronként összehasonlítja, és ha rossz sorrendben vannak, kicseréli őket. Egy kör után a legnagyobb elem a végére „buborékozik”, a következő kör már eggyel rövidebb.
+> Hogy mi történik egy rendezés belsejében, azt a 7.4 és a 7.5 feladatban saját rendezéssel nézed meg.
 >
-> ```csharp
-> for (int end = times.Length - 1; end > 0; end--)
-> {
->     for (int i = 0; i < end; i++)
->     {
->         if (times[i] > times[i + 1])
->         {
->             (times[i], times[i + 1]) = (times[i + 1], times[i]);   // csere (5.5)
->         }
->     }
-> }
-> ```
->
-> Saját rendezést a gyakorlatban ritkán írunk: a beépített gyorsabb és kipróbált. A buborékrendezés azért hasznos, mert megmutatja, mi történik egy rendezés belsejében.
->
-> Bővebben: [List&lt;T&gt;.Sort](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.sort)
+> Bővebben: [List&lt;T&gt;.Sort](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.sort), [Array.Sort](https://learn.microsoft.com/dotnet/api/system.array.sort)
 
 **Működés:**
 
 1. A nevek és az idők két tömbben (gyűjteménykifejezéssel).
 2. Másold az időket listába, rendezd, írd ki; a dobogó az első három elem, a medián a 4. és az 5. átlaga.
 3. Fordítsd meg a listát, és írd ki újra.
-4. Az eredménylistához másold le mindkét tömböt, és rendezd őket buborékrendezéssel úgy, hogy a cserénél a nevek is cserélődjenek. Számold a cseréket.
-5. Az időt perc:másodperc alakban írd ki (`time / 60` és `time % 60`, a másodperc két számjegyen: `:00`).
+4. Az eredménylistához másold le mindkét tömböt, és rendezd őket együtt: `Array.Sort(resultTimes, resultNames)`.
+5. A címsor cián, az első három sor sárga (`WriteLineColored`, 5.1). Az időt perc:másodperc alakban írd ki (`time / 60` és `time % 60`, a másodperc két számjegyen: `:00`).
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A fenti adatok | a minta kimenet; 12 csere |
-| A buborékrendezésnél `>` helyett `<` | fordított eredménylista: Fekete Ádám az első |
-| A neveket nem cseréled | az idők rendezettek, de rossz név tartozik hozzájuk |
+| A fenti adatok | a minta kimenet |
+| A mediánnál `/ 2.0` helyett `/ 2` | `Medián: 747 mp`: egész osztás |
+| `Array.Sort(resultTimes, resultNames)` helyett csak `Array.Sort(resultTimes)` | az idők rendezettek, de a nevek az eredeti sorrendben maradnak: az első sorban `Kovács Lili 11:38` áll, pedig az ő ideje 12:42 |
 | A rendezés után kiírod az eredeti `times` tömböt | változatlan: a rendezés a másolatokon történt |
+| A másolat helyett `int[] resultTimes = times;` | az eredeti `times` is rendezett lesz: a két változó ugyanarra a tömbre mutat (3.5) |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írd meg a minimumkiválasztásos rendezést (10. gyakorló feladat), és hasonlítsd össze a cserék számát.
-- Holtversenynél (azonos idő) a versenyzők ábécérendben kövessék egymást.
+- Kérj be egy nevet, és írd ki a versenyző helyezését és idejét (keresés a rendezett névtömbben, 6.3); ha nincs ilyen versenyző, azt írd ki.
+- Írd ki mindenki mellé, mennyivel maradt le az elsőtől (`+0:17`).
+- Holtversenynél (azonos idő) a versenyzők ugyanazt a helyezést kapják: `2.`, `2.`, `4.`.
 
 ---
 
@@ -4643,16 +4642,17 @@ Ez a fejezet záró feladata: az eddigi tételek egy adatsoron. Mielőtt kódols
 | összegzés | Mennyi összesen? | `sum = 0` | `sum += x` | `sum`; átlag: `(double)sum / db` |
 | megszámlálás | Hány ilyen van? | `count = 0` | ha feltétel: `count++` | `count` |
 | szélsőérték | Melyik a legnagyobb? | `maxIndex = 0` | ha `a[i] > a[maxIndex]`: `maxIndex = i` | hely és érték |
-| eldöntés | Van-e ilyen? | `found = false` | ha feltétel: `true`, `break` | `found` |
-| „mind” | Mind ilyen? | `all = true` | ha **nem** felel meg: `false`, `break` | `all` |
-| keresés | Van-e, és hol? | `index = -1` | ha feltétel: `index = i`, `break` | −1 vagy az index |
-| kiválasztás | Hol van? (biztosan van) | `i = 0` | `while` amíg nem az | `i` |
+| keresés | Van-e, és hol? | `i = 0` | `while (i < n && nem ilyen)`: `i++` | ha `i < n`: a hely `i`; különben nincs |
+| eldöntés | Van-e ilyen? | `i = 0` | ugyanaz, mint a keresés | `i < n` |
+| „mind” | Mind ilyen? | `i = 0` | `while (i < n && ilyen)`: `i++` | `i == n` |
+| kiválasztás | Hol van? (biztosan van) | `i = 0` | `while (nem ilyen)`: `i++` | `i` |
 | kiválogatás | Melyek azok? | üres lista | ha feltétel: `Add` | új lista |
 | másolás | Mindegyik átalakítva | üres lista | `Add(átalakítás)` | új lista |
 | gyakoriság | Melyikből hány? | `new int[max + 1]` | `freq[x]++` | tömb |
 
 - A tételek **egymásba építhetők**: feltételes összegzés (csak a nagykorúak), feltételes szélsőérték (csak a csúcsok között, −1 = még nincs), szélsőérték a gyakoriságtömbön (módusz).
 - **Üres adatsor:** átlag, szélsőérték és kiválasztás előtt nézd meg, van-e egyáltalán elem.
+- A keresés, az eldöntés és a „mind” ciklusa megáll, amint megvan a válasz; a ciklus után az index megmondja, miért állt meg.
 - Ismételhető véletlen teszteléshez: `new Random(2026)`. Rendezés: `Sort`, `Reverse`, `Array.Sort`.
 
 A fejezet mintái egy programban:
@@ -4681,25 +4681,18 @@ for (int i = 1; i < points.Length; i++)
 }
 Console.WriteLine($"Összeg: {sum}, megfelelt: {passed}, legjobb: {points[maxIndex]} ({maxIndex + 1}. dolgozat)");
 
-bool hasFull = false;                           // eldöntés: false, találatnál true és kilépés
-foreach (int p in points)
+int full = 0;                                   // eldöntés: megáll az első 20 pontosnál vagy a végén
+while (full < points.Length && points[full] != 20)
 {
-    if (p == 20)
-    {
-        hasFull = true;
-        break;
-    }
+    full++;
 }
-int firstFail = -1;                             // keresés: -1, találatnál az index és kilépés
-for (int i = 0; i < points.Length; i++)
+bool hasFull = full < points.Length;            // a vége előtt állt meg?
+int firstFail = 0;                              // keresés: megáll az első 10 pont alattinál vagy a végén
+while (firstFail < points.Length && points[firstFail] >= 10)
 {
-    if (points[i] < 10)
-    {
-        firstFail = i;
-        break;
-    }
+    firstFail++;
 }
-Console.WriteLine($"Van teljes pontszám: {hasFull}; első bukás: {(firstFail == -1 ? "nincs" : firstFail + 1 + ". dolgozat")}");
+Console.WriteLine($"Van teljes pontszám: {hasFull}; első bukás: {(firstFail == points.Length ? "nincs" : firstFail + 1 + ". dolgozat")}");
 
 List<int> good = [];                            // kiválogatás: üres lista
 foreach (int p in points)
@@ -4713,7 +4706,13 @@ good.Sort();                                    // rendezés
 Console.WriteLine($"Legalább 15 pont, növekvő sorrendben: {string.Join(", ", good)}");
 ```
 
-A program kimenete: `Összeg: 81, megfelelt: 4, legjobb: 20 (4. dolgozat)`, `Van teljes pontszám: True; első bukás: 3. dolgozat`, `Legalább 15 pont, növekvő sorrendben: 15, 18, 20`.
+A program kimenete:
+
+```text
+Összeg: 81, megfelelt: 4, legjobb: 20 (4. dolgozat)
+Van teljes pontszám: True; első bukás: 3. dolgozat
+Legalább 15 pont, növekvő sorrendben: 15, 18, 20
+```
 
 ## Mit ír ki?
 
@@ -4756,33 +4755,33 @@ Console.WriteLine($"D: {lastMax}");
 
 ```csharp
 int[] b = [4, 7, 1, 9, 6];
-bool hasOdd = false;
-foreach (int x in b)
+int odd = 0;
+while (odd < b.Length && b[odd] % 2 == 0)
 {
-    if (x % 2 == 1)
-    {
-        hasOdd = true;
-        break;
-    }
+    odd++;
 }
-int index = -1;
-for (int i = 0; i < b.Length; i++)
+int over9 = 0;
+while (over9 < b.Length && b[over9] <= 9)
 {
-    if (b[i] > 8)
-    {
-        index = i;
-        break;
-    }
+    over9++;
+}
+int under1 = 0;
+while (under1 < b.Length && b[under1] >= 1)
+{
+    under1++;
 }
 int k = 0;
 while (b[k] < 5)
 {
     k++;
 }
-Console.WriteLine($"A: {hasOdd}");
-Console.WriteLine($"B: {index}");
-Console.WriteLine($"C: {k}");
+Console.WriteLine($"A: {odd < b.Length} {odd}");
+Console.WriteLine($"B: {over9 < b.Length} {over9}");
+Console.WriteLine($"C: {under1 == b.Length}");
+Console.WriteLine($"D: {k}");
 ```
+
+A 2. blokk négy ciklusa közül melyik keresés, melyik eldöntés, melyik „mind”, és melyik kiválasztás? Mit kérdez mindegyik?
 
 **3.**
 
@@ -4870,20 +4869,20 @@ Console.WriteLine($"-10 °C alatt először: {day + 1}. nap");
 ## Gyakorló feladatok
 
 1. **Kétjegyű számok, folytatás.** A 6.1 számain: mi a legnagyobb szám, és hányszor szerepel? Mi a legkisebb, és hányszor szerepel? Mi a legnagyobb 0-ra végződő szám (feltételes maximum)? Van-e a számok között a 15-nek többszöröse, és ha igen, melyik az első?
-2. **Párosak és páratlanok.** Tölts fel egy 30 elemű tömböt 1 és 100 közötti véletlen számokkal, és válogasd szét őket két listába. Írd ki mindkét listát rendezve, és a két lista elemszámát.
+2. **Lépésszámláló.** Egy hónap (30 nap) napi lépésszámai egy tömbben vannak: 2000 és 15 000 közötti véletlen számok, 2026-os maggal. Mennyi az összes és az átlagos lépésszám? Hány napon volt meg a 10 000 lépés? Melyik napon volt a legtöbb, és melyiken a legkevesebb? Volt-e olyan nap, amikor 3000 lépés sem jött össze? Hányadik napon érte el először a 12 000-et? Írd minden kérdés fölé megjegyzésben a tétel nevét.
 3. **Ingadozás.** Egy hét napi középhőmérséklete a programban van. Melyik két egymást követő nap között volt a legnagyobb a változás, és mennyi (`Math.Abs`)?
 4. **Leghosszabb növekvő szakasz.** Egy 20 elemű véletlen számsorban keresd meg a leghosszabb, szigorúan növekvő, egymás utáni elemekből álló szakaszt. Írd ki a kezdetét és a hosszát.
 5. **Prímek kiválogatása.** Tölts fel egy 50 elemű tömböt 1 és 200 közötti véletlen számokkal, és válogasd ki a prímeket egy listába az 5.6 `IsPrime` metódusával. Van-e köztük 100-nál nagyobb?
 6. **Kiválasztás vagy keresés?** Egy tömbben 20 véletlen szám van 1 és 100 között. Keresd meg az első 7-tel osztható számot (keresés), majd az első olyat, amely nagyobb a tömb legkisebb eleménél (kiválasztás). Miért biztos, hogy a másodiknál van találat? Biztos-e?
 7. **Magánhangzóval kezdődik.** Kérj be szavakat üres sorig. Hány szó kezdődik magánhangzóval? Van-e köztük palindrom (4. fejezet, 7. gyakorló feladat)? Válogasd ki a 3 betűnél rövidebb szavakat.
 8. **Betűgyakoriság.** Kérj be egy angol nyelvű mondatot, és számold meg a betűk gyakoriságát egy 26 elemű tömbben (az index: `c - 'a'`, kisbetűsítve; ami nem `a`–`z`, kimarad). Írd ki a leggyakoribb betűt, és az összes előforduló betűt a darabszámával.
-9. **Összefuttatás.** Két rendezett listából (például két osztály dolgozatpontjai) készíts egyetlen rendezett listát úgy, hogy mindkét listán csak egyszer haladsz végig (két index, mindig a kisebb elem kerül át).
-10. **Minimumkiválasztásos rendezés.** Írj metódust, amely egy tömböt úgy rendez, hogy minden lépésben megkeresi a hátralévő rész legkisebb elemét, és az első helyére cseréli. Számold a cseréket, és hasonlítsd össze a buborékrendezéssel (6.7) ugyanazon az adaton.
+9. **Rendezett-e?** Írj `bool IsSorted(int[] numbers)` metódust, amely eldönti, hogy a tömb növekvő sorrendben van-e (a „mind” tétel szomszédos elemekre: nincs olyan hely, ahol egy elem kisebb az előzőnél). Ha a tömb nincs rendezve, a főprogram írja ki az első helyet, ahol a sorrend megtörik. Próbáld ki egy véletlen tömbön rendezés előtt és után, és egy egyelemű tömbön is.
+10. **Keresd meg!** A tömbökre is van beépített keresés. Nyisd meg az [Array osztály](https://learn.microsoft.com/dotnet/api/system.array) leírását, és keresd meg azt a metódust, amelyik megadja egy érték **első** előfordulásának indexét egy tömbben, és a párját, amelyik az **utolsóét**. Mit adnak vissza, ha az érték nincs a tömbben? Válaszold meg velük a 6.3 ranglistáján: hányadik helyen áll az első és az utolsó 8 éves, és van-e 81 éves? Vesd össze az eredményt a saját ciklusodéval. Miért nem jók ezek a metódusok a „van-e 14 év alatti” kérdésre?
 
 > **Vizsgaszemmel.**
 >
 > - **Ismerd fel a tételt:** a konzolos vizsgafeladat kérdései jellemzően egy-egy tételre vezethetők vissza („hány”, „mennyi összesen”, „melyik a legnagyobb”, „volt-e”, „melyik az első”, „írja ki azokat”). Írd a kérdés mellé a tétel nevét, mielőtt kódolsz.
-> - **A „nincs ilyen” eset:** ha a feladat azt írja, „ha nincs ilyen, írja ki, hogy …”, az keresés, nem kiválasztás. A −1 vizsgálata nélkül a program rossz eredményt ad vagy leáll.
+> - **A „nincs ilyen” eset:** ha a feladat azt írja, „ha nincs ilyen, írja ki, hogy …”, az keresés, nem kiválasztás. Ha a ciklus után nem vizsgálod meg, volt-e találat, a program rossz eredményt ad vagy leáll.
 > - **Szélsőérték kezdőértéke:** az első elem, nem 0. A 0 negatív adatnál (hőmérséklet, eltérés) hibás eredményt ad.
 > - **Holtverseny:** ha a feladat nem mondja meg, melyiket kell kiírni, jellemzően az első is jó; ha azt mondja, „az összeset”, akkor előbb a szélsőérték, utána kiválogatás.
 > - A LINQ-os megoldás (12–15. fejezet) ugyanezeket a tételeket írja le rövidebben; a gondolkodás ugyanaz.
