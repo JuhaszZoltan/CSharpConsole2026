@@ -67,7 +67,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |---|---|---|---|
 | I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
 |  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
-|  | 03 | Tömb, lista, érték- és referenciatípus | átdolgozás&nbsp;alatt |
+|  | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra&nbsp;vár |
 |  | 04 | Szövegek | átdolgozás&nbsp;alatt |
 |  | 05 | Metódusok | átdolgozás&nbsp;alatt |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek ciklussal | átdolgozás&nbsp;alatt |
@@ -1857,7 +1857,7 @@ else
 
 | | |
 |---|---|
-| **Témakör** | tömb (`int[]`, `string[]`), indexelés, `Length`, `foreach`; `Array.Sort`; lista (`List<T>`): `Add`, `Insert`, `Remove`, `Count`, `Contains`, `IndexOf`, `Sort`; `string.Join`; kétdimenziós tömb (`bool[,]`, `GetLength`); érték- és referenciatípus; párhuzamos listák |
+| **Témakör** | tömb (`int[]`, `string[]`), indexelés, `Length`, `foreach`; `Array.Sort`; lista (`List<T>`): `Add`, `Insert`, `Remove`, `Count`, `Contains`, `IndexOf`, `Sort`; a típusparaméter (`<T>`); `string.Join`; kétdimenziós tömb (`bool[,]`, `GetLength`); érték- és referenciatípus, verem, halom, szemétgyűjtés; párhuzamos listák |
 | **Előfeltétel** | 02. fejezet: elágazás, `for`, `do`–`while`, bekérés ellenőrzéssel |
 | **Törzsfeladatok** | 3.1, 3.2, 3.3, 3.5, 3.6 |
 | **Becsült idő** | kb. 8 tanóra |
@@ -1875,6 +1875,7 @@ Eddig minden adatnak saját változója volt. Ha öt ember magasságát kell elt
 
 **Minta kimenet:**
 
+<!-- színek: 12:1-15 sárga -->
 ```text
 Bodnár Zsófi magassága (cm): «168»
 Antal Máté magassága (cm): «175»
@@ -1890,6 +1891,8 @@ Dénes Panna    170 cm
 Átlag: 171,2 cm
 Névsorban: Antal Máté; Bodnár Zsófi; Dénes Panna; Erdős Bence; Kovács Lili;
 ```
+
+Az átlag sora sárga.
 
 > **Új elem: tömb**
 >
@@ -1931,7 +1934,7 @@ Névsorban: Antal Máté; Bodnár Zsófi; Dénes Panna; Erdős Bence; Kovács Li
 1. Hozd létre a nevek tömbjét a fenti öt névvel, és egy ugyanakkora `int` tömböt a magasságoknak.
 2. `for` ciklussal kérd be a magasságokat (a kérdésben szerepeljen a név).
 3. Egy második `for` ciklussal írd ki a táblázatot (a név 14 karakteren balra, a magasság 4 karakteren jobbra igazítva), és közben összegezd a magasságokat.
-4. Írd ki az átlagot egy tizedesjegyre (vigyázz az egész osztásra).
+4. Írd ki az átlagot egy tizedesjegyre, sárgával (vigyázz az egész osztásra).
 5. Rendezd a neveket, és `foreach` ciklussal írd ki őket egy sorban.
 
 **Ellenőrizd:**
@@ -1959,6 +1962,7 @@ Az utolsó előtti sor tanulsága: két, egymáshoz index alapján tartozó töm
 
 **Minta kimenet:**
 
+<!-- színek: 6:1-17 cián -->
 ```text
 1. név (Enter: vége): «Kovács Lili»
 2. név (Enter: vége): «Antal Máté»
@@ -1973,6 +1977,8 @@ Az utolsó előtti sor tanulsága: két, egymáshoz index alapján tartozó töm
 Első: Antal Máté, utolsó: Zsigmond Ede
 ```
 
+A felsorolás címsora cián.
+
 > **Új elem: lista (`List<T>`)**
 >
 > ```csharp
@@ -1983,6 +1989,7 @@ Első: Antal Máté, utolsó: Zsigmond Ede
 >
 > - A tömb mérete rögzített. Ha nem tudod előre, hány elem lesz, **lista** kell: ez magától bővül.
 > - A `List<string>` jelentése: szövegek listája. A csúcsos zárójelbe az elemek típusa kerül: `List<int>`, `List<double>`.
+> - A dokumentáció a típust `List<T>` néven írja le. A `T` a **típusparaméter** (type parameter): annak a helye, ahová te írod be az elemek típusát. Az ilyen típus neve **generikus típus** (generic type). A fordító számon tartja, mit írtál a helyére: a `List<string>` listába csak szöveg kerülhet.
 > - Az elemszám a listánál `Count` (a tömbnél `Length`). Az indexelés ugyanaz: `names[0]` az első elem.
 > - Az utolsó elem: `names[names.Count - 1]`, rövidebben `names[^1]` (a `^1` jelentése: hátulról az első).
 > - Rendezés: `names.Sort();`.
@@ -2003,7 +2010,7 @@ Első: Antal Máté, utolsó: Zsigmond Ede
 
 1. Konstans: a nevek legnagyobb száma (10).
 2. `do`–`while` ciklus: kérd be a nevet; ha nem üres, add a listához. A ciklus addig fut, amíg a név nem üres, és még nincs 10 név.
-3. Rendezd a listát, és írd ki sorszámozva.
+3. Rendezd a listát, és írd ki sorszámozva. A felsorolás előtti címsor (`4 név, névsorban:`) cián legyen.
 4. Ha van név, írd ki az elsőt és az utolsót.
 
 **Ellenőrizd:**
@@ -2015,6 +2022,7 @@ Első: Antal Máté, utolsó: Zsigmond Ede
 | 11 nevet próbálsz beírni | a 10. után már nem kérdez |
 | `Név1`, `Név2`, …, `Név10` | a `Név10` a `Név1` után áll: a szövegek karakterenként hasonlítódnak össze, a számértéküket nem nézi |
 | Az `if (name != "")` vizsgálat nélkül | az üres sor is bekerül a listába, a rendezés után az elejére |
+| A listához számot adsz: `names.Add(5);` | fordítási hiba: `CS1503: Argument 1: cannot convert from 'int' to 'string'` |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -2030,6 +2038,7 @@ Első: Antal Máté, utolsó: Zsigmond Ede
 
 **Minta kimenet** (a kihúzott számok itt rögzítettek, teszteléshez):
 
+<!-- színek: 3:3-23 piros; 5:3-35 piros; 11:1-18 sárga -->
 ```text
 1. tipp (1–90): «7»
 2. tipp (1–90): «7»
@@ -2043,6 +2052,8 @@ Első: Antal Máté, utolsó: Zsigmond Ede
 Kihúzott számok: 7, 13, 42, 55, 80
 Találatok száma: 4
 ```
+
+A hibaüzenetek pirosak, a találatok száma sárga.
 
 > **Új elem: különböző véletlenszámok listába**
 >
@@ -2073,10 +2084,10 @@ Találatok száma: 4
 **Működés:**
 
 1. Konstansok: a számok darabszáma (5) és a legnagyobb szám (90).
-2. Kérd be a tippeket egy listába. Hibás vagy ismételt tippnél szólj, és kérd újra.
+2. Kérd be a tippeket egy listába. Hibás vagy ismételt tippnél szólj pirossal, és kérd újra.
 3. Húzd ki az öt számot a fenti minta szerint, és rendezd őket. **Teszteléshez** a húzás helyett írd ideiglenesen: `List<int> drawn = [80, 7, 42, 13, 55];`.
 4. Írd ki a kihúzott számokat `string.Join` segítségével.
-5. Számold meg, hány tipp szerepel a kihúzott számok között.
+5. Számold meg, hány tipp szerepel a kihúzott számok között, és írd ki sárgával.
 
 **Ellenőrizd** (rögzített húzás: 80, 7, 42, 13, 55):
 
@@ -2102,6 +2113,7 @@ Találatok száma: 4
 
 **Minta kimenet:**
 
+<!-- színek: 3:3-24 piros; 7:3-36 piros; 11:8-22 cián; 12:8-8 sárga; 14:16-18 sárga; 16:22-22 sárga -->
 ```text
 Sor és szék (például 3 5; Enter: vége): «3 5»
 Sor és szék (például 3 5; Enter: vége): «3 5»
@@ -2121,6 +2133,8 @@ Sor és szék (például 3 5; Enter: vége): «»
 5. sor . . . . . . . X
 Szabad hely: 36
 ```
+
+A hibaüzenetek pirosak, a székszámok sora cián, a foglalt helyek jele sárga.
 
 > **Új elem: kétdimenziós tömb**
 >
@@ -2144,8 +2158,8 @@ Szabad hely: 36
 **Működés:**
 
 1. Konstansok: a sorok és a székek száma. Hozd létre a `bool[,]` tömböt.
-2. Ciklusban kérd be a helyet. Ha nem üres: darabold, és ellenőrizd, hogy két szám jött-e, a határokon belül. Ha a hely foglalt, szólj; ha szabad, foglald le. A felhasználó 1-től számoz, a tömb 0-tól: vonj le egyet.
-3. Rajzold ki a termet: fejléc a székszámokkal, alatta soronként a jelek. Közben számold a szabad helyeket.
+2. Ciklusban kérd be a helyet. Ha nem üres: darabold, és ellenőrizd, hogy két szám jött-e, a határokon belül. Ha a hely foglalt, szólj pirossal; ha szabad, foglald le. A hibás helyre is piros üzenet válaszoljon. A felhasználó 1-től számoz, a tömb 0-tól: vonj le egyet.
+3. Rajzold ki a termet: cián fejléc a székszámokkal, alatta soronként a jelek; a foglalt hely `X` jele sárga. Közben számold a szabad helyeket.
 
 **Ellenőrizd:**
 
@@ -2215,10 +2229,20 @@ Console.WriteLine($"7. first[0] = {first[0]}, second[0] = {second[0]}");
 >
 > Bővebben: [Érték- és referenciatípusok](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/#value-types-and-reference-types)
 
+> **Jó tudni: hol vannak az adatok a memóriában?**
+>
+> ![A 3.5 feladat változói a 4. kiírás után: az a és a b saját értéket tárol, a first és a second ugyanarra a tömbre hivatkozik, a copy külön tömbre.](img/fig-03-value-reference.svg)
+>
+> - A változók a memória **verem** (stack) nevű részében kapnak helyet. Értéktípusnál itt van maga az érték, referenciatípusnál csak a hivatkozás.
+> - A tömbök, a listák, a szövegek és az objektumok a **halomban** (heap) vannak. Egy halomban lévő adatra több változó is hivatkozhat: az ábrán a `first` és a `second` ugyanarra a tömbre mutat.
+> - A **szemétgyűjtő** (garbage collector, GC) a futtatókörnyezet része. Időnként megkeresi azokat az adatokat a halomban, amelyekre már egyetlen hivatkozás sem mutat, és felszabadítja a helyüket; C#-ban ezért semmit nem kell kézzel törölni. A program utolsó sora után a `[99, 2, 3]` tömbre már csak a `first` mutat. Ha az is új tömböt kapna, a régire senki nem hivatkozna, és a szemétgyűjtő eltakarítaná.
+>
+> Bővebben: [A szemétgyűjtés alapjai](https://learn.microsoft.com/dotnet/standard/garbage-collection/fundamentals)
+
 **Működés:**
 
 1. Írd le papírra, szerinted mit ír ki a program a hét sorban.
-2. Futtasd le, és hasonlítsd össze. Ahol tévedtél, olvasd el újra az „Új elem” dobozt.
+2. Futtasd le, és hasonlítsd össze. Ahol tévedtél, olvasd el újra az „Új elem” dobozt, és nézd meg az ábrát.
 3. Tegyél töréspontot a 4. kiírás sorára, és nézd meg a Locals ablakban a `first`, a `second` és a `copy` elemeit (a változó előtti kis háromszöggel nyitható ki).
 
 **Ellenőrizd:**
@@ -2246,6 +2270,7 @@ Console.WriteLine($"7. first[0] = {first[0]}, second[0] = {second[0]}");
 
 **Minta kimenet:**
 
+<!-- színek: 12:3-37 sárga; 13:3-36 sárga -->
 ```text
 1. rendszám (Enter: vége): «ABC-123»
    sebesség (km/h): «85»
@@ -2261,6 +2286,8 @@ Mért járművek: 4
   Gyorshajtó: RBX-456, 112 km/h (+22)
   Gyorshajtó: AAAA-999, 91 km/h (+1)
 ```
+
+A gyorshajtók sora sárga. Ha nem volt gyorshajtó, az erről szóló sor zöld.
 
 > **Új elem: párhuzamos listák**
 >
@@ -2283,14 +2310,14 @@ Mért járművek: 4
 
 1. Konstansok: a sebességhatár (90) és a járművek legnagyobb száma (10).
 2. Ciklus: kérd be a rendszámot; ha nem üres, kérd be a sebességet (pozitív egész, ellenőrzéssel), és tedd mindkettőt a saját listájába.
-3. Írd ki a mért járművek számát, majd `for` ciklussal a gyorshajtókat. Számold meg őket; ha nem volt, írd ki, hogy nem volt gyorshajtó.
+3. Írd ki a mért járművek számát, majd `for` ciklussal a gyorshajtókat sárgával. Számold meg őket; ha nem volt, írd ki zölddel, hogy nem volt gyorshajtó.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | A minta kimenet bemenetei | 4 jármű, 2 gyorshajtó; a 90 km/h-s KLM-777 nem gyorshajtó (`>`) |
-| Egyetlen autó, 85 km/h | `Nem volt gyorshajtó.` |
+| Egyetlen autó, 85 km/h | `Nem volt gyorshajtó.` (zölddel) |
 | Elsőre Enter | `Mért járművek: 0`, `Nem volt gyorshajtó.` |
 | 10 autó után | a program nem kér 11. rendszámot |
 | A sebességnél `0` vagy `-50` | újra kérdez |
@@ -2346,17 +2373,18 @@ Nyitott szekrények: 10
 
 - Írd ki, hányszor nyúltak az egyes szekrényekhez. Mi a közös a nyitva maradtakban?
 - Kérd be a szekrények számát (1–1000), és ellenőrizd, hogy a nyitott szekrények száma mindig a szám négyzetgyökének egészrésze (`(int)Math.Sqrt(n)`).
-- Írd ki a szekrénysor állapotát 10 × 10-es rácsban (`#` nyitott, `.` zárt).
+- Írd ki a szekrénysor állapotát 10 × 10-es rácsban (`#` nyitott, `.` zárt); a nyitott szekrény jele legyen zöld.
 
 ---
 
 ## Összefoglalás
 
 - Tömb: `int[] a = [1, 2, 3];` vagy `new int[5]`. Mérete rögzített (`Length`), az index 0-tól `Length - 1`-ig megy. Rendezés: `Array.Sort(a)`.
-- Lista: `List<string> names = [];`, bővül (`Add`, `Insert`), szűkül (`Remove`, `RemoveAt`), elemszám: `Count`. Keresés: `Contains`, `IndexOf`. Rendezés: `names.Sort()`. Utolsó elem: `names[^1]`.
+- Lista: `List<string> names = [];`, bővül (`Add`, `Insert`), szűkül (`Remove`, `RemoveAt`), elemszám: `Count`. Keresés: `Contains`, `IndexOf`. Rendezés: `names.Sort()`. Utolsó elem: `names[^1]`. A `List<T>` típusparamétere (`T`) az elemek típusa.
 - Bejárás: `for`, ha kell az index; `foreach`, ha csak az elemek. Kiírás egy sorban: `string.Join(", ", names)`.
 - Kétdimenziós tömb: `bool[,] t = new bool[5, 8];`, elem: `t[sor, oszlop]`, méretek: `GetLength(0)`, `GetLength(1)`.
 - Értéktípus (`int`, `double`, `bool`): az értékadás másol. Referenciatípus (tömb, lista, osztály): az értékadás a hivatkozást másolja, a két név ugyanarra az adatra mutat. Másolat: `[.. first]`. A `string` nem módosítható.
+- A változók a veremben vannak, a tömbök, a listák és az objektumok a halomban. Amire már semmi nem hivatkozik, azt a szemétgyűjtő felszabadítja.
 - Párhuzamos listák: azonos indexű elemek tartoznak össze. Működik, de könnyű elrontani; a 08. fejezetben az objektumlista váltja fel.
 
 A fejezet mintái egy programban:
@@ -2489,7 +2517,7 @@ Console.WriteLine($"Tej nélkül: {items.Count} tétel");
 3. **Páratlanok és különbözők.** Tölts fel egy 50 elemű tömböt kétjegyű páratlan véletlen számokkal, és döntsd el, szerepel-e köztük a 13. Utána tölts fel egy 50 elemű listát kétjegyű, **különböző** véletlen számokkal. (Miért nem lehetne a második listát csupa különböző **páratlan** kétjegyű számmal feltölteni?)
 4. **Átutalások.** Egy bank 12 napon át rögzíti az átutalások számát. Kérd be őket egy tömbbe, és írd ki a napi átlagot, valamint azt, hány napon volt az átlagnál több átutalás.
 5. **Internetezés.** Egy 10 fős csoport tagjainak neve egy tömbben van (gyűjteménykifejezéssel add meg), a napi internetezésük órában egy másik tömbben (0 és 9 közötti véletlen számok). Írd ki az átlagot, azt, hányan interneteznek két óránál többet, és hogy van-e, aki egyáltalán nem.
-6. **Torpedó.** Egy 10 × 10-es `char[,]` tábla minden eleme legyen `'.'`. Helyezz el rajta véletlenszerűen 10 hajót (`'H'`, két hajó nem kerülhet ugyanarra a mezőre), és rajzold ki a táblát sor- és oszlopjelöléssel (`A`–`J`, `1`–`10`).
+6. **Torpedó.** Egy 10 × 10-es `bool[,]` tábla mezői kezdetben üresek (`false`). Helyezz el rajta véletlenszerűen 10 hajót (két hajó nem kerülhet ugyanarra a mezőre), és rajzold ki a táblát sor- és oszlopjelöléssel (`A`–`J`, `1`–`10`): a hajó jele `H`, az üres mezőé `.`. A jelölések ciánok, a hajók sárgák.
 7. **Lista műveletei.** Indulj a `["hétfő", "kedd", "csütörtök", "péntek"]` listából. Szúrd be a szerdát a helyére (`Insert`), fűzd a végére a szombatot és a vasárnapot, töröld a pénteket (`Remove`), és írd ki a listát minden lépés után. Melyik index lett a csütörtöké?
 8. **Fordított sorrend.** Kérj be számokat 0-ig egy listába, és írd ki őket fordított sorrendben, `for` ciklussal visszafelé haladva.
 9. **Mi lett vele?** Írj programot, amely egy tömböt két külön változón keresztül módosít, és egy másolaton keresztül is. Írd ki az eredményt, és magyarázd el megjegyzésben, miért ez lett (3.5).

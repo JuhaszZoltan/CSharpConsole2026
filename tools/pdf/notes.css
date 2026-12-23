@@ -61,3 +61,9 @@ pre.dark.task-output { background: none !important; border: 0 !important; }
 pre.dark code { color: #dcdcdc; }
 .dark .c-green { color: #4ec95f; } .dark .c-red { color: #ff7b6e; } .dark .c-yellow { color: #f2cf4a; } .dark .c-cyan { color: #5cd6e8; }
 .dark .c-blue { color: #7aa7ff; } .dark .c-magenta { color: #e08ae0; } .dark .c-gray { color: #9a9a9a; }
+
+/* ábrák (![leírás](img/fig-….svg)): a kép alatt a leírás; az SVG a saját méretében, legfeljebb a hasáb szélességéig */
+figure { margin: 8pt 0 6pt 0; }
+figure img, figure svg { max-width: 100%; height: auto; }
+figcaption { display: block; font-size: 8.5pt; line-height: 1.35; color: var(--muted); margin-top: 3pt; }
+blockquote figure { margin: 6pt 0 4pt 0; }

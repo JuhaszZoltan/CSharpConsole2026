@@ -16,7 +16,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |---|---|---|---|
 | I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
 |  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
-|  | 03 | Tömb, lista, érték- és referenciatípus | átdolgozás&nbsp;alatt |
+|  | 03 | Tömb, lista, érték- és referenciatípus | lektorálásra&nbsp;vár |
 |  | 04 | Szövegek | átdolgozás&nbsp;alatt |
 |  | 05 | Metódusok | átdolgozás&nbsp;alatt |
 | II. Algoritmusok ciklussal | 06 | Programozási tételek ciklussal | átdolgozás&nbsp;alatt |
@@ -73,7 +73,7 @@ CSharpConsole2026/
 │   └── README.md             melyik fájl melyik feladathoz kell, és mit tesztelnek a sorai
 ├── given-programs/           a fejezetvégi „Kapott program” feladatok kiinduló programjai
 │   └── README.md             melyik fájl melyik fejezethez és adatfájlhoz tartozik
-├── img/                      az iskolák címere a borítóhoz
+├── img/                      az iskolák címere a borítóhoz és a jegyzet ábrái (fig-….svg)
 ├── tools/
 │   ├── build.sh              a két PDF újraépítése egy lépésben
 │   ├── gen_data_1.py         a 09. és a 12–15. fejezet adatfájljainak előállítása rögzített seeddel

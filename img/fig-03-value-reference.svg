@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 318" width="680" height="318" role="img" aria-label="Érték és hivatkozás a memóriában: az a és a b változó saját értéket tárol, a first és a second ugyanarra a tömbre hivatkozik, a copy külön tömbre.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506b"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .name { font-size: 13px; fill: #1b2330; text-anchor: end; }
+      .val { font-size: 13px; fill: #1b2330; text-anchor: middle; }
+      .idx { font-size: 10px; fill: #5d6878; text-anchor: middle; }
+      .panel { fill: #f3f5f8; stroke: #d9dee6; stroke-width: 1; }
+      .box { fill: #ffffff; stroke: #5d6878; stroke-width: 1; }
+      .changed { fill: #e6f0f4; stroke: #5d6878; stroke-width: 1; }
+      .ref { fill: none; stroke: #14506b; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <!-- verem -->
+  <rect class="panel" x="10" y="30" width="262" height="278" rx="4"/>
+  <text class="sans title" x="22" y="22">Verem (stack): a változók</text>
+
+  <text class="sans note" x="22" y="52">értéktípus: a változóban az érték van</text>
+  <text class="mono name" x="104" y="80">a</text>
+  <rect class="box" x="116" y="60" width="120" height="30" rx="2"/>
+  <text class="mono val" x="176" y="80">5</text>
+  <text class="mono name" x="104" y="118">b</text>
+  <rect class="box" x="116" y="98" width="120" height="30" rx="2"/>
+  <text class="mono val" x="176" y="118">6</text>
+
+  <text class="sans note" x="22" y="158">referenciatípus: a változóban hivatkozás van</text>
+  <text class="mono name" x="104" y="186">first</text>
+  <rect class="box" x="116" y="166" width="120" height="30" rx="2"/>
+  <circle cx="176" cy="181" r="3.5" fill="#14506b"/>
+  <text class="mono name" x="104" y="224">second</text>
+  <rect class="box" x="116" y="204" width="120" height="30" rx="2"/>
+  <circle cx="176" cy="219" r="3.5" fill="#14506b"/>
+  <text class="mono name" x="104" y="276">copy</text>
+  <rect class="box" x="116" y="256" width="120" height="30" rx="2"/>
+  <circle cx="176" cy="271" r="3.5" fill="#14506b"/>
+
+  <!-- halom -->
+  <rect class="panel" x="330" y="30" width="340" height="278" rx="4"/>
+  <text class="sans title" x="342" y="22">Halom (heap): a tömbök, a listák, az objektumok</text>
+
+  <text class="sans note" x="420" y="158">egy tömb, két név</text>
+  <text class="mono idx" x="448" y="176">[0]</text>
+  <text class="mono idx" x="504" y="176">[1]</text>
+  <text class="mono idx" x="560" y="176">[2]</text>
+  <rect class="changed" x="420" y="182" width="56" height="34"/>
+  <rect class="box" x="476" y="182" width="56" height="34"/>
+  <rect class="box" x="532" y="182" width="56" height="34"/>
+  <text class="mono val" x="448" y="204" font-weight="700">99</text>
+  <text class="mono val" x="504" y="204">2</text>
+  <text class="mono val" x="560" y="204">3</text>
+
+  <text class="sans note" x="420" y="246">külön tömb: valódi másolat</text>
+  <rect class="box" x="420" y="254" width="56" height="34"/>
+  <rect class="changed" x="476" y="254" width="56" height="34"/>
+  <rect class="box" x="532" y="254" width="56" height="34"/>
+  <text class="mono val" x="448" y="276">99</text>
+  <text class="mono val" x="504" y="276" font-weight="700">0</text>
+  <text class="mono val" x="560" y="276">3</text>
+
+  <!-- hivatkozások -->
+  <path class="ref" d="M 176 181 C 290 181, 330 192, 417 192" marker-end="url(#arrow)"/>
+  <path class="ref" d="M 176 219 C 290 219, 330 206, 417 206" marker-end="url(#arrow)"/>
+  <path class="ref" d="M 176 271 L 417 271" marker-end="url(#arrow)"/>
+</svg>

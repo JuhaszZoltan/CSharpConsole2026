@@ -13,10 +13,12 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - Az Extra A fejezet külön füzet lett: `csharp-console-extras.md`; a `tools/build.sh` mindkét PDF-et elkészíti.
 - 01. fejezet: színes kiírás már az 1.2 feladattól (a minták és a megoldások színt kaptak: keret, fejléc, kiemelt eredmény, hibaüzenet); a számtípusok teljes táblázata és a bővítő átalakítás (1.3); mi van a projekt mappájában (1.1); a szerkesztő négy eszköze (1.2); negyedik „Mit ír ki?” kérdés; a fejezet végén kitekintő a C# és a .NET történetéről és a fejlesztési modellekről.
 - 02. fejezet: a hatókör néven nevezve (2.3, 2.4); a hiba három fajtája (2.7); a `switch` utasítás `break`-jének magyarázata (2.8); színek a hibaüzenetekben és a 2.5, 2.6, 2.8 feladatban (a 2.6 szorzótáblája kiemeli a négyzetszámokat); a 2.8 színdoboza kikerült (a színt az 1.2 tanítja); negyedik „Mit ír ki?” kérdés a hatókörről.
+- 03. fejezet: a `List<T>` típusparaméterének jelentése (3.2); ábra a 3.5 feladathoz (érték és hivatkozás a memóriában), mellette a verem, a halom és a szemétgyűjtés; színek a mintákban és a megoldásokban; a 6. gyakorló feladat `char[,]` helyett `bool[,]` táblát használ (a `char` a 4. fejezet anyaga).
 
 ### Hozzáadva
 
 - PDF: a minta kimenetek színesek lehetnek. A színeket a blokk előtti `<!-- színek: … -->` megjegyzés adja meg, amelyet a `tools/conshot.py` a program tényleges futásából rögzít.
+- Ábrák: SVG-fájlok az `img` mappában (`fig-NN-….svg`), a jegyzetben képként hivatkozva; a PDF-ben a kép alatt megjelenik a leírása.
 - Ellenőrzők: `tools/check_refs.py` (a fejezet- és feladathivatkozások létezőre mutatnak-e, melyik mutat előre) és `tools/check_order.py` (egy nyelvi eszköz csak a tanítása után szerepel-e a kódokban).
 
 ## [0.17] – 2026-12-23
