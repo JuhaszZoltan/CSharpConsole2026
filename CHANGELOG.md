@@ -2,7 +2,7 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
-## [Kiadatlan]
+## [0.17] – 2026-12-23
 
 Elkészült a hiányzó három fejezet és a szorgalmi Extra A, így mind a 17 fejezet kész; a lektorálás hátravan.
 
@@ -65,5 +65,6 @@ Az első kiadott változat: a fájlkezelés, a LINQ négy fejezete és a két ob
 - A 08–12. fejezet végén összefoglalás mintaprogrammal, „Mit ír ki?” kérdések, módosítandó kapott program és tíz gyakorló feladat; a LINQ-fejezetekben „Tétel, LINQ, SQL” táblázat.
 - Adatfájlok a `data` mappában (leírás: `data/README.md`), kapott programok a `given-programs` mappában.
 
+[0.17]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.17
 [0.14]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.14
 [0.3]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.3
