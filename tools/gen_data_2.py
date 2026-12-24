@@ -11,7 +11,7 @@ def write(name, lines):
 
 FAM = ['Bárdos', 'Csorba', 'Derzsi', 'Fazekas', 'Galambos', 'Hajnal', 'Jánosik', 'Kelemen', 'Lengyel', 'Major',
        'Nyerges', 'Ormos', 'Pálfi', 'Regős', 'Somlai', 'Temesi', 'Ungvári', 'Vajda', 'Zádor', 'Zentai']
-WOMEN = ['Alíz', 'Csilla', 'Dalma', 'Enikő', 'Flóra', 'Hajna', 'Ilka', 'Janka', 'Kinga', 'Liza', 'Nóra', 'Orsolya', 'Rita', 'Tünde', 'Zita']
+WOMEN = ['Alíz', 'Csilla', 'Dalma', 'Enikő', 'Flóra', 'Hajna', 'Ilka', 'Janka', 'Kinga', 'Liza', 'Nóra', 'Orsolya', 'Rita', 'Tünde', 'Zsófia']
 MEN = ['Ákos', 'Botond', 'Csaba', 'Dénes', 'Endre', 'Farkas', 'Gellért', 'Huba', 'Iván', 'Keve', 'Lóránt', 'Márk', 'Nándor', 'Simon', 'Vilmos']
 
 def people(n):

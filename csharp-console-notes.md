@@ -79,7 +79,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | lektorálásra&nbsp;vár |
 |  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
 |  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
-|  | 17 | Vizsgaszintű feladatsorok | átdolgozás&nbsp;alatt |
+|  | 17 | Vizsgaszintű feladatsorok | lektorálásra&nbsp;vár |
 | V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | átdolgozás&nbsp;alatt |
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | átdolgozás&nbsp;alatt |
 |  | 20 | Statikus tagok és osztályok | átdolgozás&nbsp;alatt |
@@ -14014,13 +14014,15 @@ Mindegyik feladat csoportosítást kér; a fájlok a korábbi fejezetekből isme
 
 | | |
 |---|---|
-| **Témakör** | a 09. és a 12–16. fejezet eszközei együtt, hosszabb feladatokban: beolvasás saját osztályba, hiányzó adat kezelése, lekérdezések, csoportosítás, szótár, futó összeg, szomszédos elemek vizsgálata, fájlba írás |
-| **Előfeltétel** | 09. fejezet: beolvasás, `DateTime`, `TimeSpan`, fájlba írás; 12–14. fejezet: `Count`, `Sum`, `MaxBy`, `FirstOrDefault`, `Where`, `OrderBy`; 16. fejezet: `GroupBy`, `Dictionary` |
+| **Témakör** | a 09., a 12–14. és a 16. fejezet eszközei együtt, hosszabb feladatokban: beolvasás saját osztályba, hiányzó adat kezelése, lekérdezések, csoportosítás, szótár, futó összeg, szomszédos elemek vizsgálata, fájlba írás |
+| **Előfeltétel** | 09. fejezet: beolvasás, `DateTime`, `TimeSpan`, fájlba írás; 12–14. fejezet: `Count`, `Sum`, `MaxBy`, `FirstOrDefault`, `Where`, `OrderBy`; 16. fejezet: szótár, `TryGetValue`, `GroupBy`, összetett kulcs |
 | **Törzsfeladatok** | 17.1, 17.2, 17.4, 17.5 vagy 17.6 |
 | **Becsült idő** | kb. 12 tanóra |
 | **Forrás** | a 17.1–17.4 feladat Molnár Judit Zita feladatai és gyűjtései alapján készült |
 
 Ebben a fejezetben alig van új eszköz. Ami új, az a **méret**: egy adatfájl, hat–tíz kérdés, és neked kell eldöntened, melyikhez mi kell. Az első négy feladat még a megszokott formában halad, „Kapaszkodó” dobozokkal; az utolsó kettő már úgy szól, mint egy dolgozat vagy egy vizsga: magázó szöveggel, pontokkal, segítség nélkül.
+
+A fejezet az előlapon leírt rövid út utolsó állomása: a feladataihoz nem kell ugróutasítás (07. fejezet), kivételkezelés (10.), rekord (11.) és halmazművelet (15.).
 
 **Milyen sorrendben dolgozz?**
 
@@ -14038,12 +14040,13 @@ Ebben a fejezetben alig van új eszköz. Ami új, az a **méret**: egy adatfájl
 
 **Cél:** egy benzinkút két hónapnyi tankolását dolgozza fel a program: mennyi fogyott az egyes üzemanyagokból, mikor kellett újat rendelni, és melyik autó tankolt egy napon többször.
 
-**Adatfájl:** `fuel-log.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont), időrendben.
+**Adatfájl:** `fuel-log.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont), időrendben. A rendszámok között régi (`PDG-206`) és új alakú (`AD ZS-052`) is van; az újban szóköz is áll, ezért a rendszámot egyben, szövegként kezeld.
 
 ```text
 Idopont,Rendszam,Uzemanyag,Liter
 2026-10-01 06:12,AD ZS-052,95-ös benzin,56.4
 2026-10-02 05:08,PDG-206,100-as benzin,42.1
+2026-10-02 18:10,AA KR-104,95-ös benzin,30.5
 ```
 
 **Minta kimenet:**
@@ -14077,7 +14080,7 @@ Idopont,Rendszam,Uzemanyag,Liter
 
 > **Kapaszkodó: futó összeg, és két szempont szerinti csoport**
 >
-> **A „mikor fogyott el?” kérdésre a `Sum` nem felel**, mert csak a végösszeget adja. Itt végig kell menni az elemeken, és minden lépés után megnézni, hol tart az összeg. Ez a futó összeg (running total), és ciklus kell hozzá:
+> A „mikor fogyott el?” kérdésre a `Sum` nem felel, mert csak a végösszeget adja. Itt végig kell menni az elemeken, és minden lépés után megnézni, hol tart az összeg. Ez a **futó összeg** (running total), és ciklus kell hozzá:
 >
 > ```csharp
 > foreach (var g in refuels.GroupBy(r => r.Fuel))
@@ -14096,11 +14099,7 @@ Idopont,Rendszam,Uzemanyag,Liter
 > }
 > ```
 >
-> **„Ugyanaz az autó, ugyanazon a napon”:** két szempont, tehát összetett kulcs (16.6 feladat). Az időpontból a napot a `Date` adja, 0:00 órával:
->
-> ```csharp
-> refuels.GroupBy(r => new { r.Plate, r.Time.Date }).Where(g => g.Count() > 1)
-> ```
+> Az „ugyanaz az autó, ugyanazon a napon” két szempont, tehát **összetett kulcs** kell (16.6 feladat): `GroupBy(r => new { r.Plate, r.Time.Date })`. Az időpontból a napot a `Date` adja, 0:00 órával. A csoportok közül azok kellenek, amelyekben egynél több tankolás van.
 
 **Működés:**
 
@@ -14190,7 +14189,7 @@ Kelemen Rita;C#;91
 > }
 > ```
 >
-> **Melyiket mikor?** Ha a csoportokat egyszer kiírod, és kész, a `GroupBy` rövidebb. Ha a program később **többször rákeres** egy-egy kulcsra (4. kérdés), a szótár való rá: a `TryGetValue` azonnal megtalálja a listát, nem kell újra végigmenni az összes versenyzőn.
+> Hogy melyiket mikor: ha a csoportokat egyszer kiírod, és kész, a `GroupBy` rövidebb. Ha a program később **többször rákeres** egy-egy kulcsra (4. kérdés), a szótár való rá: a `TryGetValue` azonnal megtalálja a listát, nem kell újra végigmenni az összes versenyzőn.
 
 **Működés:**
 
@@ -14217,6 +14216,10 @@ Kelemen Rita;C#;91
 - Írd ki a verseny első öt helyezettjét a nyelvükkel. Mi történjen, ha az ötödik és a hatodik pontszáma egyenlő?
 - Készíts `results-by-language.txt` fájlt: minden nyelv alatt a versenyzői, pontszám szerint csökkenő sorrendben.
 - A verseny szervezői a 60 pont alattiakat nem hívják be a döntőbe. Melyik nyelvből jut be a legnagyobb **arányban** a mezőny?
+
+> **Háttér: ki volt Nemes Tihamér?**
+>
+> A feladat egy versenyről való, amely az ország egyik legismertebb informatikai diákversenye. A névadója, Nemes Tihamér (1895–1960) mérnök volt, és már akkor „gondolkodó” gépeken dolgozott, amikor számítógép még alig létezett. 1938-ban színes televíziós rendszerre nyújtott be szabadalmat, mozgó robotot épített, 1949-ben pedig egy sakkfeladványokat megoldó gép tervét mutatta be. Gondolatait a *Kibernetikai gépek* című könyve foglalja össze: 1962-ben, két évvel a halála után jelent meg, később németül és angolul is kiadták.
 
 ---
 
@@ -14259,7 +14262,7 @@ Név vagy nap (hh.nn), kilépés: üres sor: «»
 >
 > A sor eleje mindig öt karakter, ezért itt a tartomány (4.2 feladat) egyszerűbb, mint a `Split`: `line[..5]` a nap, `line[6..]` a nevek.
 >
-> **A kis- és nagybetű ne számítson:** a szótár létrehozásakor megadhatod, hogyan hasonlítsa össze a kulcsait.
+> A kis- és nagybetű ne számítson (két szöveg ilyen összehasonlítása a 13.4 feladatban volt): a szótár létrehozásakor megadhatod, hogyan hasonlítsa össze a kulcsait.
 >
 > ```csharp
 > Dictionary<string, List<string>> daysByName = new(StringComparer.OrdinalIgnoreCase);
@@ -14334,7 +14337,9 @@ Név vagy nap (hh.nn), kilépés: üres sor: «»
 >
 > Mindig nézd meg, mi történik a lista végén: ha a ciklus az `i + 2`. elemet kéri, akkor `Count - 2`-ig mehet.
 >
-> **Figyelj a beolvasásra:** a `TimeSpan.Parse("18:47")` 18 **órát** és 47 **percet** jelent. A `perc:másodperc` alakot darabold fel, és add át a részeit: `new TimeSpan(0, perc, másodperc)`.
+> Figyelj a beolvasásra: a `TimeSpan.Parse("18:47")` 18 **órát** és 47 **percet** jelent. A `perc:másodperc` alakot darabold fel, és add át a részeit: `new TimeSpan(0, perc, másodperc)`.
+>
+> *Más nyelvben:* a JavaScriptben nincs külön időtartam típus: két `Date` különbsége egy szám, az eltelt ezredmásodpercek száma. A Pythonban a `timedelta` felel meg a `TimeSpan` típusnak.
 
 **Működés:**
 
@@ -14361,6 +14366,10 @@ Név vagy nap (hh.nn), kilépés: üres sor: «»
 - Az óra melyik negyede volt a leggazdagabb?
 - A felhasználó adja meg a záporhoz tartozó másodperceket és darabszámot (nálunk 3 másodperc és 2 újabb észlelés).
 - Rajzolj percenként egy sort: `23:18 ****`.
+
+> **Háttér: miért éppen augusztusban?**
+>
+> Az augusztusi hullócsillagok neve Perseidák. A Föld minden évben ugyanakkor halad át azon a porsávon, amelyet a 109P/Swift–Tuttle üstökös hagyott maga után; a porszemek másodpercenként 59 kilométeres sebességgel érik el a légkört, és ott felizzanak. Az üstököst 1862-ben fedezték fel, és 133 év alatt kerüli meg a Napot. A raj a Perseus csillagképről kapta a nevét, mert a meteorok onnan látszanak kiindulni. A csúcs augusztus 12–13. táján van: ilyenkor sötét égbolton óránként 50–100 meteor látható, vagyis a feladat 62 észlelése egy átlagos óra.
 
 ---
 
@@ -14407,7 +14416,7 @@ Készítsen konzolos alkalmazást `RunningRace` néven, amely megoldja a követk
     10 km, férfi: Kelemen Simon (0:46:41)
     10 km, nő: Temesi Flóra (0:50:36)
     21 km, férfi: Nyerges Lóránt (1:49:14)
-    21 km, nő: Derzsi Zita (1:42:45)
+    21 km, nő: Derzsi Zsófia (1:42:45)
 6. feladat: Az átlagos tempó 10 km-en: 5:36 perc/km
 7. feladat: A legfiatalabb célba érők (2012): Lengyel Farkas, Lengyel Rita
 8. feladat:
@@ -14514,14 +14523,15 @@ Az `hourly-arrivals.txt` eleje:
 | Melyik a legnagyobb, legkorábbi…? | `MaxBy`, `MinBy`; holtversenynél `Max`, majd `Where` | 12.3 |
 | Van-e olyan…? Mindegyik…? | `Any`, `All` | 13.1 |
 | Kérjen be egy…, és írja ki az adatait! | `FirstOrDefault`, utána `is null` | 13.4 |
-| Sorolja fel azokat, amelyek… | `Where`, szükség szerint `OrderBy` | 14.1 |
+| Sorolja fel azokat, amelyek… | `Where`, szükség szerint `OrderBy` | 14.1, 14.4 |
 | Milyen különböző… vannak? | `Select`, `Distinct` | 14.3 |
 | Az első három… | `OrderBy`, **utána** `Take(3)` | 14.5 |
-| …-nként hány, mennyi? | `GroupBy` | 16.2 |
-| Többször keres egy kulcsra | `Dictionary` | 16.1, 17.2 |
+| …-nként hány, mennyi? | `GroupBy` | 16.2, 16.3 |
+| Többször keres egy kulcsra | `Dictionary`, `TryGetValue` | 3.7, 16.1, 17.2 |
 | Mikor érte el, mikor fogyott el? | futó összeg, `foreach` | 17.1 |
 | Egymás után, két… között | rendezés, majd `for` ciklus indexszel | 17.4 |
 | Egyszerre legfeljebb hány? | minden időpontban `Count`, közülük a legnagyobb | 17.6 |
+| Melyik van mindkettőben? Melyik csak az egyikben? | `Intersect`, `Except` (ha a 15. fejezetet is tanultad) | 15.1 |
 
 ## Összefoglalás
 
@@ -14556,14 +14566,16 @@ foreach (string line in lines)                                  // 1. beolvasás
     });
 }
 var arrived = rides.Where(r => r.HasArrived).ToList();          // 2. amiből számolni lehet, egyszer kiválogatva
-Console.WriteLine($"{rides.Count} indulás, {arrived.Count} érkezés, átlagosan {arrived.Average(r => r.Minutes):F1} perc");
+double averageMinutes = arrived.Average(r => r.Minutes);
+Console.WriteLine($"{rides.Count} indulás, {arrived.Count} érkezés, átlagosan {averageMinutes:F1} perc");
 
 foreach (var g in rides.GroupBy(r => r.Start.Date).OrderBy(g => g.Key))         // 3. naponként
 {
     Console.WriteLine($"{g.Key:MM. dd.}: {g.Count()} indulás, az első: {g.MinBy(r => r.Start).Name}");
 }
 
-foreach (var g in rides.GroupBy(r => new { r.Name, r.Start.Date }).Where(g => g.Count() > 1))   // 4. egy ember, egy nap
+var sameDay = rides.GroupBy(r => new { r.Name, r.Start.Date }).Where(g => g.Count() > 1);   // 4. egy ember, egy nap
+foreach (var g in sameDay)
 {
     Console.WriteLine($"{g.Key.Name} egy napon többször indult: {g.Key.Date:MM. dd.}");
 }
@@ -14615,6 +14627,8 @@ A leghosszabb szünet: 34,3 óra
 
 Előbb gondold végig papíron, utána futtasd le. A hosszú láncokat balról jobbra, lépésenként kövesd: mi van a kezedben az egyes hívások után?
 
+**1.** Számok és szavak:
+
 ```csharp
 #nullable disable
 int[] numbers = [12, 7, 30, 7, 18, 25, 12, 3];
@@ -14624,9 +14638,11 @@ Console.WriteLine($"A: {string.Join(" ", numbers.OrderByDescending(n => n).Take(
 Console.WriteLine($"B: {string.Join(" ", numbers.Take(3).OrderByDescending(n => n))}");
 Console.WriteLine($"C: {numbers.Where(n => n > 10).Average()}");
 Console.WriteLine($"D: {numbers.Sum() / numbers.Length} {numbers.Average()}");
-Console.WriteLine($"E: {string.Join(" ", words.GroupBy(w => w[0]).Where(g => g.Count() > 1).Select(g => $"{g.Key}:{g.MaxBy(w => w.Length)}"))}");
+var byInitial = words.GroupBy(w => w[0]).Where(g => g.Count() > 1);
+Console.WriteLine($"E: {string.Join(" ", byInitial.Select(g => $"{g.Key}:{g.MaxBy(w => w.Length)}"))}");
 Console.WriteLine($"F: {string.Join(" ", numbers.Distinct().Where(n => numbers.Count(x => x == n) == 2))}");
-Console.WriteLine($"G: {words.Where(w => w.Length > 10).Sum(w => w.Length)} {words.FirstOrDefault(w => w.StartsWith("sz")) is null}");
+string firstSz = words.FirstOrDefault(w => w.StartsWith("sz"));
+Console.WriteLine($"G: {words.Where(w => w.Length > 10).Sum(w => w.Length)} {firstSz is null}");
 
 int[] sorted = [.. numbers.Order()];
 int closest = int.MaxValue;
@@ -14636,6 +14652,71 @@ for (int i = 1; i < sorted.Length; i++)
 }
 Console.WriteLine($"H: {closest}");
 ```
+
+**2.** Hiányzó adat, futó összeg, szomszédok. Bence második köréhez nincs mért idő, ezt jelzi a 0.
+
+```csharp
+#nullable disable
+List<Lap> laps =
+[
+    new Lap { Runner = "Anna", Round = 1, Seconds = 55 },
+    new Lap { Runner = "Bence", Round = 1, Seconds = 58 },
+    new Lap { Runner = "Csilla", Round = 1, Seconds = 70 },
+    new Lap { Runner = "Anna", Round = 2, Seconds = 65 },
+    new Lap { Runner = "Bence", Round = 2, Seconds = 0 },       // nincs mért idő
+    new Lap { Runner = "Csilla", Round = 2, Seconds = 61 },
+];
+var timed = laps.Where(l => l.HasTime).ToList();
+
+Console.WriteLine($"A: {laps.Count} {timed.Count}");
+Console.WriteLine($"B: {laps.Min(l => l.Seconds)} {timed.Min(l => l.Seconds)}");
+Console.WriteLine($"C: {laps.Average(l => l.Seconds):F1} {timed.Average(l => l.Seconds):F1}");
+
+var complete = laps.GroupBy(l => l.Runner).Where(g => g.All(l => l.HasTime));
+Console.WriteLine($"D: {string.Join(" ", complete.Select(g => g.Key))}");
+
+var sums = timed.GroupBy(l => l.Runner).Select(g => $"{g.Key}:{g.Sum(l => l.Seconds)}");
+Console.WriteLine($"E: {string.Join(" ", sums)}");
+
+TimeSpan total = TimeSpan.FromSeconds(timed.Sum(l => l.Seconds));
+Console.WriteLine($"F: {total.Minutes} {total.Seconds} {total.TotalMinutes:F2}");
+
+int running = 0;
+string passed = "";
+foreach (Lap lap in timed)
+{
+    if (running < 180 && running + lap.Seconds >= 180)
+    {
+        passed = $"{lap.Runner}/{lap.Round}";
+    }
+    running += lap.Seconds;
+}
+Console.WriteLine($"G: {passed} {running}");
+
+var sorted = timed.OrderBy(l => l.Seconds).ToList();
+int biggest = 0;
+for (int i = 1; i < sorted.Count; i++)
+{
+    biggest = Math.Max(biggest, sorted[i].Seconds - sorted[i - 1].Seconds);
+}
+Console.WriteLine($"H: {biggest} {sorted[0].Runner} {sorted[^1].Runner}");
+
+var fastest = timed.GroupBy(l => l.Round).Select(g => $"{g.Key}:{g.MinBy(l => l.Seconds).Runner}");
+Console.WriteLine($"I: {string.Join(" ", fastest)}");
+
+var best = timed.GroupBy(l => l.Runner).Select(g => new { Runner = g.Key, Best = g.Min(l => l.Seconds) });
+Console.WriteLine($"J: {string.Join(" ", best.OrderByDescending(b => b.Best).Select(b => $"{b.Runner}:{b.Best}"))}");
+
+class Lap              // a rövidség kedvéért itt egy fájlban
+{
+    public string Runner { get; set; }
+    public int Round { get; set; }
+    public int Seconds { get; set; }
+    public bool HasTime => Seconds > 0;
+}
+```
+
+Ha a tíz sorral megvagy: mely sorok változnának, ha a hiányzó időt 0 helyett −1 jelölné, és a `HasTime` ugyanaz maradna?
 
 ## Kapott program: versenyjegyzőkönyv
 
@@ -14689,18 +14770,18 @@ Console.WriteLine($"A C#-osok átlaga: {csharp.Average(c => c.Points):F1} pont")
 
 ## Gyakorló feladatok
 
-Az 1–5. feladat új kérdés ismert adatokhoz, a 6–10. feladat egy-egy kis feladatsor.
+Az 1–7. feladat új kérdés a fejezet adataihoz, a 8. és a 9. feladat egy-egy önálló feladatsor.
 
-1. **Tankolás: hűséges vevők.** Melyik autó tankolt a legtöbbször? Kik azok, akik mindkét hónapban legalább kétszer jártak a kútnál?
-2. **Tankolás: óránként.** Írd ki óránként a tankolások számát, csak azokat az órákat, amikor legalább öt tankolás volt.
-3. **Verseny: csapatverseny.** Nyelvenként a három legjobb pontszám összege adja a csapat eredményét. Csak azok a nyelvek indulnak, ahol van legalább három versenyző. Ki nyer?
-4. **Meteorok: tízpercenként.** Írd ki tízperces szakaszonként az észlelések számát, és a szakasz első és utolsó észlelését.
-5. **Futóverseny: korosztályok.** Junior 20 év alatt, felnőtt 20–39, szenior 40 évtől (2026-ban). Korosztályonként az indulók száma és a 10 km-es átlagidő.
-6. **Futóverseny: párosítás.** Kérj be két rajtszámot. Ha mindketten ugyanazon a távon értek célba, írd ki, ki volt a gyorsabb, és mennyivel; különben írd ki, miért nem hasonlíthatók össze.
-7. **Csomagautomata: díj.** Aki 72 órán túl veszi át a csomagját, minden **megkezdett** többletnapért 500 forintot fizet. Írd ki csomagonként a díjat és az összes bevételt. (A `CS026` egy percet késett: 500 Ft. A `CS041` pontosan 24 órát: szintén 500 Ft.)
-8. **Csomagautomata: hétköznap és hétvége.** Átlagosan naponta hány csomag érkezett hétköznap, és hány hétvégén? (Vigyázz: a napok számával kell osztani, nem a csomagokéval.)
-9. **Vasút (12. fejezet).** A `trains.csv` alapján készíts teljes jelentést: típusonként a járatok száma, a pontosan indulók aránya, a legnagyobb késés; a jelentés kerüljön a `train-report.txt` fájlba.
-10. **Írj feladatsort!** Válassz egy adatfájlt a `data` mappából, írj hozzá hat kérdést pontszámokkal és minta kimenettel, oldd meg, majd cseréljétek ki a padtársaddal. Az a jó feladat, amelyik után nem kell visszakérdezni.
+1. **Tankolás: hűséges vevők és forgalmas órák.** Melyik autó tankolt a legtöbbször? Kik azok, akik mindkét hónapban legalább kétszer jártak a kútnál? Írd ki óránként is a tankolások számát, de csak azokat az órákat, amikor legalább öt tankolás volt.
+2. **Verseny: csapatverseny.** Nyelvenként a három legjobb pontszám összege adja a csapat eredményét. Csak azok a nyelvek indulnak, ahol van legalább három versenyző. Ki nyer?
+3. **Meteorok: tízpercenként.** Írd ki tízperces szakaszonként az észlelések számát, és a szakasz első és utolsó észlelését.
+4. **Futóverseny: korosztályok.** Junior 20 év alatt, felnőtt 20–39, szenior 40 évtől (2026-ban). Korosztályonként az indulók száma és a 10 km-es átlagidő.
+5. **Futóverseny: párosítás.** Kérj be két rajtszámot. Ha mindketten ugyanazon a távon értek célba, írd ki, ki volt a gyorsabb, és mennyivel; különben írd ki, miért nem hasonlíthatók össze.
+6. **Csomagautomata: díj.** Aki 72 órán túl veszi át a csomagját, minden **megkezdett** többletnapért 500 forintot fizet. Írd ki csomagonként a díjat és az összes bevételt. (A `CS026` egy percet késett: 500 Ft. A `CS041` pontosan 24 órát: szintén 500 Ft.)
+7. **Csomagautomata: hétköznap és hétvége.** Átlagosan naponta hány csomag érkezett hétköznap, és hány hétvégén? (Vigyázz: a napok számával kell osztani, nem a csomagokéval.)
+8. **Vasút (12. fejezet).** A `trains.csv` alapján készíts teljes jelentést: típusonként a járatok száma, a pontosan indulók aránya, a legnagyobb késés; a jelentés kerüljön a `train-report.txt` fájlba.
+9. **Írj feladatsort!** Válassz egy adatfájlt a `data` mappából, írj hozzá hat kérdést pontszámokkal és minta kimenettel, oldd meg, majd cseréljétek ki a padtársaddal. Az a jó feladat, amelyik után nem kell visszakérdezni.
+10. **Keresd meg!** A dátum és az idő kiírásában a formátum betűinek kis- és nagybetűs alakja mást jelent. Keresd meg a Microsoft Learn oldalán az egyéni dátum- és időformátumok leírását (*Custom date and time format strings*): mi a különbség a `HH` és a `hh`, az `MM` és az `mm`, a `ddd` és a `dddd` között? Mit ír ki a `{t:HH:MM}` egy augusztusi estén 23:05-kor? Nézd meg a `TimeSpan` formátumait is (*Custom TimeSpan format strings*): miért kell a kettőspont elé fordított perjel (`mm\\:ss`), és mit mutat a `hh\\:mm` egy 26 órás időtartamnál?
 
 > **Vizsgaszemmel.** A hosszú feladatsor nem nehezebb kérdésekből áll, csak többből; itt főleg az idő és a figyelem dönt.
 >
