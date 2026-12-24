@@ -16532,7 +16532,7 @@ Idő (perc): «135»
 > ```
 >
 > - **Mikor legyen egy metódus statikus?** Ha az eredménye csak a paramétereitől függ: ugyanarra a bemenetre mindig ugyanazt adja, és két hívás között nem őriz meg semmit (`Math.Sqrt(2)`, `UnitConverter.KmToMiles(100)`). Ha minden objektumnak saját adata van (két SIM-kártya, két hordó), példány kell.
-> - A `Math`, a `Console`, a `File` és a `Convert` is statikus osztály.
+> - A `Math` és a `Convert` ilyen statikus osztály. A `Console` és a `File` is statikus, pedig azok nem csak számolnak: konzolból és fájlrendszerből a program egyet lát, ezért ott sincs miből több példányt készíteni.
 > - A beolvasott számot magyar beállítású gépen tizedesvesszővel kell beírni (`36,6`): a `double.Parse` a gép területi beállítását használja.
 
 **Működés:**
@@ -16998,7 +16998,7 @@ Console.WriteLine(counter.All);             // C
 Console.WriteLine(Counter.All);             // D
 Console.WriteLine(Counter.Mine);            // E
 Counter.All = 10;                           // F
-Math math = new();                          // G
+new Math();                                 // G
 Console.WriteLine(Math.Max(3, 7));          // H
 Console.WriteLine(5.Stars());               // I
 Console.WriteLine(Math.PI);                 // J
@@ -17079,7 +17079,7 @@ class Player
 4. **Gépjárműadó.** A 19.3 feladat `Car` osztálya kapjon ellenőrző konstruktort (rendszám, év, teljesítmény) és `static Car Parse(string line)` gyártó metódust; a sorból építő konstruktor szűnjön meg. A díjsávok számai kerüljenek névvel ellátott állandókba.
 5. **Két kocka.** A `Die` osztály konstruktora az oldalak számát kapja; a `Roll()` dob. Először minden kockának legyen saját generátora: `private readonly Random random = new(2026);`. Dobj négyszer két hatoldalú kockával: mit veszel észre? Javítsd ki úgy, hogy a generátor közös legyen (`private static readonly`).
 6. **Bővítő metódusok szövegre.** `IsPalindrome` (elölről és hátulról ugyanaz, 4. fejezet), `WordCount` (a szavak száma), `Repeat(int times)` (a szöveg egymás után többször).
-7. **Bővítő metódusok számra és listára.** `IsEven` (`int`), `IsBetween(int min, int max)` (`int`), `SecondLargest` (`List<int>`: a második legnagyobb érték).
+7. **Bővítő metódusok számra és listára.** `IsEven` (`int`), `DigitSum` (`int`: a számjegyek összege), `SecondLargest` (`List<int>`: a második legnagyobb érték).
 8. **Kölcsönzés.** A 19. fejezet 7. gyakorló feladatában a díjszabás állandói és a díj kiszámítása kerüljön egy statikus `RentalRules` osztályba. Mi marad a `Rental` osztályban?
 9. **Statikus vagy nem?** Döntsd el, és indokold meg, melyik legyen statikus: a tanuló neve; az iskola neve egy olyan programban, amely egyetlen iskola tanulóit kezeli; az érettségi ponthatárai; egy metódus, amely egy számlista átlagát adja; a kosár végösszege; a következő kiadható számlaszám.
 10. **Keresd meg!** A C# 14-ben a bővítő tagoknak új írásmódja is van: az `extension` blokk. Keresd meg a Microsoft Learn oldalán ([`extension`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/extension))! Írd át vele a 20.4 feladat `FormatExtensions` osztályát. Mit tud az új írásmód, amit a régi nem? Próbáld ki egy `IsBlank` bővítő **tulajdonsággal**.
