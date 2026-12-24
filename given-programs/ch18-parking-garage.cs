@@ -1,5 +1,5 @@
 #nullable disable
-// Kapott program a 20. fejezethez: parkolóház.
+// Kapott program a 18. fejezethez: parkolóház.
 ParkingGarage garage = new();
 garage.Capacity = 3;
 garage.PricePerHour = 600;

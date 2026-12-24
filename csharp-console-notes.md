@@ -80,7 +80,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
 |  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
 |  | 17 | Vizsgaszintű feladatsorok | lektorálásra&nbsp;vár |
-| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | átdolgozás&nbsp;alatt |
+| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | lektorálásra&nbsp;vár |
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | átdolgozás&nbsp;alatt |
 |  | 20 | Statikus tagok és osztályok | átdolgozás&nbsp;alatt |
 |  | 21 | Öröklődés: ősosztály és leszármazott | átdolgozás&nbsp;alatt |
@@ -14798,26 +14798,57 @@ Az 1–7. feladat új kérdés a fejezet adataihoz, a 8. és a 9. feladat egy-eg
 
 | | |
 |---|---|
-| **Témakör** | az objektumorientált programozás eredete és három alapelve; egységbe zárás (encapsulation): az objektum maga vigyáz az adataira; `private` mező, `private set`; metódus, amely másik példányt kap; tulajdonság ellenőrzéssel (`get`, `set`); csak olvasható adatok |
-| **Előfeltétel** | 08. fejezet: osztály, tulajdonság, konstruktor; 10. fejezet: `throw`; 11. fejezet: érték- és referenciatípus |
+| **Témakör** | az objektumorientált programozás eredete és három alapelve; egységbe zárás (encapsulation): adat és művelet egy helyen; metódus, amely másik példányt kap; mező, `private`, `private set`; tulajdonság ellenőrzéssel (`get`, `set`, `value`); csak olvasható adatok, változtathatatlan objektum; privát segédmetódus |
+| **Előfeltétel** | 08. fejezet: osztály, tulajdonság, konstruktor, `ToString`; 10. fejezet: `try`–`catch`, `throw`; 11. fejezet: érték- és referenciatípus; a 18.5 feladathoz 09. fejezet (fájl beolvasása) és 13. fejezet (`FirstOrDefault`) |
+| **Törzsfeladatok** | 18.1, 18.2, 18.3, 18.4, 18.5 |
+| **Becsült idő** | kb. 9 tanóra |
 | **Forrás** | a 18.1 és a 18.2 feladat Molnár Judit Zita feladatai és gyűjtései alapján készült |
 
-A 08. fejezetben az osztály még csak „adattartó doboz” volt: mezők és tulajdonságok, amiket bárki átírhatott. Most az objektum **felelősséget** kap: ő dönti el, mit lehet vele csinálni, és nem enged rossz állapotba kerülni.
+A 08. fejezet óta írsz osztályokat, de azok eddig főleg adatot tartottak: összefogták, ami egy termékről vagy egy vonatról tudható, a program többi része pedig szabadon olvasta és írta az adataikat. A jegyzet következő hét fejezete arról szól, hogyan lesz az osztályból **önálló, felelős egység**: olyan objektum, amely maga vigyáz az adataira, és amelytől a program többi része csak kér valamit. Ez az **objektumorientált programozás** (object-oriented programming, röviden OOP). Mielőtt belevágsz, érdemes tudni, honnan jön, és miért így dolgozik ma a szakma nagy része.
+
+**Honnan jön?** Az 1960-as évek végére a számítógépek sokkal erősebbek lettek, és a rájuk írt programok nagyobbra nőttek, mint amekkorát az addigi módszerekkel kézben lehetett tartani. A nagy szoftverek később készültek el és többe kerültek a tervezettnél, sok volt bennük a hiba, és alig lehetett őket módosítani. 1968-ban a NATO Garmischban (Németország) rendezett szoftverfejlesztési konferenciáján a jelenség nevet is kapott: **szoftverválság** (software crisis).
+
+Gondold végig, mi a nehéz egy nagy programban. Ha egy adatot a program bármelyik sora átírhat, akkor egy hibás érték okát az egész programban kell keresni. Ha egy számítás tíz helyen van leírva, a szabály változásakor tíz helyen kell átírni, és egy biztosan kimarad. Néhány száz sornál ez még fejben tartható, több tízezer sornál már nem.
+
+A válasz egyik fele Norvégiából érkezett. Ole-Johan Dahl és Kristen Nygaard az oslói Norvég Számítóközpontban szimulációk írására tervezett nyelvet, vagyis olyan programokhoz, amelyek a valóság működését utánozzák. Az 1967-es **Simula 67** nyelvben jelent meg először az osztály, az objektum és az öröklődés. A gondolat lényege: a program minden „szereplőjének” legyen saját egysége, amelyben együtt vannak az adatai és a rajtuk végezhető műveletek.
+
+Magát az „objektumorientált” szót Alan Kay amerikai számítógéptudós használta először, 1967 táján. Kay később a Xerox kutatóközpontjában (PARC) a munkatársaival megalkotta a **Smalltalk** nyelvet (az első változata 1972-ben készült el), amely a későbbi objektumorientált nyelvek szinte mindegyikére hatott. A Simula és a Smalltalk nyomán született a C++ (1983), a Java (1995) és 2000-ben a C# is.
+
+**Miért dolgozik így ma is a szakma nagy része?**
+
+- A nagy program kisebb, önálló részekre bontható, és egy részt úgy lehet használni, hogy nem kell ismerni a belsejét. Te is így használod a `List<T>`, a `Random` vagy a `StreamReader` osztályt: nem tudod, mi van bennük, csak azt, mit lehet tőlük kérni.
+- Egy rész belseje kijavítható vagy kicserélhető úgy, hogy a program többi részéhez nem kell hozzányúlni.
+- Egy szabály egyetlen helyen áll: abban az osztályban, amelyikre vonatkozik.
+- Többen dolgozhatnak ugyanazon a programon, mert mindenki a saját osztályaiért felel.
+- A kész osztályok újra felhasználhatók. A .NET maga is több ezer kész osztály; az ablakos programokban (Windows Forms) minden gomb és szövegmező egy-egy objektum.
+
+Az objektumorientált programozás nem az egyetlen jó módszer, és nem mindenre ez a legjobb. A LINQ, amellyel az előző hat fejezetben dolgoztál, a funkcionális programozás ötleteire épül, és a mai C# mindkét világból merít. Nagy programot viszont ma is többnyire osztályokból építenek, és a vizsga konzolos feladata is jellemzően saját osztályt kér.
+
+**A három alapelv.** Az objektumorientált programozást három alapelvvel szokás leírni. A következő fejezetek ezeket veszik sorra:
+
+| Alapelv | Mit jelent? | Fejezet |
+|---|---|---|
+| **egységbe zárás** (encapsulation) | az adat és a rajta dolgozó műveletek egy egységben vannak, és az objektum belső adataihoz kívülről csak az objektum engedélyével lehet hozzáférni | 18–19 |
+| **öröklődés** (inheritance) | egy osztály átveheti egy másik osztály adatait és műveleteit, és kiegészítheti őket | 21–22 |
+| **polimorfizmus** (többalakúság, polymorphism) | ugyanarra a kérésre a különböző típusú objektumok a maguk módján válaszolnak | 23–24 |
+
+A 20. fejezet közben arról szól, ami nem egy-egy objektumhoz, hanem az egész osztályhoz tartozik (statikus tagok).
+
+> **Háttér: sejtek és üzenetek**
+>
+> Alan Kay eredetileg biológiát és matematikát tanult, és az objektumokat az élő sejtekhez hasonlította, vagy hálózatba kötött, önálló számítógépekhez: mindegyik zárt egység, a belsejébe kívülről nem lehet belenyúlni, és csak üzenetekkel érintkeznek egymással. Egy 2003-ban írt levelében így foglalta össze, mit jelent számára az objektumorientált programozás: üzenetküldést; az állapot helyi megőrzését, védelmét és elrejtését; és azt, hogy minden a lehető legkésőbb, futás közben dőljön el.
+>
+> A C# szóhasználatában az üzenet a metódushívás: a `sim.TopUp(5000)` megkéri a kártyát, hogy töltse fel magát, és a kártya dönti el, megteszi-e. Kay második gondolata az egységbe zárás, ennek a fejezetnek a témája; a harmadikról a polimorfizmus szól (23. fejezet).
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Osztály létrehozása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/osztaly-letrehozasa/), [Tulajdonságok](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/tulajdonsagok/), [Konstruktor, példányosítás](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-konstruktor-peldanyositas/), [Elérés és jelentés módosítók](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/eleres-es-jelentes-modositok/).
 
-**Egy osztály, egy fájl.** A feladatokban a fő program a `Program.cs` fájlban van, minden osztály a saját fájljában. A fájlok első sora továbbra is `#nullable disable` (9.1 feladat).
-
-**Adatfájlok.** Ahol a feladat fájlt olvas, a fájl a projekt `data` mappájába kerül, az útvonal pedig egyetlen helyen, a `Program.cs` elején, konstansban szerepel (9.1 feladat): `const string FilePath = "..\\..\\..\\data\\cars.csv";`.
-
-<!-- revízió: készül -->
-*A fejezet a revízió során készül el: a bevezetője (az objektumorientált programozás története), az új feladatai és a zárása még hiányzik.*
+**Egy osztály, egy fájl.** A feladatokban a főprogram a `Program.cs` fájlban van, minden osztály a saját fájljában (8.1). A fájlok első sora továbbra is `#nullable disable`.
 
 ---
 
 ## 18.1 Edzőpárok
 
-**Cél:** a kosárlabdaedzésen párokban gyakorolnak. Egy párba két olyan sportoló kerülhet, akiknek a kora legfeljebb 2 évvel tér el, és azonos a termetük. A program két sportoló adatait kéri be, és eldönti, egy párba kerülhetnek-e.
+**Cél:** a kosárlabdaedzésen párokban gyakorolnak. Egy párba két olyan sportoló kerülhet, akiknek a kora legfeljebb 2 évvel tér el, és azonos a termetük. A program két sportoló adatait kéri be, és eldönti, egy párba kerülhetnek-e. A kort, a termetet és a döntést nem a főprogram számolja ki: a sportoló objektumtól kell megkérdezni.
 
 **Minta kimenet:**
 
@@ -14835,9 +14866,9 @@ Szabó Áron: 15 éves, átlagos
 Egy párba kerülhetnek.
 ```
 
-> **Új elem: metódus, amely egy másik példányt kap paraméterként**
+> **Új elem: az adat és a művelet egy helyen; metódus, amely egy másik példányt kap**
 >
-> Egy objektum metódusa megkaphat egy **másik, ugyanolyan típusú** objektumot is. A metóduson belül a saját adataidat simán a nevükkel éred el, a másikét a paraméteren keresztül:
+> Az egységbe zárás első fele: ami egy sportolóról **tudható** (adat), és ami róla **kiszámolható vagy eldönthető** (művelet), ugyanabban az osztályban van. Az osztály metódusát a 8.3 feladatból ismered; az új az, hogy a metódus megkaphat egy **másik, ugyanolyan típusú** objektumot is:
 >
 > ```csharp
 > public bool CanPairWith(Person other, int year) =>
@@ -14845,19 +14876,19 @@ Egy párba kerülhetnek.
 >     && HeightCategory() == other.HeightCategory();
 > ```
 >
-> A hívás: `first.CanPairWith(second, 2026)`. Itt `first` a „saját”, `second` a „másik”.
->
-> Az `=>` utáni rövid alak (expression-bodied member) egysoros metódusokra való: ugyanaz, mint egy `{ return …; }` törzs.
+> - A hívás: `first.CanPairWith(second, CurrentYear)`. A metóduson belül a saját adatokat és metódusokat a nevükkel éred el (`AgeIn(year)`: ez a `first` kora), a másikét a paraméteren át (`other.AgeIn(year)`: ez a `second` kora).
+> - A `=>` jelet a számított tulajdonságnál láttad (8.3). Metódusnál ugyanazt jelenti: a törzs egyetlen kifejezés, és annak az értéke az eredmény. Ugyanaz, mint a `{ return …; }` törzs.
+> - A szabály (legfeljebb 2 év, azonos termet) egyetlen helyen áll. Ha az edző 3 évre módosítja, csak ezt a metódust kell átírni, akárhány helyen használja a program.
 >
 > Bővebben: [kifejezéstörzsű tagok](https://learn.microsoft.com/dotnet/csharp/programming-guide/statements-expressions-operators/expression-bodied-members)
 
 **Működés:**
 
 1. Készíts `Person` osztályt: `Name`, `BirthYear`, `HeightCm` tulajdonság (csak olvasható, a konstruktor állítja be).
-2. `AgeIn(int year)`: a sportoló kora az adott évben; ha akkor még nem született meg, `-1`.
+2. `AgeIn(int year)`: a sportoló kora az adott évben. Azért metódus és nem számított tulajdonság, mert kell hozzá egy külső adat: az év.
 3. `HeightCategory()`: `alacsony` (legfeljebb 160 cm), `átlagos` (161–179 cm), `magas` (legalább 180 cm). Használj `switch` kifejezést.
 4. `CanPairWith(Person other, int year)`: a fenti szabály.
-5. A fő programban egy **saját metódus** kérje be egy sportoló adatait, és adjon vissza egy `Person` objektumot. Kétszer hívd meg.
+5. A főprogramban egy **saját metódus** kérje be egy sportoló adatait, és adjon vissza egy `Person` objektumot. Kétszer hívd meg.
 6. Írd ki mindkét sportoló korát és termetét, majd a döntést. Az aktuális év legyen konstans (`const int CurrentYear = 2026;`).
 
 **Ellenőrizd:**
@@ -14866,9 +14897,9 @@ Egy párba kerülhetnek.
 |---|---|
 | A minta adatai | `Egy párba kerülhetnek.` |
 | 2009, 172 cm és 2012, 175 cm | `Nem kerülhetnek egy párba.` (3 év a különbség) |
-| 2009, 180 cm és 2011, 179 cm | `Nem…` (`magas` és `átlagos`) |
-| 2009, 160 cm és 2011, 161 cm | `alacsony` és `átlagos`, `Nem…` |
-| `AgeIn(2000)` egy 2009-es sportolóra | `-1` |
+| 2009, 180 cm és 2011, 179 cm | `Nem kerülhetnek egy párba.` (`magas` és `átlagos`) |
+| 2009, 160 cm és 2011, 161 cm | `alacsony` és `átlagos`: nem kerülhetnek egy párba |
+| A minta két sportolója fordított sorrendben | ugyanaz a döntés: a `first.CanPairWith(second, …)` és a `second.CanPairWith(first, …)` eredménye mindig egyezik |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -14879,7 +14910,7 @@ Egy párba kerülhetnek.
 
 ## 18.2 SIM-kártya
 
-**Cél:** a SIM-kártya PIN-kódját és egyenlegét csak a kártya „tudja” módosítani, és csak szabályosan. Háromszor elrontott PIN után a kártya letilt.
+**Cél:** a SIM-kártya PIN-kódját és egyenlegét csak a kártya módosíthatja, és csak szabályosan. Háromszor egymás után elrontott PIN-kód után a kártya letilt.
 
 **Minta kimenet:**
 
@@ -14902,39 +14933,45 @@ Egyenleg: 5000 Ft
 [P] PIN-csere  [F] feltöltés  [E] egyenleg  [K] kilépés: «K»
 ```
 
-> **Új elem: egységbe zárás (`private` mező, `private set`)**
+> **Új elem: mező, `private`, `private set`**
 >
-> Az **egységbe zárás** (encapsulation) azt jelenti, hogy az objektum belső adatait kívülről nem lehet közvetlenül átírni, csak az objektum metódusain keresztül, amelyek ellenőriznek.
+> <!-- pdf-breakable -->
 >
-> - **`private` mező:** csak az osztályon belül látszik. A PIN-kódot kívülről se olvasni, se írni nem lehet: `private string pin = "0000";`
-> - **`{ get; private set; }`:** kívülről olvasható, de csak az osztályon belül írható. Az egyenleget bárki lekérdezheti, de csak a `TopUp` növelheti.
-> - **Csak olvasható, számított tulajdonság:** `public bool IsLocked => failedAttempts >= MaxAttempts;` Nincs külön tárolva, mindig a mezőkből számolódik.
-> - **`const`:** fordításkor rögzített érték, nem változhat: `private const int MaxAttempts = 3;`
+> Az egységbe zárás második fele: az objektum belső adataihoz kívülről nem lehet közvetlenül hozzányúlni, csak az objektum metódusain át, és azok **ellenőriznek**. Aki a kártyát használja, annak nem kell tudnia, hogyan tárolja a kártya a PIN-kódot; elég azt tudnia, mit lehet tőle kérni.
+>
+> - **Mező** (field): az osztály saját változója. Az osztályon belül, de a metódusokon kívül áll, és az értékét az objektum addig őrzi, amíg az objektum létezik. Minden példánynak saját mezői vannak. A neve kisbetűvel kezdődik: `private string pin = "0000";`
+> - **`private`:** a tag csak az osztályon belül látszik. A PIN-kódot kívülről sem olvasni, sem írni nem lehet.
+> - **`{ get; private set; }`:** a tulajdonság kívülről olvasható, de csak az osztály metódusai írhatják. Az egyenleget bárki lekérdezheti, de csak a `TopUp` növelheti.
+> - A számított tulajdonság (8.3) mezőből is számolhat: `public bool IsLocked => failedAttempts >= MaxAttempts;`. A konstans (8.5) is lehet privát: `private const int MaxAttempts = 3;`.
 >
 > ```csharp
 > public bool TopUp(int amount)
 > {
->     if (amount <= 0)
+>     bool valid = amount > 0;
+>     if (valid)
 >     {
->         return false;                // rossz kérés: az objektum nem változik
+>         Balance += amount;
 >     }
->     Balance += amount;
->     return true;
+>     return valid;                    // rossz kérésre az objektum nem változik
 > }
 > ```
 >
-> Próbáld ki: a `Program.cs`-ben írd le, hogy `sim.Balance = 1000000;`. A fordító nem engedi, és ez így jó.
+> - A metódus nem ír a konzolra: az eredményt adja vissza, a kiírás a főprogram dolga. Így ugyanaz az osztály egy ablakos programban is használható.
+> - Írd be a főprogramba: `sim.` A felkínált listában csak a nyilvános tagok szerepelnek: `Balance`, `IsLocked`, `CheckPin`, `ChangePin`, `TopUp`. Ennyit kell ismernie annak, aki a kártyát használja.
+> - Próbáld ki: `sim.Balance = 1000000;`, majd `sim.pin = "1111";`. A fordító egyiket sem engedi (`CS0272`, illetve `CS0122`), és ez így jó.
+> - *Más nyelvben:* a JavaScriptben a kettőskereszttel kezdődő mező privát (`#pin`), és ezt a nyelv ott is betartatja. A Pythonban nincs `private`: az aláhúzással kezdődő név (`_pin`) csak megállapodás, a program kívülről ugyanúgy átírhatja.
 >
 > Bővebben: [hozzáférés-módosítók](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers), [Elérés és jelentés módosítók](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/eleres-es-jelentes-modositok/)
 
 **Működés:**
 
-1. `SimCard` osztály: a PIN kezdetben `0000`; számolja a sikertelen PIN-megadásokat.
-2. `CheckPin(string pinCode)`: igaz, ha jó a PIN. Jó PIN-nél a hibaszámláló nullázódik, rossznál nő. Letiltott kártyán mindig hamis.
-3. `ChangePin(string currentPin, string newPin)`: csak akkor cserél, ha a jelenlegi PIN jó, és az új pontosan 4 számjegy.
+1. `SimCard` osztály: a PIN-kód privát mező, kezdetben `0000`; egy másik privát mező számolja az egymás utáni hibás PIN-megadásokat. Az egyenleg (`Balance`) kívülről csak olvasható.
+2. `CheckPin(string pinCode)`: igaz, ha jó a PIN-kód. Jó kódnál a hibaszámláló nullázódik, rossznál nő. Letiltott kártyán mindig hamis.
+3. `ChangePin(string currentPin, string newPin)`: csak akkor cserél, ha a jelenlegi PIN-kód jó, és az új pontosan 4 számjegy.
 4. `TopUp(int amount)`: csak pozitív összeget fogad el.
-5. A főprogram menüt ad (`P`, `F`, `E`, `K`), kis- és nagybetűt is elfogad, és addig fut, amíg `K`-t nem választanak.
-6. Ha a kártya letilt, írja ki: `Háromszor hibás PIN. A kártya letiltva, csak a 112 hívható!`, és lépjen ki.
+5. `IsLocked`: számított tulajdonság; igaz, ha a hibák száma elérte a hármat (`MaxAttempts` konstans).
+6. A főprogram menüt ad (`P`, `F`, `E`, `K`), kis- és nagybetűt is elfogad, és addig fut, amíg `K`-t nem választanak. Az osztály egyik metódusa sem ír a konzolra.
+7. Ha a kártya letilt, a program írja ki: `Háromszor hibás PIN. A kártya letiltva, csak a 112 hívható!`, és lépjen ki.
 
 **Ellenőrizd:**
 
@@ -14953,33 +14990,593 @@ Egyenleg: 5000 Ft
 - `Call(int minutes)` metódus: percenként 30 Ft-ot von le, de csak akkor, ha van rá fedezet.
 - Letiltás után egy 8 jegyű PUK-kód oldja fel a kártyát.
 
----
-
-## 18.3 Tulajdonság ellenőrzéssel
-
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
-
----
-
-## 18.4 Csak olvasható adatok
-
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+> **Háttér: amit nem látsz, azt nem tudod elrontani**
+>
+> Az egységbe zárás mögötti gondolatot David Parnas kanadai szoftvermérnök írta le 1972-ben, egy máig sokat idézett cikkben, amely arról szólt, milyen szempontok szerint érdemes egy nagy programot részekre (modulokra) bontani. A válasza az **információelrejtés** (information hiding): minden rész rejtse el a többi elől, **hogyan** dolgozik, és csak azt mutassa meg, **mit** lehet tőle kérni.
+>
+> Így működik körülötted szinte minden. Az autót kormánnyal és pedálokkal vezeted, és nem kell tudnod, benzinmotor vagy villanymotor van-e a motorháztető alatt; ha kicserélik, ugyanúgy vezetsz tovább. A `SimCard` kormánya és pedáljai a nyilvános tagok. Hogy a kártya a PIN-kódot szövegként vagy másként tárolja, az a kártya dolga, és bármikor megváltoztatható úgy, hogy a főprogramot nem kell átírni.
 
 ---
 
-## 18.5 Záró feladat
+## 18.3 Termosztát
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy okostermosztát célhőmérsékletét a lakók állítják. A kiinduló osztályban a célhőmérséklet nyilvános **mező**: a program bármit beleírhat, egy elgépelés után 250 fokot is. Alakítsd át úgy, hogy a célhőmérséklet olyan tulajdonság legyen, amely csak 5 és 30 °C közötti értéket fogad el.
+
+**A kiinduló program:**
+
+```csharp
+#nullable disable
+class Thermostat
+{
+    public string room;
+    public double temp = 21;
+}
+```
+
+```csharp
+#nullable disable
+Thermostat thermostat = new();
+thermostat.room = "nappali";
+thermostat.temp = 250;                                  // elgépelés: 25,0 akart lenni
+Console.WriteLine($"{thermostat.room}: a cél {thermostat.temp:F1} °C");
+```
+
+**Minta kimenet** (az átalakított program):
+
+```text
+nappali: 19,5 °C, a cél 21,0 °C, a fűtés megy
+Új cél (°C, üres sor: vége): «250»
+Elutasítva: a cél 5 és 30 °C közé essen.
+Új cél (°C, üres sor: vége): «25»
+nappali: 19,5 °C, a cél 25,0 °C, a fűtés megy
+Új cél (°C, üres sor: vége): «huszonkettő»
+Számot írj be.
+Új cél (°C, üres sor: vége): «18,5»
+nappali: 19,5 °C, a cél 18,5 °C, a fűtés áll
+Új cél (°C, üres sor: vége): «»
+A beállított cél: 18,5 °C
+```
+
+> **Új elem: tulajdonság ellenőrzéssel (`get`, `set`, `value`)**
+>
+> A `{ get; set; }` rövidítés: a fordító készít mögé egy rejtett mezőt, a `get` kiolvassa, a `set` beleírja. Ha a kettő közül bármelyiknek más dolga is van, kiírod a mezőt és a két részt:
+>
+> ```csharp
+> private double target = 21;                     // a mező: itt van az adat
+>
+> public double Target                            // a tulajdonság: ezen át érik el
+> {
+>     get
+>     {
+>         return target;
+>     }
+>     set
+>     {
+>         if (value < MinTarget || value > MaxTarget)
+>         {
+>             throw new ArgumentOutOfRangeException(nameof(value), value, "Nem megengedett célhőmérséklet.");
+>         }
+>         target = value;
+>     }
+> }
+> ```
+>
+> - A **`get`** akkor fut le, amikor a tulajdonságot kiolvasod (`thermostat.Target`): amit visszaad, az a tulajdonság értéke.
+> - A **`set`** akkor fut le, amikor értéket adsz a tulajdonságnak (`thermostat.Target = 25;`). A kapott érték a **`value`** nevű, készen kapott paraméterben van.
+> - Ha a `set` kivételt dob (10.3), a mező nem változik: a régi cél marad érvényben.
+> - A mező és a tulajdonság neve csak a kezdőbetűben tér el: `target` a mező, `Target` a tulajdonság. A mezőhöz egyedül a `get` és a `set` nyúl; az osztály többi metódusa is a tulajdonságot használja, hogy az ellenőrzés mindig lefusson.
+> - Kívülről mindebből semmi nem látszik: a `thermostat.Target = 25;` ugyanúgy néz ki, mint a `{ get; set; }` idején. Ezért írsz az osztályokba a 08. fejezet óta tulajdonságot, és nem nyilvános mezőt: az ellenőrzés később is beletehető úgy, hogy a program többi részét nem kell átírni.
+>
+> Bővebben: [tulajdonságok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/properties)
+
+> **Jó tudni: mezőből tulajdonság a Visual Studióval**
+>
+> Állj a mező nevére, és válaszd az *Edit → Refactor → Encapsulate Field…* pontot (billentyűvel: Ctrl+R, majd Ctrl+E), vagy a csavarhúzó ikon (Ctrl + .) listájából az *Encapsulate field (and use property)* sort. A Visual Studio a mezőt privátra állítja, tulajdonságot ír mellé, és a program többi részében a mező nevét a tulajdonság nevére cseréli:
+>
+> ```csharp
+> private double target = 21;
+>
+> public double Target { get => target; set => target = value; }
+> ```
+>
+> A `get => target;` az egysoros `get` rövid alakja. Ez a tulajdonság még semmit nem ellenőriz, de a helye megvan: a `set` részt bontsd ki kapcsos zárójelek közé, és írd bele a vizsgálatot. Ez is refaktorálás (5.1): a program működése nem változott, csak a szerkezete.
+>
+> Bővebben: [Encapsulate Field](https://learn.microsoft.com/visualstudio/ide/reference/encapsulate-field)
+
+**Működés:**
+
+1. Készítsd el a kiinduló programot (az osztály külön fájlban), és futtasd: `nappali: a cél 250,0 °C`.
+2. Nevezd át a `temp` mezőt `target` névre az átnevező eszközzel (1.2). A `room` mező helyett legyen csak olvasható `Room` tulajdonság, amelyet a konstruktor állít be.
+3. A `target` mezőből készíts tulajdonságot a Visual Studióval (*Encapsulate Field*). Nézd meg, mi változott a `Program.cs` fájlban.
+4. Írd meg a `set` ellenőrzését. A két határ nyilvános konstans legyen: `MinTarget` (5) és `MaxTarget` (30).
+5. Új adat a mért hőmérséklet: `Current` (`{ get; set; }`), a kezdőértékét a konstruktor kapja. Az `IsHeating` számított tulajdonság: a fűtés akkor megy, ha a mért hőmérséklet a cél alatt van. Írj `ToString` metódust is.
+6. A főprogram létrehozza a nappali termosztátját (19,5 °C), kiírja, majd üres sorig új célt kér. A beírt szöveget a `double.TryParse` alakítja számmá; az értékadás `try` blokkban áll. Az elutasítás üzenetében a két határ a konstansokból jön: `Thermostat.MinTarget`.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A kiinduló program | `nappali: a cél 250,0 °C` |
+| `250` | `Elutasítva: a cél 5 és 30 °C közé essen.`; a cél 21,0 °C marad |
+| `25`, majd `18,5` | a fűtés előbb `megy`, aztán `áll` (a mért érték 19,5 °C) |
+| `5` és `30` | elfogadja: a határ még megengedett |
+| `4,9` és `30,1` | elutasítja |
+| `huszonkettő` | `Számot írj be.` |
+| `thermostat.target = 250;` a főprogramban | fordítási hiba (`CS0122`): a mező már privát |
+| A `set` végén `target = value;` helyett `Target = value;` | a program leáll: `Stack overflow.` A `set` önmagát hívja, vég nélkül (10.4) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A `Current` is ellenőrizzen: −50 és 60 °C közötti értéket fogadjon el.
+- A termosztát fél fokonként állítható. A `set` a megengedett értéket kerekítse fél fokra (`Math.Round(value * 2) / 2`): a 21,3-ból 21,5 lesz. Itt a `set` nem elutasít, hanem igazít. Melyik megoldás mikor jobb?
+
+---
+
+## 18.4 Számlák
+
+**Cél:** egy kisvállalkozás számlákat állít ki. A kiállított számlát utólag átírni nem szabad: ha hibás, **érvénytelenítő** (sztornó) számla készül róla ugyanakkora összeggel, ellenkező előjellel, utána pedig új, helyes számla. A programban ezért a számla adatai létrehozás után nem változhatnak. A második számlán elgépelték az összeget (12 000 Ft helyett 120 000 Ft): javítsd ki szabályosan.
+
+**Minta kimenet:**
+
+```text
+Sorszám    Kelt           Vevő             Nettó          Áfa        Bruttó
+2026/0001  2026. 03. 02.  Fehér Zalán     25 400 Ft     6 858 Ft     32 258 Ft
+2026/0002  2026. 03. 02.  Cseh Anna      120 000 Ft    32 400 Ft    152 400 Ft
+2026/0003  2026. 03. 05.  Barta Olivér     8 900 Ft     2 403 Ft     11 303 Ft
+2026/0004  2026. 03. 06.  Cseh Anna     -120 000 Ft   -32 400 Ft   -152 400 Ft  érvényteleníti: 2026/0002
+2026/0005  2026. 03. 06.  Cseh Anna       12 000 Ft     3 240 Ft     15 240 Ft  helyesbítés
+Nettó összesen: 46 300 Ft, áfa: 12 501 Ft, bruttó: 58 801 Ft
+Az eredeti számla változatlan: 2026/0002, 120 000 Ft
+Áfakulcs: 27%
+```
+
+> **Új elem: csak olvasható adatok, változtathatatlan objektum**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> public const int VatPercent = 27;               // állandó: minden számlára ugyanaz
+>
+> public string Number { get; }                   // csak olvasható: a konstruktor állítja be
+> public int Net { get; }
+>
+> public int Vat => Net * VatPercent / 100;       // számított: nincs tárolva
+> public int Gross => Net + Vat;
+> ```
+>
+> - A csak olvasható tulajdonságot a 8.2 feladatból ismered: értéket egyedül a konstruktor adhat neki. Ha egy osztálynak **minden** adata ilyen, az objektum a létrehozása után már nem változhat: ez a **változtathatatlan objektum** (immutable object). A rekord (11.3) ilyen típust készít egyetlen sorból; itt kézzel írod meg, mert a konstruktorban ellenőrizni is kell.
+> - Ami nem változhat, azt nem lehet elrontani. Nem kell `set`, nem kell ellenőrző metódus: elég a konstruktorban egyszer ellenőrizni. Az ilyen objektumot bármelyik metódusnak odaadhatod (8.4), nem tudja átírni.
+> - Ha mégis „módosítani” kell, **új objektum** készül, a régi megmarad. A `Cancel` metódus nem írja át a számlát, hanem visszaad egy másikat:
+>
+> ```csharp
+> public Invoice Cancel(string newNumber, DateTime day)
+> {
+>     return new Invoice(newNumber, Buyer, day, -Net, $"érvényteleníti: {Number}");
+> }
+> ```
+>
+> - Ugyanígy működik a `string` és a `DateTime` is: a `name.ToUpper()` és a `date.AddDays(1)` új értéket ad vissza, az eredeti nem változik.
+> - A konstanst az osztály nevével éred el (8.5): `Invoice.VatPercent`. A számított tulajdonság és a konstans sem kaphat értéket: `CS0200`, illetve `CS0131`.
+> - *Más nyelvben:* a JavaScript `const` szava mást jelent: csak azt tiltja, hogy a **változó** új értéket kapjon. A `const list = [1, 2];` után a `list.push(3)` működik, a lista tartalma változhat. A C# `const` értéke a kódba írt szám vagy szöveg, és minden példányra ugyanaz.
+
+> **Kapaszkodó: ki adhat neki értéket, és mikor?**
+>
+> | Írásmód | Ki adhat neki értéket? | Mikor? |
+> |---|---|---|
+> | `public int Stock { get; set; }` | bárki | bármikor |
+> | `public double Target { get { … } set { … } }` | bárki, de a `set` ellenőriz | bármikor |
+> | `public int Balance { get; private set; }` | csak az osztály metódusai | bármikor |
+> | `private string pin;` | csak az osztály metódusai; kívülről nem is látszik | bármikor |
+> | `public string Number { get; }` | csak a konstruktor | egyszer, létrehozáskor |
+> | `public int Gross => Net + Vat;` | senki: a többi adatból számolódik | – |
+> | `public const int VatPercent = 27;` | senki: a kódba van írva | – |
+>
+> A felső sorok engedékenyebbek, az alsók szigorúbbak. Azt válaszd, amelyik még éppen megfelel: amit senkinek nem kell átírnia, az ne legyen átírható.
+
+**Működés:**
+
+1. Az `Invoice` osztály adatai: `Number` (sorszám), `Buyer` (vevő), `IssuedOn` (a kiállítás napja), `Net` (nettó összeg forintban), `Note` (megjegyzés). Mind csak olvasható; a konstruktor állítja be őket.
+2. A konstruktor ellenőriz: üres sorszámra `ArgumentException`, nulla forintos összegre `ArgumentOutOfRangeException` kivételt dob. Negatív összeg lehet: az érvénytelenítő számláé az.
+3. Az áfakulcs (27%) nyilvános konstans; a `Vat` (áfa) és a `Gross` (bruttó összeg) számított tulajdonság. A mintaadatok nettó összege százzal osztható, így az áfa egész forint.
+4. A `Cancel(string newNumber, DateTime day)` új számlát ad vissza: ugyanaz a vevő, az összeg ellentettje, a megjegyzésben az eredeti számla sorszáma.
+5. A főprogram három számlát vesz fel egy listába (a minta első három sora). A sorszámot a `NumberFor(int serial)` metódus állítja elő (`2026/0001` alakban; a `D4` formátum négy számjegyre egészít ki).
+6. A második számla hibás. Próbáld meg átírni az összegét, és olvasd el a fordító üzenetét. Utána érvénytelenítsd, és állíts ki helyette új számlát 12 000 Ft-ról `helyesbítés` megjegyzéssel.
+7. Írd ki a számlákat fejléccel, alattuk az összesítést (`Sum`), végül azt, hogy az eredeti számla nem változott.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti lépések | a fenti kimenet; nettó összesen 46 300 Ft |
+| `invoices[1].Net = 12_000;`, illetve `invoices[1].Vat = 0;` | fordítási hiba (`CS0200`, *it is read only*): a számított tulajdonság is csak olvasható |
+| `Invoice.VatPercent = 5;` | fordítási hiba (`CS0131`): konstansnak nem adható érték |
+| Üres sorszámmal hozol létre számlát | `ArgumentException`: a számla létre sem jön |
+| A 2. és a 4. számla összege együtt | 0 Ft: a hibás számla és az érvénytelenítője kioltja egymást |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd át a számlát rekordra (11.3). Mit kapsz készen, és mit kell továbbra is kézzel megírnod?
+- A számlának fizetési határideje is van: a kiállítás után 8 nappal jár le. `DueOn` számított tulajdonság és `IsOverdue(DateTime today)` metódus. Miért metódus az utóbbi?
+
+---
+
+## 18.5 Esővízgyűjtő hordók
+
+**Cél:** záró feladat. Az iskolakertben három esővízgyűjtő hordó áll: a `tető` (200 liter), a `garázs` (120 liter) és a `kert` (80 liter). A `barrel-events.txt` fájl egy hét eseményeit tartalmazza; kézzel írták, hibás sorok is vannak benne. A hordó maga vigyáz arra, hogy a vízszintje 0 és az űrtartalma között maradjon. A program a szabálytalan eseményeket elutasítja, a végén összesít.
+
+**Adatfájl:** `barrel-events.txt` (UTF-8, fejléc nélkül; soronként egy esemény, a részeit szóköz választja el).
+
+| Példa | Jelentése |
+|---|---|
+| `eső tető 150` | 150 liter víz folyik a `tető` hordóba; ami nem fér bele, kifolyik |
+| `locsol kert 20` | 20 litert vennének ki a `kert` hordóból; ha nincs benne ennyi, a kérés elutasítva, a hordó nem változik |
+| `átönt tető kert` | a `tető` hordóból annyi víz kerül a `kert` hordóba, amennyi belefér |
+
+**Minta kimenet:**
+
+<!-- színek: 3:2-54 piros; 8:2-66 piros; 9:2-60 piros; 11:1-64 piros; 15:1-55 piros; 16:1-56 piros -->
+```text
+ 1. eső tető 150        +150 l
+ 2. eső garázs 90       +90 l
+ 3. locsol kert 20      elutasítva: csak 0 l van benne
+ 4. átönt tető kert     80 l került át
+ 5. locsol kert 35      -35 l
+ 6. eső tető 180        +130 l, 50 l kifolyt
+ 7. eső garázs 45       +30 l, 15 l kifolyt
+ 8. locsol garázs -15   elutasítva: a mennyiség csak pozitív lehet
+ 9. átönt garázs pince  elutasítva: nincs ilyen hordó: pince
+10. locsol tető 60      -60 l
+11. permetez kert 5     elutasítva: ismeretlen esemény: permetez
+12. átönt garázs kert   35 l került át
+13. locsol kert 80      -80 l
+14. átönt kert tető     0 l került át
+15. locsol garázs 90    elutasítva: csak 85 l van benne
+16. eső kert tíz        elutasítva: a mennyiség nem szám
+17. átönt tető tető     0 l került át
+18. locsol tető 100     -100 l
+
+A hordók állása:
+  tető     40/200 l
+  garázs   85/120 l
+  kert      0/80 l
+A hordókban 125 l víz van, kilocsoltak 275 l vizet, kifolyt 65 l.
+A legteltebb hordó: garázs (71%)
+Elutasított esemény: 6
+```
+
+> **Új elem: privát segédmetódus; a `private` az osztályra szól**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> public int PourInto(Barrel other)
+> {
+>     int amount = other == this ? 0 : Math.Min(Level, other.FreeSpace);
+>     Level -= amount;
+>     other.Level += amount;              // a másik hordó szintjét is írhatja
+>     return amount;
+> }
+>
+> private void CheckPositive(int liters)
+> {
+>     if (liters <= 0)
+>     {
+>         throw new ArgumentOutOfRangeException(nameof(liters), liters, "A mennyiség csak pozitív lehet.");
+>     }
+> }
+> ```
+>
+> - **A `private` az osztályra szól, nem az objektumra.** A `Level` kívülről csak olvasható, a `PourInto` mégis átírja a **másik** hordó szintjét (`other.Level += amount;`). Megteheti, mert ő is a `Barrel` osztály metódusa. A védelem a program többi részével szemben áll, nem a saját osztályoddal szemben.
+> - **Privát metódus:** metódus is lehet `private`. A `CheckPositive` segédmetódus: a `Fill` és a `Draw` is ezzel kezdődik, kívülről viszont nem hívható. Az ellenőrzés így egyszer van leírva.
+> - A `this` (8.3) az az objektum, amelyiken a metódus éppen dolgozik. Az `other == this` azt kérdezi: ugyanaz a hordó-e a kettő (8.4)? Önmagába senki nem tölt át.
+> - Háromféle helyzet, háromféle válasz (10.3). A `Fill` azt adja vissza, **mennyi** fért bele (`int`). A `Draw` azt, **sikerült-e** (`bool`), mert arra számítani kell, hogy a hordóban nincs elég víz. A nem pozitív mennyiség viszont hiba: arra **kivétel** jár.
+
+**Működés:**
+
+1. A `Barrel` osztály: `Name` és `Capacity` (csak olvasható); `Level` (a vízszint literben) és `Lost` (az eddig kifolyt víz), mindkettő kívülről csak olvasható; `FreeSpace` (szabad hely) és `FillRatio` (telítettség: 0 és 1 közötti tört) számított tulajdonság; `ToString`. A konstruktor nem pozitív űrtartalomra kivételt dob.
+2. `int Fill(int liters)`: a víz belefolyik, amennyi fér; a többi kifolyik, és a `Lost` értékét növeli. Az eredmény a befért mennyiség.
+3. `bool Draw(int liters)`: ha van a hordóban ennyi víz, kiveszi, és igazat ad; különben a hordó nem változik, és az eredmény hamis.
+4. `int PourInto(Barrel other)`: annyit tölt át a másik hordóba, amennyi van, és amennyi oda belefér. Az eredmény az áttöltött mennyiség.
+5. A `Fill` és a `Draw` nem pozitív mennyiségre `ArgumentOutOfRangeException` kivételt dob; az ellenőrzés privát segédmetódusban legyen.
+6. A főprogram egy listában létrehozza a három hordót, majd soronként feldolgozza a fájlt. A hordót a neve alapján keresi meg (`FirstOrDefault`, 13.4). A `try` egyetlen sort véd (10.2).
+7. A program minden eseményről egy sort ír ki a sorszámával: mi történt, vagy pirossal azt, hogy miért utasította el. Elutasítás jár az ismeretlen hordóra, az ismeretlen eseményre, a nem szám vagy nem pozitív mennyiségre, és arra a locsolásra, amelyhez kevés a víz.
+8. A végén írd ki a hordók állását, egy sorban az összes vizet és azt, hogy mennyit locsoltak ki és mennyi folyt ki, majd a legteltebb hordót (a telítettség százalékban, `P0` formátum) és az elutasított események számát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A `barrel-events.txt` | a fenti kimenet: 18 eseményből 6 elutasítva |
+| 6. sor (`eső tető 180`) | a hordóban 70 liter volt: 130 liter fér bele, 50 kifolyik |
+| 14. sor (`átönt kert tető`) | a `kert` üres: `0 l került át`, de ez nem hiba |
+| 17. sor (`átönt tető tető`) | `0 l került át`; az `other == this` vizsgálat nélkül `60 l került át` állna ott, pedig a szint nem változott |
+| Mérleg: a hordókban maradt, a kilocsolt és a kifolyt víz együtt | 125 + 275 + 65 = 465 liter: pontosan ennyi eső érkezett (150 + 90 + 180 + 45) |
+| `barrels[0].Level = 500;` a főprogramban | fordítási hiba (`CS0272`) |
+| `new Barrel("lyukas", 0)` | `ArgumentOutOfRangeException` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Melyik hordóból folyt ki a legtöbb víz? Hová érdemes nagyobb hordót tenni?
+- Új esemény: `ürít kert` (a hordó teljes tartalmát kiöntik). Hány helyen kell a programot módosítani?
+- A hordók neve és űrtartalma is fájlból jöjjön (`barrels.txt`), ne a kódból.
 
 ---
 
 ## Összefoglalás
 
-<!-- revízió: készül -->
-*A fejezet zárása (összefoglalás, „Mit ír ki?”, kapott program, gyakorló feladatok) a revízió során készül el.*
+- **Objektumorientált programozás:** a program önálló, felelős objektumokból áll. Három alapelve az egységbe zárás, az öröklődés és a polimorfizmus.
+- **Egységbe zárás:** az adat és a rajta dolgozó művelet egy osztályban van, és az objektum belső adataihoz kívülről csak a nyilvános tagjain át lehet hozzáférni.
+- **Mező:** az osztály saját változója (`private string pin;`). A `private` tag csak az osztályon belül látszik. A `private` az osztályra szól: egy metódus a másik, ugyanolyan típusú objektum privát tagjait is eléri.
+- `{ get; private set; }`: kívülről olvasható, csak az osztály metódusai írhatják. Változtatni metóduson át lehet, és a metódus ellenőriz.
+- Szabálytalan kérésre az objektum ne változzon. Amire a hívó számít, arra visszatérési érték a válasz (`bool`, `int`); ami hiba, arra kivétel. Az osztály metódusa nem ír a konzolra.
+- **Tulajdonság ellenőrzéssel:** saját mező, `get` és `set`; a kapott érték a `value`. Kívülről ugyanúgy használható, mint a `{ get; set; }`.
+- **Csak olvasható adat:** `{ get; }` (a konstruktor állítja be), számított tulajdonság (`=>`), `const`. Ha minden adat ilyen, az objektum változtathatatlan: „módosítás” helyett új objektum készül.
+- Egy metódus megkaphat egy másik, ugyanolyan típusú objektumot: `first.HasMoreThan(second)`.
+- Privát segédmetódus: az osztály belső munkájához való, kívülről nem hívható.
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+LoyaltyCard first = new("Fehér Zalán");
+LoyaltyCard second = new("Cseh Anna");
+
+Console.WriteLine(first.Collect(4_990) ? "Pont jóváírva." : "Hibás összeg.");
+Console.WriteLine(first.Collect(-500) ? "Pont jóváírva." : "Hibás összeg.");
+second.Collect(12_000);
+Console.WriteLine(second.Redeem(200) ? "Beváltva." : "Nincs elég pont.");
+Console.WriteLine(second.Redeem(100) ? "Beváltva." : "Nincs elég pont.");
+
+first.Email = "zalan@example.com";                       // a set ellenőriz, és beírja
+try
+{
+    second.Email = "nincs benne kukac";                  // a set kivételt dob, az adat nem változik
+}
+catch (ArgumentException)
+{
+    Console.WriteLine("Hibás e-mail-cím.");
+}
+
+Console.WriteLine(first);                                // a felülírt ToString
+Console.WriteLine(second);
+Console.WriteLine($"Több pontja van: {(first.HasMoreThan(second) ? first.Owner : second.Owner)}");
+
+class LoyaltyCard          // a rövidség kedvéért itt egy fájlban
+{
+    private const int ForintPerPoint = 100;              // szabály: névvel ellátott állandó
+    private string email = "";                           // privát mező: csak az osztály éri el
+
+    public string Owner { get; }                         // csak olvasható: a konstruktor állítja be
+    public int Points { get; private set; }              // kívülről olvasható, csak belülről írható
+    public bool HasEmail => email != "";                 // számított: nincs tárolva
+
+    public string Email                                  // tulajdonság ellenőrzéssel
+    {
+        get => email;
+        set
+        {
+            if (!value.Contains('@'))
+            {
+                throw new ArgumentException("Az e-mail-címben legyen @ jel.", nameof(value));
+            }
+            email = value;
+        }
+    }
+
+    public LoyaltyCard(string owner)
+    {
+        Owner = owner;
+    }
+
+    public bool Collect(int amount)
+    {
+        bool valid = amount > 0;
+        if (valid)
+        {
+            Points += amount / ForintPerPoint;
+        }
+        return valid;                                    // rossz kérésre az objektum nem változik
+    }
+
+    public bool Redeem(int points)
+    {
+        bool valid = points > 0 && points <= Points;
+        if (valid)
+        {
+            Points -= points;
+        }
+        return valid;
+    }
+
+    public bool HasMoreThan(LoyaltyCard other) => Points > other.Points;
+
+    public override string ToString() => $"{Owner}: {Points} pont{(HasEmail ? ", " + Email : "")}";
+}
+```
+
+A kimenete:
+
+```text
+Pont jóváírva.
+Hibás összeg.
+Nincs elég pont.
+Beváltva.
+Hibás e-mail-cím.
+Fehér Zalán: 49 pont, zalan@example.com
+Cseh Anna: 20 pont
+Több pontja van: Fehér Zalán
+```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd!
+
+**1.** Akkumulátor:
+
+```csharp
+Battery phone = new(40);
+phone.Charge(30);
+Console.WriteLine($"A: {phone.Percent}");
+phone.Charge(50);
+Console.WriteLine($"B: {phone.Percent} {phone.IsFull}");
+Console.WriteLine($"C: {phone.Use(120)} {phone.Percent}");
+Console.WriteLine($"D: {phone.Use(100)} {phone.Percent}");
+Battery spare = phone;
+spare.Charge(15);
+Console.WriteLine($"E: {phone.Percent}");
+Battery other = new(15);
+Console.WriteLine($"F: {phone.HasMoreThan(other)} {phone == other} {phone == spare}");
+try
+{
+    other.Label = "";
+    Console.WriteLine("G: átírva");
+}
+catch (ArgumentException)
+{
+    Console.WriteLine("G: kivétel");
+}
+Console.WriteLine($"H: [{other.Label}]");
+
+class Battery
+{
+    public const int MaxPercent = 100;
+    private string label = "névtelen";
+
+    public int Percent { get; private set; }
+    public bool IsFull => Percent == MaxPercent;
+
+    public string Label
+    {
+        get => label;
+        set
+        {
+            if (value == "")
+            {
+                throw new ArgumentException("A címke nem lehet üres.", nameof(value));
+            }
+            label = value;
+        }
+    }
+
+    public Battery(int percent)
+    {
+        Percent = percent;
+    }
+
+    public void Charge(int amount)
+    {
+        Percent = Math.Min(MaxPercent, Percent + amount);
+    }
+
+    public bool Use(int amount)
+    {
+        bool enough = amount <= Percent;
+        if (enough)
+        {
+            Percent -= amount;
+        }
+        return enough;
+    }
+
+    public bool HasMoreThan(Battery other) => Percent > other.Percent;
+}
+```
+
+**2.** Az előző blokk `Battery` osztályával: melyik sorok nem fordulnak le, és miért? Mit ír ki a program, ha a hibás sorokat törlöd?
+
+```csharp
+Battery phone = new(40);
+Console.WriteLine(phone.Percent);     // A
+phone.Percent = 100;                  // B
+phone.label = "telefon";              // C
+phone.Label = "telefon";              // D
+phone.IsFull = true;                  // E
+Console.WriteLine(phone.IsFull);      // F
+phone.Charge();                       // G
+Battery.MaxPercent = 90;              // H
+Console.WriteLine(phone.Label);       // I
+```
+
+## Kapott program: parkolóház
+
+A `ch18-parking-garage.cs` fájl a jegyzet `given-programs` mappájában van. Egy háromállásos parkolóház forgalmát követi. Lefut, de **a kimenete képtelenség**: nézd végig, mielőtt a kódhoz nyúlsz.
+
+```csharp
+#nullable disable
+ParkingGarage garage = new();
+garage.Capacity = 3;
+garage.PricePerHour = 600;
+
+string[] events = ["be", "be", "ki 2", "be", "be", "be", "ki 5", "ki 1", "ki 1", "ki 3", "ki 2"];
+foreach (string text in events)
+{
+    string[] parts = text.Split(' ');
+    if (parts[0] == "be")
+    {
+        garage.Occupied++;
+        Console.WriteLine($"Behajtás. Foglalt: {garage.Occupied}/{garage.Capacity}");
+    }
+    else
+    {
+        int fee = int.Parse(parts[1]) * garage.PricePerHour;
+        garage.Occupied--;
+        garage.Revenue += fee;
+        Console.WriteLine($"Kihajtás, {fee} Ft. Foglalt: {garage.Occupied}/{garage.Capacity}");
+    }
+}
+Console.WriteLine($"Bevétel: {garage.Revenue} Ft");
+
+class ParkingGarage
+{
+    public int Capacity;
+    public int PricePerHour;
+    public int Occupied;
+    public int Revenue;
+}
+```
+
+**Előbb értsd meg:**
+
+1. Melyik két sora képtelenség a kimenetnek, és miért?
+2. Ki vigyáz most arra, hogy a foglalt helyek száma 0 és a férőhelyek száma között maradjon?
+3. Mi történne, ha valaki a program közepére beírná, hogy `garage.Revenue = 0;`? Észrevenné ezt a fordító vagy a program?
+
+**Módosítsd:**
+
+1. Tedd a `ParkingGarage` osztályt külön fájlba, és zárd egységbe. A férőhelyek száma és az óradíj csak olvasható tulajdonság legyen, a konstruktor állítja be (nem pozitív értékre kivétel); a foglalt helyek száma és a bevétel kívülről csak olvasható.
+2. Írj `bool Enter()` és `bool Leave(int hours)` metódust. Tele parkolóházba nem lehet behajtani, üresből nem lehet kihajtani: ilyenkor semmi nem változik, és az eredmény `false`. A nem pozitív óraszám hiba: kivétel jár rá.
+3. Legyen `FreeSpaces` számított tulajdonság és `ToString`. A főprogramban ne maradjon számolás, amely a parkolóház dolga.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | van benne `Foglalt: 4/3` és `Foglalt: -1/3`; bevétel: 8400 Ft |
+| A javított program ugyanezekkel az eseményekkel | a hatodik esemény: `Megtelt.`; az utolsó kettő: `Érvénytelen kihajtás.`; bevétel: 5400 Ft |
+| `garage.Occupied = 0;` a főprogramban | fordítási hiba (`CS0272`) |
+| `new ParkingGarage(0, 600)` | `ArgumentOutOfRangeException` |
+
+## Gyakorló feladatok
+
+Mindegyikben külön fájlba kerüljön az osztály; a főprogram csak bekér, meghív és kiír.
+
+1. **Lámpa.** `Lamp` osztály: be van-e kapcsolva, és hány százalékos a fényereje (mindkettő kívülről csak olvasható). `Toggle()`, `Brighter()`, `Dimmer()`: a fényerő tízesével lép, és 10 és 100 között marad; kikapcsolt lámpán a fényerő nem változik.
+2. **Lépésszámláló.** A `StepCounter` a napi célt a konstruktorban kapja (nem pozitív célra kivétel). `Add(int steps)`, `Remaining` (a hátralévő lépések száma, sosem negatív), `IsGoalReached`. A megtett lépések száma kívülről csak olvasható.
+3. **Persely.** Csak a forintérméket fogadja el (5, 10, 20, 50, 100, 200). A tartalma kívülről nem látszik, csak az, hogy hány érme van benne. A `Break()` visszaadja az összeget, és onnantól a persely nem használható (`InvalidOperationException`, 10.3).
+4. **Két köridő.** `Lap` osztály perccel és másodperccel (csak olvasható; a másodperc 0 és 59 közötti, különben kivétel). `IsFasterThan(Lap other)`, `DifferenceSeconds(Lap other)`, `ToString` (`3:07` alakban).
+5. **Osztályzat.** `Grade` osztály `Value` tulajdonsággal, amely csak 1 és 5 közötti egészet fogad el, és `Text` számított tulajdonsággal (`elégtelen`, …, `jeles`). Kérj be jegyeket üres sorig; a hibásakat utasítsd el úgy, hogy a program ne álljon le.
+6. **Jelszó.** `Account` osztály: a jelszó privát mező, kiolvasni nem lehet, csak ellenőrizni (`bool Check(string password)`). A `ChangePassword(string current, string next)` akkor cserél, ha a régi jelszó jó, és az új legalább 8 karakter, van benne számjegy és nagybetű.
+7. **SIM-kártya.** A 18.2 feladat `TopUp` metódusa nem pozitív összegre dobjon kivételt; a `CheckPin` maradjon `bool`. Mit kell emiatt a főprogramban átírni? Indokold meg a 10.3 feladat szabályával, miért jó ez a felosztás.
+8. **Refaktorálás.** Vedd elő a 08. fejezet kapott programjának javított változatát (bevásárlókosár). A `CartItem` melyik adatát lehet kívülről elrontani? Zárd egységbe úgy, hogy a program kimenete ne változzon.
+9. **Kancsók.** Van egy 3 és egy 5 literes kancsód, egy vízcsap és egy lefolyó. Mérj ki pontosan 4 liter vizet! A 18.5 feladat `Barrel` osztályát egészítsd ki a `FillUp()` (színültig tölt) és az `Empty()` (kiönt) metódussal, és a lépéseket a programod hajtsa végre: minden lépés után írja ki a két kancsó állását. Hat lépés elég.
+10. **Keresd meg!** A `{ get; }` mellett létezik `{ get; init; }` tulajdonság is. Keresd meg a Microsoft Learn oldalán (*init accessor*): mikor kaphat értéket, és miben más, mint a `{ get; }`? (A 11.3 feladat `CS8852` hibája erről szólt.) Nézz utána a `field` kulcsszónak is (C# 14): hogyan rövidül vele a 18.3 feladat `Target` tulajdonsága? Mindkettőt próbáld ki.
+
+> **Vizsgaszemmel.** A konzolos feladat jellemzően kér saját osztályt, benne egy-két számoló metódussal vagy tulajdonsággal.
+>
+> - **A nevet a feladatlapról másold,** betűre pontosan: osztály, metódus, tulajdonság, paraméterek sorrendje.
+> - **Nézd meg, mit kér: metódust vagy tulajdonságot.** Ha paramétere van, biztosan metódus. A `car.Age` és a `car.Age()` nem ugyanaz.
+> - **A számoló metódus ne írjon a konzolra,** hanem adja vissza az eredményt. A kiírás a főprogram dolga.
+> - **Kezdd a legegyszerűbbel:** `{ get; set; }` tulajdonságokkal is minden kérdésre válaszolhatsz. A `private set` és az ellenőrzés akkor kerüljön bele, ha a feladat kéri, vagy ha marad időd.
 
 <!-- pdf-page-break -->
 
@@ -15561,65 +16158,8 @@ class Ticket
 }
 ```
 
-## Kapott program: parkolóház
-
-A `ch20-parking-garage.cs` fájl a jegyzet `given-programs` mappájában van. Egy háromállásos parkolóház forgalmát követi. Lefut, de **a kimenete képtelenség**: nézd végig, mielőtt a kódhoz nyúlsz.
-
-```csharp
-#nullable disable
-ParkingGarage garage = new();
-garage.Capacity = 3;
-garage.PricePerHour = 600;
-
-string[] events = ["be", "be", "ki 2", "be", "be", "be", "ki 5", "ki 1", "ki 1", "ki 3", "ki 2"];
-foreach (string text in events)
-{
-    string[] parts = text.Split(' ');
-    if (parts[0] == "be")
-    {
-        garage.Occupied++;
-        Console.WriteLine($"Behajtás. Foglalt: {garage.Occupied}/{garage.Capacity}");
-    }
-    else
-    {
-        int fee = int.Parse(parts[1]) * garage.PricePerHour;
-        garage.Occupied--;
-        garage.Revenue += fee;
-        Console.WriteLine($"Kihajtás, {fee} Ft. Foglalt: {garage.Occupied}/{garage.Capacity}");
-    }
-}
-Console.WriteLine($"Bevétel: {garage.Revenue} Ft");
-
-class ParkingGarage
-{
-    public int Capacity;
-    public int PricePerHour;
-    public int Occupied;
-    public int Revenue;
-}
-```
-
-**Előbb értsd meg:**
-
-1. Melyik két sora képtelenség a kimenetnek, és miért?
-2. Ki vigyáz most arra, hogy a foglalt helyek száma 0 és a férőhelyek száma között maradjon?
-3. Mi történne, ha valaki a program közepére beírná, hogy `garage.Revenue = 0;`?
-
-**Módosítsd:**
-
-1. Tedd a `ParkingGarage` osztályt külön fájlba, és zárd egységbe: a mezőkből csak kívülről olvasható tulajdonság legyen, a nevet, a férőhelyek számát és az óradíjat a konstruktor állítsa be.
-2. Írj `bool Enter()` és `bool Leave(int hours)` metódust. Tele parkolóházba nem lehet behajtani, üresből nem lehet kihajtani, és az órák száma legyen pozitív. Ha a kérés szabálytalan, semmi nem változik, és `false` az eredmény.
-3. Legyen `FreeSpaces` számított tulajdonság, `ToString`, és egy rövidebb konstruktor, amely 600 forintos óradíjjal dolgozik.
-4. Nyíljon egy második parkolóház is, 10 férőhellyel és 400 forintos óradíjjal. A `ParkingGarage.TotalRevenue` a két ház közös bevétele legyen.
-
-**Ellenőrizd:**
-
-| Mit csinálsz? | Mi az elvárt eredmény? |
-|---|---|
-| Az eredeti program | van benne `Foglalt: 4/3` és `Foglalt: -1/3`; bevétel: 8400 Ft |
-| A javított program ugyanezekkel az eseményekkel | a hatodik esemény: `Megtelt.`; az utolsó kettő: `Érvénytelen kihajtás.`; bevétel: 5400 Ft |
-| A második házban egy autó három órát parkol | annak a bevétele 1200 Ft, az összes bevétel 6600 Ft |
-| `garage.Occupied = 0;` a főprogramban | fordítási hiba |
+<!-- revízió: készül -->
+*A 20. fejezet kapott programja a revízió során készül el.*
 
 ## Gyakorló feladatok
 

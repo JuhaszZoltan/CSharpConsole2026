@@ -31,7 +31,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
 |  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
 |  | 17 | Vizsgaszintű feladatsorok | lektorálásra&nbsp;vár |
-| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | átdolgozás&nbsp;alatt |
+| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | lektorálásra&nbsp;vár |
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | átdolgozás&nbsp;alatt |
 |  | 20 | Statikus tagok és osztályok | átdolgozás&nbsp;alatt |
 |  | 21 | Öröklődés: ősosztály és leszármazott | átdolgozás&nbsp;alatt |

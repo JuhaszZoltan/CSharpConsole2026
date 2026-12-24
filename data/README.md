@@ -4,6 +4,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 
 - 09., 12–14. és 16. fejezet: `tools/gen_data_1.py` (seed: 20261210).
 - 10., 11., 15., 17., 25. és 29. fejezet: `tools/gen_data_2.py` (seed: 20261223).
+- 18. fejezet (`barrel-events.txt`): kézzel írt fájl, generátor nélkül.
 - 19–23. fejezet (`cars.csv`, `talks.csv`, `vehicles.csv`, `shapes.txt`, `animals.csv`): korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában).
 
 ## 09. fejezet: fájlkezelés
@@ -28,10 +29,11 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | `pizza-orders.csv` | 11.4 Rendelés állapota | 10 rendelés; az állapot a felsorolás angol neve; **két hibás állapottal**: elgépelt név (`Redy`, 8. sor) és kisbetűs név (`ready`, 11. sor); mind az öt állapot előfordul |
 | `parking.csv` | 11.5 Parkolóház | 30 parkolás egy napról, három járműtípus; **két hibás sorral**: ismeretlen típus (13. sor), nem létező szint (16. sor); időtartam a határon (pontosan 1, 2 és 3 óra; 1 óra 1 perc); többször használt helyek (az 1. szint 5. helyén három jármű); ugyanazon a helyen nincs két jármű egyszerre |
 
-## 19–20. fejezet: egységbe zárás, statikus tagok
+## 18–20. fejezet: egységbe zárás, statikus tagok
 
 | Fájl | Feladat | Mit tesztelnek a sorok |
 |---|---|---|
+| `barrel-events.txt` | 18.5 Esővízgyűjtő hordók | 18 esemény, kézzel írva, fejléc nélkül, szóközzel tagolva; **szándékosan hibás sorokkal**: locsolás üres hordóból (3. sor) és a készletnél többet kérve (15.), negatív mennyiség (8.), ismeretlen hordó (9.), ismeretlen esemény (11.), szöveg a mennyiség helyén (16.); túlcsordulás (6. és 7. sor); áttöltés üres hordóból (14.) és önmagába (17.) |
 | `cars.csv` | 19.3 Gépjárműadó | 18 autó 2006–2026 között; minden sávhatár mindkét oldala (0, 3, 4, 7, 8, 11, 12, 15, 16 éves); két 147 kW-os autó eltérő sávban |
 | `talks.csv` | 20.5 Konferencia | 19 előadás 3 napra (7/6/6), keverve; holtverseny a leghosszabb előadásnál (58 perc, 2 fő); Erdős Kristóf 3×, Rácz Zsolt és Nyári Dániel 2× ad elő |
 
