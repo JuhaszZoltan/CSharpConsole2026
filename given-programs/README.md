@@ -29,6 +29,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch23-ticket-office.cs` | 23 – jegypénztár | – | `Ticket` (a fájl végén) |
 | `ch24-smart-home.cs` | 24 – okosotthon | – | `Lamp`, `Heater` (a fájl végén) |
 | `ch25-taxi-meter.cs` | 25 – taxióra (az eredménye a pontos időtől is függ) | – | – |
+| `ch26-high-scores.cs` | 26 – pontszámtábla (a projektbe a `Microsoft.Data.Sqlite` NuGet-csomag kell; a `scores.db` adatbázist a program hozza létre) | – | – |
 | `ch29-unfinished.cs` | 29 – félbemaradt megoldás (szándékosan nem fordul le) | `used-cars.csv` | `UsedCar` (a fájl végén) |
 | `chA-bouncing-ball.cs` | Kiegészítő A – pattogó labda | – | – |
 

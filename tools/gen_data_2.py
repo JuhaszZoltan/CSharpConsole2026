@@ -1,4 +1,4 @@
-# Adatgenerátor a jegyzet 10., 11., 15., 17., 25. és 29. fejezetéhez. Rögzített seed, kitalált adatok.
+# Adatgenerátor a jegyzet 10., 11., 15., 17., 25., 26. és 29. fejezetéhez. Rögzített seed, kitalált adatok.
 # Futtatás a jegyzet gyökeréből: python tools/gen_data_2.py
 import random, datetime
 SEED = 20261223
@@ -231,3 +231,32 @@ autumn.sort(key=lambda x: (x[2], x[0]))                                 # terem,
 HEAD = 'Leltari_szam,Megnevezes,Terem,Allapot'
 write('inventory-spring.csv', [HEAD] + [','.join(x) for x in INV])
 write('inventory-autumn.csv', [HEAD] + [','.join(x) for x in autumn])
+
+# ---------- 26.1–26.5 pizza-menu.csv, pizza-order-log.csv (az étlap és egy nap rendelései; a Calzone szándékosan kimarad a rendelésekből) ----------
+MENU = [('Margherita', 2490, 'igen'), ('Hawaii', 2990, 'nem'), ('Songoku', 3190, 'nem'), ('Négysajtos', 3390, 'igen'),
+        ('Vegetáriánus', 2890, 'igen'), ('Diavola', 3290, 'nem'), ('Húsimádó', 3690, 'nem'), ('Tonhalas', 3490, 'nem'),
+        ('Capricciosa', 3390, 'nem'), ("Dell'Orto", 2990, 'igen'), ('Prosciutto', 3090, 'nem'), ('Calzone', 3590, 'nem')]
+write('pizza-menu.csv', ['Nev,Ar,Vegetarianus'] + [f'{n},{p},{v}' for n, p, v in MENU])
+random.seed(SEED + 10)
+ordered = [n for n, p, v in MENU if n != 'Calzone']
+weights = [9, 6, 7, 4, 3, 5, 4, 2, 3, 2, 3]
+STATES = ['Delivered'] * 24 + ['Ready'] * 3 + ['Preparing'] * 4 + ['Received'] * 5
+for i in random.sample(range(24), 4):                                   # négy régebbi rendelést töröltek
+    STATES[i] = 'Cancelled'
+log = [f'{201 + i},{random.choices(ordered, weights)[0]},{random.choices([1, 2, 3], [6, 3, 1])[0]},{s}' for i, s in enumerate(STATES)]
+write('pizza-order-log.csv', ['Azonosito,Pizza,Darab,Allapot'] + log)
+
+# ---------- 26.6 rental-items.csv, rental-log.csv (vízi eszközök kölcsönzője; a nap eleje 14:00-ig, három eszköz még kint van) ----------
+ITEMS = [('K1', 'kajak', 2400), ('K2', 'kajak', 2400), ('K3', 'kajak', 2400), ('S1', 'SUP', 2800), ('S2', 'SUP', 2800),
+         ('S3', 'SUP', 2800), ('V1', 'vízibicikli', 4000), ('V2', 'vízibicikli', 4000), ('E1', 'elektromos csónak', 7200)]
+write('rental-items.csv', ['Kod,Tipus,Oradij'] + [f'{c},{t},{f}' for c, t, f in ITEMS])
+random.seed(SEED + 11)
+rentals = []
+for code, kind, fee in ITEMS:
+    t = DT(2026, 7, 18, 9, 0) + TD(minutes=random.randint(0, 70))
+    while t < DT(2026, 7, 18, 13, 40):
+        end = t + TD(minutes=random.choice([25, 30, 40, 55, 60, 65, 85, 90, 115, 120, 150]))
+        rentals.append((t, code, end))
+        t = end + TD(minutes=random.randint(8, 45))
+rentals.sort()
+write('rental-log.csv', ['Eszkoz,Kezdes,Vege'] + [f'{c},{s:%H:%M},{"" if e > DT(2026, 7, 18, 14, 0) else format(e, "%H:%M")}' for s, c, e in rentals])

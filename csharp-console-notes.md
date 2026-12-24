@@ -88,7 +88,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | lektorálásra&nbsp;vár |
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
-|  | 26 | Adatbázis-kezelés (SQLite) | készül |
+|  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
 | VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | készül |
 |  | 28 | Adatszerkezetek | készül |
 | VIII. Vizsga | 29 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
@@ -21288,8 +21288,1126 @@ static void PrintFare(int km)
 
 # 26 – Adatbázis-kezelés (SQLite)
 
-<!-- revízió: készül -->
-*Új fejezet, a revízió során készül el.*
+| | |
+|---|---|
+| **Témakör** | adatbázis a programból: SQLite, a `Microsoft.Data.Sqlite` NuGet-csomag; kapcsolat, parancs, paraméter, olvasó; `CREATE TABLE`, `INSERT`, `SELECT`, `UPDATE`, `DELETE`; SQL injection és a paraméteres lekérdezés; tranzakció; két tábla, idegen kulcs, `JOIN`; hiányzó érték (`NULL`); LINQ vagy SQL |
+| **Előfeltétel** | 25.4 feladat: osztálykönyvtár, több projekt; 16. fejezet: csoportosítás, listából szótár; 11.3–11.4 feladat: rekord, felsorolás; 10. fejezet: kivételkezelés; 09. fejezet: fájlkezelés |
+| **Törzsfeladatok** | 26.1, 26.2, 26.3, 26.4, 26.6 |
+| **Becsült idő** | kb. 14 tanóra |
+
+A 11.4 feladat pizzériájában a rendelés állapotát a program léptette, de a változás a program végén elveszett: a következő indításkor minden elölről kezdődött. A 9.6 feladat óta tudsz fájlba menteni, a fájlt viszont mindig egészben kell beolvasni és egészben újraírni, és egyszerre csak egy program dolgozhat vele biztonságosan.
+
+Az **adatbázis** erre a két gondra felel. Az adat a lemezen él, a program csak azt a néhány sort kéri el vagy írja át, amelyre éppen szüksége van, és ugyanazt az adatbázist több program is használhatja. Az adatbázis nyelvét, az SQL-t az adatbázis-kezelés tantárgy tanítja részletesen. Ez a fejezet arról szól, hogyan **beszél a programod** az adatbázissal: hogyan küld neki SQL-utasítást, hogyan adja át az értékeket, és hogyan lesz a válasz soraiból objektum.
+
+A fejezet az SQLite adatbázis-kezelőt használja: nem kell hozzá semmit telepíteni és elindítani, az egész adatbázis egyetlen fájl. Más adatbázis-kezelővel (MySQL, SQL Server) ugyanez a négy lépés ismétlődik más osztálynevekkel: kapcsolat, parancs, paraméter, olvasó.
+
+**Olvasnivaló a fejezethez:** [Microsoft.Data.Sqlite overview](https://learn.microsoft.com/dotnet/standard/data/sqlite/) (Microsoft Learn).
+
+---
+
+## 26.1 Az első adatbázis
+
+**Cél:** a pizzéria étlapja a `pizza-menu.csv` fájlban van. A betöltő program adatbázist készít belőle: létrehozza a `pizzeria.db` fájlt, benne a `pizzas` táblát, és beszúrja a tizenkét pizzát. A következő feladatok programjai már ebből az adatbázisból dolgoznak.
+
+**Adatfájl:** `pizza-menu.csv` (UTF-8, fejléccel, az elválasztó vessző): név, ár, vegetáriánus-e (`igen` vagy `nem`).
+
+```text
+Nev,Ar,Vegetarianus
+Margherita,2490,igen
+Hawaii,2990,nem
+```
+
+**Minta kimenet:**
+
+```text
+Az étlap betöltve: 12 pizza.
+```
+
+> **Új elem: adatbázis, NuGet-csomag, kapcsolat és parancs**
+>
+> <!-- pdf-breakable -->
+>
+> - **Adatbázis:** táblákban tárolt adat. A tábla sorokból és oszlopokból áll, mint a CSV-fájl, de minden oszlopnak neve és típusa van, és a sorok között nem a programod keres, hanem az adatbázis-kezelő. A kérdéseket és az utasításokat SQL nyelven kapja.
+> - **SQLite:** olyan adatbázis-kezelő, amely nem külön futó kiszolgáló, hanem a programodba épülő könyvtár. Az egész adatbázis egyetlen fájl, itt a `pizzeria.db`.
+> - **NuGet-csomag:** mások által megírt, letölthető osztálykönyvtár. A 25.3 feladat tesztprojektjében az xUnit is csomag volt, csak azt a sablon tette a projektbe. Az SQLite kezeléséhez a `Microsoft.Data.Sqlite` csomag kell; ezt te telepíted (a 3. lépés).
+>
+> A program és az adatbázis között mindig ugyanaz a négy lépés játszódik le:
+>
+> ```csharp
+> using SqliteConnection connection = new("Data Source=pizzeria.db");   // 1. kapcsolat: melyik fájl?
+> connection.Open();
+>
+> using SqliteCommand command = connection.CreateCommand();              // 2. parancs: egy SQL-utasítás
+> command.CommandText = "INSERT INTO pizzas (name, price, vegetarian) VALUES ($name, $price, $vegetarian)";
+> command.Parameters.AddWithValue("$name", "Margherita");                // 3. paraméterek: az értékek
+> command.Parameters.AddWithValue("$price", 2490);
+> command.Parameters.AddWithValue("$vegetarian", true);
+> int rows = command.ExecuteNonQuery();                                  // 4. végrehajtás: 1 sor került be
+> ```
+>
+> - **Kapcsolat (`SqliteConnection`):** a zárójelben álló kapcsolati szöveg (connection string) mondja meg, melyik fájl az adatbázis. Ha a fájl még nincs meg, az `Open` létrehozza.
+> - **Parancs (`SqliteCommand`):** egy SQL-utasítás, a szövege a `CommandText` tulajdonságban van. Az SQL kulcsszavait nagybetűvel, a táblák és az oszlopok nevét kisbetűvel írjuk.
+> - **Paraméter:** az utasításban az érték helyén `$` jellel kezdődő név áll, az értéket az `AddWithValue` adja meg. Hogy miért nem fűzzük az értéket egyszerűen a szövegbe, azt a 26.3 feladat mutatja meg.
+> - **Végrehajtás:** az `ExecuteNonQuery` olyan utasításhoz való, amely nem ad vissza sorokat (`CREATE TABLE`, `INSERT`, `UPDATE`, `DELETE`). A visszatérési értéke az érintett sorok száma.
+> - **A `using`** a kapcsolatot és a parancsot a metódus végén lezárja, ahogy a 9.1 feladatban a fájl olvasóját.
+>
+> A táblát is SQL-utasítás hozza létre. A hosszabb utasítást több sorba írjuk, `@"…"` szövegként (4.8):
+>
+> ```sql
+> CREATE TABLE pizzas (
+>     id INTEGER PRIMARY KEY,
+>     name TEXT NOT NULL,
+>     price INTEGER NOT NULL,
+>     vegetarian INTEGER NOT NULL
+> );
+> ```
+>
+> - **`INTEGER PRIMARY KEY`:** az elsődleges kulcs minden sort egyértelműen azonosít. Ha beszúráskor nem adsz neki értéket, az adatbázis ad sorszámot: 1, 2, 3 és így tovább.
+> - **`NOT NULL`:** az oszlop nem maradhat üresen.
+>
+> | C# | SQLite | Megjegyzés |
+> |---|---|---|
+> | `int`, `long` | `INTEGER` | |
+> | `double` | `REAL` | |
+> | `string` | `TEXT` | |
+> | `bool` | `INTEGER` | 0 vagy 1: külön logikai típus nincs |
+> | `DateTime`, `TimeOnly` | `TEXT` | szövegként tárolódik: `2026-12-24 09:30:00`, illetve `14:05:00` |
+>
+> Bővebben: [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/), [adattípusok](https://learn.microsoft.com/dotnet/standard/data/sqlite/types), [NuGet-csomag telepítése Visual Studióban](https://learn.microsoft.com/nuget/quickstart/install-and-use-a-package-in-visual-studio)
+
+**Működés:**
+
+1. Új konzolos projekt, a neve `Pizzeria.Setup`. A megoldás neve (*Solution name*) legyen `Pizzeria`, és a *Place solution and project in the same directory* négyzet ne legyen bejelölve: a megoldásba több projekt kerül.
+2. Új osztálykönyvtár a megoldásba `Pizzeria.Core` néven (25.4); a `Class1.cs` fájlt töröld. A `Pizzeria.Setup` hivatkozzon a `Pizzeria.Core` projektre.
+3. Telepítsd a csomagot a **könyvtárba**: jobb klikk a `Pizzeria.Core` projekten → *Manage NuGet Packages…* → *Browse* fül → keresd meg: `Microsoft.Data.Sqlite` → *Install*. A programok a könyvtáron keresztül kapják meg, nekik nem kell külön telepíteni.
+4. A megoldás mappájában (ahol a `Pizzeria.slnx` fájl van) hozz létre egy `data` mappát, és másold bele a `pizza-menu.csv` fájlt. Az adatbázis is ide kerül: így a megoldás minden programja ugyanazt a fájlt éri el.
+5. A könyvtárban készítsd el a `PizzeriaDb` osztályt az alábbi doboz szerint. Az `AddPizza(string name, int price, bool isVegetarian)` metódust te írod meg a négy lépés mintájára.
+6. A `Program.cs` létrehozza a `PizzeriaDb` objektumot és a táblát, soronként beolvassa a fájlt (9.1), minden sorra meghívja az `AddPizza` metódust, a végén kiírja a pizzák számát.
+
+<!-- revízió: készül (képernyőkép: NuGet-csomag telepítése) -->
+
+![Helykitöltő: ide képernyőkép kerül a NuGet-csomagkezelőről (a Browse fülön a Microsoft.Data.Sqlite csomag kijelölve, jobbra az Install gomb).](img/placeholder-26-nuget.svg)
+
+> **Kapaszkodó: az adatbázis osztálya és a közös `data` mappa**
+>
+> <!-- pdf-breakable -->
+>
+> A program a saját `bin\Debug\net10.0` mappájából indul. A megoldás mappája innen négy szinttel feljebb van, eggyel feljebb, mint a 9. fejezet óta megszokott projektmappa:
+>
+> ```text
+> Pizzeria\                     a megoldás mappája
+>   Pizzeria.slnx
+>   data\
+>     pizza-menu.csv
+>     pizzeria.db               a betöltő program hozza létre
+>   Pizzeria.Core\
+>   Pizzeria.Setup\
+>     bin\Debug\net10.0\        innen indul a program
+> ```
+>
+> Ezért a `Program.cs` elején: `const string DataFolder = "..\\..\\..\\..\\data\\";`, az adatbázis pedig: `PizzeriaDb db = new(DataFolder + "pizzeria.db");`.
+>
+> ```csharp
+> #nullable disable
+> using Microsoft.Data.Sqlite;
+>
+> namespace Pizzeria.Core;
+>
+> public class PizzeriaDb
+> {
+>     private readonly string connectionString;
+>
+>     public PizzeriaDb(string path)
+>     {
+>         connectionString = $"Data Source={path}";
+>     }
+>
+>     private SqliteConnection Open()
+>     {
+>         SqliteConnection connection = new(connectionString);
+>         connection.Open();
+>         return connection;
+>     }
+>
+>     // ide kerülnek a metódusok
+> }
+> ```
+>
+> Az első két metódus kész; az `AddPizza` a te dolgod:
+>
+> ```csharp
+> public void CreateTables()
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = @"
+>         DROP TABLE IF EXISTS pizzas;
+>         CREATE TABLE pizzas (
+>             id INTEGER PRIMARY KEY,
+>             name TEXT NOT NULL,
+>             price INTEGER NOT NULL,
+>             vegetarian INTEGER NOT NULL
+>         );";
+>     command.ExecuteNonQuery();
+> }
+>
+> public int CountPizzas()
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = "SELECT COUNT(*) FROM pizzas";
+>     return Convert.ToInt32(command.ExecuteScalar());
+> }
+> ```
+>
+> - **Minden metódus saját kapcsolatot nyit,** és a végén a `using` lezárja. A kapcsolat nyitását a privát `Open` metódus végzi, hogy ne kelljen mindenhol megismételni.
+> - **A `CreateTables` először eldobja a régi táblát** (`DROP TABLE IF EXISTS`): így a betöltő program akárhányszor lefuttatható, és mindig tiszta állapotot hagy maga után.
+> - **A `COUNT(*)` egyetlen számot ad vissza.** Az ilyen lekérdezéshez az `ExecuteScalar` való; erről a 26.2 feladat szól.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A program futása | `Az étlap betöltve: 12 pizza.`, és a `data` mappában megjelent a `pizzeria.db` fájl |
+| Futtasd még egyszer | ugyanaz: 12 pizza, nem 24 |
+| A `pizzeria.db` megnyitása Jegyzettömbben | nagyrészt olvashatatlan jelek: az adatbázisfájl nem szövegfájl. Az eleje: `SQLite format 3` |
+| Kiveszed a `DROP TABLE IF EXISTS pizzas;` sort, és újra futtatod | `SqliteException`: `SQLite Error 1: 'table pizzas already exists'` |
+| Az `AddPizza` metódusban a paraméter neve `"$nam"` | `InvalidOperationException`: `Must add values for the following parameters: $name` |
+| Az `INSERT` utasításban a tábla neve `pizza` | `SqliteException`: `SQLite Error 1: 'no such table: pizza'`. Az SQL szövegét a fordító nem ellenőrzi: az elírás csak futás közben derül ki |
+| A `data` mappa hiányzik, vagy a `DataFolder` rossz helyre mutat | `SqliteException`: `SQLite Error 14: 'unable to open database file'`. A fájlt az `Open` létrehozza, a mappát nem |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A betöltő a fájl beolvasása után szúrjon be egy tizenharmadik pizzát is (`Bolognese`, 3 290 Ft, nem vegetáriánus). Mennyi lesz a pizzák száma, és mi lesz az új sor azonosítója?
+- Az `AddPizza` adja vissza az érintett sorok számát, és a betöltő ezekből számolja össze, hány pizza került be. Egyezik a `CountPizzas` értékével?
+
+> **Háttér: adatbázis a zsebedben**
+>
+> Az SQLite fő szerzője D. Richard Hipp; a munkát 2000 tavaszán kezdte, amikor az amerikai haditengerészetnek készülő szoftveren dolgozott. Olyan adatbázis-kezelő lett belőle, amelyhez nem kell külön kiszolgáló és beállítás: az egész egy könyvtár, amelyet a program magába épít, az adat pedig egyetlen fájl.
+>
+> A forráskódja közkincs, bárki bármire szabadon használhatja. Ott van minden Android-telefonban és iPhone-ban, a Windows 10-ben és 11-ben, a Firefox, a Chrome és a Safari böngészőben. A készítői szerint ez a világ legszélesebb körben használt adatbázis-kezelője, és becslésük szerint több mint ezermilliárd SQLite-adatbázis van használatban. A honlapja úgy fogalmaz: az SQLite nem a kiszolgálón futó adatbázisokkal versenyez, hanem a közönséges fájlkezeléssel.
+
+---
+
+## 26.2 Lekérdezés listába
+
+**Cél:** egy második program, a `Pizzeria.Menu` ugyanebből az adatbázisból dolgozik: kiírja az étlapot és az átlagárat, majd a megadott összegnél nem drágább pizzákat. Az adatbázis soraiból `Pizza` objektumok lesznek.
+
+**Minta kimenet:**
+
+```text
+Az étlapon 12 pizza van, az átlagár 3 207 Ft.
+   1. Margherita     2 490 Ft  (vegetáriánus)
+   2. Hawaii         2 990 Ft
+   3. Songoku        3 190 Ft
+   4. Négysajtos     3 390 Ft  (vegetáriánus)
+   5. Vegetáriánus   2 890 Ft  (vegetáriánus)
+   6. Diavola        3 290 Ft
+   7. Húsimádó       3 690 Ft
+   8. Tonhalas       3 490 Ft
+   9. Capricciosa    3 390 Ft
+  10. Dell'Orto      2 990 Ft  (vegetáriánus)
+  11. Prosciutto     3 090 Ft
+  12. Calzone        3 590 Ft
+Legfeljebb mennyibe kerüljön? «3000»
+4 találat, az olcsóbbtól a drágább felé:
+   1. Margherita     2 490 Ft  (vegetáriánus)
+   5. Vegetáriánus   2 890 Ft  (vegetáriánus)
+   2. Hawaii         2 990 Ft
+  10. Dell'Orto      2 990 Ft  (vegetáriánus)
+```
+
+> **Új elem: lekérdezés, olvasó (`SqliteDataReader`), egyetlen érték (`ExecuteScalar`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> command.CommandText = "SELECT id, name, price, vegetarian FROM pizzas ORDER BY id";
+> using SqliteDataReader reader = command.ExecuteReader();
+> while (reader.Read())                       // a következő sorra lép; hamis, ha nincs több sor
+> {
+>     Console.WriteLine($"{reader.GetInt32(0)}. {reader.GetString(1)}: {reader.GetInt32(2)} Ft");
+> }
+> ```
+>
+> - **`ExecuteReader`:** a `SELECT` utasítás sorokat ad vissza; ezeken az olvasó halad végig, ahogy a `StreamReader` a fájl sorain. A `Read()` egyszerre lép és jelez: nincs külön `EndOfStream`.
+> - **`GetInt32(0)`, `GetString(1)`, `GetBoolean(3)`:** az aktuális sor egy oszlopa. A szám az oszlop sorszáma a `SELECT` utáni felsorolásban, 0-tól kezdve. Ezért sorold fel mindig az oszlopokat, és ne `SELECT *` alakot írj: így a sorszámok a te felsorolásodhoz igazodnak, nem a tábla pillanatnyi szerkezetéhez.
+> - **A sorból objektum lesz:** `public record Pizza(int Id, string Name, int Price, bool IsVegetarian);` (11.3). A program többi része már pizzákkal dolgozik, nem oszlopsorszámokkal.
+> - **Szűrés és rendezés az SQL-ben:** `WHERE price <= $maxPrice ORDER BY price, id`. A feltétel értéke paraméter; azonos árnál a kisebb azonosító áll elöl, ahogy a `ThenBy` rendezne (14.4).
+>
+> Ha az eredmény **egyetlen érték** (darabszám, átlag, legnagyobb), nem kell olvasó:
+>
+> ```csharp
+> command.CommandText = "SELECT AVG(price) FROM pizzas";
+> return Convert.ToDouble(command.ExecuteScalar());
+> ```
+>
+> Az `ExecuteScalar` `object` típusú értéket ad vissza (21.3), mert a lekérdezés eredménye bármi lehet; a `Convert.ToInt32`, illetve a `Convert.ToDouble` alakítja számmá. Az SQLite az egész számot mindig `long` típusként adja vissza, ezért az `(int)` átalakítás itt futási hibát okozna.
+>
+> *Más nyelvben:* a Pythonban az `sqlite3` modul a nyelv része, csomagot sem kell telepíteni: `connection.execute("SELECT name FROM pizzas WHERE price <= ?", (3000,))`. A paraméter helyét ott kérdőjel jelöli. A JavaScriptben a Node.js `node:sqlite` modulja tudja ugyanezt (a 22-es változatban még kísérleti jelzéssel). Mindkettő meg tudja nyitni a C# programod `pizzeria.db` fájlját: az adatbázis nem a nyelvé, hanem a fájlé.
+>
+> Bővebben: [a Microsoft.Data.Sqlite névtér osztályai](https://learn.microsoft.com/dotnet/api/microsoft.data.sqlite)
+
+**Működés:**
+
+1. A könyvtárba kerül a `Pizza` rekord (`public`, és a fájl elején `namespace Pizzeria.Core;`).
+2. `List<Pizza> GetPizzas()`: az egész étlap azonosító szerint. Az olvasó ciklusa minden sorból pizzát készít, és listába gyűjti.
+3. `List<Pizza> GetPizzasUpTo(int maxPrice)`: csak a megadott árig, ár szerint növekvő sorrendben. A két metódus olvasó része betűre ugyanaz: emeld ki privát metódusba (lásd a dobozt).
+4. `double AveragePrice()`: az átlagár, `ExecuteScalar` hívással.
+5. Új konzolos projekt a megoldásba: `Pizzeria.Menu`, hivatkozással a `Pizzeria.Core` projektre. Állítsd be indulónak (*Set as Startup Project*).
+6. A főprogram kiírja a pizzák számát, az átlagárat és az étlapot, bekéri az árhatárt, és kiírja a találatokat. Egy pizza kiírása kétszer kell: legyen metódus (`PrintPizza`).
+
+> **Kapaszkodó: két lekérdezés, egy közös olvasó**
+>
+> ```csharp
+> public List<Pizza> GetPizzasUpTo(int maxPrice)
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = @"
+>         SELECT id, name, price, vegetarian FROM pizzas
+>         WHERE price <= $maxPrice
+>         ORDER BY price, id";
+>     command.Parameters.AddWithValue("$maxPrice", maxPrice);
+>     return ReadPizzas(command);
+> }
+>
+> private static List<Pizza> ReadPizzas(SqliteCommand command)
+> {
+>     List<Pizza> pizzas = [];
+>     using SqliteDataReader reader = command.ExecuteReader();
+>     while (reader.Read())                       // a következő sorra lép; hamis, ha nincs több sor
+>     {
+>         pizzas.Add(new Pizza(
+>             reader.GetInt32(0), reader.GetString(1), reader.GetInt32(2), reader.GetBoolean(3)));
+>     }
+>     return pizzas;
+> }
+> ```
+>
+> A `ReadPizzas` a kész parancsot kapja meg: lefuttatja, és a sorokból listát épít. Az, hogy **melyik** sorok jönnek és milyen sorrendben, a parancs szövegén múlik; az, hogy egy sorból **hogyan** lesz pizza, egyetlen helyen van leírva.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti bemenet | a fenti kimenet; a két 2 990 Ft-os pizza közül a kisebb azonosítójú áll elöl |
+| `2000` | `0 találat`: az üres eredmény nem hiba, az olvasó ciklusa egyszer sem fut le |
+| Bezárod a Visual Studiót, újra megnyitod a megoldást, és elindítod a `Pizzeria.Menu` programot | ugyanaz az étlap: az adat a lemezen van, nem a program memóriájában |
+| A `ReadPizzas` metódusban `reader.GetInt32(1)` olvassa a nevet | nem hiba, hanem `0`: az SQLite a szöveget megpróbálja számmá alakítani. A rossz oszlopsorszám csendben rossz adatot ad |
+| `reader.GetString(4)` | `ArgumentOutOfRangeException`: négy oszlop van, a sorszámuk 0 és 3 közé esik |
+| `(int)command.ExecuteScalar()` a `Convert.ToInt32` helyett | `InvalidCastException`: `Unable to cast object of type 'System.Int64' to type 'System.Int32'.` |
+| Az olvasóból a `Read()` hívása előtt olvasol | `InvalidOperationException`: `No data exists for the row/column.` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Az étlap ár szerint csökkenő sorrendben jelenjen meg (`ORDER BY price DESC`).
+- Az átlag mellé írd ki a legolcsóbb és a legdrágább árat is. Egy lekérdezés elég: a `SELECT MIN(price), MAX(price) FROM pizzas` egyetlen sort ad két oszloppal, ezt olvasóval olvasod ki.
+
+---
+
+## 26.3 A felhasználó is beleszól
+
+**Cél:** a `Pizzeria.Menu` név szerint is keres. Az első változat a beírt szöveget egyszerűen beleírja az SQL-utasításba. Kipróbálod, mit tehet ezzel egy rosszindulatú (vagy csak aposztrófot gépelő) felhasználó, aztán kijavítod.
+
+**Az első, hibás változat** a könyvtárban:
+
+```csharp
+public List<Pizza> FindPizzas(string text)
+{
+    using SqliteConnection connection = Open();
+    using SqliteCommand command = connection.CreateCommand();
+    command.CommandText = "SELECT id, name, price, vegetarian FROM pizzas " +
+                          "WHERE name LIKE '%" + text + "%' ORDER BY id";
+    return ReadPizzas(command);
+}
+```
+
+A `LIKE` mintával keres: a `%` bármennyi karaktert helyettesít, így a `'%son%'` minden olyan névre illik, amelyben szerepel a `son`. A baj az, hogy a minta közepe a felhasználótól jön, és összefűzéssel kerül az utasításba:
+
+| Mit ír be a felhasználó? | Mivé áll össze az utasítás vége? | Mi történik? |
+|---|---|---|
+| `son` | `… LIKE '%son%' ORDER BY id` | `1 találat`: Songoku |
+| `dell'` | `… LIKE '%dell'%' ORDER BY id` | a szöveg az aposztrófnál véget ér, a maradék értelmetlen: `SqliteException`, `unrecognized token` |
+| `x' OR 1=1 --` | `… LIKE '%x' OR 1=1 --%' ORDER BY id` | a feltétel mindig igaz, a `--` utáni rész megjegyzés: mind a 12 pizza megjelenik |
+| `x'; DELETE FROM pizzas; --` | `… LIKE '%x'; DELETE FROM pizzas; --%' ORDER BY id` | két utasítás lett belőle: `0 találat`, és **az étlap kiürült** |
+
+Ez az **SQL injection** (SQL-befecskendezés): a felhasználó adatnak szánt szövege az utasítás részévé válik, és azt csinál az adatbázissal, amit akar.
+
+> **Új elem: paraméteres lekérdezés**
+>
+> ```csharp
+> public List<Pizza> FindPizzas(string text)
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = "SELECT id, name, price, vegetarian FROM pizzas " +
+>                           "WHERE name LIKE $pattern ORDER BY id";
+>     command.Parameters.AddWithValue("$pattern", "%" + text + "%");
+>     return ReadPizzas(command);
+> }
+> ```
+>
+> - **A paraméter értéke adat marad.** Az adatbázis-kezelő külön kapja meg az utasítást és külön az értéket; az értéket soha nem értelmezi SQL-ként. Bármit ír be a felhasználó, az csak keresett szöveg.
+> - **Szabály:** ami a felhasználótól, fájlból vagy a hálózatról érkezik, soha ne kerüljön összefűzéssel vagy szövegközi kifejezéssel (`$"…{text}…"`) az SQL szövegébe. Akkor sem, ha „úgyis csak számot” vársz.
+> - **Paraméter csak érték helyén állhat.** Tábla vagy oszlop neve nem adható át paraméterben: a `SELECT name FROM $table` szintaktikai hiba.
+> - **A paraméter nem mindentől véd:** a `%` és az `_` a `LIKE` mintájában továbbra is helyettesítő jel (lásd az „Ellenőrizd” táblázatot).
+>
+> Bővebben: [paraméterek](https://learn.microsoft.com/dotnet/standard/data/sqlite/parameters)
+
+A javított változat kimenetének vége:
+
+```text
+Keresett név vagy névrészlet: «dell'»
+1 találat:
+  10. Dell'Orto      2 990 Ft  (vegetáriánus)
+```
+
+**Működés:**
+
+1. Írd meg a `FindPizzas(string text)` metódust az első, összefűzős változatban, a főprogram végére pedig a keresést: a szöveg bekérése, a találatok száma és listája.
+2. Futtasd le a `Pizzeria.Setup` programot, hogy biztosan teljes legyen az étlap, majd próbáld ki a táblázat négy bemenetét ebben a sorrendben.
+3. A negyedik után indítsd el újra a `Pizzeria.Menu` programot. Mit látsz? Állítsd helyre az étlapot a betöltővel.
+4. Írd át a metódust paraméteresre, és próbáld ki újra mind a négy bemenetet.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A hibás változat, `dell'` | `SqliteException`: `SQLite Error 1: 'unrecognized token: "' ORDER BY id"'` |
+| A hibás változat, a törlő szöveg után újraindítva | `InvalidCastException`: `Object cannot be cast from DBNull to other types.` Az üres tábla átlaga nem 0, hanem „nincs érték” (`NULL`); az `ExecuteScalar` ilyenkor a `DBNull.Value` értéket adja vissza |
+| A javított változat, `dell'` | `1 találat`: Dell'Orto. Az aposztróf most a keresett szöveg része |
+| A javított változat, `x' OR 1=1 --`, majd `x'; DELETE FROM pizzas; --` | mindkétszer `0 találat`, és az étlap megmarad: ilyen nevű pizza nincs |
+| `SON`, majd `HÚS` | a Songoku megvan, a Húsimádó nincs: az SQLite `LIKE` művelete csak az angol ábécé betűinél nem különbözteti meg a kis- és a nagybetűt. A `hús` szöveggel megvan |
+| `%` | mind a 12 pizza: a paraméter az utasítást védi, de a `%` a mintában továbbra is „bármi” |
+| Csak Enter | mind a 12 pizza: a `'%%'` minta mindenre illik |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Az `AveragePrice` üres táblánál adjon vissza 0-t. Az eredményt előbb tedd változóba (`object result = command.ExecuteScalar();`), és vizsgáld meg: `result is DBNull`.
+- A keresés találja meg a `HÚS` szövegre is a Húsimádót: kérd le az egész étlapot, és szűrj LINQ-val, mindkét szöveget kisbetűssé alakítva (`ToLower`). Mibe kerül ez, ha az étlapon nem tizenkét, hanem egymillió tétel van? (A 26.5 feladat erről szól.)
+
+> **Háttér: Bobby Tables**
+>
+> Az xkcd webképregény 327. része (2007. október) a legismertebb SQL injection: egy iskola felhívja az egyik diák anyját, mert a fiú neve tönkretette a nyilvántartásukat. A gyereket ugyanis így hívják: `Robert'); DROP TABLE Students;--`. Az iskola programja a nevet összefűzéssel írta bele az utasításba, a név pedig lezárta azt, és törölte a tanulók tábláját. A családban a fiút csak úgy emlegetik: „Little Bobby Tables”.
+>
+> A képregényben az anya azt tanácsolja az iskolának, hogy tisztítsa meg a beérkező adatokat. A biztos megoldás azonban az, amit ebben a feladatban használtál: a paraméter. A megtisztításnál mindig kimaradhat egy eset; a paraméternél nincs mit kihagyni, mert az adat soha nem keveredik az utasítással.
+
+---
+
+## 26.4 Módosítás és törlés
+
+**Cél:** a rendelések is adatbázisba kerülnek. A pultos program (`Pizzeria.Counter`) a 11.4 feladat programjának utóda: a rendelést a következő állapotba lépteti, de a változás most megmarad, a következő indításkor is látszik. A nap végén a törölt rendelések kikerülnek az adatbázisból.
+
+**Adatfájl:** `pizza-order-log.csv` (UTF-8, fejléccel, az elválasztó vessző): azonosító, a pizza neve, darabszám, állapot. Az állapot a 11.4 feladat `OrderStatus` felsorolásának egyik neve.
+
+```text
+Azonosito,Pizza,Darab,Allapot
+201,Songoku,1,Cancelled
+202,Hawaii,2,Cancelled
+```
+
+![Két tábla: a pizzas (id, name, price, vegetarian) és az orders (id, pizza_id, quantity, status). Az orders tábla pizza_id oszlopa a pizzas tábla id oszlopára mutat: ez az idegen kulcs.](img/fig-26-tables.svg)
+
+**Minta kimenet** (előbb a betöltő, utána a pultos program):
+
+```text
+Az étlap betöltve: 12 pizza.
+A rendelések betöltve: 36 rendelés.
+```
+
+```text
+36 rendelés van az adatbázisban. A folyamatban lévők:
+  225  1 db Hawaii       átvehető
+  226  3 db Songoku      átvehető
+  227  1 db Diavola      átvehető
+  228  2 db Prosciutto   készül
+  229  2 db Margherita   készül
+  230  1 db Húsimádó     készül
+  231  2 db Vegetáriánus készül
+  232  1 db Hawaii       beérkezett
+  233  2 db Capricciosa  beérkezett
+  234  2 db Hawaii       beérkezett
+  235  2 db Prosciutto   beérkezett
+  236  3 db Tonhalas     beérkezett
+Melyik rendelés lép tovább (0: vége)? «228»
+  228: készül, mostantól átvehető
+Melyik rendelés lép tovább (0: vége)? «225»
+  225: átvehető, mostantól kiszállítva
+Melyik rendelés lép tovább (0: vége)? «210»
+  A(z) 210. rendelés állapota már nem változik (kiszállítva).
+Melyik rendelés lép tovább (0: vége)? «201»
+  A(z) 201. rendelés állapota már nem változik (törölve).
+Melyik rendelés lép tovább (0: vége)? «300»
+  Nincs ilyen rendelés.
+Melyik rendelés lép tovább (0: vége)? «0»
+Kikerüljenek az adatbázisból a törölt rendelések (i/n)? «n»
+```
+
+> **Új elem: második tábla idegen kulccsal; `UPDATE`, `DELETE`; tranzakció**
+>
+> <!-- pdf-breakable -->
+>
+> ```sql
+> CREATE TABLE orders (
+>     id INTEGER PRIMARY KEY,
+>     pizza_id INTEGER NOT NULL REFERENCES pizzas(id),
+>     quantity INTEGER NOT NULL,
+>     status TEXT NOT NULL
+> );
+> ```
+>
+> - **Idegen kulcs (`REFERENCES pizzas(id)`):** a rendelés nem a pizza nevét tárolja, hanem az azonosítóját. A név és az ár így egyetlen helyen van, a `pizzas` táblában: ha az ár változik, egy sort kell átírni. Az adatbázis vigyáz a kapcsolatra: nem létező pizzára nem vehető fel rendelés, és amíg rendelés hivatkozik rá, a pizza nem törölhető.
+> - **Az állapot szövegként kerül az adatbázisba** (`order.Status.ToString()`), visszaolvasáskor pedig az `Enum.Parse<OrderStatus>` alakítja felsorolássá (11.4).
+>
+> | Utasítás | Mit csinál? |
+> |---|---|
+> | `UPDATE orders SET status = $status WHERE id = $id` | átírja a feltételnek megfelelő sorok megadott oszlopát |
+> | `DELETE FROM orders WHERE status = $status` | törli a feltételnek megfelelő sorokat |
+>
+> Mindkettőt az `ExecuteNonQuery` hajtja végre, és megmondja, hány sort érintett. A 0 nem hiba: azt jelenti, hogy a feltételnek egy sor sem felelt meg. **A `WHERE` nélküli `UPDATE` és `DELETE` a tábla minden sorát érinti.**
+>
+> Az érintett sorok számából a metódus azt is meg tudja mondani, sikerült-e a módosítás:
+>
+> ```csharp
+> public bool SetStatus(int id, OrderStatus status)
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = "UPDATE orders SET status = $status WHERE id = $id";
+>     command.Parameters.AddWithValue("$status", status.ToString());
+>     command.Parameters.AddWithValue("$id", id);
+>     return command.ExecuteNonQuery() == 1;      // az érintett sorok száma; 0, ha nincs ilyen rendelés
+> }
+> ```
+>
+> A **tranzakció** több utasítást fog össze: vagy mind végrehajtódik, vagy egyik sem. A 36 rendelés betöltése ilyen:
+>
+> ```csharp
+> public void AddOrders(List<Order> orders)
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteTransaction transaction = connection.BeginTransaction();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = @"
+>         INSERT INTO orders (id, pizza_id, quantity, status)
+>         VALUES ($id, $pizzaId, $quantity, $status)";
+>     foreach (Order order in orders)
+>     {
+>         command.Parameters.Clear();
+>         command.Parameters.AddWithValue("$id", order.Id);
+>         command.Parameters.AddWithValue("$pizzaId", order.PizzaId);
+>         command.Parameters.AddWithValue("$quantity", order.Quantity);
+>         command.Parameters.AddWithValue("$status", order.Status.ToString());
+>         command.ExecuteNonQuery();
+>     }
+>     transaction.Commit();                       // eddig a sorig semmi sem végleges
+> }
+> ```
+>
+> - **A `Commit` véglegesít.** Ha előtte kivétel történik, vagy a `Commit` elmarad, a `using` a tranzakció lezárásakor mindent visszavon: nem marad félig betöltött tábla.
+> - **Előbb a tranzakció, utána a parancs:** a `CreateCommand` az éppen nyitott tranzakcióhoz köti a parancsot.
+> - **Gyorsabb is.** Tranzakció nélkül minden `INSERT` külön tranzakció, és az adatbázis mindegyik után megvárja, hogy az adat biztosan a lemezre kerüljön. Egy mérésben 2000 sor beszúrása így több mint egy másodpercig tartott, egyetlen tranzakcióban néhány ezredmásodpercig.
+> - **A parancs újrahasználható:** a szövege ugyanaz marad, a ciklus csak a paramétereket cseréli (`Parameters.Clear()`).
+
+> **Jó tudni: az objektum és a sor két külön dolog**
+>
+> A `GetOrder` **másolatot** ad az adatbázis egy soráról. Az `order.Advance()` csak a memóriában lévő objektumot változtatja meg; az adatbázis sorát a `SetStatus` írja át. Ha a kettő közül az egyik elmarad, a program mást mutat, mint ami a lemezen van. Ezért a pultos program minden lépés előtt frissen kéri le a rendelést, és nem egy induláskor beolvasott listában keres: közben egy másik program is módosíthatta.
+
+**Működés:**
+
+1. Az `OrderStatus` felsorolás és az `Order` osztály a könyvtárba kerül (`public`, névtérrel). Az `Order` a pizza neve helyett az azonosítóját tárolja (`PizzaId`), és van darabszáma (`Quantity`). A `Status` kívülről csak olvasható (`private set`): az `Advance` lépteti, ahogy a 11.4 feladatban.
+2. A `CreateTables` hozza létre az `orders` táblát is. Az elején előbb az `orders`, utána a `pizzas` táblát dobd el: fordított sorrendben az idegen kulcs nem engedné.
+3. Új metódusok a könyvtárban: `AddOrders(List<Order> orders)` tranzakcióban; `GetOrders()`; `GetOrder(int id)`, amely `null` értéket ad, ha nincs ilyen rendelés; `CountOrders()`; `bool SetStatus(int id, OrderStatus status)`, amely azt adja vissza, volt-e ilyen sor; `int DeleteOrders(OrderStatus status)`, amely a törölt sorok számát adja vissza.
+4. A betöltő a rendeléseket is beolvassa. A fájlban a pizza neve áll, az adatbázisba az azonosítója kell: készíts szótárt az étlapból a név alapján (`ToDictionary`, 16.7).
+5. Új konzolos projekt: `Pizzeria.Counter`. Kiírja a folyamatban lévő rendeléseket: azokat, amelyeknek az állapota a felsorolásban a `Delivered` előtt áll (`o.Status < OrderStatus.Delivered`). A pizza nevéhez itt is szótár kell, most az azonosító alapján.
+6. Ciklus, mint a 11.4 feladatban: az azonosító bekérése (0: vége), `GetOrder`, `Advance`, `SetStatus`, üzenet. A végén kérdés: kikerüljenek-e az adatbázisból a törölt rendelések?
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti bemenetek | a fenti kimenet |
+| Indítsd el újra a pultos programot | a 228-as rendelés már `átvehető`, a 225-ös nincs a listán: a változás megmaradt |
+| A végén `i`, majd még egy futás, megint `i` | először `4 sor törölve, 32 rendelés maradt.`, másodszor `0 sor törölve`: nem volt mit törölni |
+| A `SetStatus` utasításából kihagyod a `WHERE id = $id` részt, és léptetsz egy rendelést | minden rendelés ugyanabba az állapotba kerül. Futtasd újra a betöltőt |
+| A rendelésfájl egy másolatában a 210-es sor azonosítóját 209-re írod, és azt töltöd be | `SqliteException`: `SQLite Error 19: 'UNIQUE constraint failed: orders.id'`, és a táblában **0** rendelés van: a tranzakció a hiba előtti kilenc beszúrást is visszavonta |
+| Ugyanez, de az `AddOrders` metódusból kiveszed a tranzakció két sorát | a hiba ugyanaz, a táblában viszont 9 rendelés maradt: félig betöltött adat |
+| Kihagyod a `transaction.Commit();` sort | nincs hibaüzenet, mégis `A rendelések betöltve: 0 rendelés.` |
+| A `CreateTables` elején előbb a `pizzas` táblát dobnád el | `SqliteException`: `SQLite Error 19: 'FOREIGN KEY constraint failed'`, ha már vannak rendelések |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd meg a `bool Cancel()` metódust (a 11.4 feladat továbbfejlesztése): törölni csak beérkezett vagy készülő rendelést lehet. A pultos program negatív számra (például `-232`) törölje a rendelést.
+- Adj a megoldáshoz tesztprojektet (25.3), és írj teszteket az `Order.Advance` metódusra: mind a négy lépés, a kiszállított és a törölt rendelés. Miért nem kell ezekhez a tesztekhez adatbázis?
+
+---
+
+## 26.5 LINQ vagy SQL?
+
+**Cél:** napi kimutatás (`Pizzeria.Report`) három kérdéssel: mennyi a bevétel a kiszállított rendelésekből, melyik három pizza hozta a legtöbbet, és melyik pizzát nem rendelte senki. Mindhárom kérdésre kétszer válaszolsz: egyszer LINQ-val a betöltött listákból, egyszer SQL-ben, ahol az adatbázis számol. A két eredménynek egyeznie kell.
+
+**Minta kimenet:**
+
+```text
+LINQ: a program számol
+  Bevétel a kiszállított rendelésekből: 71 770 Ft
+  A három legtöbb bevételt hozó pizza:
+    Hawaii         8 db  23 920 Ft
+    Songoku        4 db  12 760 Ft
+    Vegetáriánus   3 db   8 670 Ft
+  Senki sem rendelte: Dell'Orto, Calzone
+SQL: az adatbázis számol
+  Bevétel a kiszállított rendelésekből: 71 770 Ft
+  A három legtöbb bevételt hozó pizza:
+    Hawaii         8 db  23 920 Ft
+    Songoku        4 db  12 760 Ft
+    Vegetáriánus   3 db   8 670 Ft
+  Senki sem rendelte: Dell'Orto, Calzone
+```
+
+> **Új elem: két tábla egy lekérdezésben (`JOIN`), csoportosítás (`GROUP BY`)**
+>
+> <!-- pdf-breakable -->
+>
+> A második kérdés SQL-ben:
+>
+> ```sql
+> SELECT pizzas.name, SUM(orders.quantity), SUM(orders.quantity * pizzas.price) AS income
+> FROM orders JOIN pizzas ON pizzas.id = orders.pizza_id
+> WHERE orders.status = $status
+> GROUP BY pizzas.name
+> ORDER BY income DESC
+> LIMIT $count
+> ```
+>
+> - **`JOIN … ON`:** minden rendelés mellé odateszi a pizzáját; az `ON` után áll, mi köti össze a két táblát. Ugyanaz, amit a 16.7 feladatban a szótár végzett.
+> - **`WHERE`:** csak a kiszállított rendelések számítanak. A `$status` értéke: `OrderStatus.Delivered.ToString()`.
+> - **`GROUP BY`:** pizzánként egy sor lesz az eredményben, ahogy a `GroupBy` után csoportonként egy (16.2). A `SUM` a csoporton belül összegez (16.3).
+> - **`AS income`:** nevet ad a számított oszlopnak, hogy a rendezésnél hivatkozni lehessen rá.
+> - **`ORDER BY … DESC`, `LIMIT`:** csökkenő sorrend, és csak az első néhány sor: `OrderByDescending`, majd `Take` (14.5).
+>
+> Ugyanez LINQ-val, a memóriában:
+>
+> ```csharp
+> var top = delivered
+>     .GroupBy(o => o.PizzaId)
+>     .Select(g => new PizzaIncome(
+>         pizzaById[g.Key].Name,
+>         g.Sum(o => o.Quantity),
+>         g.Sum(o => o.Quantity) * pizzaById[g.Key].Price))
+>     .OrderByDescending(i => i.Income)
+>     .Take(3)
+>     .ToList();
+> ```
+>
+> A másik két kérdés:
+>
+> | A kérdés | LINQ | SQL |
+> |---|---|---|
+> | Mennyi a bevétel? | `delivered.Sum(o => o.Quantity * pizzaById[o.PizzaId].Price)` | `SELECT SUM(orders.quantity * pizzas.price) FROM orders JOIN pizzas ON …` |
+> | Mit nem rendelt senki? | `pizzas.Where(p => !orders.Any(o => o.PizzaId == p.Id))` | `SELECT name FROM pizzas WHERE id NOT IN (SELECT pizza_id FROM orders)` |
+>
+> A `NOT IN` utáni zárójelben egy teljes lekérdezés áll (allekérdezés): a rendelésekben előforduló pizzaazonosítók.
+
+> **Jó tudni: mikor melyik?**
+>
+> | | LINQ a betöltött listákon | SQL az adatbázisban |
+> |---|---|---|
+> | Hol történik a számolás? | a programban: előbb minden sor átjön a memóriába | az adatbázisban: csak az eredmény jön át |
+> | Sok adatnál | lassú, és a memória is betelhet | erre készült |
+> | Elírt név | fordítási hiba (`CS1061`) | csak futás közben derül ki: `no such column` |
+> | Típusok | a fordító ellenőrzi | neked kell a megfelelő `Get…` metódust hívnod |
+> | Ékezetes szöveg rendezése | a magyar ábécé szerint (14.4) | az SQLite alaphelyzetben a `z` után sorolja az ékezetes betűket |
+>
+> Ökölszabály: amit a táblák **összes** sorából kell kiszűrni, megszámolni vagy összesíteni, azt bízd az adatbázisra. Amit a már lekért néhány sorral a megjelenítéshez csinálsz, azt nyugodtan írd LINQ-val. Léteznek könyvtárak, amelyek a LINQ-lekérdezésből maguk készítenek SQL-t (a .NET világában ilyen az Entity Framework Core); ezekkel ebben a jegyzetben nem foglalkozunk.
+
+**Működés:**
+
+1. A könyvtárba kerül a kimutatás egy sora: `public record PizzaIncome(string Name, int Quantity, int Income);`.
+2. Új konzolos projekt: `Pizzeria.Report`. Kérd le az összes pizzát és rendelést (`GetPizzas`, `GetOrders`), és válaszolj a három kérdésre LINQ-val. A kiszállított rendelések listája háromszor kell: tedd változóba.
+3. A könyvtárban három új metódus: `int GetIncome()`, `List<PizzaIncome> GetTopPizzas(int count)`, `List<string> GetNeverOrdered()`. A hosszabb SQL-t írd több sorba.
+4. A kiírás legyen egy metódus, amely a három eredményt kapja (`PrintReport`): mindkét változat ezt hívja, így a két rész szemmel is összevethető.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A program futása | a kimenet két fele betűre egyezik |
+| A pultos programmal háromszor lépteted a 234-es rendelést, és újra futtatod a kimutatást | mindkét részben `77 750 Ft`, a Hawaii sora `10 db  29 900 Ft`: a rendelés kiszállított lett |
+| A pultos programmal kitörlöd a törölt rendeléseket | a „senki sem rendelte” sorban megjelenik a Négysajtos is: az egyetlen rendelését törölték |
+| A LINQ változatban `p.Nev` a `p.Name` helyett | fordítási hiba: `CS1061` |
+| Az SQL-ben `pizzas.nev` a `pizzas.name` helyett | lefordul; futás közben `SqliteException`: `SQLite Error 1: 'no such column: pizzas.nev'` |
+| A `GetTopPizzas` utasításából kihagyod a `WHERE` sort | más számok: a törölt és a még ki nem szállított rendelések is beleszámítanak. Hibaüzenet nincs: a rossz lekérdezés is lefut |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Bontsd a bevételt két sorra: vegetáriánus és nem vegetáriánus pizzák (`GROUP BY pizzas.vegetarian`). Írd meg LINQ-val is.
+- A legtöbb bevételt hozó pizzák száma ne legyen beégetve: a program kérdezze meg, hány sort kérsz.
+
+---
+
+## 26.6 Kölcsönzőpult
+
+**Cél:** záró feladat. Egy tóparti kölcsönző kajakokat, SUP-deszkákat, vízibicikliket és egy elektromos csónakot ad ki. A díj megkezdett fél óránként az óradíj fele. A program adatbázisban tartja nyilván, melyik eszköz van kint, rögzíti a kiadást és a visszavételt, kiszámolja a díjat, és napi összesítőt készít.
+
+**Adatfájlok** (UTF-8, fejléccel, az elválasztó vessző): a `rental-items.csv` az eszközöket tartalmazza (kód, típus, óradíj), a `rental-log.csv` a nap eddigi kölcsönzéseit (eszköz, kezdés, vég). Ahol a vég üres, az eszköz még kint van.
+
+```text
+Kod,Tipus,Oradij
+K1,kajak,2400
+K2,kajak,2400
+```
+
+```text
+Eszkoz,Kezdes,Vege
+S1,09:04,11:34
+S3,12:10,
+```
+
+**A megoldás szerkezete:**
+
+| Projekt | Mi kerül bele? |
+|---|---|
+| `Rental.Core` (osztálykönyvtár) | `Item` rekord: kód, típus, óradíj. `OpenRental` rekord: egy folyamatban lévő kölcsönzés azonosítója, az eszköz kódja, a kezdés ideje és az óradíj. `TypeIncome` rekord az összesítő egy sora. `RentalFee` statikus osztály: a díj számítása. `RentalDb`: minden, ami SQL |
+| `Rental.Setup` (konzolos program) | létrehozza a táblákat, és betölti a két fájlt |
+| `Rental` (konzolos program) | a pult menüje |
+| `Rental.Tests` (xUnit) | a `RentalFee` tesztjei |
+
+**Minta kimenet** (előbb a betöltő, utána a pult programja):
+
+```text
+Betöltve: 9 eszköz, 25 kölcsönzés; szabad eszköz: 6.
+```
+
+```text
+Kölcsönzőpult: 9 eszköz, közülük 6 szabad.
+1: szabad eszközök   2: kölcsönzés   3: visszavétel   4: napi összesítő   0: kilépés
+Választás: «1»
+  E1  elektromos csónak  7 200 Ft/óra
+  K2  kajak              2 400 Ft/óra
+  S1  SUP                2 800 Ft/óra
+  S2  SUP                2 800 Ft/óra
+  V1  vízibicikli        4 000 Ft/óra
+  V2  vízibicikli        4 000 Ft/óra
+Választás: «2»
+  Eszköz kódja: «K2»
+  Kezdés (óó:pp): «14:10»
+  Rögzítve: K2, 14:10.
+Választás: «2»
+  Eszköz kódja: «K2»
+  A(z) K2 kint van (14:10 óta).
+Választás: «2»
+  Eszköz kódja: «X9»
+  Nincs ilyen eszköz.
+Választás: «3»
+  Eszköz kódja: «S3»
+  Visszahozás (óó:pp): «14:25»
+  S3: 12:10–14:25, 5 megkezdett fél óra, 7 000 Ft.
+Választás: «3»
+  Eszköz kódja: «S1»
+  A(z) S1 nincs kint.
+Választás: «4»
+  SUP                8 kölcsönzés  33 600 Ft
+  vízibicikli        4 kölcsönzés  30 000 Ft
+  elektromos csónak  3 kölcsönzés  21 600 Ft
+  kajak              8 kölcsönzés  20 400 Ft
+  Összesen: 105 600 Ft
+Választás: «0»
+```
+
+> **Kapaszkodó: hiányzó érték (`NULL`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```sql
+> CREATE TABLE rentals (
+>     id INTEGER PRIMARY KEY,
+>     item_code TEXT NOT NULL REFERENCES items(code),
+>     start_time TEXT NOT NULL,
+>     end_time TEXT,
+>     fee INTEGER
+> );
+> ```
+>
+> Az `end_time` és a `fee` oszlop mellett nincs `NOT NULL`: amíg az eszköz kint van, ezek üresek. Az adatbázisban az üres érték neve `NULL`: nem 0 és nem üres szöveg, hanem „nincs érték”.
+>
+> - **Beszúráskor** a hiányzó oszlop egyszerűen kimarad az utasításból:
+>
+> ```csharp
+> public void StartRental(string code, TimeOnly start)
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = "INSERT INTO rentals (item_code, start_time) VALUES ($code, $start)";
+>     command.Parameters.AddWithValue("$code", code);
+>     command.Parameters.AddWithValue("$start", start.ToString("HH:mm"));
+>     command.ExecuteNonQuery();                  // az end_time és a fee kimaradt: az értékük NULL
+> }
+> ```
+>
+> - **Kereséskor** az `IS NULL`, illetve az `IS NOT NULL` feltétel való. Az `end_time = NULL` soha nem talál semmit.
+> - **Olvasáskor** a `GetString` és a `GetInt32` `NULL` értékre kivételt dob; előtte a `reader.IsDBNull(3)` kérdezi meg, van-e érték az oszlopban.
+> - **Az összesítő függvények** (`SUM`, `AVG`) a `NULL` értéket kihagyják.
+> - **Az idő szövegként** tárolódik, mindig `óó:pp` alakban; visszaolvasáskor a `TimeOnly.Parse` alakítja idővé (12.1). Az azonos alakú időszövegek ábécérendje megegyezik az időrenddel.
+>
+> A folyamatban lévő kölcsönzés lekérdezése két táblából dolgozik, és vagy egy sort ad, vagy egyet sem:
+>
+> ```csharp
+> public OpenRental GetOpenRental(string code)
+> {
+>     using SqliteConnection connection = Open();
+>     using SqliteCommand command = connection.CreateCommand();
+>     command.CommandText = @"
+>         SELECT rentals.id, rentals.item_code, rentals.start_time, items.hourly_fee
+>         FROM rentals JOIN items ON items.code = rentals.item_code
+>         WHERE rentals.item_code = $code AND rentals.end_time IS NULL";
+>     command.Parameters.AddWithValue("$code", code);
+>
+>     OpenRental rental = null;
+>     using SqliteDataReader reader = command.ExecuteReader();
+>     if (reader.Read())
+>     {
+>         TimeOnly start = TimeOnly.Parse(reader.GetString(2));
+>         rental = new OpenRental(reader.GetInt32(0), reader.GetString(1), start, reader.GetInt32(3));
+>     }
+>     return rental;
+> }
+> ```
+
+**Működés:**
+
+1. Készítsd el a megoldást a négy projekttel; a csomag a `Rental.Core` könyvtárba kerül, a két adatfájl a megoldás `data` mappájába.
+2. `RentalFee.HalfHours(TimeOnly start, TimeOnly end)`: a megkezdett fél órák száma. `RentalFee.Calculate(TimeOnly start, TimeOnly end, int hourlyFee)`: a díj. Ha a vég nem későbbi a kezdésnél, `ArgumentException` jár (10.3). Két idő különbsége `TimeSpan`, a percek száma a `TotalMinutes` (9.8).
+3. Tesztek a díjra: 1, 30, 31 és 60 perc 2 400 Ft-os óradíjjal; hibás időrend.
+4. A betöltő létrehozza a két táblát, és betölti az eszközöket. Az `items` tábla oszlopai: `code`, `type`, `hourly_fee`; az elsődleges kulcs itt szöveg, az eszköz kódja (`code TEXT PRIMARY KEY`). A naplót „lejátssza”: minden sorra elindít egy kölcsönzést, és ha a sorban van vég, le is zárja a kiszámolt díjjal. Így ugyanazokat a metódusokat használja, mint a pult.
+5. A pult programja kiírja, hány eszköz van és hány szabad, majd menüt kínál. Szabad az az eszköz, amelynek nincs lezáratlan kölcsönzése: `WHERE code NOT IN (SELECT item_code FROM rentals WHERE end_time IS NULL)`.
+6. Kölcsönzés: az eszköz kódja; ha nincs ilyen eszköz, vagy éppen kint van, üzenet; különben a kezdés ideje, és új sor a `rentals` táblába.
+7. Visszavétel: az eszköz kódja; ha nincs kint, üzenet; különben a visszahozás ideje, a díj kiszámítása, és a sor lezárása (`UPDATE`: a vég és a díj).
+8. Napi összesítő: típusonként a lezárt kölcsönzések száma és a bevétel, a bevétel szerint csökkenő sorrendben (`JOIN`, `GROUP BY`), a végén az összes bevétel.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A betöltő | `Betöltve: 9 eszköz, 25 kölcsönzés; szabad eszköz: 6.` |
+| Betöltés után rögtön a 4. menüpont | vízibicikli `4 kölcsönzés  30 000 Ft`, SUP `7` és `26 600`, elektromos csónak `3` és `21 600`, kajak `8` és `20 400`; összesen `98 600 Ft`. A három kint lévő eszköz nem számít bele |
+| A fenti bemenetek | a fenti kimenet: az S3 visszavétele után a SUP sora `8 kölcsönzés  33 600 Ft` |
+| Kilépsz, újra elindítod a pultot, 1. menüpont | a K2 nincs a szabad eszközök között, az S3 ott van: az adat megmaradt |
+| A tesztek | mind sikeres; az 1 perces és a 30 perces kölcsönzés díja egyaránt `1200`, a 31 percesé `2400` |
+| A K1 visszavétele `13:00` időponttal (a kezdés `13:15`) | `ArgumentException`: `A visszahozás ideje a kezdés után legyen. (Parameter 'end')` |
+| A `GetFreeItems` feltételében `end_time = NULL` áll az `IS NULL` helyett | mind a 9 eszköz szabadnak látszik: az `= NULL` egyetlen sorra sem igaz |
+| A `Rental.Core` fájljaiban rákeresel a `Console` szóra | nincs találat: a könyvtár nem ír a konzolra |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A hibás időpont (például `25:70`) és a kezdésnél korábbi visszahozás ne állítsa le a programot: kérdezzen újra (`TimeOnly.TryParse`, illetve `try`–`catch`, 10. fejezet).
+- Új menüpont: a kint lévő eszközök listája a kezdés idejével, a legrégebben kiadott elöl.
+- A betöltő egyetlen tranzakcióban dolgozzon. Ehhez a kapcsolatot nem a metódusoknak kell nyitniuk: hogyan alakítanád át az osztályt?
+
+---
+
+## Összefoglalás
+
+- **Adatbázis a programból:** négy lépés. Kapcsolat (`SqliteConnection`, `Open`), parancs (`CreateCommand`, `CommandText`), paraméterek (`Parameters.AddWithValue`), végrehajtás.
+- **Háromféle végrehajtás:** `ExecuteNonQuery` az érintett sorok számát adja (`INSERT`, `UPDATE`, `DELETE`, `CREATE TABLE`); `ExecuteReader` olvasót ad a `SELECT` soraihoz (`Read`, `GetInt32`, `GetString`); `ExecuteScalar` egyetlen értéket ad (`COUNT`, `SUM`, `AVG`).
+- **Az érték mindig paraméter.** Ami kívülről jön, soha nem kerül összefűzéssel az SQL szövegébe: ez véd az SQL injection ellen.
+- **A sorból objektum lesz:** az SQL egy osztályban van (`PizzeriaDb`), a program többi része pizzákkal és rendelésekkel dolgozik.
+- **Tranzakció:** `BeginTransaction`, a végén `Commit`. Vagy minden utasítás érvényes, vagy egyik sem.
+- **Két tábla:** az idegen kulcs a másik tábla azonosítóját tárolja; a `JOIN` kapcsolja össze őket.
+- **`NULL`:** hiányzó érték. Keresni `IS NULL` feltétellel, olvasás előtt megkérdezni `IsDBNull` hívással kell.
+- **LINQ vagy SQL:** amit a tábla összes sorából kell kiszámolni, azt az adatbázis végezze.
+
+A fejezet mintái egy programban. Az adatbázis itt a memóriában él (`Data Source=:memory:`), így a program nem hagy fájlt maga után:
+
+```csharp
+#nullable disable
+using Microsoft.Data.Sqlite;
+
+using SqliteConnection connection = new("Data Source=:memory:");   // a memóriában: a program végén eltűnik
+connection.Open();
+
+using SqliteCommand create = connection.CreateCommand();
+create.CommandText = "CREATE TABLE drinks (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL)";
+create.ExecuteNonQuery();
+
+string[] names = ["limonádé", "kakaó", "tea", "forró csoki"];
+int[] prices = [890, 750, 590, 990];
+using SqliteTransaction transaction = connection.BeginTransaction();    // a négy beszúrás: mind vagy egyik sem
+for (int i = 0; i < names.Length; i++)
+{
+    using SqliteCommand insert = connection.CreateCommand();
+    insert.CommandText = "INSERT INTO drinks (name, price) VALUES ($name, $price)";
+    insert.Parameters.AddWithValue("$name", names[i]);                  // az érték paraméter, nem a szöveg része
+    insert.Parameters.AddWithValue("$price", prices[i]);
+    insert.ExecuteNonQuery();
+}
+transaction.Commit();
+
+using SqliteCommand update = connection.CreateCommand();
+update.CommandText = "UPDATE drinks SET price = price + 100 WHERE price < $limit";
+update.Parameters.AddWithValue("$limit", 800);
+Console.WriteLine($"Drágult: {update.ExecuteNonQuery()} ital");             // az érintett sorok száma
+
+using SqliteCommand count = connection.CreateCommand();
+count.CommandText = "SELECT COUNT(*) FROM drinks WHERE price >= $limit";
+count.Parameters.AddWithValue("$limit", 800);
+Console.WriteLine($"Legalább 800 Ft: {Convert.ToInt32(count.ExecuteScalar())} ital");    // egyetlen érték
+
+using SqliteCommand select = connection.CreateCommand();
+select.CommandText = "SELECT id, name, price FROM drinks ORDER BY price DESC, id";
+using SqliteDataReader reader = select.ExecuteReader();
+while (reader.Read())                                                       // soronként halad
+{
+    Console.WriteLine($"{reader.GetInt32(0)}. {reader.GetString(1),-12}{reader.GetInt32(2),5:N0} Ft");
+}
+```
+
+A kimenete:
+
+```text
+Drágult: 2 ital
+Legalább 800 Ft: 3 ital
+4. forró csoki   990 Ft
+1. limonádé      890 Ft
+2. kakaó         850 Ft
+3. tea           690 Ft
+```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd! Mindhárom program adatbázisa a memóriában él.
+
+**1.** Szerszámok: mit adnak vissza az utasítások (`A`–`E`), és mi marad a táblában (`F`)?
+
+```csharp
+using Microsoft.Data.Sqlite;
+
+using SqliteConnection db = new("Data Source=:memory:");
+db.Open();
+Run(db, "CREATE TABLE tools (id INTEGER PRIMARY KEY, name TEXT NOT NULL, stock INTEGER NOT NULL)");
+Run(db, "INSERT INTO tools (name, stock) VALUES ('kalapács', 4), ('fogó', 0), ('véső', 7)");
+
+Console.WriteLine($"A: {Run(db, "UPDATE tools SET stock = stock + 5 WHERE stock < 5")}");
+Console.WriteLine($"B: {Run(db, "UPDATE tools SET stock = 0 WHERE id = 9")}");
+Console.WriteLine($"C: {Run(db, "DELETE FROM tools WHERE stock = 5")}");
+Console.WriteLine($"D: {Run(db, "UPDATE tools SET stock = 1")}");
+Console.WriteLine($"E: {Run(db, "INSERT INTO tools (name, stock) VALUES ('fűrész', 2)")}");
+
+using SqliteCommand select = db.CreateCommand();
+select.CommandText = "SELECT id, name, stock FROM tools ORDER BY id";
+using SqliteDataReader reader = select.ExecuteReader();
+while (reader.Read())
+{
+    Console.WriteLine($"F: {reader.GetInt32(0)} {reader.GetString(1)} {reader.GetInt32(2)}");
+}
+
+static int Run(SqliteConnection db, string sql)
+{
+    using SqliteCommand command = db.CreateCommand();
+    command.CommandText = sql;
+    return command.ExecuteNonQuery();
+}
+```
+
+**2.** Városok (a népesség ezer főben):
+
+```csharp
+using Microsoft.Data.Sqlite;
+
+using SqliteConnection db = new("Data Source=:memory:");
+db.Open();
+using SqliteCommand create = db.CreateCommand();
+create.CommandText = @"
+    CREATE TABLE cities (id INTEGER PRIMARY KEY, name TEXT NOT NULL, population INTEGER NOT NULL);
+    INSERT INTO cities (name, population)
+    VALUES ('Eger', 51), ('Győr', 128), ('Pécs', 139), ('Sopron', 62), ('Szeged', 158);";
+create.ExecuteNonQuery();
+
+Console.WriteLine($"A: {Scalar(db, "SELECT COUNT(*) FROM cities WHERE population > 100")}");
+Console.WriteLine($"B: {Scalar(db, "SELECT name FROM cities ORDER BY population DESC LIMIT 1")}");
+Console.WriteLine($"C: {Scalar(db, "SELECT name FROM cities WHERE name LIKE 'S%' ORDER BY population")}");
+Console.WriteLine($"D: {Scalar(db, "SELECT COUNT(*) FROM cities WHERE population > 200")}");
+Console.WriteLine($"E: {Scalar(db, "SELECT name FROM cities WHERE population > 200") is null}");
+Console.WriteLine($"F: {Scalar(db, "SELECT MAX(population) FROM cities WHERE population > 200") is DBNull}");
+Console.WriteLine($"G: {Scalar(db, "SELECT SUM(population) FROM cities WHERE name LIKE '%r'")}");
+
+static object Scalar(SqliteConnection db, string sql)
+{
+    using SqliteCommand command = db.CreateCommand();
+    command.CommandText = sql;
+    return command.ExecuteScalar();
+}
+```
+
+**3.** Vendégek: figyeld meg, mi a különbség az `A` és a `B` sor között, és mi történik a `C` sor beszúrásával.
+
+```csharp
+using Microsoft.Data.Sqlite;
+
+using SqliteConnection db = new("Data Source=:memory:");
+db.Open();
+using SqliteCommand create = db.CreateCommand();
+create.CommandText = @"
+    CREATE TABLE guests (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+    INSERT INTO guests (name) VALUES ('Anna'), ('Bence'), ('Csilla');";
+create.ExecuteNonQuery();
+
+string text = "Anna' OR 'x' = 'x";
+
+using SqliteCommand glued = db.CreateCommand();
+glued.CommandText = "SELECT COUNT(*) FROM guests WHERE name = '" + text + "'";
+Console.WriteLine($"A: {glued.ExecuteScalar()}");
+
+using SqliteCommand safe = db.CreateCommand();
+safe.CommandText = "SELECT COUNT(*) FROM guests WHERE name = $name";
+safe.Parameters.AddWithValue("$name", text);
+Console.WriteLine($"B: {safe.ExecuteScalar()}");
+
+using (SqliteTransaction transaction = db.BeginTransaction())
+{
+    using SqliteCommand insert = db.CreateCommand();
+    insert.CommandText = "INSERT INTO guests (name) VALUES ($name)";
+    insert.Parameters.AddWithValue("$name", text);
+    Console.WriteLine($"C: {insert.ExecuteNonQuery()}");
+    Console.WriteLine($"D: {Count(db)}");
+}
+Console.WriteLine($"E: {Count(db)}");
+
+static int Count(SqliteConnection db)
+{
+    using SqliteCommand command = db.CreateCommand();
+    command.CommandText = "SELECT COUNT(*) FROM guests";
+    return Convert.ToInt32(command.ExecuteScalar());
+}
+```
+
+## Kapott program: pontszámtábla
+
+A `ch26-high-scores.cs` fájl a jegyzet `given-programs` mappájában van. A program egy játék pontszámait gyűjti adatbázisba, és kiírja a ranglistát. Működik, de két szokása veszélyes.
+
+```csharp
+#nullable disable
+// Kapott program a 26. fejezethez: pontszámtábla. A projekthez a Microsoft.Data.Sqlite NuGet-csomag kell (26.1).
+using Microsoft.Data.Sqlite;
+
+using SqliteConnection connection = new("Data Source=scores.db");
+connection.Open();
+
+using SqliteCommand create = connection.CreateCommand();
+create.CommandText = @"
+    CREATE TABLE IF NOT EXISTS scores (
+        id INTEGER PRIMARY KEY,
+        player TEXT NOT NULL,
+        points INTEGER NOT NULL
+    );";
+create.ExecuteNonQuery();
+
+Console.Write("Játékos neve (üres: vége): ");
+string player = Console.ReadLine();
+while (player != "")
+{
+    Console.Write("Pontszám: ");
+    int points = int.Parse(Console.ReadLine());
+
+    using SqliteCommand insert = connection.CreateCommand();
+    insert.CommandText = "INSERT INTO scores (player, points) VALUES ('" + player + "', " + points + ")";
+    insert.ExecuteNonQuery();
+
+    Console.Write("Játékos neve (üres: vége): ");
+    player = Console.ReadLine();
+}
+
+using SqliteCommand select = connection.CreateCommand();
+select.CommandText = "SELECT * FROM scores ORDER BY points DESC";
+using SqliteDataReader reader = select.ExecuteReader();
+int place = 1;
+while (reader.Read())
+{
+    Console.WriteLine($"{place,2}. {reader.GetString(1),-12}{reader.GetInt32(2),5}");
+    place++;
+}
+```
+
+**Előbb értsd meg:**
+
+1. Hol jön létre a `scores.db` fájl? (Az útvonalban nincs mappa.)
+2. Futtasd kétszer: először `Lili` 120, `Bence` 95, `Lili` 140; másodszor `Dani` 120. Hány sora van a ranglistának a második futás végén, és miért nem vész el az első futás adata? Melyik szó gondoskodik erről a `CREATE TABLE` utasításban?
+3. A ranglista kiírásában miért `GetString(1)` és `GetInt32(2)` áll? Mi lenne a 0. oszlop?
+4. Mi történik, ha a játékos neve `D'Artagnan`? És ha a neve ez: `x', 0); DELETE FROM scores; --`?
+
+**Módosítsd:**
+
+1. A beszúrás legyen paraméteres.
+2. A lekérdezés sorolja fel az oszlopokat a `*` helyett, és csak a három legjobb eredményt adja vissza; azonos pontszámnál a korábban rögzített legyen elöl.
+3. Új lista a ranglista alá: minden játékos egyszer szerepel, a legjobb eredményével (`GROUP BY player`, `MAX(points)`).
+4. A program az elején kérdezze meg, új bajnokság indul-e. Ha igen, törölje az eddigi eredményeket, és írja ki, hány sort törölt.
+5. Az SQL költözzön külön osztályba (`ScoreDb`), a sorokból pedig legyen `Score` rekord: a főprogramban ne maradjon SQL.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program, a 2. kérdés két futása | a második végén négy sor: `Lili 140`, `Lili 120`, `Dani 120`, `Bence 95` |
+| Az eredeti program, `D'Artagnan` | `SqliteException`: `SQLite Error 1: 'near "Artagnan": syntax error'` |
+| Az eredeti program, a törlő nevű játékos | hibaüzenet nincs, a ranglista üres: a tábla minden sora törlődött |
+| Az átalakított program üres adatbázissal: `Lili` 120, `Bence` 95, `Lili` 140, `D'Artagnan` 120, `Dani` 60 | a három legjobb: `Lili 140`, `Lili 120`, `D'Artagnan 120`; játékosonként: `Lili 140`, `D'Artagnan 120`, `Bence 95`, `Dani 60` |
+| Az átalakított program, a törlő nevű játékos 5 ponttal | a név egyszerű szövegként bekerül a táblába: az ötödik sor a játékosonkénti listán |
+| Új bajnokság az előző két sor után | `6 régi eredmény törölve.` |
+
+## Gyakorló feladatok
+
+1. **A legdrágább és a vegetáriánusok.** A `Pizzeria.Menu` írja ki a legdrágább pizzát (`ORDER BY price DESC LIMIT 1`) és a vegetáriánus pizzák számát (`WHERE vegetarian = 1`). Mindkettő új metódus a könyvtárban.
+2. **Ársáv.** A program két számot kér, és kiírja a két ár közé eső pizzákat, a határokat is beleértve. Próbáld ki 3000 és 3400 között: hány pizzát találsz?
+3. **Áremelés.** `int RaisePrices(int amount)`: a nem vegetáriánus pizzák ára a megadott összeggel nő; a metódus az érintett sorok számát adja vissza. Mennyi lesz az átlagár 200 Ft-os emelés után? Mi történik, ha a programot kétszer futtatod?
+4. **Új rendelés.** A pultos program vegyen fel új rendelést: a pizza sorszáma és a darabszám bekérése után `Received` állapotú sor kerül a táblába. Az új sor azonosítóját maga az utasítás adja vissza, ha a végére odaírod: `RETURNING id` (`ExecuteScalar`). Nem létező pizzánál kapd el az `SqliteException` kivételt (10. fejezet), és írj ki érthető üzenetet.
+5. **Állapotonként.** Hány rendelés van az egyes állapotokban? Írd meg SQL-ben (`SELECT status, COUNT(*) FROM orders GROUP BY status`), az eredményt tedd szótárba, és írd ki az állapotokat a felsorolás sorrendjében, magyarul.
+6. **Átutalás.** Egy `accounts` táblában két számla van: Anna 50 000, Bence 20 000 Ft. A `Transfer` metódus az egyikről levon, a másikhoz hozzáad, egy tranzakcióban. A levonás csak akkor történjen meg, ha van elég pénz (`… WHERE id = $id AND balance >= $amount`); ha az érintett sorok száma 0, dobj kivételt. Tegyél próbaképpen kivételt a két `UPDATE` közé: mi a két egyenleg tranzakcióval, és mi nélküle?
+7. **Három hiba.** Az alábbi programnak ezt kellene kiírnia: `Növények: 4`, `leander: 150 cm`, `levendula: 60 cm`. Három hiba van benne; keresd meg és javítsd ki őket egyenként, és minden javítás után nézd meg, mit ír ki.
+
+   ```csharp
+   using Microsoft.Data.Sqlite;
+
+   using SqliteConnection connection = new("Data Source=:memory:");
+   connection.Open();
+   using SqliteCommand create = connection.CreateCommand();
+   create.CommandText = "CREATE TABLE plants (id INTEGER PRIMARY KEY, name TEXT, height INTEGER)";
+   create.ExecuteNonQuery();
+
+   using (SqliteTransaction transaction = connection.BeginTransaction())
+   {
+       using SqliteCommand insert = connection.CreateCommand();
+       insert.CommandText = @"
+           INSERT INTO plants (name, height)
+           VALUES ('muskátli', 35), ('levendula', 60), ('napraforgó', 180), ('leander', 150)";
+       insert.ExecuteNonQuery();
+   }
+
+   using SqliteCommand count = connection.CreateCommand();
+   count.CommandText = "SELECT COUNT(*) FROM plants";
+   Console.WriteLine($"Növények: {count.ExecuteScalar()}");
+
+   using SqliteCommand search = connection.CreateCommand();
+   search.CommandText = "SELECT id, name, height FROM plants " +
+                        "WHERE name LIKE $pattern ORDER BY height DESC";
+   search.Parameters.AddWithValue("$pattern", "le");
+   using SqliteDataReader reader = search.ExecuteReader();
+   while (reader.Read())
+   {
+       Console.WriteLine($"{reader.GetString(1)}: {reader.GetInt32(1)} cm");
+   }
+   ```
+
+8. **SQL-konzol.** A program bekér egy `SELECT` utasítást, lefuttatja a pizzéria adatbázisán, és kiírja az eredményt fejléccel, bármilyen oszlopokból áll is. Ehhez az olvasó három tagja kell: `reader.FieldCount` (az oszlopok száma), `reader.GetName(i)` (az oszlop neve) és `reader.GetValue(i)` (az érték `object` típusként). A hibás utasítás ne állítsa le a programot. Itt a felhasználó szándékosan ír SQL-t: miért nem szabad ilyen programot bárki kezébe adni?
+9. **Koncertek adatbázisban.** Töltsd be a 14. fejezet `concerts.csv` fájlját egy `concerts` táblába; az oszlopok neve: `day`, `start`, `stage`, `performer`, `genre`, `country`, `minutes`, `audience`. A napot és a kezdést szövegként tárold, ahogy a fájlban áll. Ezután az előző feladat konzoljával próbáld ki a 14–16. fejezet végén álló „Tétel, LINQ, SQL” táblázatok lekérdezéseit. Egyezik az eredmény azzal, amit a LINQ adott? A 12–13. fejezet táblázataihoz a `trains.csv` fájlt töltsd be ugyanígy.
+10. **Keresd meg!** A Microsoft Learn [Data types](https://learn.microsoft.com/dotnet/standard/data/sqlite/types) oldala szerint hány alaptípusa van az SQLite-nak, és melyek ezek? Milyen alakú szövegként tárolja a `Microsoft.Data.Sqlite` a `DateTime` és a `TimeOnly` értéket? Miért szövegként tárolja a `decimal` értéket, és nem `REAL` típusként?
+
+> **Vizsgaszemmel.** A képzési és kimeneti követelmények szerint a szoftverfejlesztő „adatbázis kezelést is végző konzolos vagy grafikus felületű asztali alkalmazást készít”, a projektfeladat webes részében pedig a kiszolgáló „adatbázis lekérdezést is végző” program. A konzolos vizsgafeladat adata jellemzően fájlból érkezik; amit itt megtanultál, annak a grafikus felületű és a webes feladatokban veszed hasznát.
+>
+> - **A négy lépés mindenhol ugyanaz:** kapcsolat, parancs, paraméter, olvasó. MySQL esetén az osztályok neve `MySqlConnection`, `MySqlCommand`, `MySqlDataReader`, a paraméter jele pedig `@`.
+> - **Az érték mindig paraméter.** Az összefűzött SQL a vizsgán is hiba, akkor is, ha a program a mintaadatokkal jól fut.
+> - **Az SQL egy osztályban legyen,** a program többi része objektumokkal dolgozzon: így a felület és a tesztek nem függnek az adatbázistól.
+> - **Nézd meg az érintett sorok számát:** a 0 azt jelenti, hogy a feltételnek semmi sem felelt meg, a vártnál nagyobb szám azt, hogy a `WHERE` hiányzik vagy rossz.
 
 <!-- pdf-page-break -->
 

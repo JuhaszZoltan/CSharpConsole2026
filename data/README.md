@@ -3,7 +3,7 @@
 Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM nélkül), a tizedesjel pont, az elválasztó `,` (kivétel, szándékosan: a `market-prices.csv`, a `coding-contest.csv`, a `parcels.csv`, a `donations.csv` és az `albums.csv` pontosvesszős). Az oszlopnevek magyarok, ékezet nélkül. A személynevek, telefonszámok és rendszámok nem valódiak.
 
 - 09., 12–14. és 16. fejezet: `tools/gen_data_1.py` (seed: 20261210).
-- 10., 11., 15., 17., 25. és 29. fejezet: `tools/gen_data_2.py` (seed: 20261223).
+- 10., 11., 15., 17., 25., 26. és 29. fejezet: `tools/gen_data_2.py` (seed: 20261223).
 - 18–19. fejezet (`barrel-events.txt`, `clubs.csv`, `club-signups.csv`): kézzel írt fájlok, generátor nélkül.
 - 21. fejezet (`devices.csv`, `real-estate.csv`): kézzel írt fájlok, generátor nélkül.
 - 22. fejezet (`devices-recount.csv`, `staff.csv`): kézzel írt fájlok, generátor nélkül.
@@ -91,6 +91,17 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | `albums.csv` | 25.1 Ki értelmezze a sort? | 5 album fejléccel, `;` az elválasztó |
 | `albums-old.txt` | 25.1 Ki értelmezze a sort? | ugyanaz az adat egy régi program szöveges alakjában; a 3. sorból hiányzik az évszám |
 | `quiz-questions.txt` | 25.5 Kvízmester | 24 kérdés, mindegyik két sorban (a kérdés; alatta a válasz, a pont és a témakör); minden válasz egész szám |
+
+## 26. fejezet: adatbázis-kezelés
+
+A fejezet programjai ezekből a fájlokból töltik fel az adatbázist; az adatbázisfájl (`pizzeria.db`, `rental.db`) a betöltő program futásakor jön létre, a mappában nincs benne.
+
+| Fájl | Feladat | Mit tesztelnek a sorok |
+|---|---|---|
+| `pizza-menu.csv` | 26.1–26.5 | 12 pizza: név, ár, vegetáriánus-e (`igen` vagy `nem`); két pizza ára azonos (a rendezés másodlagos szempontja); az egyik névben aposztróf van (`Dell'Orto`) |
+| `pizza-order-log.csv` | 26.4–26.5 | 36 rendelés (201–236): azonosító, a pizza neve, darabszám, állapot (az `OrderStatus` felsorolás neveivel); mind az öt állapot előfordul; két pizzát senki sem rendelt, egy harmadikat csak törölt rendelésben |
+| `rental-items.csv` | 26.6 Kölcsönzőpult | 9 eszköz négy típusban: kód, típus, óradíj |
+| `rental-log.csv` | 26.6 Kölcsönzőpult | 25 kölcsönzés időrendben: eszköz, kezdés, vég; három sorban a vég üres (az eszköz még kint van) |
 
 ## 29. fejezet: vizsgafelkészítés
 
