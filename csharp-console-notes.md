@@ -15196,7 +15196,7 @@ Az eredeti számla változatlan: 2026/0002, 120 000 Ft
 **Továbbfejlesztési lehetőségek:**
 
 - Írd át a számlát rekordra (11.3). Mit kapsz készen, és mit kell továbbra is kézzel megírnod?
-- A számlának fizetési határideje is van: a kiállítás után 8 nappal jár le. `DueOn` számított tulajdonság és `IsOverdue(DateTime today)` metódus. Miért metódus az utóbbi?
+- Állíts ki számlát 80 000 000 forintról. Mennyi lesz az áfája, és miért (1.3 feladat)? Hogyan javítanád ki a `Vat` tulajdonságot?
 
 ---
 
@@ -15348,7 +15348,7 @@ class LoyaltyCard          // a rövidség kedvéért itt egy fájlban
 
     public string Owner { get; }                         // csak olvasható: a konstruktor állítja be
     public int Points { get; private set; }              // kívülről olvasható, csak belülről írható
-    public bool HasEmail => email != "";                 // számított: nincs tárolva
+    public bool HasEmail => Email != "";                 // számított: nincs tárolva
 
     public string Email                                  // tulajdonság ellenőrzéssel
     {
