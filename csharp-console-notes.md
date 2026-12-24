@@ -74,7 +74,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
 |  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | lektorálásra&nbsp;vár |
-| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
+| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | lektorálásra&nbsp;vár |
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | átdolgozás&nbsp;alatt |
 |  | 15 | Több sorozatból egy: halmazműveletek | készül |
@@ -9902,15 +9902,16 @@ int late = trains.Count(t => t.Delay > 0);
 
 A LINQ nem új tudás a tételek helyett, hanem rövidebb írásmód ugyanarra. Ha egy LINQ-sor eredményében bizonytalan vagy, írd meg mellé ciklussal is: a két számnak egyeznie kell. Aki adatbázis-kezelést tanult, annak ismerős lesz: a LINQ a listákon azt tudja, amit az SQL a táblákon. A fejezet végén táblázat mutatja a három írásmódot egymás mellett.
 
-A LINQ-t öt fejezetben tanulod meg, ugyanabban a sorrendben, ahogy a tételeket:
+A LINQ-t hat fejezetben tanulod meg. A fejezetek aszerint követik egymást, hogy **mi lesz a sorozatból**: egy érték, egy elem, egy másik sorozat vagy csoportok.
 
-| Fejezet | Miről szól? | Tipikus kérdés |
+| Fejezet | Mi lesz a sorozatból? | Tipikus kérdés |
 |---|---|---|
-| 12 | megszámlálás, összegzés, átlag, szélsőérték | Hány? Mennyi összesen? Melyik a legnagyobb? |
-| 13 | eldöntés, kiválasztás, keresés | Van-e? Mind olyan? Melyik az első? Nincs ilyen? |
-| 14 | kiválogatás, leképezés, rendezés | Melyek azok? Milyen sorrendben? Az első három? |
-| 15 | csoportosítás és szótár | Kategóriánként hány? Melyik kategória a legnagyobb? |
-| 16 | vizsgaszintű feladatsorok | minden együtt |
+| 12 | **érték:** megszámlálás, összegzés, átlag, szélsőérték | Hány? Mennyi összesen? Melyik a legnagyobb? |
+| 13 | **egy elem:** eldöntés, kiválasztás, keresés | Van-e? Mind olyan? Melyik az első? Nincs ilyen? |
+| 14 | **sorozat:** kiválogatás, leképezés, rendezés | Melyek azok? Milyen sorrendben? Az első három? |
+| 15 | **két sorozatból egy:** halmazműveletek | Melyik van meg mindkettőben? Melyik csak az egyikben? |
+| 16 | **csoportok:** csoportosítás és szótár | Kategóriánként hány? Melyik kategória a legnagyobb? |
+| 17 | vizsgaszintű feladatsorok | minden együtt |
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Lambdakifejezések](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/lambda-kifejezesek/), [LINQ bevezető](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-bevezeto/), [LINQ alap műveletek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-alap-muveletek/), [Legkisebb, legnagyobb elem kiválasztása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/legkisebb-legnagyobb-elem-kivalasztasa/).
 
@@ -9976,7 +9977,7 @@ Dél előtt indult: 22
 > A lambda ugyanazt tudja, mint egy kis metódus, csak helyben írod le:
 >
 > ```csharp
-> bool IsLate(Train t)
+> static bool IsLate(Train t)
 > {
 >     return t.Delay > 0;
 > }
@@ -10024,6 +10025,12 @@ Dél előtt indult: 22
 - Hány járat indult a 4. vágányról? Hány legalább 8 kocsis szerelvény volt?
 - Hány járat indult 16:00 és 18:00 között (a határokat is beleértve)? A lambdában két feltételt `&&` köt össze.
 - Kérj be egy célállomást, és írd ki, hány járat indult oda.
+
+> **Háttér: honnan jön a „lambda” szó?**
+>
+> A lambda (λ) a görög ábécé egyik betűje. Alonzo Church amerikai matematikus az 1930-as években ezzel a betűvel jelölte a név nélküli függvényt abban a rendszerben, amelyet ma lambdakalkulusnak hívnak. Programozható számítógép akkor még nem volt: Church azt vizsgálta, mit lehet egyáltalán kiszámolni.
+>
+> A jelölést az 1958-ban tervezett Lisp nyelv vette át (ugyanaz a nyelv, amelyhez a szemétgyűjtést kitalálták, 3.5 feladat), onnan pedig sok más nyelv. A Pythonban ki is kell írni a szót: `lambda t: t.delay > 0`. A C#-ban a betűből nyíl lett, a név megmaradt: a `=>` jel neve lambdaoperátor.
 
 ---
 
@@ -10126,7 +10133,7 @@ EC955 (nemzetközi) Kolozsvár, 06:17, 5. vágány, 8 kocsi, 371 utas, késés: 
 >
 > A `Min` és a `MinBy` ugyanez a legkisebbre. Ha a feladat nevet, címet, járatszámot kér a szélsőértékhez, szinte mindig a `MaxBy` vagy a `MinBy` kell.
 >
-> **Holtverseny.** Ha több elem is a legnagyobb, a `MaxBy` az **elsőt** adja vissza közülük (ugyanúgy, mint a `>` jellel írt ciklus). Hogy hány ilyen van, azt a `Count` mondja meg: `trains.Count(t => t.Delay == maxDelay)`.
+> Mi van **holtversenynél**? Ha több elem is a legnagyobb, a `MaxBy` az **elsőt** adja vissza közülük (ugyanúgy, mint a `>` jellel írt ciklus). Hogy hány ilyen van, azt a `Count` mondja meg: `trains.Count(t => t.Delay == maxDelay)`.
 >
 > Nem csak számnak van legnagyobbja: időpontra, dátumra, szövegre (ábécérend) is működik: `trains.Min(t => t.Departure)`.
 >
@@ -10157,6 +10164,12 @@ EC955 (nemzetközi) Kolozsvár, 06:17, 5. vágány, 8 kocsi, 371 utas, késés: 
 - Írd ki a legtöbb utast vivő járat minden adatát.
 - Mennyi idő telt el az első és az utolsó indulás között? (Két `TimeOnly` különbsége `TimeSpan`.)
 - Melyik a legkisebb és a legnagyobb sorszámú vágány, amelyről ma vonat indult?
+
+> **Háttér: a `MaxBy` fiatal metódus**
+>
+> A LINQ 2007-ben jelent meg (1.2 feladat, a C# családfája), a `MaxBy` és a `MinBy` viszont csak 2021-ben, a .NET 6-tal került bele. Addig a „melyik a legnagyobb?” kérdésre kerülőúton lehetett felelni: a programozók csökkenő sorrendbe rendezték a listát, és az első elemét vették (a rendezés a 14., az első elem a 13. fejezet témája).
+>
+> Ezért látsz régebbi programokban és sok internetes válaszban `OrderByDescending(…).First()` alakot ott, ahová ma `MaxBy` való. Mindkettő jó eredményt ad; a `MaxBy` rövidebb, és pontosan azt mondja, amit keresel.
 
 ---
 
@@ -10258,6 +10271,12 @@ Nincs tehervonat a listában.
 - Mennyi a délelőtti és a délutáni járatok átlagos késése külön?
 - Melyik a legolcsóbb jegy a legalább 8 kocsis vonatokon?
 
+> **Háttér: lekérdezés a nyelvben**
+>
+> A LINQ előtt a programozó háromféleképpen kérdezett: a listát ciklussal járta be, az adatbázisnak SQL-mondatot küldött szövegként, az XML-fájlokhoz megint más eszközt használt. A szövegként írt SQL-t a fordító nem látta: az elgépelt oszlopnév csak futás közben derült ki.
+>
+> A LINQ neve (Language Integrated Query, nyelvbe épített lekérdezés) erre felel: a lekérdezés a nyelv része lett. Ugyanaz a `Where` és ugyanaz a `Sum` működik listán, fájl sorain és adatbázison, a fordító pedig ellenőrzi a neveket és a típusokat. Hasonló eszközt ma a legtöbb nyelvben találsz: a Pythonban a listaértelmezést (list comprehension), a JavaScriptben a `filter` és a `map` metódust.
+
 ---
 
 ## 12.5 Kihasználtság és bevétel
@@ -10287,13 +10306,13 @@ Egy kocsira jutó utasok átlaga: 48,52
 >
 > Az első: „add össze vonatonként az utasszám és a jegyár szorzatát”. A második: „melyik vonatnál a legnagyobb ez a szorzat”.
 >
-> **Egész osztás a lambdában.** Két `int` hányadosa itt is egész. A `t.Passengers / t.Cars` levágja a tört részt, még mielőtt az `Average` bármit átlagolna. Az egyik tagot alakítsd `double` típusúvá:
+> A lambdában is van **egész osztás**: két `int` hányadosa itt is egész. A `t.Passengers / t.Cars` levágja a tört részt, még mielőtt az `Average` bármit átlagolna. Az egyik tagot alakítsd `double` típusúvá:
 >
 > ```csharp
 > double perCar = trains.Average(t => (double)t.Passengers / t.Cars);
 > ```
 >
-> **Nagy összegek.** Az `int` legfeljebb kb. 2,1 milliárdig tud számolni. A `Sum` nem ad csendben hibás eredményt, ha az összeg ebbe nem fér bele, hanem leáll (`OverflowException`). Ilyenkor a lambdában `long` típusra kell váltani: `t => (long)t.Passengers * t.Price`.
+> A **nagy összegekre** is figyelj: az `int` legfeljebb kb. 2,1 milliárdig tud számolni (1.3 feladat). A `Sum` nem ad csendben hibás eredményt, ha az összeg ebbe nem fér bele, hanem leáll (`OverflowException`). Ilyenkor a lambdában `long` típusra kell váltani: `t => (long)t.Passengers * t.Price`.
 >
 > Ha ugyanaz a képlet több helyen is kell (itt a kihasználtság), tedd az osztályba **számított tulajdonságként** (08. fejezet), és a lambdában már csak a nevét írd: `t => t.Load`.
 
@@ -10464,7 +10483,9 @@ C csoport nincs.
 
 ## Mit ír ki?
 
-Előbb gondold végig papíron, utána futtasd le. Egyszerű tömbökön a lambda paramétere maga az elem (egy szám vagy egy szöveg).
+Előbb gondold végig papíron, utána futtasd le.
+
+**1.** Egyszerű tömbökön a lambda paramétere maga az elem (egy szám vagy egy szöveg):
 
 ```csharp
 int[] numbers = [4, 9, 2, 9, 5];
@@ -10480,9 +10501,37 @@ Console.WriteLine($"G: {words.Min()} {words.MinBy(w => w.Length)}");
 Console.WriteLine($"H: {numbers.Average():F1} {numbers.Sum() / numbers.Length}");
 ```
 
+**2.** Objektumok listáján. Melyik sor állna le hibával, ha az F sorban `Sum` helyett `Average` állna?
+
+```csharp
+List<Song> songs =
+[
+    new() { Title = "Hajnal", Seconds = 235, Year = 2019 },
+    new() { Title = "Köd", Seconds = 177, Year = 2021 },
+    new() { Title = "Tenger", Seconds = 301, Year = 2019 },
+    new() { Title = "Zápor", Seconds = 177, Year = 2023 },
+];
+
+Console.WriteLine($"A: {songs.Count(s => s.Year == 2019)}");
+Console.WriteLine($"B: {songs.Sum(s => s.Seconds) / 60}");
+Console.WriteLine($"C: {songs.Sum(s => s.Seconds / 60)}");
+Console.WriteLine($"D: {songs.MinBy(s => s.Seconds).Title} {songs.MaxBy(s => s.Year).Title}");
+Console.WriteLine($"E: {songs.Where(s => s.Year == 2019).Max(s => s.Seconds)}");
+Console.WriteLine($"F: {songs.Where(s => s.Year > 2030).Sum(s => s.Seconds)}");
+Console.WriteLine($"G: {songs.Where(s => s.Year > 2030).MaxBy(s => s.Seconds) == null}");
+Console.WriteLine($"H: {songs.Count(s => s.Seconds == songs.Min(m => m.Seconds))}");
+
+class Song
+{
+    public string Title { get; set; }
+    public int Seconds { get; set; }
+    public int Year { get; set; }
+}
+```
+
 ## Kapott program: a pályaudvar adatai ciklussal
 
-A `ch12-station.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás, itt csak az utána következő részt látod.
+A `ch12-station.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás, itt csak az utána következő hat részt látod.
 
 ```csharp
 int longTrains = 0;
@@ -10504,7 +10553,11 @@ foreach (Train train in trains)
     }
 }
 Console.WriteLine($"2. A gyorsvonatok utasai: {fastPassengers}");
+```
 
+**A 3. és a 4. rész:**
+
+```csharp
 int localSum = 0;
 int localCount = 0;
 foreach (Train train in trains)
@@ -10526,7 +10579,11 @@ foreach (Train train in trains)
     }
 }
 Console.WriteLine($"4. A legtöbb utas egy vonaton: {mostPassengers}");
+```
 
+**Az 5. és a 6. rész:**
+
+```csharp
 Train cheapestIc = null;
 foreach (Train train in trains)
 {
@@ -10584,7 +10641,7 @@ Console.WriteLine($"6. Késő járatok: délelőtt {lateBeforeNoon}, délután {
 
 ## Gyakorló feladatok
 
-A feladatokat LINQ-val oldd meg. Az 1–5. a `trains.csv`, a többi a 09. fejezet fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át).
+A feladatokat LINQ-val oldd meg. Az 1–5. a `trains.csv`, a 6–9. a 09. fejezet fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Hármat közülük írj meg ciklussal is: a két eredménynek egyeznie kell.
 
 1. **Vágányok.** Hány járat indult páratlan számú vágányról? Hány utas indult a 10-es vagy annál nagyobb sorszámú vágányokról?
 2. **Reggeli csúcs.** Hány járat indult 6:00 és 9:00 között (a határokat is beleértve), és mennyi volt ezek átlagos utasszáma?
@@ -10595,7 +10652,7 @@ A feladatokat LINQ-val oldd meg. Az 1–5. a `trains.csv`, a többi a 09. fejeze
 7. **Piac.** A `market-prices.csv` alapján: mennyibe kerül a legdrágább bio termék; mennyi a darabra, csomóra vagy üvegre árult termékek száma.
 8. **Kölcsönző.** A `rentals.csv` alapján: mennyi a kölcsönzések átlagos hossza napban; melyik kölcsönzés hozta a legtöbb bevételt; mennyi volt az októberi bevétel.
 9. **Hívások.** A `calls.csv` alapján: mennyi a mobilhívások átlagos hossza másodpercben; melyik volt a legdrágább hívás; mennyi a csúcsidős hívások összes díja.
-10. **Ellenőrzés ciklussal.** Válassz ki az előző feladatokból hármat, és írd meg ciklussal is. A két eredménynek egyeznie kell.
+10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán az `Enumerable.Sum` leírását: milyen típusú számokat tud összeadni? Nézd meg a `Count` mellett a `LongCount` metódust is: miben különbözik? Végül olvasd el az `Enumerable.Max` leírásában, milyen kivételt dob üres sorozatra, és próbáld ki programmal.
 
 > **Vizsgaszemmel.** A vizsgafeladatok kérdéseinek nagy része ebbe a fejezetbe tartozik: hány, mennyi összesen, mennyi átlagosan, melyik a legnagyobb. Ha a beolvasás megvan, ezekre egy-egy LINQ-sor a válasz, de a pontok a részleteken múlnak.
 >

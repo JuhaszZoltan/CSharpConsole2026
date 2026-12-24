@@ -25,7 +25,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
 |  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | lektorálásra&nbsp;vár |
-| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
+| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | lektorálásra&nbsp;vár |
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | átdolgozás&nbsp;alatt |
 |  | 15 | Több sorozatból egy: halmazműveletek | készül |
