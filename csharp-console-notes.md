@@ -81,7 +81,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
 |  | 17 | Vizsgaszintű feladatsorok | lektorálásra&nbsp;vár |
 | V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | lektorálásra&nbsp;vár |
-|  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | átdolgozás&nbsp;alatt |
+|  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | lektorálásra&nbsp;vár |
 |  | 20 | Statikus tagok és osztályok | átdolgozás&nbsp;alatt |
 |  | 21 | Öröklődés: ősosztály és leszármazott | átdolgozás&nbsp;alatt |
 |  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | átdolgozás&nbsp;alatt |
@@ -15584,28 +15584,195 @@ Mindegyikben külön fájlba kerüljön az osztály; a főprogram csak bekér, m
 
 | | |
 |---|---|
-| **Témakör** | konstruktor-túlterhelés (`this(…)`); számított tulajdonság; objektum, amely gyűjteményt őriz; együttműködő objektumok; osztálylista fájlból |
-| **Előfeltétel** | 18. fejezet: egységbe zárás; 09. fejezet: beolvasás fájlból; 10. fejezet: `throw` |
-| **Forrás** | a 19.3 feladat Molnár Judit Zita feladata és gyűjtése alapján készült |
+| **Témakör** | több konstruktor (`this(…)`), alapértelmezett paraméterérték; az objektum saját listája (`readonly` mező, másolat kifelé); tárolt adat, számított tulajdonság vagy metódus; együttműködő objektumok, felsorolás mint eredmény, metódus-túlterhelés |
+| **Előfeltétel** | 18. fejezet: egységbe zárás; 09. fejezet: beolvasás fájlból; 10. fejezet: `throw`; 11. fejezet: rekord, felsorolás; 12–16. fejezet: LINQ (`Sum`, `FirstOrDefault`, `Any`, `GroupBy`) |
+| **Törzsfeladatok** | 19.1, 19.2, 19.3, 19.4, 19.5 |
+| **Becsült idő** | kb. 9 tanóra |
+| **Forrás** | a 19.3 és a 19.4 feladat Molnár Judit Zita feladatai és gyűjtései alapján készült |
 
-A 18. fejezetben egy-egy objektum vigyázott a saját adataira. Itt az objektum több módon is létrejöhet, értékeket számol az adataiból, és más objektumokat is őriz.
+A 18. fejezetben egy-egy objektum vigyázott a saját adataira. Ebben a fejezetben az objektum többféleképpen is létrejöhet, saját listát őriz, és más objektumokkal dolgozik együtt. A szabály közben ugyanaz marad: **minden adatért egyetlen osztály felel**, a program többi része pedig csak kér tőle.
 
-<!-- revízió: készül -->
-*A fejezet a revízió során készül el: az új feladatai és a zárása még hiányzik.*
-
----
-
-## 19.1 Többféle konstruktor
-
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+A feladatokban továbbra is minden osztály, rekord és felsorolás külön fájlba kerül (8.1), és a fájlok első sora `#nullable disable`.
 
 ---
 
-## 19.2 Az objektum listát őriz
+## 19.1 Időpontfoglalás
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy fodrászszalon a napi foglalásait tartja nyilván. A legtöbb foglalás kerek órakor kezdődik, és fél óráig tart, ezért ezeket rövidebben is meg lehessen adni. A foglalás maga ellenőrzi az adatait, és meg tudja mondani, ütközik-e egy másik foglalással.
+
+**Minta kimenet:**
+
+```text
+A mai foglalások:
+  08:00–08:30  Fehér Zalán (30 perc)
+  08:15–09:00  Cseh Anna (45 perc)
+  09:30–10:00  Barta Olivér (30 perc)
+  10:00–10:30  Dudás Bence (30 perc)
+  10:30–12:00  Erdős Dóra (90 perc)
+  11:45–12:00  Gál Hanna (15 perc)
+Ütközések:
+  Fehér Zalán és Cseh Anna
+  Erdős Dóra és Gál Hanna
+Elutasított foglalás, hibás adat: minutes
+Elutasított foglalás, hibás adat: guest
+Foglalások száma: 6
+```
+
+> **Új elem: több konstruktor, `this(…)`**
+>
+> <!-- pdf-breakable -->
+>
+> Egy osztálynak több konstruktora is lehet, ha a paraméterlistájuk eltér: más a paraméterek száma vagy a típusa. Ez ugyanaz a **túlterhelés** (overloading), amelyet a beépített metódusoknál már láttál (5. fejezet). A fordító a híváskor megadott értékekből dönti el, melyik konstruktor fut le.
+>
+> ```csharp
+> public Appointment(string guest, TimeOnly start, int minutes)
+> {
+>     if (string.IsNullOrWhiteSpace(guest))
+>     {
+>         throw new ArgumentException("A vendég neve nem lehet üres.", nameof(guest));
+>     }
+>     if (minutes < 15 || minutes > 180)
+>     {
+>         throw new ArgumentOutOfRangeException(nameof(minutes), minutes, "A hossz 15–180 perc lehet.");
+>     }
+>     Guest = guest;
+>     Start = start;
+>     Minutes = minutes;
+> }
+>
+> public Appointment(string guest, TimeOnly start) : this(guest, start, DefaultMinutes)
+> {
+> }
+>
+> public Appointment(string guest, int hour) : this(guest, new TimeOnly(hour, 0))
+> {
+> }
+> ```
+>
+> - A `: this(…)` **a saját osztály egy másik konstruktorát hívja**, még mielőtt a saját törzse lefutna. A rövidebb konstruktor csak a hiányzó adatot pótolja, minden más a leghosszabbra marad. A hívások láncot is alkothatnak: a harmadik konstruktor a másodikat hívja, az pedig az elsőt.
+> - **Az ellenőrzés egyetlen helyen áll,** a leghosszabb konstruktorban, mégis mindhárom változatot védi. Ha mindegyik konstruktor maga állítaná be a tulajdonságokat, az ellenőrzést háromszor kellene leírni, és előbb-utóbb az egyikből kimaradna.
+> - Ha a konstruktor kivételt dob, **az objektum nem jön létre**. Hibás adatú foglalás így a programban nem létezhet.
+> - Két konstruktor nem térhet el pusztán a paraméterek nevében: az `(string guest, int hour)` mellé nem írható `(string guest, int minutes)` változat (`CS0111`), mert a hívásból nem derülne ki, melyiket kéred.
+>
+> Bővebben: [konstruktorok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors), [Konstruktor, példányosítás](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-konstruktor-peldanyositas/)
+
+**Működés:**
+
+1. `Appointment` osztály: `Guest`, `Start` (`TimeOnly`, 12.1) és `Minutes`, mindhárom csak olvasható. Az `End` számított tulajdonság: a kezdés és a hossz összege (`AddMinutes`). A `DefaultMinutes` konstans értéke 30.
+2. A teljes konstruktor (`guest`, `start`, `minutes`) ellenőriz: üres névre `ArgumentException`, 15 percnél rövidebb vagy 180 percnél hosszabb foglalásra `ArgumentOutOfRangeException` jár (10.3).
+3. Két rövidebb konstruktor: az egyik nevet és kezdést kap (a foglalás 30 perces), a másik nevet és egy egész órát (a foglalás kerek órakor kezdődik, és 30 perces). Mindkettő `this(…)` hívással épít egy másikra, a törzsük üres.
+4. `bool OverlapsWith(Appointment other)`: két foglalás akkor ütközik, ha mindkettő előbb kezdődik, mint ahogy a másik véget ér. A `ToString` alakja: `08:15–09:00  Cseh Anna (45 perc)`.
+5. A főprogram egy listában létrehozza a minta kimenetben látható hat foglalást (használd mindhárom konstruktort), és kiírja őket. Utána minden párt megvizsgál, és kiírja az ütközőket: két egymásba ágyazott `for` ciklus kell hozzá, a belső az `i + 1` indextől indul, így minden pár egyszer kerül sorra.
+6. Végül két hibás foglalással próbálkozik (egy 5 perces és egy üres nevű). Mindkettőt külön `try`–`catch` védi, és a hibás paraméter nevét írja ki (`ex.ParamName`, 10.3).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A hat foglalás | a fenti lista és két ütközés |
+| Dudás Bence (10:00–10:30) és Erdős Dóra (10:30–12:00) | nem ütköznek: az egyik akkor kezdődik, amikor a másik véget ér |
+| Az 5 perces foglalás | `ArgumentOutOfRangeException`, a hibás adat: `minutes`; a lista 6 elemű marad |
+| `new Appointment("", 14)` | `ArgumentException`, a hibás adat: `guest`. Az ellenőrzés két konstruktorral arrébb áll, mégis elkapja. |
+| `new Appointment("Gál Hanna", 25)` | kivétel már a `TimeOnly` létrehozásakor: 25 óra nincs |
+| Mindhárom konstruktor törzsének elejére kiírást teszel, és a legrövidebbel hozol létre foglalást | a leghosszabb konstruktor sora jelenik meg először, a legrövidebbé utoljára |
+
+> **Jó tudni: alapértelmezett paraméterérték**
+>
+> A paraméternek alapértelmezett értéket is adhatsz. Az ilyen paraméter a híváskor elhagyható:
+>
+> ```csharp
+> public Slot(string guest, TimeOnly start, int minutes = 30)
+> ```
+>
+> A `new Slot("Fehér Zalán", start)` 30 perces, a `new Slot("Cseh Anna", start, 45)` 45 perces foglalást készít. Az értéket a paraméter nevével is megadhatod: `new Slot("Gál Hanna", start, minutes: 15)`. Az alapértelmezett értékű paraméterek a lista végén állnak, és az értékük csak állandó lehet. Az IntelliSense szögletes zárójelben mutatja őket.
+>
+> Melyiket válaszd? Ha a rövidebb változatból csak egy érték marad el, az alapértelmezett érték a rövidebb megoldás. Ha a paraméter típusa is más (például az óra egész számként érkezik), túlterhelés kell.
+>
+> *Más nyelvben:* a JavaScriptben és a Pythonban csak az alapértelmezett érték létezik. JavaScriptben egy osztálynak egyetlen konstruktora lehet, a második szintaktikai hiba. Pythonban a második `__init__` szó nélkül felülírja az elsőt.
+
+**Továbbfejlesztési lehetőségek:**
+
+- A szalon 8 és 18 óra között van nyitva: foglalás csak ebben a sávban kezdődhet és érhet véget. Hány helyen kell ehhez a programot módosítani?
+- Rendezd a foglalásokat kezdés szerint, és írd ki a közöttük maradt szabad időket is (például `09:00–09:30 szabad`).
+
+---
+
+## 19.2 Iskolarádió
+
+**Cél:** az iskolarádió a 20 perces nagyszünetre állít össze műsort a kért számokból. A műsor maga vigyáz arra, hogy egy szám ne szerepeljen kétszer, és hogy a számok beleférjenek a szünetbe. A számok listájához kívülről senki nem nyúlhat hozzá.
+
+**Minta kimenet:**
+
+```text
++ The Paper Boats: Harbour Lights (3:39)
++ Borostyán: Hazafelé (3:34)
++ Dana Reed: Tomorrow Maybe (3:18)
++ Velvet Moon: Satellites (4:25)
+  kimarad: Hazafelé (3:34), a szabad idő 5:04
++ Réz Angéla: Üres peron (4:02)
+  kimarad: Papírhajó (3:53), a szabad idő 1:02
+  kimarad: Holnapután (2:58), a szabad idő 1:02
+Nagyszünet: 5 szám, 18:58, szabad: 1:02
+Törölve: Satellites
+Nincs ilyen szám: Satellites
++ Kavicsok: Papírhajó
+A másolatban 0, a műsorban 5 szám van.
+A műsor a számok hossza szerint:
+  3:18  Dana Reed: Tomorrow Maybe
+  3:34  Borostyán: Hazafelé
+  3:39  The Paper Boats: Harbour Lights
+  3:53  Kavicsok: Papírhajó
+  4:02  Réz Angéla: Üres peron
+Összesen 18:26, szabad: 1:34
+```
+
+> **Új elem: az objektum saját listája (`readonly` mező, másolat kifelé)**
+>
+> Az objektum adata lista is lehet. A védelme két lépésből áll: a lista privát mező, és kifelé csak másolat megy belőle.
+>
+> ```csharp
+> private readonly List<Track> tracks = [];
+>
+> public int Count => tracks.Count;
+> public int TotalSeconds => tracks.Sum(t => t.Seconds);
+> public int FreeSeconds => MaxSeconds - TotalSeconds;
+> public List<Track> Tracks => tracks.ToList();
+> ```
+>
+> - **A lista privát mező:** új elem csak az osztály metódusain át kerülhet bele (`Add`, `Remove`), és azok ellenőriznek.
+> - **`readonly`:** a mező csak a deklarációjában vagy a konstruktorban kaphat értéket, később nem (`CS0191`). A 18.4 feladat táblázatában a `{ get; }` sor párja, mezőre. Vigyázz: a `readonly` a **hivatkozást** rögzíti, nem a lista tartalmát. A mező mindig ugyanarra a listára mutat, de abba kerülhet új elem (8.4).
+> - **Kifelé másolat megy:** a `Tracks` minden lekérdezéskor új listát készít (`ToList`). Aki megkapja, azt tesz vele, amit akar: a műsor listája nem változik.
+> - **A csapda:** a `public List<Track> Tracks { get; } = [];` csak annyit véd, hogy a listát nem lehet másikra cserélni. A `show.Tracks.Add(…)` és a `show.Tracks.Clear()` ugyanúgy működik, és minden ellenőrzést megkerül, mert a `get` magát a listát adja a hívó kezébe.
+> - A darabszám és az összidő számított tulajdonság: nem tároljuk, hanem a listából számoljuk, így soha nem térhet el tőle.
+> - *Más nyelvben:* a JavaScript `const` ugyanígy viselkedik (18.4): a változó nem kaphat új értéket, de a lista, amelyre mutat, bővíthető.
+
+**Működés:**
+
+1. `Track` rekord (11.3): `Artist`, `Title`, `Seconds`; a `Length` számított tulajdonság a hosszt `3:39` alakban adja meg.
+2. `RadioShow` osztály: `Name` és `MaxSeconds`, mindkettő csak olvasható. A konstruktor a műsor hosszát percben kapja; nem pozitív értékre kivételt dob. A számok listája privát, `readonly` mező.
+3. `bool Add(Track track)`: akkor veszi fel a számot, ha még nincs a műsorban, és belefér a hátralévő időbe.
+4. `bool Remove(string title)`: a cím alapján törli a számot; az eredmény hamis, ha nincs ilyen című szám.
+5. `Count`, `TotalSeconds` és `FreeSeconds` számított tulajdonság; a `Tracks` a lista másolatát adja.
+6. A főprogram sorban megpróbálja felvenni a nyolc kért számot, és mindegyikről kiírja, bekerült-e. A kért számok (előadó, cím, másodperc): The Paper Boats, Harbour Lights, 219; Borostyán, Hazafelé, 214; Dana Reed, Tomorrow Maybe, 198; Velvet Moon, Satellites, 265; újra Borostyán, Hazafelé, 214; Réz Angéla, Üres peron, 242; Kavicsok, Papírhajó, 233; Zsebrádió, Holnapután, 178. Utána törli a `Satellites` című számot (kétszer is megpróbálja), és újra megpróbálja felvenni a `Papírhajó` címűt. A másodperceket a főprogram végére írt `FormatTime` metódus alakítja `18:58` alakra (5. fejezet).
+7. Kérd el a számok listáját, ürítsd ki, amit kaptál (`Clear`), és írd ki, hány szám van a másolatban, és hány a műsorban. Végül írd ki a műsort a számok hossza szerint növekvő sorrendben.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A nyolc kérés | öt szám kerül be, együtt 18:58 |
+| A másodszor kért `Hazafelé` | kimarad, pedig ez egy **másik** `Track` objektum: a rekordok az adataik szerint egyenlők (11.3) |
+| A `Papírhajó` a törlés után | befér: a szabad idő 1:02 + 4:25 = 5:27 lett |
+| A kapott lista kiürítése | `A másolatban 0, a műsorban 5 szám van.` |
+| `show.Tracks.Add(new Track("x", "y", 900));` a főprogram végén | lefordul, de a műsor nem változik: a szám egy másolatba került |
+| A `Tracks` tulajdonságot a csapda szerint írod meg, és az osztály is ezt a listát használja | `A másolatban 0, a műsorban 0 szám van.`: a „másolat” maga a műsor listája volt |
+| `tracks = [];` a `Remove` metódusban | fordítási hiba (`CS0191`) |
+| `new RadioShow("Hiba", 0)` | `ArgumentOutOfRangeException` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- `bool MoveToFront(string title)`: a megadott című szám a műsor elejére kerül.
+- Készíts két műsort (nagyszünet: 20 perc, ebédszünet: 30 perc): amelyik szám az elsőbe nem fért be, az a másodikba kerüljön.
 
 ---
 
@@ -15637,9 +15804,17 @@ Gépjárműadó 2026-ban:
 Legtöbb adó: AG ZF-202 (50 715 Ft)
 ```
 
-> **Új elem: paraméteres számított érték**
+> **Kapaszkodó: tárolt adat, számított tulajdonság vagy metódus?**
 >
-> Ami a többi adatból kiszámolható, azt nem tároljuk, hanem számoljuk. Ha a számoláshoz kell egy külső adat is (itt: melyik évre számolunk), akkor metódus lesz belőle:
+> <!-- pdf-breakable -->
+>
+> | Kérdés | Mi legyen belőle? | Példa |
+> |---|---|---|
+> | Nem számolható ki a többi adatból. | tárolt adat (tulajdonság) | `Year`, `PowerKw` |
+> | Kiszámolható az objektum saját adataiból. | számított tulajdonság | `End` (19.1), `FreeSeconds` (19.2) |
+> | Kiszámolható, de külső adat is kell hozzá. | metódus, a külső adat a paramétere | `AgeIn(int year)` |
+>
+> Ami kiszámolható, azt ne tárold: a tárolt érték eltérhet attól, amiből számolták. Az autó kora jövőre más lesz, a gyártási éve soha.
 >
 > ```csharp
 > public int AgeIn(int year) => year - Year;
@@ -15652,13 +15827,13 @@ Legtöbb adó: AG ZF-202 (50 715 Ft)
 > public int AnnualTax(int year) => RatePerKw(year) * PowerKw;
 > ```
 >
-> A metódusok egymásra épülnek: ha a sávok változnak, csak a `RatePerKw`-t kell átírni.
+> A metódusok egymásra épülnek: az adó a díjsávból, a díjsáv a korból számol. Ha a sávok változnak, csak a `RatePerKw` metódust kell átírni. Az évet a hívó adja meg, nem a gép órájából jön: így a program jövőre is ugyanazt az eredményt adja ugyanarra a kérdésre, és ellenőrizni lehet.
 
 **Működés:**
 
-1. `Car` osztály: `Plate`, `Year`, `PowerKw`; `AgeIn(int year)`, `RatePerKw(int year)`, `AnnualTax(int year)`.
+1. `Car` osztály: `Plate`, `Year`, `PowerKw` (csak olvasható); a konstruktor a fájl egy sorát kapja (9.4). `AgeIn(int year)`, `RatePerKw(int year)`, `AnnualTax(int year)`.
 2. A díjsávok (Ft/kW) a gyártási évtől eltelt évek szerint: 0–3 év: 345; 4–7 év: 300; 8–11 év: 230; 12–15 év: 185; 16 évtől: 140.
-3. Olvasd be a fájlt egy `List<Car>`-ba. Az adóév konstans: 2026.
+3. Olvasd be a fájlt egy `List<Car>` listába. Az adóév konstans: 2026.
 4. Írd ki az autók számát, majd gyártási év szerint növekvő sorrendben a táblázatot (rendszám, év, kW, kor, sáv, adó).
 5. Írd ki az összes adót és azt az autót, amely után a legtöbbet kell fizetni.
 
@@ -15671,56 +15846,20 @@ Legtöbb adó: AG ZF-202 (50 715 Ft)
 | A 2015-ös (11 éves) és a 2014-es (12 éves) | 230, illetve 185 Ft/kW |
 | A 2010-es (16 éves) | 140 Ft/kW |
 | Összesítés | `Összesen: 395 360 Ft`, `Legtöbb adó: AG ZF-202 (50 715 Ft)` |
-| Az adóévet 2027-re állítod | a 2023-as autó már 300 Ft/kW-os sávba esik |
+| Az adóévet 2027-re állítod | a 2023-as autó már a 300 Ft/kW-os sávba esik |
 
 **Továbbfejlesztési lehetőségek:**
 
 - Sávonként írd ki, hány autó tartozik oda, és mennyi adót fizetnek összesen (`GroupBy`).
-- Kérj be egy évet, és írd ki, abban az évben mennyi lenne az összes adó.
+- Írj második konstruktort (rendszám, év, teljesítmény), amely nem pozitív teljesítményre kivételt dob. Rá tud-e épülni `this(…)` hívással a sorból építő konstruktor? Próbáld ki! (Szebb megoldást a 20. fejezet ad.)
 
 ---
 
-## 19.4 Objektumok együtt
-
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
-
----
-
-## 19.5 Záró feladat
-
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
-
----
-
-## Összefoglalás
-
-<!-- revízió: készül -->
-*A fejezet zárása (összefoglalás, „Mit ír ki?”, kapott program, gyakorló feladatok) a revízió során készül el.*
-
-<!-- pdf-page-break -->
-
-# 20 – Statikus tagok és osztályok
-
-| | |
-|---|---|
-| **Témakör** | statikus mező és metódus: ami az egész osztályhoz tartozik; statikus osztály (`static class`); konstans és `static readonly`; bővítő metódus |
-| **Előfeltétel** | 18–19. fejezet: egységbe zárás, konstruktor-túlterhelés; 05. fejezet: `static` metódus a `Program.cs` fájlban; a 20.5 feladathoz 12–16. fejezet: LINQ |
-| **Forrás** | a 20.1, a 20.2 és a 20.5 feladat Molnár Judit Zita feladatai és gyűjtései alapján készült |
-
-Eddig minden mező és metódus egy-egy objektumhoz tartozott. Ebben a fejezetben olyan tagokat látsz, amelyek nem egy objektumhoz, hanem **az egész osztályhoz** tartoznak (`static`), és olyan osztályt, amelyből nem is készül objektum.
-
-<!-- revízió: készül -->
-*A fejezet a revízió során készül el: az új feladatai még hiányoznak, a zárása pedig egyelőre a 18–20. fejezet közös zárása (a régi helyéről került ide), később válik szét.*
-
----
-
-## 20.1 Termékkészlet
+## 19.4 Termékkészlet
 
 *(Nagy Attila, Óbudai Egyetem NIK, 2010 feladata alapján)*
 
-**Cél:** egy kis bolt nyilvántartja a termékek készletét és az eladásokból befolyt **összes** bevételt. Az összes bevétel nem egy termékhez tartozik, hanem az egész bolthoz.
+**Cél:** egy kis bolt nyilvántartja a termékei készletét és az eladásokból befolyt bevételt. Három szereplő dolgozik együtt: a **termék** a saját készletére vigyáz, a **bolt** a termékeire és a bevételre, a **főprogram** pedig csak a bolttal beszél.
 
 **Minta kimenet:**
 
@@ -15731,71 +15870,549 @@ körte        560 Ft  (raktáron: 400 db)
 kenyér       890 Ft  (raktáron: 30 db)
 tej          399 Ft  (raktáron: 1 db)
 
-Tranzakciók:
+Eladások:
 221 db alma eladva. Raktáron: 479 db
 46 db körte eladva. Raktáron: 354 db
 22 db kenyér eladva. Raktáron: 8 db
 0 db tej: érvénytelen mennyiség.
-…
+123 db alma eladva. Raktáron: 356 db
+1 db körte eladva. Raktáron: 353 db
 15 db kenyér: sikertelen, csak 8 db van raktáron.
-…
+2 db tej: sikertelen, csak 1 db van raktáron.
+185 db alma eladva. Raktáron: 171 db
+4 db körte eladva. Raktáron: 349 db
+24 db kenyér: sikertelen, csak 8 db van raktáron.
+-3 db tej: érvénytelen mennyiség.
+143 db alma eladva. Raktáron: 28 db
+18 db körte eladva. Raktáron: 331 db
+31 db kenyér: sikertelen, csak 8 db van raktáron.
+1 db tej eladva. Raktáron: 0 db
+banán: nincs ilyen termék.
 
 A termékek listája az eladások után:
 alma         420 Ft  (raktáron: 28 db)
 körte        560 Ft  (raktáron: 331 db)
 kenyér       890 Ft  (raktáron: 8 db)
 tej          399 Ft  (raktáron: 5 db)
-Összes bevétel: 340 859 Ft
+Összes bevétel: 340 859 Ft
 ```
 
-> **Új elem: konstruktor-túlterhelés és statikus tag**
+> **Új elem: együttműködő objektumok**
 >
-> - **Túlterhelés** (overloading): ugyanannak a metódusnak vagy konstruktornak több változata, eltérő paraméterlistával. A `this(…)` az egyik konstruktorból a másikat hívja, így a beállító kód egy helyen marad:
+> <!-- pdf-breakable -->
+>
+> Ha több osztály dolgozik együtt, az első kérdés mindig ez: **melyik adatért ki felel?**
+>
+> | Szereplő | Mit tud? | Mit lehet tőle kérni? |
+> |---|---|---|
+> | `Product` | a nevét, az árát és a készletét | `Take`, `Restock` |
+> | `Shop` | a termékeit és a bevételt | `AddProduct`, `Sell`, `Restock`, `StockOf` |
+> | főprogram | csak a boltot ismeri | – |
 >
 > ```csharp
-> public Product(string name, decimal unitPrice, int stock)
+> else if (product.Take(quantity))
 > {
->     Name = name;
->     UnitPrice = unitPrice;
->     Stock = stock;
+>     Revenue += quantity * product.UnitPrice;
+>     result = SaleResult.Sold;
 > }
-> public Product(string name, decimal unitPrice) : this(name, unitPrice, 1) { }
 > ```
 >
-> - **Statikus tag** (`static`): az osztályhoz tartozik, nem egy objektumhoz. Egyetlen példány van belőle, akárhány terméket hozol létre. Az osztály nevén keresztül éred el: `Product.TotalRevenue`. Csínján bánj vele: a statikus, változó adat az egész programban közös, ezért nehéz követni, ki és mikor írta át, és az automatikus tesztek is zavarják egymást rajta (25. fejezet).
+> - **A kérés továbbadása:** a bolt nem írja át a termék készletét (nem is tudná: `private set`), hanem megkéri a terméket: `product.Take(quantity)`. A termék dönt, és a bolt csak akkor könyvel bevételt, ha a termék igent mondott.
+> - **A termékek nem hagyják el a boltot:** nincs olyan metódus, amely `Product` objektumot adna ki, így a főprogram a bolt megkerülésével nem tud készletet változtatni. A lista másolata itt nem volna elég: a másolat új lista, de az elemei **ugyanazok** az objektumok, és a `Restock` kívülről is hívható lenne rajtuk.
+> - **Felsorolás eredményként:** az eladás háromféleképpen hiúsulhat meg, ennyit egy `bool` nem tud elmondani. A `Sell` egy `SaleResult` értéket ad vissza (11.4), és a főprogram dönti el, milyen szöveget ír ki hozzá (`switch` kifejezés, 2.1).
+> - **Metódus is túlterhelhető:** az `AddProduct` kétféle paraméterlistával létezik. A rövidebb a hosszabbat hívja; itt nem kell `this`, elég a metódus neve:
 >
 > ```csharp
-> public static decimal TotalRevenue { get; private set; }
+> public void AddProduct(string name, int unitPrice)
+> {
+>     AddProduct(name, unitPrice, 1);
+> }
 > ```
->
-> - **`ToString` felülírása:** ha az objektumot kiírod (`Console.WriteLine(p)`), a `ToString()` eredménye jelenik meg. Alapból ez csak az osztály neve; az `override` kulcsszóval sajátot adhatsz: `public override string ToString() => $"{Name,-8}{UnitPrice,8:N0} Ft  (raktáron: {Stock} db)";` (Hogy ez miért `override`, a 22. fejezetből derül ki.)
->
-> Bővebben: [konstruktorok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors), [statikus tagok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members), [Konstruktor, példányosítás](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-konstruktor-peldanyositas/)
 
 **Működés:**
 
-1. `Product` osztály: `Name`, `UnitPrice` (`decimal`), `Stock` (kívülről csak olvasható), statikus `TotalRevenue`.
-2. Két konstruktor: névvel, árral és készlettel; illetve csak névvel és árral (ekkor 1 db van raktáron).
-3. `Sell(int quantity)`: ha a mennyiség nem pozitív, vagy több, mint a készlet, nem ad el semmit. Sikeres eladásnál csökken a készlet, és nő az összes bevétel. A metódus egy üzenetet ad vissza (lásd a minta kimenetet), a kiírás a főprogram dolga.
-4. `Restock(int quantity)`: pozitív mennyiséggel növeli a készletet.
-5. A főprogram egy listában hozza létre a négy terméket (a tejet a rövidebb konstruktorral), és kiírja őket.
-6. Az igények sorban: `221, 46, 22, 0, 123, 1, 15, 2, 185, 4, 24, -3, 143, 18, 31, 1`. Ezek négy körben jönnek, minden körben alma, körte, kenyér, tej sorrendben.
-7. A végén a tejből 5 db érkezik (`Restock`). Írd ki újra a listát és az összes bevételt.
+1. `Product` osztály: `Name` és `UnitPrice` (csak olvasható), `Stock` (kívülről csak olvasható). A konstruktor nem pozitív árra és negatív készletre kivételt dob. A `bool Take(int quantity)` akkor csökkenti a készletet, ha a mennyiség pozitív, és van ennyi raktáron. A `Restock(int quantity)` pozitív mennyiséggel növeli a készletet (különben kivétel). A `ToString` a minta szerinti sort adja.
+2. `SaleResult` felsorolás: `Sold`, `InvalidQuantity`, `NotEnoughStock`, `UnknownProduct`.
+3. `Shop` osztály: `Name`; `Revenue` (kívülről csak olvasható); a termékek listája privát, `readonly` mező. Az `AddProduct` két változata: névvel, árral és készlettel, illetve névvel és árral (ekkor 1 db van raktáron). Ugyanazzal a névvel nem vehető fel két termék (kivétel).
+4. `SaleResult Sell(string name, int quantity)`: megkeresi a terméket, és megkéri, hogy adjon ki ennyit; sikeres eladásnál növeli a bevételt.
+5. `bool Restock(string name, int quantity)`; `int StockOf(string name)` (ismeretlen termékre kivétel); `ToString` (soronként egy termék). A név szerinti keresés egy privát segédmetódusba kerüljön (18.5).
+6. A főprogram létrehozza a boltot a négy termékkel (a tejet a rövidebb `AddProduct` változattal), és kiírja a listát.
+7. Az igények: `221, 46, 22, 0, 123, 1, 15, 2, 185, 4, 24, -3, 143, 18, 31, 1`. Négy körben jönnek, minden körben alma, körte, kenyér, tej sorrendben; utánuk valaki 2 banánt kér. A program minden kísérletről egy sort ír ki.
+8. A végén a tejből 5 db érkezik. Írd ki újra a listát és a bevételt.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A fenti igénysor | összes bevétel `340 859 Ft` |
+| A fenti igénysor | `Összes bevétel: 340 859 Ft` |
 | A `0` és a `-3` igény | `érvénytelen mennyiség`, a készlet nem változik |
-| A kenyérre `15` igény, ha 8 db van | `sikertelen, csak 8 db van raktáron.` |
-| A tej utolsó, `1` db-os igénye | eladva, `Raktáron: 0 db`; a `Restock(5)` után `5 db` |
-| `Product.TotalRevenue = 0;` a főprogramban | fordítási hiba (`private set`) |
+| A kenyérre `15` igény, amikor 8 db van | `sikertelen, csak 8 db van raktáron.` |
+| A banán | `nincs ilyen termék.`, a program nem áll le |
+| Van-e a főprogramban `Product` típusú változó? | nincs: a főprogram csak a boltot ismeri |
+| `shop.Revenue = 0;` a főprogramban | fordítási hiba (`CS0272`) |
+| `shop.AddProduct("alma", 500, 10);` másodszor | `ArgumentException` |
+| `shop.AddProduct("mák", -5);` | `ArgumentOutOfRangeException`: a `Product` konstruktora dobja; a veremnyomban (10.4) ott a két `AddProduct` is |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Statikus `ProductCount`: hány terméket hoztak létre eddig (a konstruktor növelje).
-- A bolt minden 10 000 Ft feletti eladásnál 5% kedvezményt ad. Hol a helye ennek a szabálynak: a `Sell`-ben vagy a főprogramban? Miért?
+- A bolt minden 10 000 Ft feletti eladásra 5% kedvezményt ad. Melyik osztályban a helye ennek a szabálynak, és miért?
+- Legyen a boltnak `OutOfStock` tulajdonsága: a kifogyott termékek **nevének** listája.
+
+> **Háttér: csak a barátaiddal beszélj**
+>
+> A fejezet boltja egy 1987-es tanácsot követ. A bostoni Northeastern Egyetemen akkor a Demeter nevű kutatási projekten dolgoztak (a nevét a földművelés görög istennőjéről kapta), és Ian Holland ott fogalmazta meg a szabályt, amelyet azóta **Demeter törvényének** hívnak: csak a közvetlen barátaiddal beszélj. Vagyis egy metódus a saját objektumától, a paramétereitől és az általa létrehozott objektumoktól kérjen, de ne nyúljon át rajtuk egy harmadik objektum belsejébe.
+>
+> A `shop.Sell("alma", 3)` betartja a szabályt: a főprogram a boltot kéri, a bolt pedig a terméket. A `shop.Products[0].Stock -= 3` megszegné: a főprogram a bolton átnyúlva a termék készletét írná át. Ha a bolt holnaptól lista helyett szótárban tárolja a termékeit, az első sor változatlanul működik, a második nem.
+
+---
+
+## 19.5 Szakkörök
+
+**Cél:** az iskola szakköreire jelentkezni kell. Minden szakkörnek véges számú helye van; aki betelt szakkörre jelentkezik, várólistára kerül. A program beolvassa a szakköröket és a jelentkezéseket, és a szakkör objektumok döntik el, kit vesznek fel.
+
+**Adatfájlok** (UTF-8, fejléccel, `,` elválasztóval):
+
+- `clubs.csv`: `Szakkor`, `Ferohely`, `MinEvfolyam`. A harmadik adat hiányozhat: az ilyen szakkör a 9. évfolyamtól látogatható.
+- `club-signups.csv`: `Nev`, `Evfolyam`, `Szakkor`; a jelentkezések időrendben.
+
+```text
+Szakkor,Ferohely,MinEvfolyam
+Robotika,6
+Sakk,8
+Színjátszó,10
+Programozás,5,10
+```
+
+```text
+Nev,Evfolyam,Szakkor
+Antal Lili,9,Robotika
+Bodó Máté,10,Programozás
+…
+```
+
+**Minta kimenet:**
+
+```text
+1. feladat: 34 jelentkezés: felvéve 24, várólistán 5, ismételt 2, túl fiatal 2, ismeretlen szakkör 1
+2. feladat:
+  Robotika: 6/6, megtelt
+    tagok: Antal Lili, Dudás Bence, Fodor Gergő, Jakab Áron, Lukács Dávid, Németh Olivér
+    várólista: Pintér Levente, Vadász Kristóf, Illés Nóra, Kardos Emma
+  Sakk: 6/8
+    tagok: Antal Lili, Bodó Máté, Erdős Dóra, Gál Hanna, Halmai Zsolt, Sipos Márk
+  Színjátszó: 7/10
+    tagok: Antal Lili, Cseh Anna, Erdős Dóra, Illés Nóra, Jakab Áron, Kardos Emma, Rigó Boglárka
+  Programozás: 5/5, megtelt
+    tagok: Bodó Máté, Halmai Zsolt, Major Réka, Oláh Zsófia, Tar Viktória
+    várólista: Fodor Gergő
+3. feladat: a legtöbben a(z) Robotika szakkörre várnak (4 fő)
+4. feladat: a legtöbb szakkörre Antal Lili jár (3)
+5. feladat: a tanuló neve: «Illés Nóra»
+  Robotika: várólistán a 3. helyen
+  Színjátszó: tag
+```
+
+> **Kapaszkodó: tervezés több osztállyal**
+>
+> Mielőtt kódot írsz, válaszolj négy kérdésre:
+>
+> - **Kik a szereplők?** A tanuló (`Student`) és a szakkör (`Club`).
+> - **Melyik adatért ki felel?** A névsor és a várólista a szakköré. A tanuló adatai nem változnak, ezért ő rekord lesz.
+> - **Mit lehet kérni tőle?** A szakkörtől jelentkezést: `SignUp(student)`.
+> - **Mit válaszol?** Négyféle eredmény lehet, ezért felsorolást: `SignUpResult`.
+
+**Működés:**
+
+1. `Student` rekord: `Name`, `Grade`. `SignUpResult` felsorolás: `Enrolled`, `WaitingList`, `AlreadySignedUp`, `TooYoung`.
+2. `Club` osztály: `Name`, `Capacity`, `MinGrade` (csak olvasható). Két konstruktora van: a rövidebb (név, férőhely) a `LowestGrade` konstanssal (9) hívja a hosszabbat. Nem pozitív férőhelyre kivétel jár.
+3. A tagok és a várólista két privát, `readonly` lista; kifelé `Members` és `Waiting` néven másolat megy belőlük. Az `IsFull` számított tulajdonság.
+4. `SignUpResult SignUp(Student student)`: aki már tag vagy várólistás, azt nem veszi fel újra; aki nem éri el a legkisebb évfolyamot, azt elutasítja; ha a szakkör megtelt, a tanuló a várólista végére kerül; különben tag lesz.
+5. A főprogram beolvassa a szakköröket: a kétadatos sorból a rövidebb, a háromadatosból a hosszabb konstruktorral készít objektumot.
+6. Sorban feldolgozza a jelentkezéseket. A szakkört a neve alapján keresi meg; ha nincs ilyen szakkör, a jelentkezést külön számolja.
+7. A kiírandó eredmények:
+   - 1\. feladat: hány jelentkezés volt, és ebből mennyi lett felvétel, várólista, ismételt jelentkezés, túl fiatal jelentkező, ismeretlen szakkör.
+   - 2\. feladat: szakkörönként, a fájl sorrendjében a létszám és a férőhely (a megtelt szakkört jelöld), a tagok névsora ábécérendben, és a várólista a jelentkezés sorrendjében.
+   - 3\. feladat: melyik szakkörre várnak a legtöbben?
+   - 4\. feladat: ki jár a legtöbb szakkörre?
+   - 5\. feladat: kérj be egy nevet, és írd ki, melyik szakkörnek tagja, és melyiknél hányadik a várólistán. Ha egyik szakkörnél sem szerepel, azt írd ki.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A két fájl | `felvéve 24, várólistán 5, ismételt 2, túl fiatal 2, ismeretlen szakkör 1`: együtt 34 |
+| A Sakk (kétadatos sor) | a rövidebb konstruktorral jön létre: Gál Hanna (9. évfolyam) tag lett |
+| Gál Hanna és Dudás Bence (9. évfolyam) a Programozásra | túl fiatal: a szakkör a 10. évfolyamtól látogatható |
+| Pintér Levente másodszor a Robotikára | ismételt jelentkezés: már várólistán van |
+| Fodor Gergő a Programozásra | várólista: az ötödik helyet Tar Viktória kapta |
+| «Illés Nóra» | `Robotika: várólistán a 3. helyen`, `Színjátszó: tag` |
+| «Rigó Tamás» | `Nem jár egyik szakkörre sem.` |
+| `clubs[0].Members.Clear();` a 2. feladat előtt | a kimenet nem változik: a másolat ürült ki |
+
+**Továbbfejlesztési lehetőségek:**
+
+- `bool Leave(string name)`: a tag kilép, és a várólista első tanulója lép a helyére. Próbáld ki: Antal Lili kilép a Robotikából.
+- Egy tanuló legfeljebb két szakkörre járhasson. Melyik osztály tudja ezt ellenőrizni? (Egyik `Club` sem lát a másikba: olyan osztály kell, amely az összes szakkört ismeri, ahogy a 19.4 boltja a termékeit.)
+
+---
+
+## Összefoglalás
+
+- **Több konstruktor:** eltérő paraméterlistával. A rövidebb a `: this(…)` hívással a hosszabbra épít, így az ellenőrzés egy helyen áll. Ha a konstruktor kivételt dob, az objektum nem jön létre.
+- **Alapértelmezett paraméterérték:** `int minutes = 30`; a paraméter a híváskor elhagyható, vagy névvel megadható (`minutes: 15`).
+- **Az objektum saját listája:** `private readonly List<T>` mező. Változtatni csak ellenőrző metóduson át lehet, kifelé másolat megy (`ToList`). A `readonly` a hivatkozást rögzíti, nem a lista tartalmát.
+- **Tárolt adat, számított tulajdonság, metódus:** ami kiszámolható, azt ne tárold; ha külső adat is kell hozzá, metódus lesz belőle (`AgeIn(int year)`).
+- **Együttműködő objektumok:** minden adatért egy osztály felel, a többi kér tőle. A rábízott objektumokat az osztály lehetőleg nem adja ki a kezéből.
+- **Többféle eredmény:** ha a `bool` kevés, a metódus felsorolást ad vissza (`SaleResult`), és a főprogram dönti el, mit ír ki hozzá.
+- **Metódus-túlterhelés:** ugyanaz a név, más paraméterlista; a rövidebb változat a hosszabbat hívja.
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+Bus first = new("1. busz", 3);
+Bus second = new("2. busz");                             // a rövidebb konstruktor: 4 ülés
+
+string[] names = ["Antal Lili", "Bodó Máté", "Cseh Anna", "Bodó Máté", "Dudás Bence", "Erdős Dóra"];
+foreach (string name in names)
+{
+    Bus bus = first;
+    BoardResult result = first.Board(name);
+    if (result == BoardResult.Full)                      // ha az első megtelt, a második következik
+    {
+        bus = second;
+        result = second.Board(name);
+    }
+    Console.WriteLine($"{name}: {bus.Name}, {Describe(result)}");
+}
+
+List<string> copy = first.Passengers;                    // másolat: a busz listája nem ez
+copy.Add("potyautas");
+Console.WriteLine($"{first.Name}: {first.Passengers.Count} utas, szabad hely: {first.FreeSeats}");
+Console.WriteLine(first);
+Console.WriteLine(second);
+
+try
+{
+    Bus wrong = new("3. busz", 0);
+}
+catch (ArgumentOutOfRangeException ex)
+{
+    Console.WriteLine($"Hibás adat: {ex.ParamName}");
+}
+
+static string Describe(BoardResult result) => result switch
+{
+    BoardResult.Boarded => "felszállt",
+    BoardResult.AlreadyOnBoard => "már a buszon ül",
+    _ => "nem fért fel",
+};
+
+enum BoardResult                                         // a rövidség kedvéért itt egy fájlban
+{
+    Boarded,
+    AlreadyOnBoard,
+    Full,
+}
+
+class Bus
+{
+    public const int DefaultSeats = 4;
+
+    private readonly List<string> passengers = [];       // a lista a buszé, kívülről nem látszik
+
+    public string Name { get; }
+    public int Seats { get; }
+
+    public int FreeSeats => Seats - passengers.Count;
+    public List<string> Passengers => passengers.ToList();           // kifelé csak másolat megy
+
+    public Bus(string name, int seats)                   // minden ellenőrzés itt van
+    {
+        if (seats <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(seats), seats, "Az ülések száma csak pozitív lehet.");
+        }
+        Name = name;
+        Seats = seats;
+    }
+
+    public Bus(string name) : this(name, DefaultSeats)   // a rövidebb a hosszabbra épít
+    {
+    }
+
+    public BoardResult Board(string passenger)
+    {
+        BoardResult result;
+        if (passengers.Contains(passenger))
+        {
+            result = BoardResult.AlreadyOnBoard;
+        }
+        else if (FreeSeats == 0)
+        {
+            result = BoardResult.Full;
+        }
+        else
+        {
+            passengers.Add(passenger);
+            result = BoardResult.Boarded;
+        }
+        return result;
+    }
+
+    public override string ToString() => $"{Name} ({passengers.Count}/{Seats}): {string.Join(", ", passengers)}";
+}
+```
+
+A kimenete:
+
+```text
+Antal Lili: 1. busz, felszállt
+Bodó Máté: 1. busz, felszállt
+Cseh Anna: 1. busz, felszállt
+Bodó Máté: 1. busz, már a buszon ül
+Dudás Bence: 2. busz, felszállt
+Erdős Dóra: 2. busz, felszállt
+1. busz: 3 utas, szabad hely: 0
+1. busz (3/3): Antal Lili, Bodó Máté, Cseh Anna
+2. busz (2/4): Dudás Bence, Erdős Dóra
+Hibás adat: seats
+```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd!
+
+**1.** Pizzák:
+
+```csharp
+Pizza first = new("margherita");
+Console.WriteLine($" A: {first}");
+Pizza second = new("sonkás", 45);
+Console.WriteLine($" B: {second}");
+Pizza third = new("gombás", 28, true);
+Console.WriteLine($" C: {third}");
+Console.WriteLine($"D: {first.IsBiggerThan(second)} {first.IsBiggerThan(third)}");
+
+class Pizza
+{
+    public string Name { get; }
+    public int Size { get; }
+    public bool ExtraCheese { get; }
+
+    public int Price => Size * 80 + (ExtraCheese ? 400 : 0);
+
+    public Pizza(string name, int size, bool extraCheese)
+    {
+        Console.Write("[3]");
+        Name = name;
+        Size = size;
+        ExtraCheese = extraCheese;
+    }
+
+    public Pizza(string name, int size) : this(name, size, false)
+    {
+        Console.Write("[2]");
+    }
+
+    public Pizza(string name) : this(name, 32)
+    {
+        Console.Write("[1]");
+    }
+
+    public bool IsBiggerThan(Pizza other) => Size > other.Size;
+
+    public override string ToString() => $"{Name}, {Size} cm, {Price} Ft";
+}
+```
+
+**2.** Csapat:
+
+```csharp
+Team team = new("Sasok");
+Player lili = new("Lili");
+team.Add(lili);
+team.Add(new Player("Máté"));
+
+List<Player> copy = team.Players;
+copy.Add(new Player("Zalán"));
+Console.WriteLine($"A: {copy.Count} {team.Count}");
+
+copy[0].Score();
+lili.Score();
+Console.WriteLine($"B: {team.Goals}");
+
+copy.Clear();
+Console.WriteLine($"C: {copy.Count} {team.Count} {team.Goals}");
+
+Console.WriteLine($"D: {team.Add(lili)} {team.Add(new Player("Lili"))} {team.Count}");
+
+class Player
+{
+    public string Name { get; }
+    public int Goals { get; private set; }
+
+    public Player(string name)
+    {
+        Name = name;
+    }
+
+    public void Score()
+    {
+        Goals++;
+    }
+}
+
+class Team
+{
+    private readonly List<Player> players = [];
+
+    public string Name { get; }
+    public int Count => players.Count;
+    public int Goals => players.Sum(p => p.Goals);
+    public List<Player> Players => players.ToList();
+
+    public Team(string name)
+    {
+        Name = name;
+    }
+
+    public bool Add(Player player)
+    {
+        bool isNew = !players.Contains(player);
+        if (isNew)
+        {
+            players.Add(player);
+        }
+        return isNew;
+    }
+}
+```
+
+## Kapott program: büférendelés
+
+A `ch19-buffet-order.cs` fájl a jegyzet `given-programs` mappájában van. Az iskolai büfé rendeléseit összesíti. Lefut, de **a kimenete képtelenség**: nézd végig, mielőtt a kódhoz nyúlsz.
+
+```csharp
+#nullable disable
+Order first = new("Antal Lili");
+first.Items.Add(new OrderItem("szendvics", 650, 2));
+first.Items.Add(new OrderItem("tea", 300, 1));
+Console.WriteLine($"{first.Customer}: {first.Total()} Ft");
+
+Order second = new("", 150);
+second.Items.Add(new OrderItem("pizzaszelet", 890, 2));
+Console.WriteLine($"{second.Customer}: {second.Total()} Ft");
+
+Order third = new("Cseh Anna", 10);
+third.Items.Add(new OrderItem("kakaós csiga", 420, -3));
+third.Items.Add(new OrderItem("üdítő", 450, 1));
+Console.WriteLine($"{third.Customer}: {third.Total()} Ft");
+
+first.Items.Clear();
+Console.WriteLine($"{first.Customer}: {first.Total()} Ft");
+
+record OrderItem(string Name, int UnitPrice, int Quantity);
+
+class Order
+{
+    public string Customer;
+    public int DiscountPercent;
+    public List<OrderItem> Items = [];
+
+    public Order(string customer)
+    {
+        if (string.IsNullOrWhiteSpace(customer))
+        {
+            throw new ArgumentException("A megrendelő neve nem lehet üres.", nameof(customer));
+        }
+        Customer = customer;
+        DiscountPercent = 0;
+    }
+
+    public Order(string customer, int discountPercent)
+    {
+        Customer = customer;
+        DiscountPercent = discountPercent;
+    }
+
+    public int Total()
+    {
+        int sum = 0;
+        foreach (OrderItem item in Items)
+        {
+            sum += item.UnitPrice * item.Quantity;
+        }
+        return sum - sum * DiscountPercent / 100;
+    }
+}
+```
+
+**Előbb értsd meg:**
+
+1. A kimenet melyik sorai képtelenek, és a főprogram melyik sora okozza őket?
+2. A két konstruktor közül melyik ellenőriz? Mi maradt ki a másikból, és miért könnyű ezt elfelejteni?
+3. Ki vigyáz most a tételek listájára? Sorold fel, mi mindent tehet vele a főprogram.
+
+**Módosítsd:**
+
+1. Az osztály és a rekord kerüljön külön fájlba. Az `Order` teljes konstruktora ellenőrizze a nevet és a kedvezményt (0 és 50 százalék között; `MaxDiscountPercent` konstans), a rövidebb `this(…)` hívással épüljön rá. A `Customer` és a `DiscountPercent` csak olvasható tulajdonság legyen.
+2. A tételek listája privát, `readonly` mező legyen. Tételt az `Add(string name, int unitPrice, int quantity)` metódus vegyen fel (nem pozitív árra vagy mennyiségre kivétel); kifelé másolat menjen.
+3. A `Total` legyen számított tulajdonság, és írj `ToString` metódust. A főprogram a hibás rendeléseket `try`–`catch` blokkal kezelje.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | `: -890 Ft`, `Cseh Anna: -729 Ft`, a végén `Antal Lili: 0 Ft` |
+| `new Order("", 150)` a javított programban | `ArgumentException`, a hibás adat: `customer` |
+| `new Order("Bodó Máté", 150)` | `ArgumentOutOfRangeException`, a hibás adat: `discountPercent` |
+| −3 kakaós csiga | `ArgumentOutOfRangeException`, a hibás adat: `quantity`; Cseh Anna rendelése 405 Ft |
+| `first.Items.Clear();` | Antal Lili rendelése 1600 Ft marad |
+
+## Gyakorló feladatok
+
+Mindegyikben külön fájlba kerüljön az osztály; a főprogram csak bekér, meghív és kiír.
+
+1. **Lépésszámláló.** A 18. fejezet gyakorló feladatának `StepCounter` osztálya kapjon paraméter nélküli konstruktort is: ekkor a napi cél 8000 lépés (konstans). Az ellenőrzés maradjon egy helyen.
+2. **Időpont szövegből.** A 19.1 feladat `Appointment` osztálya kapjon negyedik konstruktort, amely a kezdést szövegként várja: `new Appointment("Gál Hanna", "11:45")` (`TimeOnly.Parse`). Melyik konstruktorra épül?
+3. **Kockapohár.** A `DiceCup` konstruktora a kockák számát kapja (1 és 6 között); a paraméter nélküli változat 5 kockával dolgozik. A `Roll(Random random)` az összes kockát újradobja; a dobások listája privát. `Sum`, `CountOf(int value)`, `AllSame`, és a dobások másolata.
+4. **Bevásárlólista.** A `ShoppingList` privát listában őrzi a tételek nevét. `bool Add(string item)`: üres nevet és már szereplő tételt nem vesz fel (a kis- és nagybetű ne számítson). `bool Remove(string item)`; `Items`: ábécérendbe rendezett másolat. A főprogram menüt adjon.
+5. **Osztályzatok.** A `Subject` (tantárgy) privát listában őrzi a jegyeket. `bool Add(int grade)`: csak 1 és 5 közötti jegyet fogad el. `Count`, `Average` (jegy nélkül 0). Két konstruktor: csak névvel, illetve névvel és a kezdő jegyek tömbjével; a második minden jegyet az `Add` metódussal vegyen fel.
+6. **Használt autók.** A `used-cars.csv` (14.7) alapján: `UsedCar` osztály `KmPerYear(int currentYear)` és `IsCheaperThan(UsedCar other)` metódussal. Melyik autót használták a legkevesebbet évente?
+7. **Kölcsönzés.** A `rentals.csv` (9.5) alapján: a `Rental` osztály maga számolja ki a napok számát és a díjat; a díjszabás számai névvel ellátott konstansok legyenek. A főprogramban ne maradjon számolás.
+8. **Flotta.** A 19.3 feladathoz írj `Fleet` osztályt, amely privát listában őrzi az autókat. `bool Add(Car car)`: ugyanaz a rendszám nem szerepelhet kétszer. `TotalTax(int year)`, `MostTaxed(int year)`. Az utóbbi kiad egy `Car` objektumot: miért nem baj ez itt?
+9. **Leltár.** A 19.4 feladat boltja kapjon `StockValue` számított tulajdonságot (a raktáron lévő áru összértéke) és `Remove(string name)` metódust, amely csak kifogyott terméket töröl. Mi legyen a `Remove` eredménye: `bool`, felsorolás vagy kivétel? Indokold meg.
+10. **Keresd meg!** A lista másolása helyett „csak olvasható nézet” is adható. Keresd meg a Microsoft Learn oldalán a `List<T>.AsReadOnly` metódust! Mi történik, ha a kapott nézeten `Add` metódust hívnál? Mit mutat a nézet, ha utána új szám kerül a műsorba, és miben más ez, mint a `ToList` másolat? Próbáld ki a 19.2 feladaton.
+
+> **Vizsgaszemmel.** A saját osztály konstruktorát és metódusait a feladatlap jellemzően név szerint megadja.
+>
+> - **A konstruktor paraméterlistáját pontosan úgy írd meg,** ahogy a feladat kéri, ugyanabban a sorrendben. Második konstruktort csak akkor írj, ha a feladat kéri.
+> - **A leggyakoribb a fájl sorából építő konstruktor** (`new Car(line)`, 9.4): darabolás, átalakítás, értékadás.
+> - **Lista az osztályban:** ha a feladat nem ír elő védelmet, az egyszerű `{ get; } = [];` tulajdonság is megfelel. A privát lista és a másolat akkor kerüljön bele, ha marad rá időd.
+> - **Ha az értékhez paraméter kell, metódust írj; ha nem, tulajdonságot.** A feladat szövege többnyire meg is mondja, melyiket várja.
+
+<!-- pdf-page-break -->
+
+# 20 – Statikus tagok és osztályok
+
+| | |
+|---|---|
+| **Témakör** | statikus mező és metódus: ami az egész osztályhoz tartozik; statikus osztály (`static class`); konstans és `static readonly`; bővítő metódus |
+| **Előfeltétel** | 18–19. fejezet: egységbe zárás, konstruktor-túlterhelés; 05. fejezet: `static` metódus a `Program.cs` fájlban; a 20.5 feladathoz 12–16. fejezet: LINQ |
+| **Forrás** | a 20.2 és a 20.5 feladat Molnár Judit Zita feladatai és gyűjtései alapján készült |
+
+Eddig minden mező és metódus egy-egy objektumhoz tartozott. Ebben a fejezetben olyan tagokat látsz, amelyek nem egy objektumhoz, hanem **az egész osztályhoz** tartoznak (`static`), és olyan osztályt, amelyből nem is készül objektum.
+
+<!-- revízió: készül -->
+*A fejezet a revízió során készül el: az új feladatai még hiányoznak, a zárása pedig egyelőre a 18–20. fejezet közös zárása (a régi helyéről került ide), később válik szét.*
+
+---
+
+## 20.1 Ami az osztályé
+
+<!-- revízió: készül -->
+*Új feladat, a revízió során készül el.*
 
 ---
 
@@ -16105,18 +16722,7 @@ class Counter
 }
 ```
 
-**2.**
-
-```csharp
-Product p = new("tej", 399);
-Product q = p;
-q.Restock(4);
-Console.WriteLine($"{p.Stock} {q.Stock}");
-```
-
-(A `Product` a 20.1-ből; a rövidebb konstruktor 1 db készlettel indul.)
-
-**3.** Melyik sor nem fordul le, és miért?
+**2.** Melyik sor nem fordul le, és miért?
 
 ```csharp
 SimCard sim = new();
@@ -16126,7 +16732,7 @@ sim.Balance = 500;                // C
 Console.WriteLine(sim.IsLocked);  // D
 ```
 
-**4.**
+**3.**
 
 ```csharp
 Ticket first = new("Anna");

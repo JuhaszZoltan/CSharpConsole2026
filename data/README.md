@@ -4,7 +4,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 
 - 09., 12–14. és 16. fejezet: `tools/gen_data_1.py` (seed: 20261210).
 - 10., 11., 15., 17., 25. és 29. fejezet: `tools/gen_data_2.py` (seed: 20261223).
-- 18. fejezet (`barrel-events.txt`): kézzel írt fájl, generátor nélkül.
+- 18–19. fejezet (`barrel-events.txt`, `clubs.csv`, `club-signups.csv`): kézzel írt fájlok, generátor nélkül.
 - 19–23. fejezet (`cars.csv`, `talks.csv`, `vehicles.csv`, `shapes.txt`, `animals.csv`): korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában).
 
 ## 09. fejezet: fájlkezelés
@@ -35,6 +35,8 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 |---|---|---|
 | `barrel-events.txt` | 18.5 Esővízgyűjtő hordók | 18 esemény, kézzel írva, fejléc nélkül, szóközzel tagolva; **szándékosan hibás sorokkal**: locsolás üres hordóból (3. sor) és a készletnél többet kérve (15.), negatív mennyiség (8.), ismeretlen hordó (9.), ismeretlen esemény (11.), szöveg a mennyiség helyén (16.); túlcsordulás (6. és 7. sor); áttöltés üres hordóból (14.) és önmagába (17.) |
 | `cars.csv` | 19.3 Gépjárműadó | 18 autó 2006–2026 között; minden sávhatár mindkét oldala (0, 3, 4, 7, 8, 11, 12, 15, 16 éves); két 147 kW-os autó eltérő sávban |
+| `clubs.csv` | 19.5 Szakkörök | 4 szakkör, kézzel írva; három sorban csak két adat van (a legkisebb évfolyam hiányzik: 9.), a Programozás a 10. évfolyamtól látogatható |
+| `club-signups.csv` | 19.5 Szakkörök | 34 jelentkezés időrendben, kézzel írva: 24 felvétel, 5 várólista (a Robotikán 4, a Programozáson 1), 2 ismételt jelentkezés (az egyik várólistáról), 2 túl fiatal jelentkező, 1 ismeretlen szakkör (Kerámia); egy tanuló három szakkörre jár |
 | `talks.csv` | 20.5 Konferencia | 19 előadás 3 napra (7/6/6), keverve; holtverseny a leghosszabb előadásnál (58 perc, 2 fő); Erdős Kristóf 3×, Rácz Zsolt és Nyári Dániel 2× ad elő |
 
 ## 12–13. fejezet: LINQ, sorozatból érték és egy elem

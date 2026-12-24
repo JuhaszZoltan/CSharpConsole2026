@@ -22,6 +22,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch16-stage-audience.cs` | 16 – nézőszámok színpadonként | `concerts.csv` | `Concert` |
 | `ch17-contest-report.cs` | 17 – versenyjegyzőkönyv | `coding-contest.csv` | `Contestant` |
 | `ch18-parking-garage.cs` | 18 – parkolóház | – | `ParkingGarage` (a fájl végén) |
+| `ch19-buffet-order.cs` | 19 – büférendelés | – | `Order`, `OrderItem` (a fájl végén) |
 | `ch23-ticket-office.cs` | 23 – jegypénztár | – | `Ticket` (a fájl végén) |
 | `ch29-unfinished.cs` | 29 – félbemaradt megoldás (szándékosan nem fordul le) | `used-cars.csv` | `UsedCar` (a fájl végén) |
 | `chA-bouncing-ball.cs` | Kiegészítő A – pattogó labda | – | – |
