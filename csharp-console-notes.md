@@ -2877,6 +2877,38 @@ Mondattípus: kérdő
 >
 > Bővebben: [String osztály metódusai](https://learn.microsoft.com/dotnet/api/system.string), [Szövegek kezelése, formázása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/szovegek-kezelese-formazasa/)
 
+> **Jó tudni: a kettős betűk és a keresés**
+>
+> <!-- pdf-breakable -->
+>
+> Magyar beállítású gépen ez a négy sor meglepetést okoz:
+>
+> ```csharp
+> Console.WriteLine("Szabó".StartsWith("S"));   // False
+> Console.WriteLine("Szabó".StartsWith('S'));   // True
+> Console.WriteLine("kőszívű".IndexOf("s"));    // -1
+> Console.WriteLine("kőszívű".IndexOf('s'));    // 2
+> ```
+>
+> A különbség az idézőjel és az aposztróf. Ha a `StartsWith`, az `EndsWith`, az `IndexOf` vagy a `LastIndexOf` **szöveget** kap (`"S"`), a gép nyelvének szabályai szerint keres. A magyar ábécében az sz egyetlen betű, ezért a program szerint a „Szabó” nem S, hanem Sz betűvel kezdődik, a „kőszívű” szóban pedig nincs s betű, csak sz. Ugyanígy egy betűnek számít a cs, a dz, a dzs, a gy, az ly, az ny, a ty és a zs. Ha ugyanezek a metódusok **karaktert** kapnak (`'S'`), a nyelvtől függetlenül, karakterenként hasonlítanak.
+>
+> | Metódus | Hogyan keres? |
+> |---|---|
+> | `StartsWith`, `EndsWith`, `IndexOf`, `LastIndexOf` szöveggel: `"S"` | a gép nyelve szerint: magyar beállításnál az sz egy betű |
+> | ugyanezek karakterrel: `'S'` | karakterenként |
+> | `Contains`, `Replace`, `Split`, `==` | karakterenként, szöveggel is |
+>
+> Két szabály következik ebből:
+>
+> - **Egy betűt karakterként keress:** `name.StartsWith('S')` vagy `name[0] == 'S'`.
+> - **Hosszabb részletnél kérd külön a karakterenkénti egyezést:** `word.StartsWith("kős", StringComparison.Ordinal)`. E nélkül a „kőszívű” magyar beállítású gépen nem a `kős`, csak a `kő` és a `kősz` szöveggel kezdődik.
+>
+> A gép nem tud magyarul, csak a szabályt követi. A „község” szóban a z és az s két külön betű (köz + ség), a `"község".StartsWith("köz")` eredménye mégis `False`, mert a program zs betűt lát benne. Angol beállítású gépen mindez nem történik meg: ott a kettős betű két külön betű. Ugyanaz a program így két gépen kétféle eredményt adhat; a két szabállyal ezt elkerülöd.
+>
+> A rendezésnél ugyanez a nyelvi szabály hasznos: az `Array.Sort` (3.1 feladat) ettől teszi a `cukor` szót a `csoki` elé, ahogy a magyar ábécé kéri.
+>
+> Bővebben: [Szövegek összehasonlítása](https://learn.microsoft.com/dotnet/standard/base-types/best-practices-strings)
+
 **Működés:**
 
 1. Kérd be a mondatot, és rögtön vágd le a két végéről a szóközöket (`Trim`).
@@ -3371,6 +3403,7 @@ Reggel 7:45-kor az ABC-123 állt a kapu előtt, 8:05-kor a RBX-456 és az AAAA-9
 
 - A `string` karakterek (`char`) sora: `Length`, `s[0]`, `s[^1]`, `foreach (char c in s)`. Nem módosítható: minden metódus új szöveget ad.
 - Gyakori metódusok: `ToUpper`, `ToLower`, `Trim`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf` (ha nincs: −1), `Replace`.
+- Magyar beállítású gépen a `StartsWith`, az `EndsWith` és az `IndexOf` szöveges paraméterrel a kettős betűt egy betűnek veszi (`"Szabó".StartsWith("S")` hamis): egy betűt karakterként keress (`'S'`).
 - Részszöveg: tartomány `s[1..3]` (a vég már nincs benne), `s[..2]`, `s[^2..]`; vagy `s.Substring(kezdet, hossz)`.
 - Darabolás: `Split(elválasztó)`; több elválasztóval tömbben; `RemoveEmptyEntries`, `TrimEntries`. Összefűzés: `string.Join`.
 - Karaktertömb: `ToCharArray()`, rendezés `Array.Sort`, vissza `new string(tömb)`. A karakterek rendezése kód szerint történik.
@@ -11048,7 +11081,7 @@ Nem indul járat ide: Tihany
 
 - Írd ki az utolsó oda induló járatot is (`LastOrDefault`), és azt, hány járat megy oda összesen.
 - A program addig kérdezzen, amíg a felhasználó üres sort nem ad meg.
-- Ha a beírt szöveggel nem egyezik egy célállomás sem, a program ajánlja fel azokat, amelyek ugyanazzal a betűvel kezdődnek.
+- Ha a beírt szöveggel nem egyezik egy célállomás sem, a program ajánlja fel azokat, amelyek ugyanazzal a betűvel kezdődnek. Az első **karaktert** hasonlítsd össze (`t.Destination[0] == destination[0]`, ha a bemenet nem üres): a `Sárvár` bemenetre így a Sopron mellett a Szeged, a Szolnok és a Székesfehérvár is megjelenik. A `StartsWith("S")` magyar beállítású gépen csak a Sopront találná meg (4.1 feladat).
 
 ---
 
@@ -11851,6 +11884,8 @@ Metálkoncertek száma: 0
 > A gép a betűket számként tárolja (4.1 feladat, Unicode). Ha a rendezés egyszerűen ezeket a számokat hasonlítaná össze, furcsa névsort kapnál: minden nagybetű megelőzné a kisbetűket, az ékezetes betűk pedig a lista végére kerülnének (`Zebra`, `alma`, `zebra`, `Ádám`).
 >
 > A .NET ezért a szövegeket alapértelmezés szerint a gép nyelvének szabályai szerint rendezi. Magyar beállításnál az `Ádám` az a betűs szavak közé kerül, az `Ödön` az o betűsök után áll, és a kettős betűk külön betűnek számítanak: a `cukor` megelőzi a `csoda` szót, mert a magyar ábécében a c után jön a cs. Más nyelv, más sorrend: az angol szabályok szerint a `csoda` áll elöl, a svéd ábécében pedig az ö az utolsó betű, a z után következik.
+>
+> Ugyanezek a nyelvi szabályok a keresésben is érvényesek, ott viszont meglepetést okozhatnak: magyar beállítású gépen a `"Szabó".StartsWith("S")` hamis, mert a szó Sz betűvel kezdődik (4.1 feladat).
 >
 > „Az” ábécérend tehát nem létezik, csak egy adott nyelvé. Egy dologra viszont minden nyelven figyelni kell: a szövegként tárolt számok is betűrendbe kerülnek, ezért a `"10"` megelőzi a `"9"` szöveget. A számokat rendezés előtt számmá kell alakítani.
 
