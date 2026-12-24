@@ -21,7 +21,7 @@ while (!reader.EndOfStream)
     });
 }
 
-// Kapott program a 13. fejezethez: információs pult.
+// Kapott program a 13. fejezethez: járatinformáció.
 // Előtte: a trains.csv beolvasása a trains listába (12.1 feladat).
 
 Console.Write("Járatszám: ");
@@ -30,42 +30,35 @@ string number = Console.ReadLine();
 Train train = trains.First(t => t.Number == number);
 Console.WriteLine(train);
 
-bool hasLater = false;
-foreach (Train other in trains)
+int later = 0;
+while (later < trains.Count
+    && !(trains[later].Destination == train.Destination && trains[later].Departure > train.Departure))
 {
-    if (other.Destination == train.Destination && other.Departure > train.Departure)
-    {
-        hasLater = true;
-        break;
-    }
+    later++;
 }
+bool hasLater = later < trains.Count;
 Console.WriteLine(hasLater ? "Később még indul járat ugyanoda." : "Ma ez az utolsó járat oda.");
 
-int index = -1;
-for (int i = 0; i < trains.Count; i++)
+int next = 0;
+while (next < trains.Count
+    && !(trains[next].Platform == train.Platform && trains[next].Departure > train.Departure))
 {
-    if (trains[i].Platform == train.Platform && trains[i].Departure > train.Departure)
-    {
-        index = i;
-        break;
-    }
+    next++;
 }
-if (index == -1)
+if (next == trains.Count)
 {
     Console.WriteLine("Erről a vágányról ma már nem indul több vonat.");
 }
 else
 {
-    Console.WriteLine($"A vágányról a következő vonat: {trains[index].Number}, {trains[index].Departure:HH:mm}");
+    Console.WriteLine($"A vágányról a következő vonat: {trains[next].Number}, {trains[next].Departure:HH:mm}");
 }
 
-bool allOnTime = true;
-foreach (Train other in trains)
+int late = 0;
+while (late < trains.Count
+    && !(trains[late].Destination == train.Destination && trains[late].Delay > 0))
 {
-    if (other.Destination == train.Destination && other.Delay > 0)
-    {
-        allOnTime = false;
-        break;
-    }
+    late++;
 }
+bool allOnTime = late == trains.Count;
 Console.WriteLine(allOnTime ? "Ide ma minden járat pontosan indult." : "Ide ma volt késő járat.");

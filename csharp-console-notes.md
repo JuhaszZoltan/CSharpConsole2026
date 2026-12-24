@@ -75,7 +75,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | lektorálásra&nbsp;vár |
 | IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | lektorálásra&nbsp;vár |
-|  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |
+|  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | lektorálásra&nbsp;vár |
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | átdolgozás&nbsp;alatt |
 |  | 15 | Több sorozatból egy: halmazműveletek | készül |
 |  | 16 | Sorozatból csoportok: csoportosítás és szótár | átdolgozás&nbsp;alatt |
@@ -10667,12 +10667,12 @@ A feladatokat LINQ-val oldd meg. Az 1–5. a `trains.csv`, a 6–9. a 09. fejeze
 
 | | |
 |---|---|
-| **Témakör** | eldöntés (`Any`, `All`); kiválasztás (`First`, `Last`, `Single`); keresés (`FirstOrDefault`, `LastOrDefault`, `SingleOrDefault`); a `null` érték és vizsgálata (`is null`); az elem helye (`FindIndex`); a „nincs ilyen” ág |
-| **Előfeltétel** | 12. fejezet: lambdakifejezés, `Count`, `Where`, üres sorozat; 06. fejezet: eldöntés, kiválasztás és keresés ciklussal; 03. fejezet: referenciatípus |
+| **Témakör** | eldöntés (`Any`, `All`); kiválasztás (`First`, `Last`, `Single`); keresés (`FirstOrDefault`, `LastOrDefault`, `SingleOrDefault`); a `null` vizsgálata (`is null`); az elem helye (`FindIndex`); a „nincs ilyen” ág |
+| **Előfeltétel** | 12. fejezet: lambdakifejezés, `Count`, `Where`, üres sorozat; 06. fejezet: eldöntés, kiválasztás és keresés ciklussal (6.3); 08. fejezet: hivatkozás és `null` (8.4) |
 | **Törzsfeladatok** | 13.1, 13.2, 13.4, 13.5, 13.7 |
 | **Becsült idő** | kb. 8 tanóra |
 
-Az előző fejezet kérdéseire mindig egy szám volt a válasz. Most három újabb tétel következik, és mindhárom a „van-e ilyen elem?” kérdés körül forog:
+Az előző fejezet kérdéseire többnyire egy szám volt a válasz. Most a 6.3 feladat három tétele következik LINQ-val; mindhárom a „van-e ilyen elem?” kérdés körül forog:
 
 | Tétel | A kérdés | Mit tudunk előre? |
 |---|---|---|
@@ -10705,18 +10705,17 @@ Minden jegy olcsóbb 15 000 Ft-nál: igen
 
 > **Új elem: eldöntés (`Any`, `All`)**
 >
-> Az eldöntés tétele ciklussal: jelzőváltozó, és kilépés az első találatnál.
+> <!-- pdf-breakable -->
+>
+> Az eldöntés tétele ciklussal (6.3): a ciklus megáll az első találatnál vagy a lista végén, és utána az index megmondja, melyik történt.
 >
 > ```csharp
-> bool bigDelay = false;
-> foreach (Train train in trains)
+> int index = 0;
+> while (index < trains.Count && trains[index].Delay <= 30)   // lép, amíg van elem, és az nem találat
 > {
->     if (train.Delay > 30)
->     {
->         bigDelay = true;
->         break;
->     }
+>     index++;
 > }
+> bool bigDelay = index < trains.Count;                       // a vége előtt állt meg: volt találat
 > ```
 >
 > Ugyanez LINQ-val:
@@ -10737,7 +10736,7 @@ Minden jegy olcsóbb 15 000 Ft-nál: igen
 >
 > Ha a kérdés a vonatoknak csak egy részére vonatkozik, előbb szűrj: `trains.Where(t => t.Type == "InterCity").All(t => t.Delay == 0)`.
 >
-> **Üres sorozat.** Az `Any` üres sorozatra hamis (nincs benne semmi, tehát ilyen sincs). Az `All` üres sorozatra **igaz**: nincs ellenpélda. A listában nincs tehervonat, ezért a „minden tehervonat pontosan indult” állítás igaz. Ha ez nem az, amit a feladat vár, előbb az `Any` metódussal nézd meg, van-e egyáltalán ilyen elem.
+> Mi a helyzet az **üres sorozattal**? Az `Any` üres sorozatra hamis (nincs benne semmi, tehát ilyen sincs). Az `All` üres sorozatra **igaz**: nincs ellenpélda. A listában nincs tehervonat, ezért a „minden tehervonat pontosan indult” állítás igaz. Ha ez nem az, amit a feladat vár, előbb az `Any` metódussal nézd meg, van-e egyáltalán ilyen elem.
 >
 > A feltétel nélküli `trains.Any()` azt mondja meg, van-e a sorozatban bármi. Ez a 12.4 feladat `Count(…) > 0` vizsgálatának rövidebb és gyorsabb párja.
 >
@@ -10763,9 +10762,17 @@ Minden jegy olcsóbb 15 000 Ft-nál: igen
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írd meg az egyik `All` kérdést ciklussal is (ellenpélda keresése: a jelzőváltozó `true` értékről indul).
+- Írd meg az egyik `All` kérdést ciklussal is. Ellenpéldát keress, ahogy a 6.3 feladatban: ha a ciklus a lista végéig ért, nem volt ellenpélda.
 - Kérj be egy vágányszámot; indult-e onnan nemzetközi járat?
 - Van-e olyan célállomás, ahová a nap első és utolsó járata is megy?
+
+> **Háttér: minden egyszarvú kék**
+>
+> A logika két alapszava a „minden” és a „van olyan”. A matematikában külön jelük van: a „van olyan” jele a megfordított E betű (∃), a „minden” jele a fejre állított A betű (∀). Az elsőt Giuseppe Peano olasz matematikus használta 1897-ben, a másodikat Gerhard Gentzen német logikus vezette be 1935-ben, az első mintájára. A két jel neve **kvantor**. Az `Any` és az `All` ezeknek a programbeli megfelelője.
+>
+> A „minden egyszarvú kék” állítás a logika szerint igaz. Nem azért, mert az egyszarvúak kékek, hanem mert nincs egyszarvú: ahhoz, hogy az állítás hamis legyen, mutatni kellene egyet, amelyik nem kék. Ezt hívják **üres igazságnak** (vacuous truth), és az `All` pontosan így viselkedik az üres sorozaton.
+>
+> A hétköznapi beszédben ez furcsán hangzik. Aki azt mondja, hogy „minden tehervonat pontosan indult”, az közben azt is sejteti, hogy volt tehervonat. A program nem sejtet semmit: ha ez is számít, külön meg kell kérdezned (`Any`).
 
 ---
 
@@ -10797,7 +10804,7 @@ Az utolsó pontos járat: G199 (20:23)
 >
 > Az „első” mindig a lista sorrendjében értendő. A `trains` lista indulási idő szerint rendezett, ezért itt az első egyben a legkorábbi. Rendezetlen listán a „legkorábbi” kérdésre a `MinBy` felel (12.3 feladat), nem a `First`.
 >
-> **Figyelem:** a `First` és a `Last` arra való, amikor **biztosan van** megfelelő elem. Ha nincs, a program leáll:
+> A `First` és a `Last` arra való, amikor **biztosan van** megfelelő elem. Ha nincs, a program leáll:
 >
 > ```text
 > System.InvalidOperationException: Sequence contains no matching element
@@ -10896,7 +10903,9 @@ Hová utazol? «Tihany»
 Nem indul járat ide: Tihany
 ```
 
-> **Új elem: keresés (`FirstOrDefault`) és a `null`**
+> **Új elem: keresés (`FirstOrDefault`) és az `is null` vizsgálat**
+>
+> <!-- pdf-breakable -->
 >
 > A célállomást a felhasználó adja meg, ezért nem tudhatod, lesz-e találat. A `First` ilyenkor veszélyes. A párja, a `FirstOrDefault` nem áll le, ha nincs megfelelő elem: ilyenkor az **alapértelmezett értéket** (default) adja vissza.
 >
@@ -10904,7 +10913,7 @@ Nem indul járat ide: Tihany
 > Train found = trains.FirstOrDefault(t => t.Destination == destination);
 > ```
 >
-> Osztályok (referenciatípusok) esetén az alapértelmezett érték a **`null`**: azt jelenti, hogy a változó **nem mutat egyetlen objektumra sem**. A `null` nem üres vonat, hanem a vonat hiánya. Ha egy `null` értékű változó tulajdonságát kérdezed (`found.Number`), a program leáll:
+> Osztályoknál (referenciatípusoknál) az alapértelmezett érték a **`null`**, amelyet a 8.4 feladatban ismertél meg: a változó **nem mutat egyetlen objektumra sem**. A `null` nem üres vonat, hanem a vonat hiánya. Ha egy `null` értékű változó tulajdonságát kérdezed (`found.Number`), a program leáll:
 >
 > ```text
 > System.NullReferenceException: Object reference not set to an instance of an object.
@@ -10923,9 +10932,9 @@ Nem indul járat ide: Tihany
 > }
 > ```
 >
-> Az `is null` párja az `is not null`. Sok helyen `== null` alakban látod; ugyanazt teszi.
+> Az `is null` ugyanazt kérdezi, mint a 8.4 feladat `== null` vizsgálata, csak úgy írod le, ahogy kimondod. A párja az `is not null`. A jegyzet innentől ezt az alakot használja; más programokban mindkettővel találkozol.
 >
-> Ez a keresés tétele: a ciklusos változatban az index −1-ről indult, és a ciklus után azt vizsgáltad, változott-e. Itt a `null` tölti be a −1 szerepét.
+> Ez a keresés tétele (6.3). Ott a ciklus után azt vizsgáltad, hogy az index a lista vége előtt állt-e meg; itt ugyanezt a `null` vizsgálata dönti el.
 >
 > | Ha biztosan van ilyen | Ha lehet, hogy nincs |
 > |---|---|
@@ -10997,7 +11006,7 @@ Utána indul: IC674 (06:41)
 > }
 > ```
 >
-> Ez betűre a keresés tétele, ahogy ciklussal tanultad. A `FindIndex` nem LINQ-metódus, hanem a lista sajátja; tömbnél így hívod: `Array.FindIndex(numbers, n => n > 4)`. Az utolsó megfelelő elem helyét a `FindLastIndex` adja.
+> Ez a keresés tétele (6.3) készen; a −1 azt jelzi, hogy nincs találat, ahogy az `IndexOf` metódusnál (4.3). A `FindIndex` nem LINQ-metódus, hanem a lista sajátja; tömbnél így hívod: `Array.FindIndex(numbers, n => n > 4)`. Az utolsó megfelelő elem helyét a `FindLastIndex` adja.
 >
 > Az index birtokában a szomszédok: `trains[index - 1]` és `trains[index + 1]`. Mielőtt lekérdezed őket, ellenőrizd, hogy léteznek-e: az első elem előtt és az utolsó után nincs semmi (`ArgumentOutOfRangeException`).
 >
@@ -11007,7 +11016,7 @@ Utána indul: IC674 (06:41)
 
 1. Új projekt, a szokásos kezdéssel.
 2. Kérd be a járatszámot. A szóközöket vágd le, és alakítsd nagybetűssé (`ToUpper()`), mert a fájlban minden járatszám nagybetűs.
-3. Keresd meg a járat indexét. Ha nincs ilyen járat, írd ki, és a program érjen véget.
+3. Keresd meg a járat indexét. Ha nincs ilyen járat, írd ki; a következő két lépés az `else` ágba kerül.
 4. Írd ki a járat adatait és a sorszámát (az index plusz 1).
 5. Írd ki az előtte és az utána induló járatot. Az első járatnál `Előtte nem indul járat.`, az utolsónál `Utána nem indul járat.` jelenjen meg.
 
@@ -11026,6 +11035,14 @@ Utána indul: IC674 (06:41)
 - Írd ki, hány perc telik el az előző járat indulása óta, és hány perc múlva indul a következő.
 - Írd ki, hány járat indul még a megadott járat után ugyanarra a célállomásra.
 - Keresd meg a megadott járat után az első olyan járatot, amely ugyanarról a vágányról indul (ciklus az `index + 1` helytől).
+
+> **Háttér: miért éppen −1?**
+>
+> A `FindIndex` egyetlen számban két dolgot közöl: van-e ilyen elem, és ha van, hol. Ehhez kell egy érték, amely indexként biztosan nem fordulhat elő; ez a −1. Az ilyen, külön jelentéssel felruházott értéket a szakma **különleges értéknek** (sentinel value) hívja; ha egy adatsor végét jelzi, magyarul **végjel** a neve.
+>
+> Az ötlet a programozással egyidős. A lyukkártyás időkben az adatok végét gyakran egy megbeszélt, „lehetetlen” értéket tartalmazó utolsó kártya jelezte. A C nyelvben a szöveg végét ma is egy 0 kódú karakter mutatja. Te is írtál már ilyet: a névsor végét jelző üres sor (3.2 feladat) ugyanez az ötlet.
+>
+> A különleges érték addig jó, amíg biztosan nem lehet valódi adat. A −1 indexnek megfelel, mert index nem lehet negatív. A `FirstOrDefault` nullája számsorozatnál már nem ilyen: a 0 lehet valódi elem is (13.4). A `null` sem veszélytelen: aki elfelejti megvizsgálni, annak a programja leáll, ezért kapta a „milliárd dolláros tévedés” nevet (8.4).
 
 ---
 
@@ -11054,12 +11071,13 @@ Jó utat!
 
 **Működés:**
 
-1. Új projekt, a szokásos kezdéssel. A párbeszéd `while (true)` ciklusban fut; üres sorra `break`.
-2. Ha a megadott célállomásra egyáltalán nem megy járat (`Any`), írd ki: `Ide nem közlekedik járat.`, és kérdezz újra (`continue`).
-3. Kérd be az időpontot, és ellenőrizd: `TimeOnly.TryParse(text, out TimeOnly from)`. Ha nem időpont: `Ez nem időpont.`
-4. Keresd meg az első járatot, amely a megadott célállomásra megy, és a megadott időpontban **vagy később** indul (`FirstOrDefault`, a lambdában két feltétel `&&` jellel).
-5. Ha nincs ilyen, írd ki, mikor ment el az utolsó oda induló járat. Itt már használhatod a `Last` metódust: a 2. lépés óta tudod, hogy van oda járat.
-6. Ha van, írd ki az adatait, és azt, hogy utána még hány járat indul ugyanoda (`Count`).
+1. Új projekt, a szokásos kezdéssel. A párbeszéd `do`–`while` ciklusban fut, mint a 3.2 feladat névbekérése: a ciklusmag bekéri az úti célt, és ha az nem üres, válaszol rá; a ciklus addig ismétel, amíg az úti cél nem üres.
+2. Az egy úti célra adott választ írd külön metódusba, hogy a ciklus rövid maradjon: `static void Inform(List<Train> trains, string destination)`. A következő lépések ennek a metódusnak a részei.
+3. Ha a megadott célállomásra egyáltalán nem megy járat (`Any`), írd ki: `Ide nem közlekedik járat.` Minden további lépés az `else` ágba kerül.
+4. Kérd be az időpontot, és ellenőrizd: `TimeOnly.TryParse(text, out TimeOnly from)`. Ha nem időpont: `Ez nem időpont.`; a keresés megint az `else` ágba kerül.
+5. Keresd meg az első járatot, amely a megadott célállomásra megy, és a megadott időpontban **vagy később** indul (`FirstOrDefault`, a lambdában két feltétel `&&` jellel).
+6. Ha nincs ilyen, írd ki, mikor ment el az utolsó oda induló járat. Itt már használhatod a `Last` metódust: a 3. lépés óta tudod, hogy van oda járat.
+7. Ha van, írd ki az adatait, és azt, hogy utána még hány járat indul ugyanoda (`Count`).
 
 **Ellenőrizd:**
 
@@ -11147,11 +11165,11 @@ Fordulo,Datum,Hazai,Vendeg,HazaiGol,VendegGol,Nezok
 
 | A kérdés | Tétel (ciklus) | LINQ | SQL |
 |---|---|---|---|
-| Van-e olyan, amely…? | eldöntés: `false`, találatnál `true` és kilépés | `trains.Any(t => t.Delay > 30)` | `SELECT COUNT(*) > 0 FROM trains WHERE delay > 30` |
-| Mind olyan? | eldöntés ellenpéldával: `true`, ellenpéldánál `false` és kilépés | `trains.All(t => t.Price < 15000)` | `SELECT COUNT(*) = 0 FROM trains WHERE NOT price < 15000` |
+| Van-e olyan, amely…? | eldöntés: megálló ciklus; a lista vége előtt állt-e meg? | `trains.Any(t => t.Delay > 30)` | `SELECT COUNT(*) > 0 FROM trains WHERE delay > 30` |
+| Mind olyan? | eldöntés ellenpéldával: megálló ciklus; a lista végéig ért-e? | `trains.All(t => t.Price < 15000)` | `SELECT COUNT(*) = 0 FROM trains WHERE NOT price < 15000` |
 | Melyik az első? (biztosan van) | kiválasztás: ciklus az első találatig | `trains.First(t => …)` | `SELECT * FROM trains WHERE … ORDER BY departure LIMIT 1` |
 | Melyik az egyetlen? | kiválasztás | `trains.Single(t => t.Number == "IC815")` | `SELECT * FROM trains WHERE number = 'IC815'` |
-| Van-e, és ha igen, melyik? | keresés: az index `-1`, találatnál az index és kilépés | `trains.FirstOrDefault(t => …)` és `is null` | ugyanaz a lekérdezés; ha nincs találat, nulla sort ad |
+| Van-e, és ha igen, melyik? | keresés: megálló ciklus; ha a vége előtt állt meg, az index a találat helye | `trains.FirstOrDefault(t => …)` és `is null` | ugyanaz a lekérdezés; ha nincs találat, nulla sort ad |
 | Hol van? Hányadik? | keresés | `trains.FindIndex(t => …)` | – (a táblának nincs sorrendje) |
 
 ## Összefoglalás
@@ -11160,7 +11178,7 @@ Fordulo,Datum,Hazai,Vendeg,HazaiGol,VendegGol,Nezok
 - `First`, `Last`: az első, az utolsó megfelelő elem. Csak akkor használd, ha biztosan van ilyen; különben a program leáll.
 - `Single`: az egyetlen megfelelő elem. Nulla és több találatnál is leáll, ezért ellenőrzésnek is jó.
 - `FirstOrDefault`, `LastOrDefault`, `SingleOrDefault`: ha nincs megfelelő elem, `null` az eredmény (számoknál 0). Utánuk mindig `is null` vizsgálat áll.
-- A `null` azt jelenti: a változó nem mutat objektumra. A tulajdonságát lekérdezni hiba (`NullReferenceException`).
+- A `null` azt jelenti: a változó nem mutat objektumra (8.4). A tulajdonságát lekérdezni hiba (`NullReferenceException`).
 - `FindIndex`: az elem helye a listában, vagy −1. Akkor kell, ha a szomszédos elemekre is szükség van.
 - Amit a felhasználó ad meg, arra mindig a kereső változatot használd, és írd meg a „nincs ilyen” ágat.
 
@@ -11220,7 +11238,9 @@ Dudás Bence: 55 pont, a névsor 4. tanulója
 
 ## Mit ír ki?
 
-Előbb gondold végig papíron, utána futtasd le. Az egyik sor hibával leáll: melyik, és miért? (Azt a sort tedd megjegyzésbe, hogy a többit is lásd.)
+Előbb gondold végig papíron, utána futtasd le.
+
+**1.** Egyszerű tömbökön. Az egyik sor hibával leáll: melyik, és miért? (Azt a sort tedd megjegyzésbe, hogy a többit is lásd.)
 
 ```csharp
 int[] numbers = [4, 9, 2, 9, 5];
@@ -11237,9 +11257,40 @@ Console.WriteLine($"H: {numbers.Single(n => n == 9)}");
 Console.WriteLine($"I: {numbers.Where(n => n > 100).All(n => n < 0)}");
 ```
 
+**2.** Objektumok listáján. Itt az utolsó sor áll le: mi a hiba neve, és melyik korábbi sor árulta el előre?
+
+```csharp
+List<Book> books =
+[
+    new() { Title = "Árnyék", Pages = 312, Year = 2019 },
+    new() { Title = "Bolygó", Pages = 148, Year = 2022 },
+    new() { Title = "Csend", Pages = 420, Year = 2019 },
+    new() { Title = "Delta", Pages = 148, Year = 2024 },
+];
+
+Console.WriteLine($"A: {books.Any(b => b.Pages > 400)} {books.All(b => b.Year > 2019)}");
+Console.WriteLine($"B: {books.First(b => b.Pages == 148).Title} {books.Last(b => b.Pages == 148).Title}");
+Console.WriteLine($"C: {books.Single(b => b.Year == 2022).Title}");
+Book old = books.FirstOrDefault(b => b.Year < 2000);
+Console.WriteLine($"D: {old is null}");
+Console.WriteLine($"E: {books.FindIndex(b => b.Year == 2019)} {books.FindIndex(b => b.Pages > 500)}");
+Console.WriteLine($"F: {books.FindLastIndex(b => b.Year == 2019)}");
+Console.WriteLine($"G: {books.Where(b => b.Year > 2030).Any()}");
+Console.WriteLine($"H: {books.Where(b => b.Year > 2030).All(b => b.Pages > 1000)}");
+Console.WriteLine($"I: {books.First(b => b.Year == 2019).Pages + books.Last().Pages}");
+Console.WriteLine($"J: {old.Title}");
+
+class Book
+{
+    public string Title { get; set; }
+    public int Pages { get; set; }
+    public int Year { get; set; }
+}
+```
+
 ## Kapott program: járatinformáció
 
-A `ch13-train-info.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és próbáld ki a `G676`, az `IC714` és az `S890` járatszámmal. A program eleje a szokásos beolvasás, itt csak az utána következő részt látod.
+A `ch13-train-info.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és próbáld ki a `G676`, az `IC714` és az `S890` járatszámmal. A program eleje a szokásos beolvasás, itt csak az utána következő részt látod. A három ciklus a 6.3 feladat megálló ciklusa: a feltételükben a keresett tulajdonság tagadása áll.
 
 ```csharp
 Console.Write("Járatszám: ");
@@ -11248,44 +11299,41 @@ string number = Console.ReadLine();
 Train train = trains.First(t => t.Number == number);
 Console.WriteLine(train);
 
-bool hasLater = false;
-foreach (Train other in trains)
+int later = 0;
+while (later < trains.Count
+    && !(trains[later].Destination == train.Destination && trains[later].Departure > train.Departure))
 {
-    if (other.Destination == train.Destination && other.Departure > train.Departure)
-    {
-        hasLater = true;
-        break;
-    }
+    later++;
 }
+bool hasLater = later < trains.Count;
 Console.WriteLine(hasLater ? "Később még indul járat ugyanoda." : "Ma ez az utolsó járat oda.");
+```
 
-int index = -1;
-for (int i = 0; i < trains.Count; i++)
+**A második és a harmadik ciklus:**
+
+```csharp
+int next = 0;
+while (next < trains.Count
+    && !(trains[next].Platform == train.Platform && trains[next].Departure > train.Departure))
 {
-    if (trains[i].Platform == train.Platform && trains[i].Departure > train.Departure)
-    {
-        index = i;
-        break;
-    }
+    next++;
 }
-if (index == -1)
+if (next == trains.Count)
 {
     Console.WriteLine("Erről a vágányról ma már nem indul több vonat.");
 }
 else
 {
-    Console.WriteLine($"A vágányról a következő vonat: {trains[index].Number}, {trains[index].Departure:HH:mm}");
+    Console.WriteLine($"A vágányról a következő vonat: {trains[next].Number}, {trains[next].Departure:HH:mm}");
 }
 
-bool allOnTime = true;
-foreach (Train other in trains)
+int late = 0;
+while (late < trains.Count
+    && !(trains[late].Destination == train.Destination && trains[late].Delay > 0))
 {
-    if (other.Destination == train.Destination && other.Delay > 0)
-    {
-        allOnTime = false;
-        break;
-    }
+    late++;
 }
+bool allOnTime = late == trains.Count;
 Console.WriteLine(allOnTime ? "Ide ma minden járat pontosan indult." : "Ide ma volt késő járat.");
 ```
 
@@ -11293,13 +11341,13 @@ Console.WriteLine(allOnTime ? "Ide ma minden járat pontosan indult." : "Ide ma 
 
 1. Melyik tételt valósítja meg a három ciklus? Melyik LINQ-metódus felel meg nekik?
 2. Mi történik, ha olyan járatszámot írsz be, amilyen nincs (`X1`)? És ha kisbetűvel írod be (`g782`)? Melyik sorban áll le a program?
-3. A harmadik ciklus feltételében `other.Delay > 0` áll, a kiírás mégis arról szól, hogy minden járat pontos volt-e. Hogyan függ össze a kettő?
+3. A harmadik ciklus késő járatot keres, a kiírás mégis arról szól, hogy minden járat pontos volt-e. Hogyan függ össze a kettő?
 
 **Módosítsd:**
 
-1. A program ne álljon le ismeretlen járatszámra: írja ki, hogy `Nincs ilyen járat.`, és érjen véget (`return;`). A kis- és nagybetű ne számítson.
+1. A program ne álljon le ismeretlen járatszámra: írja ki, hogy `Nincs ilyen járat.`; a többi rész csak akkor fusson le, ha van találat (`else` ág). A kis- és nagybetű ne számítson.
 2. Írd át a három ciklust LINQ-ra: az első `Any`, a második `FirstOrDefault` (az index helyett maga a vonat), a harmadik `Where` és `All`.
-3. Ha később még indul járat ugyanoda, írd ki, hány perc múlva indul a következő, és mi a száma. Két `TimeOnly` különbsége `TimeSpan`; a percek száma a `TotalMinutes`.
+3. Ha később még indul járat ugyanoda, írd ki, hány perc múlva indul a következő, és mi a száma. Két `TimeOnly` különbsége `TimeSpan` (a későbbiből vond ki a korábbit); a percek száma a `TotalMinutes` (9.8).
 4. Írd ki azt is, melyik vonat indult **előtte** utoljára ugyanarról a vágányról (`LastOrDefault`), vagy azt, hogy ez volt az első.
 
 **Ellenőrizd:**
@@ -11317,18 +11365,18 @@ Console.WriteLine(allOnTime ? "Ide ma minden járat pontosan indult." : "Ide ma 
 
 ## Gyakorló feladatok
 
-Az 1–6. feladat a `trains.csv`, a többi a korábbi fejezetek fájljaival dolgozik.
+Az 1–5. feladat a `trains.csv`, a 6–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Mindegyiknél döntsd el előbb: biztosan van megfelelő elem, vagy lehet, hogy nincs?
 
 1. **Igaz vagy hamis.** Igaz-e, hogy minden gyorsvonat legalább 4 kocsis? Van-e személyvonat, amely 20 percnél többet késett? Van-e olyan vágány (1–12), amelyről egyetlen vonat sem indult? (Az utolsóhoz ciklus és `Any` kell.)
-2. **Az első telt vonat.** Melyik az első járat, amelynek a kihasználtsága legalább 90%? És az utolsó?
-3. **Vágány szerint.** Kérj be egy vágányszámot; írd ki az onnan induló első és utolsó járatot, vagy azt, hogy onnan ma nem indult vonat. Hibás (nem szám) bemenetre kérdezzen újra.
-4. **Átszállás.** Az utas megad egy időpontot és két célállomást. Melyik az első járat az időpont után az egyik, illetve a másik célállomásra? Amelyikre nincs, arra a program ezt írja ki.
-5. **Olcsóbb járat.** Kérj be egy járatszámot. Van-e ugyanarra a célállomásra olcsóbb járat? Ha van, melyik az első ilyen?
-6. **Hosszú szünet.** Melyik két egymást követő járat indulása között telt el a legtöbb idő? (Ciklus a szomszédos elemeken; a 13.5 feladat mintájára.)
-7. **Kórus.** A `choir.txt` alapján: kérj be egy nevet; a program írja ki, hányadik a névsorban, ki áll előtte és utána, vagy azt, hogy nem kórustag.
-8. **Társasjáték-ajánló.** A `boardgames.csv` alapján: a felhasználó megadja a játékosok számát és a legnagyobb játékidőt. Van-e megfelelő játék? Ha van, melyik az első a fájlban?
-9. **Kölcsönző.** A `rentals.csv` alapján: kérj be egy eszköznevet; írd ki az első és az utolsó kölcsönzését, vagy azt, hogy ilyet nem kölcsönöztek. Volt-e olyan kölcsönzés, amely hétvégén kezdődött és hétvégén is ért véget?
-10. **Színház.** A `theatre.csv` alapján: melyik volt az első telt házas előadás; volt-e olyan nap, amikor egyetlen előadáson sem volt 50 nézőnél több; igaz-e, hogy minden musical legalább 200 nézőt vonzott?
+2. **Vágány szerint.** Kérj be egy vágányszámot; írd ki az onnan induló első és utolsó járatot, vagy azt, hogy onnan ma nem indult vonat. Hibás (nem szám) bemenetre kérdezzen újra.
+3. **Átszállás.** Az utas megad egy időpontot és két célállomást. Melyik az első járat az időpont után az egyik, illetve a másik célállomásra? Amelyikre nincs, arra a program ezt írja ki.
+4. **Olcsóbb járat.** Kérj be egy járatszámot. Van-e ugyanarra a célállomásra olcsóbb járat? Ha van, melyik az első ilyen?
+5. **Hosszú szünet.** Melyik két egymást követő járat indulása között telt el a legtöbb idő? Holtversenynél az első ilyen párt írd ki. (Ciklus a szomszédos elemeken; a 13.5 feladat mintájára.)
+6. **Kórus.** A `choir.txt` alapján: kérj be egy nevet; a program írja ki, hányadik a névsorban, ki áll előtte és utána, vagy azt, hogy nem kórustag.
+7. **Társasjáték-ajánló.** A `boardgames.csv` alapján: a felhasználó megadja a játékosok számát és a legnagyobb játékidőt. Van-e megfelelő játék? Ha van, melyik az első a fájlban?
+8. **Kölcsönző.** A `rentals.csv` alapján: kérj be egy eszköznevet; írd ki az első és az utolsó kölcsönzését, vagy azt, hogy ilyet nem kölcsönöztek. Volt-e olyan kölcsönzés, amely hétvégén kezdődött és hétvégén is ért véget?
+9. **Színház.** A `theatre.csv` alapján: melyik volt az első telt házas előadás; igaz-e, hogy minden musical legalább 200 nézőt vonzott; volt-e olyan nap, amikor egyetlen előadáson sem volt 50 nézőnél több? (Az utolsóhoz ciklus kell a hónap napjain. Vigyázz: amelyik napon nem volt előadás, arra az `All` igazat ad.)
+10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `FirstOrDefault` leírásában azt a változatot, amelynek te adod meg az alapértelmezett értéket. Mit ad a `numbers.FirstOrDefault(n => n > 100, -1)`, ha nincs 100-nál nagyobb szám? Nézd meg a `List<T>` saját metódusait is: melyik felel meg az `Any`, az `All` és a `FirstOrDefault` metódusnak? Próbáld ki őket a `trains` listán.
 
 > **Vizsgaszemmel.** A „nincs ilyen” ág a vizsgafeladatok visszatérő csapdája. A hiba itt ritkán a LINQ-n múlik, inkább azon, hogy a program az első váratlan bemenetre leáll; egy leálló programnál pedig a hiba utáni részfeladatok kiírása sem jelenik meg.
 >
