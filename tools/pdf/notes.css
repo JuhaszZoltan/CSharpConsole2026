@@ -77,6 +77,10 @@ img.shot-07 { max-width: 60%; }
 img.shot-08 { max-width: 62%; }
 img.shot-09 { max-width: 66%; }
 img.shot-10 { max-width: 58%; }
+img.shot-11 { max-width: 80%; }
+img.shot-12 { max-width: 68%; }
+img.shot-13 { max-width: 68%; }
+img.shot-14 { max-width: 30%; }
 
 /* hosszú doboz (<!-- pdf-breakable --> a dobozban): törhet, de csak a belső blokkjai között; a címe a tartalmával marad */
 .flow blockquote { break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }

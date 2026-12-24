@@ -6593,17 +6593,18 @@ Ugyanaz a szállító: igen
 >
 > Bővebben: [Osztályok](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/classes), [Tulajdonságok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/properties), [Objektuminicializálók](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers)
 
-<!-- revízió: készül (képernyőkép: Add New Item ablak) -->
-
 > **Új elem: egy osztály, egy fájl**
 >
-> Minden osztály a saját fájljába kerül, a fájl neve az osztály neve (`Product.cs`). Visual Studióban: *Solution Explorer → jobb klikk a projekten → Add → Class…*, a név `Product`.
+> <!-- pdf-breakable -->
 >
-> ![Helykitöltő: ide képernyőkép kerül az Add New Item ablakról (a Class sablon kijelölve, a név Product.cs).](img/placeholder-08-add-class.svg)
+> Minden osztály a saját fájljába kerül, a fájl neve az osztály neve (`Product.cs`). Visual Studióban: *Solution Explorer → jobb klikk a projekten → Add → Class…* (ugyanez a menüből: *Project → Add Class…*), a név `Product`.
 >
+> ![Az Add New Item ablak: a Class sablon van kijelölve (1), a név Product (2), a fájlt az Add gomb hozza létre (3). A .cs végződést a Visual Studio teszi a név mögé.](img/shot-11-add-class.jpg)
+>
+> - A Visual Studio többet ír a fájlba, mint amennyi kell: az elejére néhány `using` sort, az osztály köré `namespace ProjektNeve { … }` blokkot (névteret), az osztály elé `internal` szót. A jegyzet mintái névtér nélkül készülnek. A legegyszerűbb, ha a fájl teljes tartalmát kijelölöd (Ctrl+A), és a helyére írod az osztályt úgy, ahogy a jegyzetben áll.
 > - A fájl első sora itt is `#nullable disable`. Nélküle minden szöveges tulajdonságra figyelmeztetést kapsz: `CS8618: Non-nullable property 'Name' must contain a non-null value when exiting constructor.`
-> - A Visual Studio a fájlba jellemzően egy `namespace ProjektNeve` sort (névteret) és az osztály elé `internal` szót is ír. A jegyzet mintái névtér nélkül készülnek: töröld a `namespace` sort (és ha kapcsos zárójeles, a hozzá tartozó zárójeleket). Ha meghagyod, a `Program.cs` elejére (a `#nullable disable` után) kell egy `using ProjektNeve;` sor, különben a `Product` nevet a fordító nem találja: `CS0246: The type or namespace name 'Product' could not be found`.
-> - Az `internal` maradhat: a projekten belül ugyanúgy elérhető.
+> - Ha a névteret meghagyod, a `Program.cs` elejére (a `#nullable disable` után) kell egy `using ProjektNeve;` sor, különben a `Product` nevet a fordító nem találja: `CS0246: The type or namespace name 'Product' could not be found`.
+> - Az `internal` maradhat: a projekten belül ugyanúgy elérhető. A `using` sorok is maradhatnak: nem ártanak.
 
 > **Jó tudni: a `Program.cs` és az osztályfájlok**
 >
@@ -15115,7 +15116,7 @@ A beállított cél: 18,5 °C
 
 > **Jó tudni: mezőből tulajdonság a Visual Studióval**
 >
-> Állj a mező nevére, és válaszd az *Edit → Refactor → Encapsulate Field…* pontot (billentyűvel: Ctrl+R, majd Ctrl+E), vagy a csavarhúzó ikon (Ctrl + .) listájából az *Encapsulate field (and use property)* sort. A Visual Studio a mezőt privátra állítja, tulajdonságot ír mellé, és a program többi részében a mező nevét a tulajdonság nevére cseréli:
+> Állj a mező nevére, és válaszd az *Edit → Refactor → Encapsulate Field…* pontot (a billentyűparancsa a menüpont mellett áll), vagy a csavarhúzó ikon (Ctrl + .) listájából az *Encapsulate field: 'target' (and use property)* sort. A menüből indítva előbb a *Preview Changes* ablak mutatja meg, mi fog változni: az *Apply* gombbal fogadod el. A Visual Studio a mezőt privátra állítja, tulajdonságot ír az osztályba (a meglévő tulajdonságok mögé), és a program többi részében a mező nevét a tulajdonság nevére cseréli:
 >
 > ```csharp
 > private double target = 21;
@@ -20747,23 +20748,22 @@ Raktáron: 50 db alma, 6 db kenyér
 
 1. Nyisd meg a 25.2 feladat megoldását. A *Solution Explorer* ablakban jobb klikk a megoldáson (a legfelső soron) → *Add → New Project…* → **xUnit Test Project**. A neve a programé és a `.Tests` végződés: `Shop.Tests`.
 2. A tesztprojektnek hivatkoznia kell a programra: jobb klikk a `Shop.Tests` projekten → *Add → Project Reference…*, és pipáld ki a `Shop` projektet.
-3. A sablon `UnitTest1.cs` fájlját nevezd át `ProductTests.cs` névre; a Visual Studio felajánlja, hogy az osztályt is átnevezi. Az első sor itt is `#nullable disable`. Az utána álló `namespace Shop.Tests;` sor maradjon: a 25.4 feladatból kiderül, mire való.
+3. A sablon `UnitTest1.cs` fájlját nevezd át `ProductTests.cs` névre. Ha a Visual Studio megkérdezi, hogy az osztályt is átnevezze-e, válaszolj igennel; ha nem kérdez, nézd meg, hogy az osztály neve is `ProductTests` lett-e, és ha nem, írd át. Az első sor itt is `#nullable disable`. A sablon az osztályt névtérbe teszi: vagy egy `namespace Shop.Tests;` sor áll a fájl elején, vagy egy `namespace Shop.Tests { … }` blokk veszi körül az osztályt. A kettő ugyanazt jelenti, és maradjon: a 25.4 feladatból kiderül, mire való.
 4. Írd meg a `Product` tesztjeit: a készletnél kevesebb (a készlet csökken); a készletnél több (a kivétel **és** a változatlan készlet); 0 és −3 darab.
 5. Új osztály a tesztprojektben: `RegisterTests`, szintén `public`. A tesztjei: a kedvezmény határa; két pénztár külön számol; sikertelen eladásnál a bevétel nem változik.
 6. Futtasd a teszteket: *Test → Run All Tests*. Az eredményt a *Test Explorer* ablak mutatja.
-
-<!-- revízió: készül (képernyőkép: Add a new project ablak, xUnit Test Project; Test Explorer ablak) -->
 
 > **Jó tudni: a tesztprojekt a Visual Studióban**
 >
 > <!-- pdf-breakable -->
 >
-> ![Helykitöltő: ide képernyőkép kerül az Add a new project ablakról (az xUnit Test Project sablon kijelölve).](img/placeholder-25-xunit-template.svg)
+> ![Az Add a new project ablak. A szűrőkben a nyelv C#, a projekttípus Test (1); a sablon az xUnit Test Project (2).](img/shot-12-xunit-template.jpg)
 >
-> - Az *Add a new project* ablak keresőjébe írd be: `xunit`. A sablonok között C# és más nyelvű változat is van: a C# jelűt válaszd.
+> - A sablont kétféleképpen találod meg: a keresőbe írd be: `xunit`, vagy állítsd be a szűrőket úgy, ahogy a képen látod. A sablonok között C# és más nyelvű változat is van: a C# jelűt válaszd.
+> - A listában hasonló sablonok is állnak (*MSTest Test Project*, *NUnit Test Project*): ezek más tesztkeretrendszerek. A jegyzet az xUnitot használja.
 > - A sablon projektfájljában csomaghivatkozások állnak (az xUnit és a futtatásához szükséges csomagok); ezeket a Visual Studio magától szerzi be. A csomagokról a 26. fejezet szól.
 >
-> ![Helykitöltő: ide képernyőkép kerül a Test Explorer ablakról (kilenc sikeres teszt, zöld pipákkal).](img/placeholder-25-test-explorer.svg)
+> ![A Test Explorer a feladat tesztjeivel. Fent a számlálók: 9 teszt, 9 sikeres, 0 elbukott. Alatta a fa: tesztprojekt, névtér, tesztosztály, teszt. A Theory adatsorai külön sorban állnak.](img/shot-13-test-explorer.jpg)
 >
 > - A *Test Explorer* ablakban a zöld pipa sikeres, a piros kereszt elbukott tesztet jelöl. Az elbukott tesztre kattintva látod az elvárt és a tényleges értéket.
 > - Parancssorból a megoldás mappájában a `dotnet test` parancs futtatja le ugyanezeket a teszteket. Az összesítő sora így kezdődik (utána a tesztprojekt neve áll, az idő gépenként más):
@@ -20845,16 +20845,14 @@ sajt          3 490 Ft   33 155 Ft   82 887 Ft  165 775 Ft
 
 **Működés:**
 
-1. Folytasd a 25.3 feladat megoldását. Új projekt: *Add → New Project…* → **Class Library**, a neve `Shop.Core`. A sablon `Class1.cs` fájlját töröld.
+1. Folytasd a 25.3 feladat megoldását. Új projekt: *Add → New Project…* → **Class Library** (a C# jelű; a hasonló nevű *Class Library (.NET Framework)* nem jó), a neve `Shop.Core`. A sablon `Class1.cs` fájlját töröld.
 2. Költöztesd át a `Product.cs` és a `Register.cs` fájlt a `Shop` projektből a `Shop.Core` projektbe: a *Solution Explorer* ablakban vágd ki (Ctrl+X), és a `Shop.Core` projekten illeszd be (Ctrl+V). Mindkét fájlban a `#nullable disable` sor alá kerüljön: `namespace Shop.Core;`.
 3. Állítsd be a hivatkozásokat. A `Shop` hivatkozzon a `Shop.Core` projektre. A `Shop.Tests` projektben a `Shop` helyett a `Shop.Core` legyen kipipálva: a tesztek a könyvtárat vizsgálják, nem a főprogramot.
 4. A `Program.cs` és a két tesztfájl elejére, a `#nullable disable` sor alá: `using Shop.Core;`. Fordítsd le a megoldást, és futtasd a teszteket.
 5. Új konzolos projekt: `Shop.PriceList`, hivatkozással a `Shop.Core` projektre. Három termék (alma 420 Ft, kenyér 890 Ft, sajt 3 490 Ft) ára 1, 10, 25 és 50 darabra, a `Register.PriceOf` metódussal. Az utolsó sor a `Register.DiscountLimit` állandóból készül.
 6. Válaszd ki, melyik program induljon: jobb klikk a projekten → *Set as Startup Project*.
 
-<!-- revízió: készül (képernyőkép: Solution Explorer négy projekttel) -->
-
-![Helykitöltő: ide képernyőkép kerül a Solution Explorer ablakról (a megoldás négy projektje, a Shop.Core kinyitva).](img/placeholder-25-solution-explorer.svg)
+![A Solution Explorer a feladat végén: egy megoldás, négy projekt. A félkövér név (Shop) az indítóprojekt. A Shop.Core könyvtárban áll a két közös osztály fájlja.](img/shot-14-solution-explorer.jpg)
 
 **Ellenőrizd:**
 
@@ -21429,14 +21427,22 @@ Az étlap betöltve: 12 pizza.
 
 1. Új konzolos projekt, a neve `Pizzeria.Setup`. A megoldás neve (*Solution name*) legyen `Pizzeria`, és a *Place solution and project in the same directory* négyzet ne legyen bejelölve: a megoldásba több projekt kerül.
 2. Új osztálykönyvtár a megoldásba `Pizzeria.Core` néven (25.4); a `Class1.cs` fájlt töröld. A `Pizzeria.Setup` hivatkozzon a `Pizzeria.Core` projektre.
-3. Telepítsd a csomagot a **könyvtárba**: jobb klikk a `Pizzeria.Core` projekten → *Manage NuGet Packages…* → *Browse* fül → keresd meg: `Microsoft.Data.Sqlite` → *Install*. A programok a könyvtáron keresztül kapják meg, nekik nem kell külön telepíteni. A legfrissebb stabil változat kell (a jegyzet írásakor 11.0.1): a csomag száma nem a .NET változatát követi, .NET 10-es projektbe is ez való. Ha a fordító `NU1903` figyelmeztetést ír, a telepített változatban ismert biztonsági hiba van: frissítsd a csomagot.
+3. Telepítsd a csomagot a **könyvtárba**: jobb klikk a `Pizzeria.Core` projekten → *Manage NuGet Packages…* → *Browse* fül → keresd meg: `Microsoft.Data.Sqlite` → a *Version* listából válaszd a **10.0.x** számú változatok közül a legfrissebbet → *Install*. A jegyzet írásakor ez a 10.0.16 volt, de ez csak példa: mire olvasod, jó eséllyel van újabb, akkor azt válaszd. Ha a Visual Studio megerősítést kér a változásokról, fogadd el. A programok a könyvtáron keresztül kapják meg a csomagot, nekik nem kell külön telepíteni.
 4. A megoldás mappájában (ahol a `Pizzeria.slnx` fájl van) hozz létre egy `data` mappát, és másold bele a `pizza-menu.csv` fájlt. Az adatbázis is ide kerül: így a megoldás minden programja ugyanazt a fájlt éri el.
 5. A könyvtárban készítsd el a `PizzeriaDb` osztályt az alábbi doboz szerint. Az `AddPizza(string name, int price, bool isVegetarian)` metódust te írod meg a négy lépés mintájára.
 6. A `Program.cs` létrehozza a `PizzeriaDb` objektumot és a táblát, soronként beolvassa a fájlt (9.1), minden sorra meghívja az `AddPizza` metódust, a végén kiírja a pizzák számát.
 
-<!-- revízió: készül (képernyőkép: NuGet-csomag telepítése) -->
+![A NuGet-csomagkezelő a Pizzeria.Core projekthez. A Browse fülön (1) a keresőbe írt név (2) találatai közül a Microsoft.Data.Sqlite kell (3). Jobbra a Version lista (4) és az Install gomb (5). A kereső nem különbözteti meg a kis- és nagybetűt.](img/shot-15-nuget.jpg)
 
-![Helykitöltő: ide képernyőkép kerül a NuGet-csomagkezelőről (a Browse fülön a Microsoft.Data.Sqlite csomag kijelölve, jobbra az Install gomb).](img/placeholder-26-nuget.svg)
+> **Jó tudni: melyik változat kell a csomagból?**
+>
+> A *Version* listában alapból a legfrissebb változat áll (a képen 11.0.1). Neked a projekted .NET-változatához tartozó kell: .NET 10-es projektbe a **10.0.x** számúak közül a legfrissebb.
+>
+> - A .NET-tel együtt készülő csomagok száma a .NET változatát követi (ilyen a `Microsoft.Data.Sqlite` is): az első két szám, a 10.0, a .NET változata; a harmadik a javítás sorszáma.
+> - Nem minden csomag ilyen: az xUnit csomagjai (25.3) a saját számozásukat követik. Azokból megfelel az a változat, amelyet a sablon a projektbe írt.
+> - Van csomag, amelynek az újabb változata a régebbi .NET-re fel sem települ (ilyenkor a hiba kódja `NU1202`). Ezért ne azt nézd, mi áll a lista tetején: mindig a saját .NET-változatodhoz illőt válaszd.
+> - A javítások mindig a legfrissebb változatba kerülnek, és nagyjából havonta jelenik meg új. **A jegyzetben álló 10.0.16 ezért csak példa:** ami ma a legfrissebb, az néhány hét múlva már nem az.
+> - Ha a fordító `NU1903` figyelmeztetést ír, a telepített változatban időközben ismert biztonsági hibát találtak. Ez bármelyik változattal megtörténhet, azzal is, amelyik ma a legfrissebb: frissítsd a csomagot ugyanitt, az *Updates* fülön.
 
 > **Kapaszkodó: az adatbázis osztálya és a közös `data` mappa**
 >
