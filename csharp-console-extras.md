@@ -242,11 +242,11 @@ sor  0  ┌───────────
 ```text
 1. futam
 
-.  . .  ..... ... ..  ..  ... .. . ....  .  *
+·  · ·  ····· ··· ··  ··  ··· ·· · ····  ·  *
 
-..  .  .... .  ...  .  .  . . ..  . . .  ... . ..  @
+··  ·  ···· ·  ···  ·  ·  · · ··  · · ·  ··· · ··  @
 
-A(z) 1. futam győztese: @   Állás: * 0 - 1 @   (Enter: tovább)
+A(z) 1. futam győztese: @   Állás: * 0 – 1 @   (Enter: tovább)
 ```
 
 > **Kapaszkodó: egy lépés, egy metódus**
@@ -257,7 +257,7 @@ A(z) 1. futam győztese: @   Állás: * 0 - 1 @   (Enter: tovább)
 > static int Step(char symbol, int row, int column)
 > {
 >     Console.SetCursorPosition(column, row);
->     Console.Write('.');                             // a régi helyén nyom marad
+>     Console.Write('·');                             // a régi helyén nyom marad
 >     column += Random.Shared.Next(1, 4);
 >     Console.SetCursorPosition(column, row);
 >     Console.Write(symbol);
@@ -266,6 +266,8 @@ A(z) 1. futam győztese: @   Állás: * 0 - 1 @   (Enter: tovább)
 > ```
 >
 > A hívása: `star = Step('*', 2, star);`
+>
+> A nyom jele (`·`) nincs rajta a billentyűzeten: másold ki innen. A program elejére itt is kell az A.3 feladatban látott `Console.OutputEncoding` sor, különben a nyom a képernyőn nem látszik.
 
 **Működés:**
 

@@ -17,7 +17,7 @@ write('choir.txt', choir)
 # ---------- 9.2 pool-temperatures.txt ----------
 random.seed(SEED + 2)
 temps = [21.5, 22.0, 22.4, 23.1, 23.9, 24.0, 24.6, 25.2, 25.8, 26.3, 26.3, 25.1, 24.2, 23.6, 22.8, 23.0, 23.7, 24.4, 25.0, 25.5, 24.9]
-write('pool-temperatures.txt', ['Tóparti strand, a víz hőmérséklete reggel 8 órakor, 2026. július 1-21.'] + [f'{t:.1f}' for t in temps])
+write('pool-temperatures.txt', ['Tóparti strand, a víz hőmérséklete reggel 8 órakor, 2026. július 1–21.'] + [f'{t:.1f}' for t in temps])
 
 # ---------- 9.3, 9.6 boardgames.csv ----------
 random.seed(SEED + 3)
