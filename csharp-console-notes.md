@@ -20630,7 +20630,7 @@ Raktáron: 50 db alma, 6 db kenyér
 | 30 alma | 30 · 420 = 12 600, 5% kedvezménnyel 11 970 Ft |
 | 8 kenyér délután | sikertelen; a készlet 6 marad, a délutáni bevétel nem változik |
 | A két bevétel | egymástól független: 11 960 és 11 970 Ft |
-| A `Sell` metódusban a `Revenue += price` a `Remove` **elé** kerül | a sikertelen eladás is növeli a bevételt: délután 19 090 Ft |
+| A `Sell` metódusban a `product.Remove(quantity);` sort a `Revenue += price;` sor **mögé** teszed | a sikertelen eladás is növeli a bevételt: délután 19 090 Ft |
 | A `Product.cs` és a `Register.cs` fájlban rákeresel a `Console` szóra | nincs találat |
 
 **Továbbfejlesztési lehetőségek:**
@@ -20728,7 +20728,7 @@ Raktáron: 50 db alma, 6 db kenyér
 |---|---|
 | Az összes teszt futtatása | 9 sikeres: a `[Theory]` minden adatsora külön tesztnek számít |
 | A `Register` osztályban a kedvezmény feltétele `>` helyett `>=` | egy teszt elbukik, a `PriceOf_ReturnsPriceWithDiscount` 10 darabos adatsora: `Expected: 10000`, `Actual: 9500`. A másik nyolc jó marad: a hibát pontosan a határérték leplezte le |
-| A `Sell` metódusban a `Revenue += price` a `Remove` **elé** kerül | a `Sell_NotEnoughStock_RevenueUnchanged` teszt elbukik: `Expected: 0`, `Actual: 3000` |
+| A `Sell` metódusban a `product.Remove(quantity);` sort a `Revenue += price;` sor **mögé** teszed | a `Sell_NotEnoughStock_RevenueUnchanged` teszt elbukik: `Expected: 0`, `Actual: 3000` |
 | Az `Assert.Equal(6, bread.Stock)` két értékét felcseréled | jó eredménynél nincs különbség; hibánál viszont fordítva írja ki, melyik az elvárt és melyik a tényleges érték |
 | Kiveszed a `public` szót a `Product` és a `Register` elől | fordítási hiba a tesztprojektben (`CS0122`): a tesztek már nem érik el a két osztályt (25.4) |
 | Kiveszed a `public` szót a `ProductTests` elől | hiba (`xUnit1000`): a tesztosztálynak nyilvánosnak kell lennie |
@@ -20857,14 +20857,14 @@ Hány éle van egy kockának?
 6. feladat: quiz-sheet.txt
 ```
 
-A `quiz-sheet.txt` tartalma `new Random(2026)` használatával:
+A `quiz-sheet.txt` tartalma, ha a feladatlapot `new Random(2026)` sorsolja:
 
 ```text
-1 144 Mennyi 12 négyzete?
-1 8 Hány bit egy bájt?
-2 10 Mennyi az 1010 kettes számrendszerbeli szám tízes számrendszerben?
+2 1014 Hány méter magas a Kékes?
+2 443 Mi a HTTPS alapértelmezett portja?
+3 8849 Hány méter magas a Mount Everest, egészre kerekítve?
   …
-A feladatsorra összesen 15 pont adható.
+A feladatsorra összesen 18 pont adható.
 ```
 
 **A megoldás szerkezete:**
@@ -20894,7 +20894,8 @@ A feladatsorra összesen 15 pont adható.
 >
 > - **`ToArray()`:** a `ToList()` párja, a sorozatból tömböt készít. A `Shuffle` tömböt kever.
 > - **Keverés után** az első néhány elem biztosan mind különböző: ismétlődést nem kell vizsgálni.
-> - **A főprogram** `new Random()` objektumot ad át, kipróbálás közben pedig `new Random(2026)` objektumot (6.1): az utóbbival minden futás ugyanazt sorsolja.
+> - **A főprogram** `new Random()` objektumot ad át, kipróbálás közben pedig `new Random(2026)` objektumot (6.1): az utóbbi minden futásnál ugyanazt a számsort adja.
+> - **A feladatlap saját `Random` objektumot kap.** Ha az 5. és a 6. feladat ugyanazt az objektumot használná, a feladatlap attól is függne, melyik témakört kérte a felhasználó: egy objektum számsorából minden hívás elvesz valamennyit.
 > - **A tesztben** ugyanaz a mag kétszer ugyanazt az eredményt adja: így a véletlen sorsolás is ellenőrizhető.
 
 **Működés:**
@@ -20904,7 +20905,7 @@ A feladatsorra összesen 15 pont adható.
 3. Milyen határok közé esnek a válaszok?
 4. Milyen témakörök vannak? Ismétlődés nélkül, névsorban írd ki őket.
 5. Kérj be egy témakört, és sorsolj belőle egy kérdést; minden ilyen kérdésnek legyen esélye. Kérd be a választ (ha nem egész szám, kérd újra), és írd ki a kapott pontot; rossz válasznál a helyeset is. Nem létező témakörnél: `Ilyen témakör nincs.`
-6. Készíts tíz **különböző** kérdésből álló feladatlapot a `quiz-sheet.txt` fájlba: soronként a pontszám, a válasz és a kérdés; az utolsó sorban az összes pont.
+6. Készíts tíz **különböző** kérdésből álló feladatlapot a `quiz-sheet.txt` fájlba: soronként a pontszám, a válasz és a kérdés; az utolsó sorban az összes pont. A sorsoláshoz új `Random` objektumot adj át.
 7. Írj teszteket: `Parse` (jó sor; szám helyett szöveg), a konstruktor (0 és 4 pont), `Score` (jó és rossz válasz), `Pick` (nincs ismétlődés; ugyanaz a mag ugyanazt adja; az eredeti lista sorrendje megmarad; túl sok kérdés).
 
 **Ellenőrizd:**
@@ -20915,7 +20916,7 @@ A feladatsorra összesen 15 pont adható.
 | `biológia` | `Ilyen témakör nincs.` |
 | Jó válasz | a kérdés pontszáma, és a helyes válasz nem jelenik meg újra |
 | A `quiz-sheet.txt` | 11 sor, minden kérdés egyszer; az utolsó sor összege egyezik a sorok elején álló számok összegével |
-| A programot többször futtatod `new Random()` használatával | mindig más feladatlap; `new Random(2026)` használatával mindig ugyanaz |
+| A feladatlapot `new Random()` sorsolja, és a programot többször futtatod | mindig más feladatlap; `new Random(2026)` használatával mindig a minta, bármelyik témakört kérted az 5. feladatban |
 | A feladatlapra 30 kérdést kérsz | `ArgumentException`: `Csak 24 kérdés van. (Parameter 'count')` |
 | A fájlban egy pontszámot 5-re írsz át | `ArgumentOutOfRangeException` a beolvasáskor: `A pontszám 1, 2 vagy 3 lehet.` |
 | A tesztek | mind sikeres (a mintamegoldásban 10) |
@@ -21249,7 +21250,7 @@ static void PrintFare(int km)
 
 1. A számolás költözzön külön statikus osztályba: `FareCalculator.Fare(int km, TimeOnly time)`. Az időt paraméterben kapja, és nem ír a konzolra. Azt, hogy éjszaka van-e, az `IsNight(TimeOnly time)` metódus döntse el. A főprogram a pillanatnyi időt adja át: `TimeOnly.FromDateTime(DateTime.Now)`.
 2. Negatív távolságra a `Fare` dobjon `ArgumentOutOfRangeException` kivételt.
-3. Adj a megoldáshoz tesztprojektet. Egy `[Theory]` a távolságot vizsgálja délben (0, 10, 30 és 31 km), egy másik az időt 10 km-es úttal (21:59, 22:00, 5:59 és 6:00); egy `[Fact]` a negatív távolságot.
+3. Adj a megoldáshoz tesztprojektet. Egy `[Theory]` a távolságot vizsgálja délben (0, 10, 30 és 31 km), egy másik az időt 10 km-es úttal (21:59, 22:00, 5:59 és 6:00); egy `[Fact]` a negatív távolságot. Az `[InlineData]` csak egyszerű értéket kaphat (számot, szöveget, logikai értéket), `TimeOnly` értéket nem: az órát és a percet két `int` paraméterként add át, és a tesztben készíts belőlük időt (`new TimeOnly(hour, minute)`).
 4. Írd át a `>= 22` feltételt `> 22` alakra. Melyik teszt veszi észre?
 
 **Ellenőrizd:**
@@ -21270,7 +21271,7 @@ static void PrintFare(int km)
 3. **Gépjárműadó, tesztekkel.** A 19.3 feladat `RatePerKw` metódusához írj egyetlen `[Theory]` tesztet, amely minden sávhatár mindkét oldalát kipróbálja (egy 2010-es autóval ez nyolc adatsor). A `Car` konstruktora a fájl egy sorát várja: mit kell emiatt a tesztben tenned, és mi lenne kényelmesebb?
 4. **Szállítás, tesztekkel.** A 24.2 feladat három szállítási módjához írj teszteket az „Ellenőrizd” táblázat alapján: a posta sávhatárai (2 és 10 kg), a súlyhatárok (10, 20 és 30 kg), és a futár felfelé kerekítése (0,5 kg).
 5. **Kockajáték, tesztekkel.** A 24.4 feladat `Game` osztályát teszteld próbakockával (`ScriptedDice`): a 6, 6, 6, 2 dobások után Anna a győztes; a 3, 4 dobások után még nincs győztes; a játék vége után a `PlayTurn` kivételt dob. Mely típusoknak kell nyilvánosnak lenniük? A pontszámot most csak a kör szövegéből lehet kiolvasni: mivel bővítenéd az osztályt, hogy könnyebb legyen tesztelni?
-6. **Oda-vissza.** Írd meg az `AlbumParser.ToCsv(Album album)` metódust (25.1), és írj tesztet arra, hogy a `FromCsv(ToCsv(album))` ugyanazokat az adatokat adja vissza. Miért nem kell ehhez a teszthez fájl?
+6. **Oda-vissza.** A 25.1 feladat továbbfejlesztésében az `AlbumParser.ToCsv` metódus sort készít egy albumból. Írj tesztet arra, hogy a `FromCsv(ToCsv(album))` ugyanazokat az adatokat adja vissza, mint amiből kiindultál. Miért nem kell ehhez a teszthez fájl? Mi történik, ha egy album címében pontosvessző van?
 7. **Szállítási díjak könyvtárból.** A 24.2 feladat interfésze és három osztálya költözzön `Shipping.Core` osztálykönyvtárba. Hivatkozzon rá az eredeti program és egy új: díjtáblázat 1, 5, 10, 20 és 30 kg-ra, mindhárom szállítási móddal; ahol a mód nem viszi el a csomagot, gondolatjel álljon.
 8. **Ötöslottó.** `Lottery.Draw(Random random)`: öt különböző szám 1 és 90 között, növekvő sorrendben. A számokat nem tudod előre, a metódus mégis tesztelhető: öt szám van, mind különböző, mind 1 és 90 közé esik (`Assert.True(feltétel)`), és ugyanaz a mag kétszer ugyanazt adja.
 9. **Tesztelhető-e?** Döntsd el mindegyikről, tesztelhető-e úgy, ahogy van; ha nem, mit változtatnál rajta? (a) `static int Age(int birthYear) => DateTime.Now.Year - birthYear;` (b) `static double Average(List<int> marks) => marks.Average();` (c) `static void PrintTotal(List<int> prices)`, amely kiírja az összeget; (d) `static int ReadPositive()`, amely addig kérdez, amíg pozitív számot nem kap; (e) `static int RollTwo() => Random.Shared.Next(1, 7) + Random.Shared.Next(1, 7);`
