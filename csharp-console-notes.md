@@ -85,7 +85,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 20 | Statikus tagok és osztályok | lektorálásra&nbsp;vár |
 |  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
 |  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
-|  | 23 | Polimorfizmus: egy lista, sokféle objektum | átdolgozás&nbsp;alatt |
+|  | 23 | Polimorfizmus: egy lista, sokféle objektum | lektorálásra&nbsp;vár |
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | átdolgozás&nbsp;alatt |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |
 |  | 26 | Adatbázis-kezelés (SQLite) | készül |
@@ -18803,26 +18803,126 @@ class Dorm : Room
 
 | | |
 |---|---|
-| **Témakör** | több osztály közös kezelése (polimorfizmus): a hívás a tényleges típus szerint dől el; absztrakt osztály és metódus; típuskód (`enum` és `switch`) vagy felülírás; `protected` konstruktor |
+| **Témakör** | polimorfizmus: egy hívás, többféle viselkedés; ős típusú változó, lista és paraméter; absztrakt osztály és metódus (`abstract`); mi dönti el, melyik metódus fut le (felülírás, elfedés, túlterhelés); típuskód (`enum` és `switch`) vagy felülírás; `protected` konstruktor; `DateOnly` |
 | **Előfeltétel** | 21–22. fejezet: öröklődés, `virtual`, `override`; 11. fejezet: felsorolás; 02. fejezet: `switch` kifejezés; 09. fejezet: beolvasás fájlból; 12–16. fejezet: LINQ |
+| **Törzsfeladatok** | 23.1, 23.2, 23.3, 23.4, 23.5 |
+| **Becsült idő** | kb. 9 tanóra |
 
-Ha a személyautó, a teherautó és a motor közös őstől származik, egy listában is elférnek. Ebben a fejezetben a program úgy kezeli őket együtt, hogy mégis mindegyik a maga módján viselkedik: ez a **polimorfizmus** (többalakúság).
+A 22.1 feladat ciklusa minden járműtől megkérdezte a díját, és nem érdekelte, hogy autóval, teherautóval vagy motorral van-e dolga. Ugyanaz a hívás más-más számítást indított el aszerint, hogy milyen objektum kapta. Ennek a neve **polimorfizmus** (polymorphism, többalakúság); az objektumorientált programozás három alapelve közül (18. fejezet) ez a harmadik.
 
-<!-- revízió: készül -->
-*A fejezet a revízió során készül el: az új feladatai még hiányoznak, a zárása pedig egyelőre a 21–23. fejezet közös zárása (a régi helyéről került ide), később válik szét.*
+Ebben a fejezetben a polimorfizmus a főszereplő. A 23.1 feladat megmutatja, mire jó: új fajta objektum kerülhet a programba úgy, hogy a meglévő kódhoz nem kell hozzányúlni. A 23.2 feladatban olyan ős lesz, amelyből nem is készülhet objektum. A 23.3 feladat tisztázza, mikor melyik metódus fut le; a 23.4 azt, mikor éri meg osztályokra bontani valamit, és mikor nem.
+
+![Balra egy Racer típusú lista három eleme, mindegyikből nyíl mutat egy objektumra: egy Tortoise, egy Hare és egy Kangaroo objektumra. Mindegyik objektum a saját Step metódusát hozza; a racer.Move(round) hívás mindhárom elemre ugyanaz.](img/fig-23-racers.svg)
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Öröklődés és polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/oroklodes-es-polimorfizmus/), [Metódusok és a polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-es-a-polimorfizmus/).
 
 ---
 
-## 23.1 Egy lista, sokféle objektum
+## 23.1 A teknős és a nyúl
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** a mese szerint a nyúl versenyre kelt a teknőssel. Az elején messze előreszaladt, aztán lefeküdt aludni, és mire felébredt, a teknős célba ért. A program lejátssza a versenyt egy 20 mezős pályán. A versenyzők másképp lépnek, a főprogram mégsem tudja, kivel van dolga: mindegyiket ugyanúgy szólítja meg.
+
+**A szabályok:**
+
+- A verseny körökből áll; minden körben minden versenyző lép, a maga módján.
+- A teknős minden körben 1 mezőt lép.
+- A nyúl az első 3 körben 4 mezőt fut, aztán elalszik. A 20. körben ébred fel, és onnantól megint 4 mezőt fut körönként.
+- A verseny addig tart, amíg valaki célba nem ér. A célon túl senki sem léphet.
+
+**Minta kimenet:**
+
+```text
+5. kör
+  Teknős   .....T...............|
+  Nyúl     ............N........|
+10. kör
+  Teknős   ..........T..........|
+  Nyúl     ............N........|
+15. kör
+  Teknős   ...............T.....|
+  Nyúl     ............N........|
+20. kör
+  Teknős   ....................T|
+  Nyúl     ................N....|
+Célba ért a 20. körben: Teknős
+```
+
+> **Új elem: polimorfizmus**
+>
+> <!-- pdf-breakable -->
+>
+> A lista elemeinek típusa az ős, az objektumoké a leszármazottak:
+>
+> ```csharp
+> List<Racer> racers =
+> [
+>     new Tortoise("Teknős"),
+>     new Hare("Nyúl", 20),
+> ];
+> ```
+>
+> A főprogram minden elemet ugyanúgy szólít meg:
+>
+> ```csharp
+> foreach (Racer racer in racers)
+> {
+>     racer.Move(round);                               // mindenki a maga módján lép
+> }
+> ```
+>
+> Az ősben a közös szabály áll, és egy felülírható metódus:
+>
+> ```csharp
+> public virtual int Step(int round) => 0;             // hány mezőt lép ebben a körben? az ős nem mozdul
+>
+> public void Move(int round)
+> {
+>     Position = Math.Min(TrackLength, Position + Step(round));
+> }
+> ```
+>
+> - **Polimorfizmus:** ugyanaz a hívás más-más viselkedést vált ki aszerint, hogy milyen objektum kapja. Az eszközei ismerősek (`virtual`, `override`, 22.1); itt az a lényeg, amit lehetővé tesznek.
+> - **Ahol az ős típusa áll, oda bármelyik leszármazott kerülhet:** változóba (`Racer leader`), listába (`List<Racer>`), paraméterbe (`PrintAll(List<Racer> racers)`), visszatérési értékbe (a 21.1 feladat `CreateVehicle` metódusa).
+> - **A közös szabály az ősben van:** a `Move` nem engedi a versenyzőt a célon túlra, és a helyzetet csak ő írhatja. **A különbség a leszármazottban:** a `Step` mondja meg, mekkorát lép.
+> - **Új versenyzőhöz a főprogram ciklusát nem kell átírni.** Elég megírni az új osztályt, és egy példányát a listába tenni.
+> - *Más nyelvben:* a Pythonban és a JavaScriptben a listába bármi kerülhet, aminek van `step` metódusa; közös ős nem kell hozzá (ennek *duck typing* a neve, a 24. fejezet visszatér rá). A C#-ban a lista elemeinek közös típusa van, és a fordító ellenőrzi, hogy annak a típusnak van `Move` metódusa. Ami lefordult, az futás közben nem akad el hiányzó metódus miatt.
+>
+> Bővebben: [polimorfizmus](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/polymorphism)
+
+**Működés:**
+
+1. `Racer` ősosztály: név, helyzet (`Position`, kívülről csak olvasható) és `HasFinished`. A pálya hossza nyilvános konstans (`TrackLength`, 20). A `Step(int round)` metódus `virtual`, és 0-t ad vissza. A `Move(int round)` a `Step` eredményével lépteti a versenyzőt.
+2. A `ToString` rajzolja ki a pályát: annyi pont, ahány mezőt a versenyző megtett, a neve első betűje, a hátralévő mezők pontjai, végül egy `|` jel. Adott hosszú pontsort a `new string('.', n)` ad.
+3. `Tortoise` és `Hare`. A nyúl a konstruktorban kapja meg, melyik körben ébred; a három kör és a sebesség privát konstans.
+4. A főprogramban a versenyzők egy `List<Racer>` listában vannak. Amíg senki sincs a célban (`Any`, 13.1), új kör indul, és mindenki lép. Minden 5. kör után és a verseny végén írd ki a pályát; a kiírás külön metódus legyen (`PrintAll`).
+5. Írd ki, ki ért célba, és melyik körben. Ha többen egyszerre, mindegyikük nevét.
+6. Új versenyző: `Kangaroo`. Minden harmadik körben 5 mezőt ugrik, a többiben pihen. Tedd be a listába; a főprogramban ezen az egy soron kívül semmi ne változzon.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A teknős és a nyúl | a 20. körben a teknős ér célba; a nyúl a 16. mezőn áll |
+| A nyúl a 19. körben ébred | holtverseny a 20. körben: `Teknős, Nyúl` |
+| A nyúl a 16. körben ébred | a nyúl nyer, a 17. körben |
+| A kenguruval | a 12. körben a kenguru ér célba; a teknős és a nyúl egyaránt a 12. mezőn áll |
+| `racer.Position = 20;` a főprogramban | fordítási hiba (`CS0272`): a helyzetet csak a `Move` módosíthatja |
+| Új osztály (`Snail`), amelyből kimarad a `Step` felülírása | nincs hiba, a csiga a rajtnál marad. A 23.2 feladat megmutatja, hogyan szóljon ilyenkor a fordító |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A verseny végén írd ki a végeredményt a megtett út szerint csökkenő sorrendben.
+- Legyen a pálya 30 mezős (a kenguru nélkül). Ki nyer most, és melyik körben? Hány helyen kellett a programot módosítanod?
+
+> **Háttér: honnan jön a szó?**
+>
+> A *polimorfizmus* görög eredetű: a *poli* sokat, a *morfé* alakot jelent. A programozók a biológiából vették át, ahol azt jelenti, hogy egy faj egyedei többféle alakban fordulnak elő: a jaguárok között például van foltos és fekete is, mégis ugyanaz a faj. A programozásban több fajtáját különböztetik meg. Az öröklődésre épülő fajtának, amelyről ez a fejezet szól, Luca Cardelli és Peter Wegner adott nevet és pontos leírást egy 1985-ös tanulmányban; első megvalósítójaként a Simula nyelvet nevezik meg (18. fejezet).
 
 ---
 
 ## 23.2 Alakzatok
 
-**Cél:** síkidomok területét és kerületét számolja a program. „Alakzat” önmagában nem létezik, csak kör, téglalap vagy négyzet; az ősosztály csak azt írja elő, mit kell tudnia minden alakzatnak.
+**Cél:** síkidomok területét és kerületét számolja a program. A 23.1 feladat `Racer` osztályában a `Step` metódus 0-t adott vissza, csak hogy legyen mit felülírni. Egy alakzat területére ilyen kibúvó sincs: „alakzat” önmagában nem létezik, csak kör, téglalap vagy négyzet. Az ősosztály itt csak előírja, mit kell tudnia minden alakzatnak.
 
 **Adatfájl:** `shapes.txt` (UTF-8, fejléc nélkül, szóközzel elválasztva). Soronként az alakzat neve és a méretei: `kör` sugár, `téglalap` két oldal, `négyzet` oldal. A tizedesjel **pont**.
 
@@ -18839,16 +18939,17 @@ négyzet 2
 kör       T =   19,63  K =  15,71
 téglalap  T =   12,00  K =  14,00
 négyzet   T =    4,00  K =   8,00
-…
+  …
 Összes terület: 121,30
 Legnagyobb: téglalap  T =   36,00  K =  24,00
-Téglalap (a négyzeteket is beleértve): 6, ebből csak téglalap: 3
+Téglalap (a négyzeteket is beleértve): 6
+Ebből csak téglalap: 3
 Kerület > 10: 6
 ```
 
-> **Új elem: absztrakt osztály és metódus**
+> **Új elem: absztrakt osztály és metódus (`abstract`)**
 >
-> Az `abstract` osztályból nem lehet példányt létrehozni (`new Shape()` fordítási hiba), csak leszármazottat írni. Az `abstract` metódusnak nincs törzse: azt írja elő, hogy **minden** (nem absztrakt) leszármazottnak meg kell írnia.
+> <!-- pdf-breakable -->
 >
 > ```csharp
 > abstract class Shape
@@ -18858,27 +18959,35 @@ Kerület > 10: 6
 >     public abstract double Perimeter();
 >     public override string ToString() => $"{Name,-9} T = {Area(),7:F2}  K = {Perimeter(),6:F2}";
 > }
+> ```
 >
+> ```csharp
 > class Square : Rectangle
 > {
->     public Square(double side) : base(side, side) { }
+>     public Square(double side) : base(side, side)
+>     {
+>     }
+>
 >     public override string Name => "négyzet";
 > }
 > ```
 >
-> - A `ToString` az ősben van, mégis a leszármazott `Area()`-ját hívja: ez is polimorfizmus.
-> - A `Square` a `Rectangle` leszármazottja: a területet és a kerületet örökli, csak a nevet írja felül.
-> - **A négyzet is téglalap:** `s is Rectangle` négyzetre is igaz. Ha **pontosan** a típust kérdezed: `s.GetType() == typeof(Rectangle)`.
-> - **Tizedespont a fájlban (ismétlés, 9.2 feladat):** magyar gépen a `double.Parse("2.5")` hibát dob. A fájlok tizedespontját a `double.Parse(s, CultureInfo.InvariantCulture)` olvassa be helyesen (`using System.Globalization;`).
+> - **Az `abstract` osztályból nem készülhet objektum:** a `new Shape()` fordítási hiba (`CS0144`). Változó, lista és paraméter típusa viszont lehet: `List<Shape>`.
+> - **Az `abstract` metódusnak nincs törzse.** Azt írja elő, hogy minden leszármazottnak meg kell írnia, `override` szóval. Ha valamelyik kihagyja, a fordító megnevezi a hiányzó tagot (`CS0534`). A 23.1 feladat csigája itt nem maradna észrevétlen.
+> - **`virtual` vagy `abstract`?** A `virtual` metódusnak van értelmes alapváltozata, és felülírni szabad. Az `abstract` metódusnak nincs, és felülírni kötelező. Absztrakt metódus csak absztrakt osztályban állhat (`CS0513`).
+> - **Az absztrakt osztályban is lehet kész metódus.** A `ToString` az ősben van megírva, és a leszármazott `Area` metódusát hívja.
+> - **A négyzet is téglalap.** A `Square` a `Rectangle` leszármazottja: a területet és a kerületet örökli, csak a nevét írja felül. A `shape is Rectangle` ezért négyzetre is igaz; a pontos típust a `shape.GetType() == typeof(Rectangle)` kérdezi (21.4).
+> - **Tizedespont a fájlban (9.2):** a `double.Parse(text, CultureInfo.InvariantCulture)` a gép nyelvétől függetlenül ponttal olvas (`using System.Globalization;`).
+> - *Más nyelvben:* a Pythonban az `abc` modul ad absztrakt osztályt (`ABC`, `@abstractmethod`); a hiányzó metódus ott futás közben, az objektum létrehozásakor derül ki (`TypeError`). A JavaScriptben nincs `abstract`: az ősbe hibát dobó metódust szokás írni, és a hiány csak akkor derül ki, amikor valaki meghívja. A C#-ban mindkét eset fordítási hiba.
 >
-> Bővebben: [`abstract`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/abstract), [`CultureInfo.InvariantCulture`](https://learn.microsoft.com/dotnet/api/system.globalization.cultureinfo.invariantculture)
+> Bővebben: [`abstract`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/abstract), [absztrakt osztályok és tagok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)
 
 **Működés:**
 
-1. `Shape` absztrakt osztály: `Name`, `Area()`, `Perimeter()` absztrakt tagok, és a fenti `ToString`.
-2. `Circle` (sugár), `Rectangle` (két oldal), `Square : Rectangle` (egy oldal).
-3. Olvasd be a fájlt egy `List<Shape>`-be: a sor első szava alapján `switch` kifejezés hozza létre az objektumot.
-4. Írd ki az alakzatokat (2 tizedesjeggyel), az összes területet és a legnagyobb területűt.
+1. `Shape` absztrakt osztály: a `Name`, az `Area()` és a `Perimeter()` absztrakt, a `ToString` a fenti.
+2. `Circle` (sugár), `Rectangle` (két oldal) és `Square`, a `Rectangle` leszármazottja (egy oldal).
+3. Olvasd be a fájlt egy `List<Shape>` listába. A sor első szava alapján `switch` kifejezés hozza létre az objektumot; ismeretlen névnél dobjon kivételt.
+4. Írd ki az alakzatokat, az összes területet és a legnagyobb területű alakzatot.
 5. Hány téglalap van, ha a négyzeteket is beleszámolod, és hány, ha nem?
 6. Hány alakzat kerülete nagyobb 10-nél?
 
@@ -18886,32 +18995,267 @@ Kerület > 10: 6
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| `kör 2.5` | `T = 19,63  K = 15,71` |
-| `téglalap 10 0.5` | `T = 5,00  K = 21,00` |
-| `négyzet 3.5` | `T = 12,25  K = 14,00` |
-| Összes terület | `121,30` |
+| `kör 2.5` | `T =   19,63  K =  15,71` |
+| `téglalap 10 0.5` | `T =    5,00  K =  21,00` |
+| Összes terület; a legnagyobb | `121,30`; a 6 × 6-os téglalap |
 | Téglalapok | `6`, illetve `3` |
-| `InvariantCulture` nélkül olvasod be | `FormatException` a `kör 2.5` sornál |
-| `new Shape()` a főprogramban | fordítási hiba |
+| `InvariantCulture` nélkül olvasod be a számokat | `FormatException` a `kör 2.5` sornál |
+| `Shape shape = new Shape();` | fordítási hiba (`CS0144`) |
+| A `Circle` osztályból törlöd a `Perimeter` metódust | fordítási hiba (`CS0534`): a `Circle` nem valósítja meg a `Shape.Perimeter()` tagot |
+| A `Shape` osztály elől törlöd az `abstract` szót | fordítási hiba (`CS0513`) a három absztrakt tagnál |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Új alakzat: `Triangle` (három oldal; terület a Hérón-képlettel). Ellenőrizd a konstruktorban, hogy a háromszög létezik-e.
-- Rendezd az alakzatokat terület szerint csökkenő sorrendbe, és írd ki a sorrendet a `sorted-shapes.txt` fájlba.
+- Új alakzat: `Triangle`, három oldallal; a területét a Hérón-képlet adja. A konstruktor ellenőrizze, hogy a háromszög létezik-e (10.3).
+- Tedd absztrakttá a 23.1 feladat `Racer` osztályát és a `Step` metódusát. Mit mond a fordító a csigára?
 
 ---
 
 ## 23.3 Melyik fut le?
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** ugyanarra az objektumra kétféle típusú változó is mutathat, egy metódusnak pedig több változata lehet: az ősben, a leszármazottban, vagy más paraméterrel. Az alábbi program nyolc sort ír ki; futtatás **előtt** írd le mindegyikről, mit vársz, és miért.
+
+**A `Phone.cs` és a `SmartPhone.cs` fájl:**
+
+```csharp
+#nullable disable
+class Phone
+{
+    public virtual string Ring() => "csrr-csrr";         // virtual: felülírható
+    public string Model() => "telefon";                  // nem virtual
+    public string Describe() => $"{Model()}: {Ring()}";  // az ősben megírva, mindkettőt hívja
+}
+```
+
+```csharp
+#nullable disable
+class SmartPhone : Phone
+{
+    public override string Ring() => "dallam";           // felülírás
+    public new string Model() => "okostelefon";          // elfedés: ez egy másik, új metódus
+}
+```
+
+**A `Shop.cs` fájl** (a polc neve a telefon fajtájától függ):
+
+```csharp
+#nullable disable
+static class Shop
+{
+    public static string Shelf(Phone phone) => "telefonpolc";            // két túlterhelt változat (19.4)
+    public static string Shelf(SmartPhone phone) => "okostelefonpolc";
+}
+```
+
+**A `Program.cs` fájl:**
+
+```csharp
+#nullable disable
+SmartPhone smart = new();
+Phone phone = smart;                                     // ugyanaz az objektum, Phone típusú változóban
+
+Console.WriteLine($"1. {phone.Ring()}");
+Console.WriteLine($"2. {smart.Model()}");
+Console.WriteLine($"3. {phone.Model()}");
+Console.WriteLine($"4. {phone.Describe()}");
+Console.WriteLine($"5. {smart.Describe()}");
+Console.WriteLine($"6. {Shop.Shelf(smart)}");
+Console.WriteLine($"7. {Shop.Shelf(phone)}");
+
+List<Phone> phones = [new Phone(), new SmartPhone()];
+foreach (Phone item in phones)
+{
+    Console.WriteLine($"8. {item.Ring()} | {item.Model()} | {Shop.Shelf(item)}");
+}
+```
+
+> **Új elem: mi dönti el, melyik metódus fut le?**
+>
+> <!-- pdf-breakable -->
+>
+> | Mit hívsz? | Mi dönt? | Mikor dől el? |
+> |---|---|---|
+> | `virtual` metódus, amelyet a leszármazott felülírt (`override`) | az **objektum** tényleges típusa | futás közben |
+> | nem `virtual` metódus | a **változó** típusa | fordításkor |
+> | túlterhelt metódus (azonos név, más paramétertípus) | az átadott **változó** típusa | fordításkor |
+>
+> - **Elfedés (`new`).** Ha a leszármazott ugyanolyan nevű metódust ír, mint az ős egy nem `virtual` metódusa, az nem felülírás: két külön metódus lesz, azonos névvel. A `new` szó csak annyit mond a fordítónak, hogy ez szándékos. Nélküle ugyanez történik, figyelmeztetéssel (`CS0108`).
+> - **Az elfedést kerüld.** A program viselkedése attól függ, milyen típusú változón át éred el az objektumot (2. és 3. sor), és ezt nehéz követni. Ha a leszármazott másképp viselkedik: `virtual` és `override`. Ha mást csinál: más név.
+> - **Az ős metódusa az ős szemével lát** (4. és 5. sor). A `Describe` a `Phone` osztályban áll: a `Model()` hívása nem `virtual`, ezért a `Phone` változatát jelenti, bármilyen objektumon fut is. A `Ring()` `virtual`, ott az objektum dönt.
+> - **A túlterhelt változatok közül a fordító választ** (6–8. sor): csak annyit lát, milyen típusú a változó, amelyet átadsz. A 8. sorban az `item` típusa `Phone`, ezért mindkét telefon a `telefonpolc` változatot kapja.
+> - **Az átalakítás nem változtat az objektumon:** a `((Phone)smart).Ring()` eredménye is `dallam`.
+>
+> Bővebben: [a `new` módosító](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/new-modifier), [mikor `override`, mikor `new`](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/knowing-when-to-use-override-and-new-keywords)
+
+**Működés:**
+
+1. Írd le a tippedet mind a nyolc sorszámhoz (a 8. kétszer íródik ki), indoklással.
+2. Készítsd el a projektet a négy fájllal, és futtasd. Ahol tévedtél, keresd meg a táblázat megfelelő sorát.
+3. Töröld a `new` szót a `SmartPhone` osztályból. Mit mond a fordító? Változik a kimenet?
+4. Legyen a `Model` is `virtual`, a leszármazottban pedig `override`. Mely sorok változnak?
+5. A polc neve legyen a telefon dolga: a `Shop` osztály helyett `virtual` `ShelfName` tulajdonság a `Phone` osztályban, felülírva a `SmartPhone` osztályban. Mit ír ki ezután a 8. sor?
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A program | `1. dallam`, `2. okostelefon`, `3. telefon`, `4. telefon: dallam`, `5. telefon: dallam`, `6. okostelefonpolc`, `7. telefonpolc` |
+| A 8. sor kétszer | `csrr-csrr \| telefon \| telefonpolc`, majd `dallam \| telefon \| telefonpolc` |
+| 3. lépés | figyelmeztetés (`CS0108`); a kimenet nem változik |
+| 4. lépés | a 3. sor `okostelefon`; a 4. és az 5. sor `okostelefon: dallam`; a 8. sor másodszor `dallam \| okostelefon \| telefonpolc` |
+| 5. lépés | a 8. sor végén másodszor `okostelefonpolc` áll: most már az objektum dönt |
 
 ---
 
-## 23.4 Típuskód vagy felülírás?
+## 23.4 Díjcsomagok
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy telefonszolgáltató háromféle díjcsomagot kínál. A program megmondja, hogy adott havi percszám mellett melyik mennyibe kerül, és melyik a legolcsóbb. A fajtánként eltérő szabályt kétféleképpen lehet megírni: **típuskóddal** (egy osztály, a fajtát egy felsorolás jelzi) vagy **felülírással** (fajtánként egy osztály). Mindkettőt elkészíted, és kipróbálod, melyik mit bír jobban.
+
+**A díjszabás** (kitalált):
+
+- Feltöltős: nincs havidíj, minden perc 45 Ft.
+- Havidíjas: 3 500 Ft havonta, ebben 100 perc benne van; a további percek ára 25 Ft.
+- Korlátlan: 8 900 Ft havonta, akármennyi perccel.
+
+**Minta kimenet:**
+
+```text
+ 60 perc: feltöltős 2 700 Ft, havidíjas 3 500 Ft, korlátlan 8 900 Ft; a legolcsóbb: feltöltős
+150 perc: feltöltős 6 750 Ft, havidíjas 4 750 Ft, korlátlan 8 900 Ft; a legolcsóbb: havidíjas
+400 perc: feltöltős 18 000 Ft, havidíjas 11 000 Ft, korlátlan 8 900 Ft; a legolcsóbb: korlátlan
+```
+
+**Első változat: típuskód.** Egyetlen `Plan` osztály van; a fajtáját felsorolás jelzi (11.4). A `PlanKind.cs` fájl:
+
+```csharp
+#nullable disable
+enum PlanKind
+{
+    Prepaid,
+    Monthly,
+    Unlimited,
+}
+```
+
+**A főprogram:**
+
+```csharp
+#nullable disable
+int[] usages = [60, 150, 400];
+List<Plan> plans = [new Plan(PlanKind.Prepaid), new Plan(PlanKind.Monthly), new Plan(PlanKind.Unlimited)];
+
+foreach (int minutes in usages)
+{
+    var costs = plans.Select(p => $"{p.Name} {p.MonthlyCost(minutes):N0} Ft");
+    Plan best = plans.MinBy(p => p.MonthlyCost(minutes));
+    Console.WriteLine($"{minutes,3} perc: {string.Join(", ", costs)}; a legolcsóbb: {best.Name}");
+}
+```
+
+**A `Plan.cs` fájl:**
+
+```csharp
+#nullable disable
+class Plan                                               // első változat: egy osztály, a fajtát kód jelzi
+{
+    public PlanKind Kind { get; }
+
+    public Plan(PlanKind kind)
+    {
+        Kind = kind;
+    }
+
+    public string Name => Kind switch
+    {
+        PlanKind.Prepaid => "feltöltős",
+        PlanKind.Monthly => "havidíjas",
+        PlanKind.Unlimited => "korlátlan",
+        _ => "ismeretlen",
+    };
+
+    public int MonthlyCost(int minutes) => Kind switch
+    {
+        PlanKind.Prepaid => minutes * 45,
+        PlanKind.Monthly => 3_500 + Math.Max(0, minutes - 100) * 25,
+        PlanKind.Unlimited => 8_900,
+        _ => 0,
+    };
+}
+```
+
+A fajtától függő részek `switch` kifejezések: ahány ilyen tulajdonság vagy metódus van, annyiszor szerepel a fajták felsorolása.
+
+**Második változat: felülírás.** A `Plan` absztrakt ős lesz, a három fajta három leszármazott. A főprogramban egyetlen sor változik: a lista létrehozása.
+
+> **Kapaszkodó: típuskód vagy felülírás?**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> abstract class Plan
+> {
+>     public abstract string Name { get; }
+>     public abstract int MonthlyCost(int minutes);
+> }
+> ```
+>
+> ```csharp
+> class PrepaidPlan : Plan
+> {
+>     private const int MinutePrice = 45;
+>
+>     public override string Name => "feltöltős";
+>     public override int MonthlyCost(int minutes) => minutes * MinutePrice;
+> }
+> ```
+>
+> | | Típuskód (`enum` és `switch`) | Felülírás (fajtánként egy osztály) |
+> |---|---|---|
+> | Új fajta | a felsorolás és **minden** `switch` bővül; ha egy kimarad, legfeljebb figyelmeztetés jelzi | egy új osztály, a meglévőkhöz nem nyúlsz; ha valami kimarad, fordítási hiba |
+> | Új művelet | egy új metódus, egy `switch` | az ős és **minden** leszármazott bővül |
+> | Hol állnak egy fajta szabályai? | szétszórva, minden `switch` egy-egy ágában | egy helyen, a saját osztályában |
+>
+> - **Típuskód akkor való,** ha kevés a fajta, ritkán jön új, és a fajták inkább adatban térnek el egymástól.
+> - **Felülírás akkor való,** ha a fajták viselkedése tér el, több metódusban is, és várható új fajta.
+> - **A jel:** ha ugyanaz a `switch` vagy `if` sor a harmadik metódusban is megjelenik, ideje osztályokra bontani.
+> - **Nem minden különbséghez kell osztály.** Ha két fajta között csak a számok mások, elég ugyanannak az osztálynak két objektuma (az első továbbfejlesztési pont).
+> - **A típus is lehet típuskód.** A `switch` kifejezés ágában típus is állhat; ez az `is` rokona (21.4):
+>
+> ```csharp
+> static string Describe(Plan plan) => plan switch
+> {
+>     UnlimitedPlan => "nincs percdíj",
+>     PrepaidPlan => "nincs havidíj",
+>     _ => "havidíj és percdíj",
+> };
+> ```
+>
+> Ez is kívülről kérdezi a fajtát, ezért a hátránya ugyanaz, mint a típuskódé: új osztálynál minden ilyen `switch` bővítésre szorul. Az ágak sorrendje számít: ha egy általánosabb típus (például a `Plan`) megelőz egy szűkebbet, a fordító hibát jelez (`CS8510`), mert a szűkebb ágra sosem kerülne sor.
+
+**Működés:**
+
+1. Írd meg az első változatot a fenti három fájllal, és futtasd.
+2. Készíts másolatot a projektről, és alakítsd át a második változatra: absztrakt `Plan` és három leszármazott (`PrepaidPlan`, `MonthlyPlan`, `UnlimitedPlan`). A díjszabás számai az osztályok privát konstansai legyenek. A kimenet nem változhat.
+3. **Új fajta, mindkét változatban:** diákcsomag, 1 900 Ft havidíjjal, amelyben 50 perc benne van; a további percek ára 30 Ft. Számold meg, hány helyen kellett a meglévő kódhoz nyúlnod az egyik és a másik változatban.
+4. Az első változatban „felejtsd ki” a diákcsomagot a `MonthlyCost` metódusból. Mit ír ki a program? Töröld a metódus `_` ágát is: mit mond a fordító, és mi történik futáskor? A második változatban hagyd ki a `StudentPlan` osztályból a `MonthlyCost` metódust: ott mit mond a fordító?
+5. **Új művelet, mindkét változatban:** `HasMonthlyFee` tulajdonság (van-e a csomagnak havidíja). Megint számold meg, hány helyen kellett módosítani.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A két változat | betűre ugyanaz a kimenet |
+| A diákcsomaggal | 60 percnél `2 200 Ft`, ez a legolcsóbb; 150 percnél `4 900 Ft` (a havidíjas olcsóbb); 400 percnél `12 400 Ft` |
+| 3. lépés: hány helyen kellett módosítani? | első változat: a felsorolás, mindkét `switch` és a lista; második: egy új osztály és a lista |
+| 4. lépés, első változat, a `_` ággal | mindhárom sorban `diák 0 Ft`, és ez „a legolcsóbb”; a fordító nem szól |
+| 4. lépés, első változat, a `_` ág nélkül | figyelmeztetés (`CS8509`), a szövege megnevezi a kimaradt értéket; futáskor `SwitchExpressionException` |
+| 4. lépés, második változat | fordítási hiba (`CS0534`): a program el sem indul |
+| 5. lépés | első változat: egyetlen új tulajdonság, egy `switch`; második: absztrakt tulajdonság az ősben, és mind a négy leszármazott bővül |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A diákcsomag szabálya ugyanaz, mint a havidíjasé, csak a számai mások. Alakítsd át a `MonthlyPlan` osztályt úgy, hogy a nevét és a három számot a konstruktorban kapja: `new MonthlyPlan("diák", 1_900, 50, 30)`. Kell még a `StudentPlan` osztály?
+- Írd ki 0-tól 500 percig 50 percenként, melyik csomag a legolcsóbb. Hány percnél vált a legolcsóbb csomag?
 
 ---
 
@@ -18919,7 +19263,7 @@ Kerület > 10: 6
 
 **Cél:** záró feladat. Egy állatmenhely kutyákat, macskákat és nyulakat gondoz. A program beolvassa az állatok adatait, kiszámolja a napi tápigényt, és válaszol a gondozók kérdéseire. **Az osztályokat te tervezed meg** a leírás alapján: mi kerül az ősbe, mi a leszármazottakba, mi legyen absztrakt.
 
-**Adatfájl:** `animals.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont). Oszlopok: `Faj` (`kutya`, `macska`, `nyúl`), `Nev`, `SzuletesiEv`, `Tomeg_kg`, `Erkezes` (a menhelyre érkezés napja, `éééé-hh-nn`), `Adat`. Az `Adat` kutyánál a mozgásigény (`kicsi`, `közepes`, `nagy`), macskánál az, hogy lakásban tartható-e (`igen`/`nem`), nyúlnál `-`.
+**Adatfájl:** `animals.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont). Oszlopok: `Faj` (`kutya`, `macska` vagy `nyúl`), `Nev`, `SzuletesiEv`, `Tomeg_kg`, `Erkezes` (a menhelyre érkezés napja, `éééé-hh-nn` alakban), `Adat`. Az `Adat` kutyánál a mozgásigény (`kicsi`, `közepes` vagy `nagy`), macskánál az, hogy lakásban tartható-e (`igen` vagy `nem`), nyúlnál `-`.
 
 ```text
 Faj,Nev,SzuletesiEv,Tomeg_kg,Erkezes,Adat
@@ -18929,13 +19273,13 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 …
 ```
 
-**A napi táp (gramm):**
+**A napi táp grammban:**
 
-- kutya: tömeg × 15, 20 vagy 25 (kicsi, közepes, illetve nagy mozgásigény);
-- macska: tömeg × 15;
-- nyúl: 100 + tömeg × 20.
+- kutya: a tömege (kg) szorozva 15-tel, 20-szal vagy 25-tel (kicsi, közepes, illetve nagy mozgásigény);
+- macska: a tömege szorozva 15-tel;
+- nyúl: 100, és a tömege szorozva 20-szal.
 
-**A mai nap** a feladatban mindig 2026. december 1. Legyen konstans a programban.
+**A mai nap** a feladatban 2026. december 1.; tárold egy `DateOnly` típusú változóban.
 
 **Minta kimenet:**
 
@@ -18947,7 +19291,10 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 2. feladat:
   Bajusz    macska  2015    5,9 kg    88 g/nap  kijárós
   Bodri     kutya   2012   26,4 kg   660 g/nap  mozgásigény: nagy
-  …
+  Bundás    kutya   2018   29,5 kg   590 g/nap  mozgásigény: közepes
+  Cirmi     macska  2021    5,1 kg    76 g/nap  lakásban tartható
+  Csoki     kutya   2019   33,0 kg   660 g/nap  mozgásigény: közepes
+  Füles     kutya   2022   29,9 kg   448 g/nap  mozgásigény: kicsi
   Gombóc    nyúl    2023    2,1 kg   142 g/nap
   …
 3. feladat: napi táp összesen 5,12 kg
@@ -18963,24 +19310,26 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 8. feladat: nagy mozgásigényű kutyák: Tappancs, Vakarcs, Bodri
 ```
 
-> **Új elem: `protected` konstruktor, napok száma két dátum között**
+> **Új elem: `protected` konstruktor, `DateOnly`**
 >
-> Ez a feladat a fejezet összefoglalása: két apróság kivételével minden eszközt ismersz hozzá. Néhány tipp a tervezéshez:
+> Ez a feladat a fejezet összefoglalása: két apróság kivételével minden eszközt ismersz hozzá. Néhány kérdés, mielőtt kódot írsz:
 >
-> - Ami minden állatnak van (név, születési év, tömeg, érkezés), az az ősbe kerül. Ami fajonként más (mozgásigény, lakásban tartható-e, a táp képlete), az a leszármazottakba.
-> - „Állat” önmagában nem kerül a menhelyre: az ős lehet `abstract`, a táp képlete is.
-> - Új: az ős konstruktora lehet `protected`. A `protected` tagot csak maga az osztály és a leszármazottai érik el, kívülről nem látszik.
-> - Új: az érkezés napja `DateOnly` (a `TimeOnly` párja: csak dátum, időpont nélkül). Két nap között eltelt napok: `today.DayNumber - Arrived.DayNumber`. A fájlbeli dátumot és tömeget az `InvariantCulture` olvassa be helyesen (9.2 feladat).
+> - Mi közös minden állatban? Az az ősbe kerül. Mi más fajonként: melyik adat, és melyik számítás?
+> - „Állat” önmagában nem kerül a menhelyre: az ős legyen `abstract`, és vele a táp kiszámítása meg a faj neve is.
+> - A kiírás közös része az ős `ToString` metódusában legyen; a kutya és a macska kiegészíti a saját adatával (22.2).
+> - A kutya mozgásigénye típuskód marad (23.4): három érték, és egyetlen szorzó függ tőle.
+> - **Új: az absztrakt ős konstruktora `protected`.** Kívülről úgysem hívható (az osztályból nem készül objektum), csak a leszármazottak hívják a `base(…)` útján. A `protected` ezt ki is mondja.
+> - **Új: `DateOnly`.** A `TimeOnly` párja (12.1): csak dátum, időpont nélkül. Létrehozás: `new DateOnly(2026, 12, 1)`; beolvasás: `DateOnly.Parse(text, CultureInfo.InvariantCulture)`. Két nap távolsága napokban: `today.DayNumber - Arrived.DayNumber`.
 >
 > Bővebben: [`DateOnly`](https://learn.microsoft.com/dotnet/api/system.dateonly), [`protected`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/protected)
 
 **Működés:**
 
 1. Olvasd be az állatokat egy listába. Írd ki, hány állat van, és fajonként hány.
-2. Írd ki az összes állatot név szerint ABC-rendben: név, faj, születési év, tömeg, napi táp, és a fajra jellemző adat. A kiírás a `ToString` dolga legyen: a közös rész az ősben, a faj saját adata a leszármazottban.
-3. Mennyi tápra van szükség naponta összesen, kg-ban?
-4. Melyik a legidősebb állat? Holtverseny esetén mindegyiket írd ki, a fajjal együtt.
-5. Melyik állatok vannak legalább egy éve (365 napja) a menhelyen? A legrégebben ott lévővel kezdd.
+2. Írd ki az összes állatot névsorban: név, faj, születési év, tömeg, napi táp, végül a fajra jellemző adat.
+3. Mennyi tápra van szükség naponta összesen, kilogrammban?
+4. Melyik a legidősebb állat? Holtverseny esetén mindegyiket írd ki, a fajával együtt.
+5. Mely állatok vannak legalább egy éve (365 napja) a menhelyen? A legrégebben ott lévővel kezdd.
 6. Ki érkezett ma?
 7. Mely macskák tarthatók lakásban?
 8. Mely kutyák mozgásigénye nagy?
@@ -18990,84 +19339,223 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | 1. feladat | 17 állat: 8 kutya, 6 macska, 3 nyúl |
-| `Csoki`, 33,0 kg, közepes mozgásigény | 660 g/nap |
-| `Gombóc`, 2,1 kg nyúl | 142 g/nap |
+| `Morzsa`, 34,5 kg, kicsi mozgásigény | `518 g/nap` |
+| `Hópihe`, 2,6 kg-os nyúl | `152 g/nap` |
 | 3. feladat | `5,12 kg` |
 | 4. feladat | két állat: `Bodri (kutya), Mirr (macska)` |
-| 5. feladat | `Csoki` pontosan 365 napja van ott: benne van; `Bodri` (363 nap) nincs |
+| 5. feladat | `Csoki` pontosan 365 napja van ott, ezért szerepel; `Bodri` (363 nap) nem |
 | 6. feladat | `Pamacs` (0 nap) |
-| Új sor a fájlban: `hörcsög,…` | a program érthető üzenettel áll le |
+| Új sor a fájlban: `hörcsög,…` | a program `Ismeretlen faj: hörcsög` üzenettel áll le |
+| `Animal animal = new Animal("Folt", 2020, 4.0, today);` | fordítási hiba (`CS0144`) |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Új faj: `tengerimalac` (napi táp: 80 + tömeg × 30 g). Hány helyen kellett a meglévő kódot módosítani?
-- Írd ki fajonként az átlagos menhelyen töltött napok számát.
-- Az örökbefogadott állatok kerüljenek ki a listából, és a megmaradtak a `shelter-2026-12-01.csv` fájlba, ugyanabban a formában, mint a bemenet.
+- Új faj: `tengerimalac` (a napi tápja 80 gramm, és a tömege szorozva 30-cal). Hány helyen kellett a meglévő kódhoz nyúlnod?
+- Írd ki fajonként, átlagosan hány napja vannak az állatok a menhelyen.
+- A megmaradt állatokat írd ki a `shelter-2026-12-01.csv` fájlba, ugyanabban a formában, mint a bemenet (9.6).
 
 ---
 
 ## Összefoglalás
 
-- **Ősosztály** a közös adatoknak és viselkedésnek, **leszármazott** (`class Car : Vehicle`) a különbségnek. A konstruktor a `base(…)` hívással adja át az ősnek, ami az övé.
-- A leszármazott egyben az ős típusa is, ezért egy listába kerülhetnek: `List<Vehicle>`.
-- `virtual`: a leszármazott felülírhatja. `override`: felülírja. Futáskor mindig a tényleges objektum változata fut (**polimorfizmus**).
-- `abstract` osztályból nem készül objektum; `abstract` metódust minden leszármazottnak meg kell írnia.
-- `protected`: csak az osztály és a leszármazottai látják.
-- Típus szerinti válogatás: `OfType<Car>()`, `v is Truck t && t.PayloadKg > 3500`.
-- Ha minden metódusban ugyanaz a típus szerinti `if` vagy `switch` áll, öröklődés való oda. Ha csak egy helyen, akkor nem biztos.
+- **Polimorfizmus:** ugyanaz a hívás más-más viselkedést vált ki aszerint, hogy milyen objektum kapja. Ahol az ős típusa áll (változó, lista, paraméter, visszatérési érték), oda bármelyik leszármazott kerülhet.
+- **Új fajta objektumhoz** elég egy új osztály; a meglévő ciklusokhoz és metódusokhoz nem kell nyúlni.
+- **`abstract` osztály:** nem készülhet belőle objektum, csak leszármazottja lehet. **`abstract` metódus:** nincs törzse, minden leszármazottnak kötelező megírnia. Az absztrakt ősben is lehet kész metódus, és az hívhatja az absztrakt tagokat.
+- **Melyik fut le?** Felülírt `virtual` metódusnál az objektum tényleges típusa dönt, futás közben. Nem `virtual` metódusnál és túlterhelésnél a változó típusa, fordításkor.
+- **Elfedés (`new`):** azonos nevű, de külön metódus a leszármazottban. Kerüld.
+- **Típuskód vagy felülírás:** ha kevés a fajta, és csak adatban térnek el, elég a felsorolás és egy `switch`. Ha a viselkedésük más, több metódusban is, osztályok kellenek.
+- **`protected` konstruktor** az absztrakt ősben; **`DateOnly`** a dátumhoz, `DayNumber` a napok számolásához.
 
-<!-- revízió: készül -->
-*A fejezet mintaprogramja a revízió során készül el.*
+A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
+
+```csharp
+#nullable disable
+List<Message> outbox =
+[
+    new Email("Holnap 8-kor találkozunk a főbejáratnál."),
+    new Sms("Úton vagyok."),
+    new Sms(new string('x', 200)),                       // 200 karakter: két SMS-nyi szöveg
+    new Letter("Tisztelt Címzett! Értesítjük, hogy a rendelése megérkezett."),
+];
+
+foreach (Message message in outbox)
+{
+    Console.WriteLine(message);                          // az ős ToString metódusa, a leszármazott adataival
+}
+Console.WriteLine($"Összesen: {TotalCost(outbox)} Ft");
+
+static int TotalCost(List<Message> messages)             // ős típusú paraméter: bármilyen üzenet jöhet
+{
+    return messages.Sum(m => m.Cost());
+}
+
+abstract class Message                                   // absztrakt: „üzenet” önmagában nincs
+{
+    public string Text { get; }
+
+    protected Message(string text)                       // csak a leszármazottak hívják
+    {
+        Text = text;
+    }
+
+    public abstract string Channel { get; }              // nincs törzse: a leszármazott dolga
+    public abstract int Cost();
+
+    public override string ToString() => $"{Channel,-6} {Text.Length,3} karakter, {Cost(),3} Ft";
+}
+
+class Email : Message
+{
+    public Email(string text) : base(text)
+    {
+    }
+
+    public override string Channel => "e-mail";
+    public override int Cost() => 0;
+}
+
+class Sms : Message
+{
+    private const int PartLength = 160;
+    private const int PartPrice = 25;
+
+    public Sms(string text) : base(text)
+    {
+    }
+
+    public override string Channel => "SMS";
+    public override int Cost() => (Text.Length + PartLength - 1) / PartLength * PartPrice;
+}
+
+class Letter : Message
+{
+    public Letter(string text) : base(text)
+    {
+    }
+
+    public override string Channel => "levél";
+    public override int Cost() => 250;
+}
+```
+
+A kimenete:
+
+```text
+e-mail  40 karakter,   0 Ft
+SMS     12 karakter,  25 Ft
+SMS    200 karakter,  50 Ft
+levél   59 karakter, 250 Ft
+Összesen: 325 Ft
+```
 
 ## Mit ír ki?
 
 Először gondold végig, csak utána futtasd!
 
-**1.**
+**1.** Kuponok:
 
 ```csharp
-Vehicle v = new Car("AA BB-123", "Kia", 2016, 9);
-Console.WriteLine(v.TypeName);
-Console.WriteLine(v.BaseFee());
-Console.WriteLine(v is Car);
-Console.WriteLine(v is Truck);
-```
-
-(A 22.1 osztályaival.)
-
-**2.**
-
-```csharp
-List<Shape> shapes = [new Square(2), new Rectangle(2, 3), new Circle(1)];
-Console.WriteLine(shapes.Count(s => s is Rectangle));
-Console.WriteLine(shapes.OfType<Square>().Count());
-Console.WriteLine(shapes[0].Name);
-```
-
-(A 23.2 osztályaival.)
-
-**3.**
-
-```csharp
-A x = new B();
-x.Hello();
-x.Bye();
-
-class A
+List<Coupon> coupons = [new FixedCoupon(500), new PercentCoupon(20), new CappedCoupon(20, 1000)];
+foreach (Coupon coupon in coupons)
 {
-    public virtual void Hello() => Console.WriteLine("A: helló");
-    public void Bye() => Console.WriteLine("A: szia");
+    Console.WriteLine($"{coupon.Label}: {coupon.Apply(3000)} | {coupon.Apply(8000)}");
 }
-class B : A
+
+abstract class Coupon
 {
-    public override void Hello() => Console.WriteLine("B: helló");
-    public new void Bye() => Console.WriteLine("B: szia");
+    public abstract string Label { get; }
+    public abstract int Discount(int price);
+    public string Apply(int price) => $"{price - Discount(price)} Ft";
+}
+
+class FixedCoupon : Coupon
+{
+    private readonly int amount;
+
+    public FixedCoupon(int amount)
+    {
+        this.amount = amount;
+    }
+
+    public override string Label => "fix";
+    public override int Discount(int price) => amount;
+}
+
+class PercentCoupon : Coupon
+{
+    private readonly int percent;
+
+    public PercentCoupon(int percent)
+    {
+        this.percent = percent;
+    }
+
+    public override string Label => "százalékos";
+    public override int Discount(int price) => price / 100 * percent;
+}
+
+class CappedCoupon : PercentCoupon
+{
+    private readonly int cap;
+
+    public CappedCoupon(int percent, int cap) : base(percent)
+    {
+        this.cap = cap;
+    }
+
+    public override int Discount(int price) => Math.Min(base.Discount(price), cap);
+}
+```
+
+**2.** A 23.2 feladat osztályaival:
+
+```csharp
+List<Shape> shapes = [new Square(2), new Rectangle(2, 3), new Circle(1), new Square(3)];
+
+Console.WriteLine($"A: {shapes.Count(s => s is Rectangle)}");
+Console.WriteLine($"B: {shapes.OfType<Square>().Count()}");
+Console.WriteLine($"C: {shapes.Count(s => s.GetType() == typeof(Rectangle))}");
+Console.WriteLine($"D: {shapes[0].Name} {shapes[0].Area()}");
+Console.WriteLine($"E: {shapes.MaxBy(s => s.Area()).Name}");
+
+Rectangle first = new Square(5);
+Console.WriteLine($"F: {first.Name} {first.Perimeter()} {first is Shape}");
+```
+
+**3.** Szülő és gyerek:
+
+```csharp
+Parent parent = new Child();
+Child child = new Child();
+
+parent.Hello();                                          // A
+parent.Bye();                                            // B
+child.Bye();                                             // C
+parent.Both();                                           // D
+child.Both();                                            // E
+
+class Parent
+{
+    public virtual void Hello() => Console.WriteLine("szülő: helló");
+    public void Bye() => Console.WriteLine("szülő: szia");
+
+    public void Both()
+    {
+        Hello();
+        Bye();
+    }
+}
+
+class Child : Parent
+{
+    public override void Hello() => Console.WriteLine("gyerek: helló");
+    public new void Bye() => Console.WriteLine("gyerek: szia");
 }
 ```
 
 ## Kapott program: jegypénztár
 
-A `ch23-ticket-office.cs` fájl a jegyzet `given-programs` mappájában van. A program jól működik. A baj akkor kezdődik, amikor új jegyfajta kell: a `Ticket` osztály minden metódusában ugyanaz az `if`-sor áll.
+A `ch23-ticket-office.cs` fájl a jegyzet `given-programs` mappájában van. A program jól működik. A baj akkor kezdődik, amikor új jegyfajta kell: a `Ticket` osztály mindkét metódusában ugyanaz a `switch` áll, és a fajtát egy szöveg jelzi.
 
 ```csharp
 #nullable disable
@@ -19099,80 +19587,65 @@ class Ticket
         Count = count;
     }
 
-    public int Price()
+    public int Price() => Kind switch
     {
-        if (Kind == "felnőtt")
-        {
-            return Count * FullPrice;
-        }
-        if (Kind == "diák")
-        {
-            return Count * FullPrice / 2;
-        }
-        if (Kind == "csoportos")
-        {
-            int free = Count / 10;
-            return (Count - free) * FullPrice * 8 / 10;
-        }
-        return 0;
-    }
+        "felnőtt" => Count * FullPrice,
+        "diák" => Count * FullPrice / 2,
+        "csoportos" => (Count - Count / 10) * FullPrice * 8 / 10,
+        _ => 0,
+    };
 
-    public string Description()
+    public string Description() => Kind switch
     {
-        if (Kind == "felnőtt")
-        {
-            return $"{Count} teljes árú jegy";
-        }
-        if (Kind == "diák")
-        {
-            return $"{Count} diákjegy";
-        }
-        if (Kind == "csoportos")
-        {
-            return $"csoport, {Count} fő";
-        }
-        return "ismeretlen jegy";
-    }
+        "felnőtt" => $"{Count} teljes árú jegy",
+        "diák" => $"{Count} diákjegy",
+        "csoportos" => $"csoport, {Count} fő",
+        _ => "ismeretlen jegy",
+    };
 }
 ```
 
 **Előbb értsd meg:**
 
-1. Hány helyen kellene módosítani az osztályt egy új jegyfajta miatt? Mi történik, ha az egyik helyet kifelejted?
-2. Hogyan számolja a csoportos jegy árát? Hány ember jut be ingyen egy 25 fős csoportban?
+1. Hány helyen kell módosítani az osztályt egy új jegyfajta miatt? Mi történik, ha az egyik helyet kifelejted?
+2. Hogyan számolja a program a csoportos jegy árát? Hány ember jut be ingyen egy 25 fős csoportból?
 3. Mit ír ki a program, ha valaki elgépeli a fajtát (`new("diak", 1)`)? Mikor derül ki a hiba?
 
 **Módosítsd:**
 
-1. Legyen a `Ticket` absztrakt ősosztály `Count` tulajdonsággal, `abstract` `Price()` és `Description()` metódussal, és készíts három leszármazottat: `FullTicket`, `StudentTicket`, `GroupTicket`. A `Kind` és az összes `if` tűnjön el. A kimenet betűre maradjon ugyanaz.
-2. Írd felül a `ToString` metódust az ősben, és a ciklus helyett ezzel írd ki a jegyeket.
-3. Vegyél fel új jegyfajtát: `FamilyTicket`, 4 főig 9000 Ft, minden további fő 1500 Ft. Hány meglévő osztályhoz kellett hozzányúlnod?
+1. Legyen a `Ticket` absztrakt ősosztály `Count` tulajdonsággal, `abstract` `Price()` és `Description()` metódussal, és készíts három leszármazottat: `FullTicket`, `StudentTicket`, `GroupTicket`. A `Kind` és mindkét `switch` tűnjön el. A teljes ár konstansa legyen `protected`, hogy a leszármazottak is lássák. A kimenet betűre maradjon ugyanaz.
+2. Írd felül a `ToString` metódust az ősben, és a ciklus ezzel írja ki a jegyeket.
+3. Vegyél fel új jegyfajtát: `FamilyTicket`, amely 4 főig 9000 Ft, minden további fő 1500 Ft. Hány meglévő osztályhoz kellett hozzányúlnod?
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | Az eredeti és az átírt program | mindkettő: `Összesen: 95040 Ft, 41 fő` |
-| Csoport, 12, illetve 25 fő | 28160 Ft, illetve 58880 Ft |
-| Egy 4 és egy 5 fős családi jeggyel kiegészítve | 9000 Ft és 10500 Ft; `Összesen: 114540 Ft, 50 fő` |
-| A `FamilyTicket` osztályból kihagyod a `Price()` metódust | fordítási hiba (CS0534): a hiba már futtatás előtt kiderül |
+| A 12, illetve a 25 fős csoport | `28160 Ft`, illetve `58880 Ft` |
+| `new("diak", 1)` az eredeti programban | `ismeretlen jegy: 0 Ft`, az összeg `93440 Ft`; a hiba csak a kimenetből derül ki |
+| Egy 4 és egy 5 fős családi jeggyel kiegészítve | `9000 Ft` és `10500 Ft`; `Összesen: 114540 Ft, 50 fő` |
+| A `FamilyTicket` osztályból kihagyod a `Price()` metódust | fordítási hiba (`CS0534`): a hiba futtatás előtt kiderül |
 
 ## Gyakorló feladatok
 
-1. **Hangszerek.** `Instrument` ősosztály névvel és árral; `StringInstrument` a húrok számával, `WindInstrument` az anyagával. Mindegyik írja felül a `ToString`-et úgy, hogy az ősét is felhasználja.
-2. **Bérszámfejtés.** Absztrakt `Employee`, `MonthlyPay()` metódussal; `SalariedEmployee` (havi fix bér) és `HourlyEmployee` (óradíj × óra, 168 óra fölött másfélszeres díjjal). Mennyi az összes havi bér?
-3. **Könyvtár.** A könyv 30, a film 7, a folyóirat 14 napra kölcsönözhető. Az ős számolja ki a lejáratot a leszármazott napjaiból. Egy dátum alapján melyik kölcsönzés járt már le?
-4. **Kvízkérdések.** Absztrakt `Question` a kérdés szövegével és egy `bool IsCorrect(string answer)` metódussal; feleletválasztós, igaz–hamis és számot váró leszármazottal (ez utóbbi megengedett eltéréssel).
-5. **Sakkbábuk.** Absztrakt `Piece` oszloppal és sorral, `bool CanMove(int column, int row)` metódussal; bástya, futó, király. Üres táblán számolunk.
-6. **Visszafelé.** Keress egy korábbi programodat, amelyben egy szöveg vagy szám dönti el egy `switch`-ben, mi történjen. Megéri osztályokra bontani? Írd le két mondatban, miért igen vagy miért nem.
+1. **Béka és csiga.** A 23.1 feladathoz: `Frog` (a páros körökben 3 mezőt ugrik) és `Snail` (minden negyedik körben 1 mezőt lép). Rendezz versenyt öt versenyzővel. Ki nyer, és hol áll a béka a verseny végén?
+2. **Könyvtár.** A könyv 30, a film 7, a folyóirat 14 napra kölcsönözhető. Absztrakt `LibraryItem` ős, absztrakt `LoanDays` tulajdonsággal; a lejárat napját az ős számolja ki: `borrowed.AddDays(LoanDays)`. Mindhárom tételt 2026. november 20-án kölcsönözték ki. Melyik járt le december 1-jére?
+3. **Kvízkérdések.** Absztrakt `Question` a kérdés szövegével és egy `bool IsCorrect(string answer)` metódussal. Három leszármazott: feleletválasztós (a helyes betűjel), igaz–hamis, és számot váró, megengedett eltéréssel. Tegyél fel öt kérdést egy listából, és számold a jó válaszokat.
+4. **Sakkbábuk.** Absztrakt `Piece` oszloppal és sorral, `bool CanMove(int column, int row)` metódussal; bástya, futó, király. Üres táblán számolunk. Írd ki egy 8 × 8-as táblán `x` jellel, hová léphet a d4 mezőn álló futó.
+5. **Szövegátalakítók.** Absztrakt `TextFilter`, `string Apply(string text)` metódussal. Leszármazottak: csupa nagybetűre alakító, megfordító, és a szóközöket csillagra cserélő. Egy `List<TextFilter>` elemeit sorban alkalmazd a `jó reggelt` szövegre.
+6. **Számológép műveletei.** Absztrakt `Operation` (`Symbol` és `double Apply(double a, double b)`), négy leszármazottal. A 2. fejezet számológépe most `switch` nélkül: a műveletek listájából a bekért jel alapján keresd ki a megfelelőt (`FirstOrDefault`). Mit kell tenni egy ötödik művelethez?
+7. **Új üzenetfajta.** Az összefoglaló programhoz: `PushMessage`, amely ingyenes, de legfeljebb 100 karakteres (a hosszabb szöveget a konstruktor levágja). Mit kellett a főprogramon és a `TotalCost` metóduson módosítani?
+8. **Típuskód vagy osztály?** Döntsd el, és indokold egy mondatban: pólóméretek (S, M, L, XL); a rendelés állapota (11.4); fizetési módok, ahol a kártyának díja van, az utánvétnek felára, az átutalás ingyenes; a sakk bábui; a hét napjai.
+9. **Visszafelé.** Keress egy korábbi programodat, amelyben egy szöveg vagy szám dönti el egy `switch` ágaiban, mi történjen. Megérné osztályokra bontani? Írd le két mondatban, miért igen, vagy miért nem.
+10. **Keresd meg!** A 9. fejezetben a fájlokat `StreamReader` olvasta. Keresd meg a Microsoft Learn oldalán az ősét, a [`TextReader`](https://learn.microsoft.com/dotnet/api/system.io.textreader) osztályt: mi áll a deklarációjában a `class` szó előtt? Mit jelent ez? Mely metódusait ismered a `StreamReader` használatából?
 
-> **Vizsgaszemmel.** Az öröklődés a konzolos feladatban ritkábban kerül elő, mint a beolvasás és a lekérdezések, de az eszközeit máshol is használod.
+> **Vizsgaszemmel.** A konzolos vizsgafeladat jellemzően nem kér absztrakt osztályt. Ha mégis osztálydiagrammal találkozol: a dőlt betűvel írt osztály- vagy metódusnév az UML jelölésében absztraktot jelent.
 >
-> - **Csak akkor írj ősosztályt, ha a feladat kéri.** Egy osztály és egy lista jellemzően elég; a fölösleges leszármazottak csak az idődet viszik.
-> - **Ha a feladat osztálydiagramot ad,** a nyíl a leszármazottól az ős felé mutat. Előbb az őst írd meg, utána egyetlen leszármazottat, fordíts, és csak ezután jöjjön a többi.
-> - **Leggyakoribb hiba:** kimarad a `base(…)` hívás, vagy az `override` szó. Az elsőnél fordítási hibát kapsz, a másodiknál csak figyelmeztetést, és az ős változata fut.
-> - **`ToString` felülírása** szinte bármilyen feladatban hasznos: egy helyen adod meg, hogyan jelenjen meg az objektum.
-> - **A grafikus felületnél** ugyanezzel találkozol: az ablakod osztálya a `Form` leszármazottja.
+> - **A beolvasásnál helye van a `switch` kifejezésnek:** az objektum létrehozásakor valakinek el kell döntenie, melyik osztályból készüljön (`CreateAnimal`). Utána már ne kérdezd a típust.
+> - **Olvasd el a hibaüzenetet:** a `CS0534` megnevezi a metódust, amelyet elfelejtettél megírni; a `CS0144` azt jelzi, hogy absztrakt osztályból próbálsz objektumot készíteni.
+> - **Kész osztályoknál is ezzel találkozol:** a `StreamReader` őse, a `TextReader` absztrakt osztály.
+> - **Ha nem kéri a feladat, ne építs osztálycsaládot.** Egy osztály, egy lista és a lekérdezések jellemzően elegendők.
 
 <!-- pdf-page-break -->
 

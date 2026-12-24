@@ -13,6 +13,8 @@
 - <!-- pdf-cover-begin --> ... <!-- pdf-cover-end -->  → fedőlap (::: {.cover}, külön oldalon)
 - a "**Szint:**" vagy "**Megoldható:**" kezdetű sor (a kiegészítők feladatfeje) .meta jelölést kap
 - a "| **Becsült idő** |" táblázatsort elhagyja: az időbecslés a tanárnak szól, a .md-ben marad, a diák-PDF-be nem kerül
+- táblázatsorban a kódrészletbe írt függőleges vonal (a .md-ben `a \\| b`, a GitHub így kéri) a PDF-ben is
+  visszaperjel nélkül jelenik meg
 - az "## Összefoglalás" és a "## Mit ír ki?" blokk .summary jelölést kap: a kódblokkjuk két oldalra törhet
 - az első "# " sort (a dokumentum címe) elhagyja, mert a PDF-ben a címblokk váltja ki
 - logikai blokkokra bont, és mindegyiket ::: {.keep} divbe teszi (CSS: break-inside: avoid),
@@ -26,6 +28,27 @@ src, dst = sys.argv[1], sys.argv[2]
 s = open(src, encoding="utf-8").read()
 s = re.sub(r'\A# .*\n', '', s)
 s = re.sub(r'(?m)^\| \*\*Becsült idő\*\* \|.*\n', '', s)
+
+def _pipe_code(m):
+    """Táblázatsor kódrészlete, amelyben függőleges vonal áll: <code> elem lesz belőle, a jelek karakterkóddal
+    (a pandoc a kódrészletben a visszaperjelet is kiírná)."""
+    if '\\|' not in m.group(1):
+        return m.group(0)
+    inner = m.group(1).replace('\\|', '|')
+    return '<code>' + ''.join(c if c.isalnum() or c == ' ' else f'&#{ord(c)};' for c in inner) + '</code>'
+
+def table_pipes(text):
+    out, fenced = [], False
+    for line in text.split('\n'):
+        bare = line.lstrip('> ')
+        if bare.startswith('```'):
+            fenced = not fenced
+        elif not fenced and bare.startswith('|') and '\\|' in line:
+            line = re.sub(r'`([^`]*)`', _pipe_code, line)
+        out.append(line)
+    return '\n'.join(out)
+
+s = table_pipes(s)
 # a feladat fejsora (szint, pont, legkorábbi fejezet): .meta jelölést kap, hogy a CSS a leírással egy oldalon tartsa
 s = re.sub(r'(?m)^(\*\*(?:Szint|Megoldható):\*\* .*)$', r'[\1]{.meta}', s)
 s, n = re.subn(r'<!-- pdf-svg-begin: (\S+) -->.*?<!-- pdf-svg-end -->', r'![UI-vázlat](\1)', s, flags=re.S)

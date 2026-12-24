@@ -28,38 +28,19 @@ class Ticket
         Count = count;
     }
 
-    public int Price()
+    public int Price() => Kind switch
     {
-        if (Kind == "felnőtt")
-        {
-            return Count * FullPrice;
-        }
-        if (Kind == "diák")
-        {
-            return Count * FullPrice / 2;
-        }
-        if (Kind == "csoportos")
-        {
-            int free = Count / 10;
-            return (Count - free) * FullPrice * 8 / 10;
-        }
-        return 0;
-    }
+        "felnőtt" => Count * FullPrice,
+        "diák" => Count * FullPrice / 2,
+        "csoportos" => (Count - Count / 10) * FullPrice * 8 / 10,
+        _ => 0,
+    };
 
-    public string Description()
+    public string Description() => Kind switch
     {
-        if (Kind == "felnőtt")
-        {
-            return $"{Count} teljes árú jegy";
-        }
-        if (Kind == "diák")
-        {
-            return $"{Count} diákjegy";
-        }
-        if (Kind == "csoportos")
-        {
-            return $"csoport, {Count} fő";
-        }
-        return "ismeretlen jegy";
-    }
+        "felnőtt" => $"{Count} teljes árú jegy",
+        "diák" => $"{Count} diákjegy",
+        "csoportos" => $"csoport, {Count} fő",
+        _ => "ismeretlen jegy",
+    };
 }
