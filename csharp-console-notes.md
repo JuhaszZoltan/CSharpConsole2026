@@ -14083,7 +14083,7 @@ Idopont,Rendszam,Uzemanyag,Liter
 > A „mikor fogyott el?” kérdésre a `Sum` nem felel, mert csak a végösszeget adja. Itt végig kell menni az elemeken, és minden lépés után megnézni, hol tart az összeg. Ez a **futó összeg** (running total), és ciklus kell hozzá:
 >
 > ```csharp
-> foreach (var g in refuels.GroupBy(r => r.Fuel))
+> foreach (var g in refuels.GroupBy(r => r.Fuel).OrderBy(g => g.Key))
 > {
 >     double level = TankCapacity;
 >     Refuel trigger = null;                              // melyik tankolás után kellett rendelni?
@@ -14107,7 +14107,7 @@ Idopont,Rendszam,Uzemanyag,Liter
 2. Üzemanyagonként hány liter fogyott, és hány tankolásból? A legtöbbet fogyó legyen elöl.
 3. Havonta hány tankolás volt, hány liter fogyott, és mennyi volt egy tankolás átlaga?
 4. Kérj be egy rendszámot (kisbetűvel is lehessen), és sorold fel az autó tankolásait. Ha nincs ilyen: `Ez az autó nem tankolt a kútnál.`
-5. Minden üzemanyag külön, 1500 literes tartályban van, és október 1-jén reggel mind tele volt. Ha a szint 500 liter alá csökken, rendelni kell. Üzemanyagonként írd ki, melyik tankolás után jött el ez a pillanat; ha nem jött el, írd ki, mennyi maradt a végén.
+5. Minden üzemanyag külön, 1500 literes tartályban van, és október 1-jén reggel mind tele volt. 500 liter alatt rendelni kell. Írd ki üzemanyagonként, névsorban, melyik tankolás után kellett rendelni; ha nem kellett, azt, hogy mennyi maradt a végén.
 6. Volt-e olyan autó, amely ugyanazon a napon többször tankolt? Írd ki a napot, a két időpontot, és hogy hány perc telt el közöttük.
 7. Írd a `fuel-stats.txt` fájlba rendszámonként, rendszám szerint rendezve a tankolások számát és az összes litert.
 
@@ -14194,10 +14194,10 @@ Kelemen Rita;C#;91
 **Működés:**
 
 1. Készíts `Contestant` osztályt (`Name`, `Language`, `Points`), és olvasd be a fájlt. Hány versenyző és hány különböző nyelv van?
-2. Építsd fel a fenti szótárat, és írd ki belőle, melyik nyelvet hányan választották.
+2. Építsd fel a fenti szótárat, és írd ki belőle, melyik nyelvet hányan választották. A sorrend itt nem számít: a szótár bejárása nem ígér sorrendet (3.7 feladat).
 3. Készítsd el ugyanezt `GroupBy` használatával, létszám szerint csökkenő, azon belül névsorban; az átlagpontszámmal együtt.
 4. Kérj be egy nyelvet, és a **szótárból** írd ki névsorban, kik választották. Ha senki: `Ezt a nyelvet senki sem választotta.`
-5. Írd ki nyelvenként a legjobb pontszámot, és mindenkit, aki elérte; csak azokat a nyelveket, amelyeket legalább hárman választottak.
+5. Írd ki nyelvenként a legjobb pontszámot, és mindenkit, aki elérte; csak azokat a nyelveket, amelyeket legalább hárman választottak, a nyelvek névsorában.
 6. Mely nyelveket választotta egyetlen versenyző, és ki volt az?
 
 **Ellenőrizd:**
@@ -14443,7 +14443,7 @@ A `top3.txt` eleje:
 |---|---|
 | 4. feladat: `140`, majd `999` | `Zádor Nóra, 10 km, feladta a versenyt`, illetve `Ilyen rajtszámú futó nem indult.` |
 | 3. feladat összegei | 22 + 34 + 8 = 64 induló, 22 + 30 + 7 = 59 célba érő |
-| Az 5. feladatban az összes futóból választasz, nem a célba érőkből | 10 és 21 km-en `0:00:00` idővel az nyer, aki **feladta**: a be nem állított `TimeSpan` értéke nulla |
+| Az 5. feladatban az összes futóból választasz, nem a célba érőkből | 10 km-en mindkét nemnél, 21 km-en a férfiaknál `0:00:00` idővel az nyer, aki **feladta**: a be nem állított `TimeSpan` értéke nulla |
 | `TimeSpan.Parse` a `feladta` szóra | `FormatException: String 'feladta' was not recognized as a valid TimeSpan.` |
 | A `top3.txt` | 24 sor: hat fejléc, mindegyik alatt három név |
 
