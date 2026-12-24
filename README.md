@@ -50,7 +50,7 @@ A szorgalmi feladatok (konzolgrafika és játékok) külön füzetben vannak: [c
 
 A célokat és az alapelveket (tiszta kód és elnevezés, miért .NET 10, miért modern C#, felkészítés a tesztelésre) a jegyzet elején „A jegyzetről: célok és elvek” rész foglalja össze.
 
-A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 29. fejezet végén ellenőrzőlista és villámkérdések). A 17. fejezetben két, a 29.-ben három teljes, pontozott feladatsor van. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
+A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 29. fejezet végén villámkérdések). A 17. fejezetben két, a 29.-ben három teljes, pontozott feladatsor van. A jegyzet végén fogalomtár áll: a fontosabb fogalmak betűrendben, magyarul és angolul, azzal a feladattal, ahol először előkerülnek. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
 
 ## Mappaszerkezet
 

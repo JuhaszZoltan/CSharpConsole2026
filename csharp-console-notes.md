@@ -114,7 +114,11 @@ Egy feladat felépítése:
 
 A sárgás hátterű **„Háttér”** dobozok olvasnivalók: honnan jön egy szó, egy jelölés vagy egy ötlet, ki találta ki, és miért így szokás. A feladatok megoldásához nem kellenek; arra valók, hogy lásd, mi van a kód mögött.
 
+A dőlt betűvel kezdődő *Más nyelvben:* megjegyzések a Pythonhoz és a JavaScripthez hasonlítják a C#-ot, főleg ott, ahol ugyanaz a sor a három nyelvben mást csinál. Feladat ezekre sem épül.
+
 A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána **„Mit ír ki?”** kérdések (a kódot fejben kell lefuttatnod), egy **kapott program**, amelyet előbb megértened, aztán módosítanod kell, végül **gyakorló feladatok**.
+
+A jegyzet végén **fogalomtár** áll: a fontosabb fogalmak betűrendben, magyarul és angolul, azzal a feladattal, ahol először előkerülnek.
 
 ### Jelölések
 
@@ -438,14 +442,13 @@ A keret cián, a név sora sárga; a többi sor alapszínű.
 > |---|---|
 > | 1972 | **C** (Dennis Ritchie, Bell Labs): kapcsos zárójel, pontosvessző, `int`, `if`, `while` |
 > | 1985 | **C++** (Bjarne Stroustrup): a C osztályokkal és objektumokkal bővül |
-> | 1995 | **Java** (Sun Microsystems): a lefordított programot egy futtatókörnyezet hajtja végre, ezért ugyanaz a program többféle gépen is fut |
-> | 2002 | **C# 1.0** és a .NET Framework (Microsoft). A nyelv vezető tervezője Anders Hejlsberg, aki korábban a Turbo Pascalt és a Delphit készítette |
+> | 1995 | **Java** (Sun Microsystems): a lefordított programot futtatókörnyezet hajtja végre, ezért többféle gépen is fut |
+> | 2002 | **C# 1.0** és a .NET Framework (Microsoft); a nyelv vezető tervezője Anders Hejlsberg, a Turbo Pascal és a Delphi készítője |
 > | 2007 | C# 3.0: megjelenik a LINQ (a jegyzet lekérdezésekről szóló fejezeteinek témája) |
-> | 2016 | .NET Core: a .NET nyílt forráskódú lesz, és a Windows mellett Linuxon és macOS-en is fut |
-> | 2020 | .NET 5 és C# 9: azóta minden novemberben új kiadás jön, a program pedig kezdődhet a `Program.cs` első sorában |
+> | 2016 | .NET Core: a .NET nyílt forráskódú lesz, és Linuxon, macOS-en is fut |
 > | 2025 | **.NET 10** és C# 14: ezt használja a jegyzet |
 >
-> A név a zenéből jön: a kereszt fél hanggal feljebb emeli a hangot, a C# tehát „egy lépéssel a C fölött” áll. Így ejtjük: *szí sárp*.
+> A név a zenéből jön: a kereszt fél hanggal emeli a hangot, a C# tehát „egy lépéssel a C fölött” áll. Így ejtjük: *szí sárp*.
 >
 > Bővebben: [A C# története](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-version-history)
 
@@ -469,6 +472,8 @@ Kezelési költség: 141,3000 forint
 Az utolsó sor sárga: ez a legfontosabb adat. A sok tizedesjegy furcsa, de ez is a feladat része: a következő feladatban rendbe teszed.
 
 > **Új elem: számtípusok**
+>
+> <!-- pdf-breakable -->
 >
 > | Típus | Mit tárol? | Mérete | Példa |
 > |---|---|---|---|
@@ -503,6 +508,25 @@ Az utolsó sor sárga: ez a legfontosabb adat. A sok tizedesjegy furcsa, de ez i
 > A felhasználó a gép beállítása szerinti tizedesjellel gépel: magyar beállítású Windowson **vesszővel** (`392,5`). Ponttal (`392.5`) a program leáll. Hogy mit kezdj a hibás bemenettel, azt az 1.6 feladatban tanulod meg.
 >
 > Bővebben: [Adatok konvertálása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/adatok-konvertalasa/)
+
+> **Jó tudni: típusok három nyelvben**
+>
+> <!-- pdf-breakable -->
+>
+> A Pythonban és a JavaScriptben a változónak nincs előre megadott típusa. A C#-ban a típust te írod le, és az később nem változik (1.2 feladat). Ezért ugyanaz a sor a három nyelvben mást jelenthet:
+>
+> | Mit írsz? | Python | JavaScript | C# |
+> |---|---|---|---|
+> | Változó létrehozása | `x = 5` | `let x = 5;` | `int x = 5;` |
+> | Később szöveg kerülne bele: `x = "öt"` | működik | működik | fordítási hiba (`CS0029`) |
+> | `"5" * 3` | `"555"` | `15` | fordítási hiba (`CS0019`) |
+> | `"5" + 3` | futási hiba (`TypeError`) | `"53"` | `"53"` |
+>
+> - A C# **statikusan típusos** (statically typed) nyelv: a típus a változóhoz tartozik, és a fordító még futtatás előtt ellenőrzi, hogy minden műveletnek van-e értelme. A hibás program el sem indul.
+> - A Python és a JavaScript **dinamikusan típusos** (dynamically typed): a típus az értékhez tartozik, a változóba bármi kerülhet. A hiba csak futás közben derül ki, amikor a program arra a sorra ér.
+> - A másik különbség az, hogy mennyire szigorú a nyelv. A Python szigorú (erősen típusos, strongly typed): magától nem alakít át. A `"5" * 3` ott ismétlés (háromszor egymás után az `"5"`), a `"5" + 3` pedig hiba. A JavaScript engedékeny (gyengén típusos, weakly typed): szó nélkül átalakít, a szorzáshoz a szövegből számot, az összeadáshoz a számból szöveget csinál.
+> - A C# statikus és szigorú is. Egy helyen alakít át magától: a `+` szöveg mellett összefűz, ezért lesz a `"5" + 3` eredménye `"53"`. Ha a beírt szöveggel számolni akarsz, előbb kell a `Parse`.
+> - A Pythonban a `def twice(a): return a * 2` függvény bármit elfogad, amit szorozni lehet: a `twice(4)` eredménye 8, a `twice("ab")` eredménye `"abab"`. Ennek **kacsatípusosság** (duck typing) a neve: nem az számít, mi az érték típusa, hanem az, hogy mit lehet vele csinálni. A C#-ban a függvény paraméterének is előre megadott típusa van.
 
 **Működés:**
 
@@ -613,8 +637,6 @@ A fejléc cián, az összesítő sor sárga.
 >
 > A fordító a `Program.cs` fájlból nem közvetlenül a processzor utasításait állítja elő, hanem egy **köztes kódot** (intermediate language, IL). Ez van a `bin` mappa `.dll` fájljában; a mellette lévő `.exe` csak elindítja. Indításkor a futtatókörnyezet a köztes kódot annak a gépnek az utasításaira fordítja, amelyiken éppen fut (JIT, just-in-time fordítás). Ezért futhat ugyanaz a lefordított program Windowson, Linuxon és macOS-en is.
 >
-> Az út tehát: **forráskód** (`Program.cs`) → fordító → **köztes kód** (`.dll`) → futtatókörnyezet → **a gép utasításai**.
->
 > A .NET-re nem csak konzolos program készülhet: ugyanezzel a nyelvvel írható asztali (Windows Forms, WPF), webes (ASP.NET) és mobilalkalmazás (.NET MAUI) is, és a Unity játékmotor programnyelve is a C#.
 >
 > Bővebben: [Bevezetés a .NET-be](https://learn.microsoft.com/dotnet/core/introduction), [A .NET támogatási szabályzata](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
@@ -642,6 +664,7 @@ Egy buszra átlagosan: 34,33 diák (egész osztással: 34)
 > - Ha legalább az egyik szám `double`, az osztás tört eredményt ad: `7 / 2.0` → `3,5`.
 > - Egész változóból így lesz `double` az osztás előtt: `(double)students / SeatsPerBus`. Ez a **típuskényszerítés** (cast). A zárójel helye számít: a `(double)(students / SeatsPerBus)` már az egész osztás eredményét alakítja át, vagyis 103 diáknál `2`.
 > - A műveletek balról jobbra haladnak: `10 / 4 * 2.0` → `4`, mert előbb a `10 / 4` egész osztás fut le, és `2` lesz.
+> - *Más nyelvben:* a Pythonban és a JavaScriptben a `7 / 2` eredménye 3,5, akkor is, ha mindkét szám egész. A Python egész osztása a `//`, de az lefelé kerekít: ott a `-7 // 2` eredménye −4, a C# `-7 / 2` művelete −3-at ad.
 >
 > Bővebben: [Aritmetikai operátorok](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators), [Egész szám aritmetika](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/egesz-szam-aritmetika/)
 
@@ -838,10 +861,10 @@ A hibaüzenet piros.
 >
 > | Modell | A lényege | Mikor jó? |
 > |---|---|---|
-> | Vízesés (waterfall) | a lépések egyszer, egymás után következnek; a következő akkor indul, amikor az előző kész | ha a követelmények előre pontosan ismertek, és nem változnak |
-> | Spirál (spiral) | a program több körben készül; minden kör a kockázatok felmérésével indul, és egy kipróbálható változattal (prototípussal) zárul | nagy, kockázatos fejlesztéseknél |
-> | Agilis (agile) | rövid, néhány hetes körök; minden kör végén működő program áll, a megrendelő kipróbálja, és a visszajelzése alakítja a következő kört | ha a követelmények menet közben tisztulnak; a mai projektek többsége ilyen |
-> | Folyamatos integráció és szállítás (CI/CD) | minden módosítást automatikus fordítás és tesztelés követ; ami átment, rövid időn belül a felhasználókhoz kerülhet | ha a program gyakran frissül; az agilis munka kiegészítője |
+> | Vízesés (waterfall) | a lépések egyszer, egymás után következnek | ha a követelmények előre ismertek, és nem változnak |
+> | Spirál (spiral) | több kör; mindegyik a kockázatok felmérésével indul, és kipróbálható változattal (prototípussal) zárul | nagy, kockázatos fejlesztéseknél |
+> | Agilis (agile) | néhány hetes körök; mindegyik végén működő program áll, és a megrendelő visszajelzése alakítja a következőt | ha a követelmények menet közben tisztulnak; a mai projektek többsége ilyen |
+> | Folyamatos integráció és szállítás (CI/CD) | minden módosítást automatikus fordítás és tesztelés követ; ami átment, hamar a felhasználókhoz kerülhet | ha a program gyakran frissül |
 >
 > A jegyzet feladatai kicsiben ugyanezt az utat járják: a **Cél** a követelmény, a **Működés** a terv, a kódolás a megvalósítás, az **Ellenőrizd** táblázat a teszt, a **Továbbfejlesztési lehetőségek** a következő kör.
 
@@ -1186,6 +1209,7 @@ A DateTime.IsLeapYear szerint: False
 > - A feltétel eredménye `bool`: eltehető egy beszédes nevű változóba, és később többször is használható.
 > - A `&&` és a `||` **rövidzáras** (short-circuit): ha az eredmény a bal oldalból már eldől, a jobb oldalt ki sem értékeli. Ezért írható le az 1.7 feladatban egymás után több `TryParse`.
 > - A `DateTime.IsLeapYear(year)` a .NET kész metódusa: megmondja egy évszámról, hogy szökőév-e. Itt arra való, hogy a saját eredményedet összevesd vele.
+> - *Más nyelvben:* a Pythonban ugyanezek az `and`, az `or` és a `not`; a JavaScript jelei megegyeznek a C# jeleivel. A Python `0 < x < 10` feltétele a C#-ban fordítási hiba (`CS0019`), így kell leírni: `0 < x && x < 10`. A JavaScriptben a `0 < x < 10` lefut, de akkor is igazat ad, ha az `x` értéke 15: ott se írd így.
 
 > **Új elem: feltételes operátor (`?:`)**
 >
@@ -1360,6 +1384,7 @@ A hibaüzenetek pirosak.
 > - A ciklusmag **legalább egyszer** lefut, a feltétel a kör **végén** dől el. Bekérésnél pont ez kell: előbb kérdezni kell, aztán lehet eldönteni, jó-e a válasz.
 > - A `days` és a `valid` a ciklus **előtt** jön létre, mert a ciklus után is használod őket; a ciklusmagban létrehozott változót már a ciklus feltétele sem látná, mert az a blokkon kívül áll (hatókör, 2.3). Ezért az `out days` előtt nincs `int`.
 > - A `while (!valid);` végén pontosvessző áll.
+> - *Más nyelvben:* a JavaScriptben ugyanez a `do`–`while` megvan. A Pythonban nincs hátultesztelő ciklus: ott a bekérést a ciklus előtt és a ciklusmag végén is le kell írni, vagy `while True:` ciklusból kell `break` utasítással kilépni.
 
 > **Új elem: elöltesztelő ciklus (`while`)**
 >
@@ -2092,6 +2117,7 @@ A felsorolás címsora cián.
 > - Az elemszám a listánál `Count` (a tömbnél `Length`). Az indexelés ugyanaz: `names[0]` az első elem.
 > - Az utolsó elem: `names[names.Count - 1]`, rövidebben `names[^1]` (a `^1` jelentése: hátulról az első).
 > - Rendezés: `names.Sort();`.
+> - *Más nyelvben:* a Python listájába és a JavaScript tömbjébe vegyesen kerülhet szám és szöveg. A `List<int>` listába csak egész szám: a `numbers.Add("két")` fordítási hiba (`CS1503`). Az utolsó elem a Pythonban `names[-1]`; a C#-ban a negatív index futási hiba (`ArgumentOutOfRangeException`), a JavaScriptben az eredménye `undefined`.
 >
 > | Művelet | Jelentése |
 > |---|---|
@@ -25348,3 +25374,189 @@ class UsedCar
 > - **Javítsd ki magad a pontozótáblával,** és írd össze, hol vesztettél pontot: nem tudtad, elnézted, vagy nem jutott rá idő? Mindháromnak más az orvossága.
 > - **Oldd meg újra** egy hét múlva azt a feladatsort, amelyik nem sikerült.
 > - **A hivatalos feladatsort olvasd úgy, mintha idegen lenne:** ami itt így volt, ott lehet másképp. Mindig az ottani szöveg számít.
+
+<!-- pdf-page-break -->
+
+# Fogalomtár
+
+A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adja meg, amellyel a dokumentációban és a hibaüzenetekben találkozol; ha többet akarsz tudni, erre keress rá. A **Hol?** oszlop azt a feladatot vagy fejezetet mutatja, ahol a fogalom először előkerül. Ahol nincs angol név, ott a fogalom a magyar tananyag saját elnevezése.
+
+| Fogalom | Angolul | Röviden | Hol? |
+|---|---|---|---|
+| **abszolút útvonal** | absolute path | a meghajtótól induló teljes elérési út; csak azon a gépen jó, ahol készült | 9.1 |
+| **absztrakt metódus** | abstract method | törzs nélküli metódus; a leszármazottnak meg kell írnia | 23.2 |
+| **absztrakt osztály** | abstract class | olyan osztály, amelyből nem készíthető objektum; a leszármazottai közös őse | 23.2 |
+| **adatbázis** | database | tartósan tárolt, rendezett adatok; a program csak azt kéri el, amire éppen szüksége van | 26.&nbsp;fejezet |
+| **alapértelmezett konstruktor** | default constructor | paraméter nélküli konstruktor; ha nem írsz konstruktort, a fordító ilyet ad | 8.2 |
+| **alapértelmezett paraméterérték** | optional parameter | a paraméter értéke, ha a hívó nem ad meg mást | 19.1 |
+| **argumentum** | argument | az az érték, amelyet a híváskor a paraméter helyére írsz | 5.1 |
+| **bájt** | byte | nyolc bit | 1.3 |
+| **bejárás** | iteration | a gyűjtemény elemeinek sorra vétele (`foreach`) | 3.1 |
+| **beszúrásos rendezés** | insertion sort | minden elemet a már rendezett rész megfelelő helyére szúr be; O(n²) | 27.5 |
+| **bináris keresés** | binary search | rendezett sorozatban felezéssel keres; O(log n) | 27.2 |
+| **bináris keresőfa** | binary search tree | fa, amelyben minden csomóponttól balra a kisebb, jobbra a nagyobb értékek állnak | 28.5 |
+| **bővítő átalakítás** | widening conversion | átalakítás nagyobb típusba adatvesztés nélkül; a fordító magától elvégzi | 1.3 |
+| **bővítő metódus** | extension method | statikus metódus, amely úgy hívható, mintha a típus saját metódusa volna | 20.4 |
+| **buborékrendezés** | bubble sort | a szomszédos elemeket cserélgeti, amíg a sorozat rendezett nem lesz; O(n²) | 7.4 |
+| **ciklus** | loop | utasítások ismétlése, amíg egy feltétel teljesül | 2.3 |
+| **ciklusváltozó** | loop variable | a `for` ciklus számlálója | 2.3 |
+| **CSV** | comma-separated values | szövegfájl: soronként egy adatsor, a mezők között elválasztójel | 9.3 |
+| **csak olvasható tulajdonság** | read-only property | tulajdonság, amelynek kívülről nem adható érték (`{ get; }`) | 8.2 |
+| **csomópont** | node | a láncolt lista vagy a fa egy eleme: adat és hivatkozás a szomszédos elemekre | 28.3 |
+| **csoportosítás** | grouping | az elemek szétosztása csoportokba egy kulcs szerint (`GroupBy`) | 16.2 |
+| **dinamikusan típusos nyelv** | dynamically typed language | a típus az értékhez tartozik; a hibás művelet csak futás közben derül ki (Python, JavaScript) | 1.3 |
+| **dokumentációs megjegyzés** | documentation comment | `///` kezdetű megjegyzés az osztály vagy a metódus előtt: leírja, mire való | 8.3 |
+| **egész osztás** | integer division | két egész szám hányadosa is egész: a tört rész levágódik | 1.5 |
+| **egymásba ágyazott ciklus** | nested loop | ciklus a ciklus belsejében | 2.6 |
+| **egységbe zárás** | encapsulation | az adat és a rajta dolgozó műveletek egy osztályban vannak; az adatokra maga az objektum vigyáz | 18.&nbsp;fejezet |
+| **egységteszt** | unit test | rövid kód, amely egy metódus egy esetét automatikusan ellenőrzi | 25.3 |
+| **elágazás** | branch | a program a feltételtől függően más-más utasítást hajt végre (`if`, `else`) | 1.6,&nbsp;2.1 |
+| **eldöntés** | – | programozási tétel: van-e a sorozatban adott tulajdonságú elem? (`Any`) | 6.3 |
+| **elöltesztelő ciklus** | pre-test loop | a feltétel a ciklusmag előtt dől el; lehet, hogy a mag egyszer sem fut le (`while`) | 2.4 |
+| **elsődleges kulcs** | primary key | az az oszlop, amely a tábla minden sorát egyértelműen azonosítja | 26.1 |
+| **emlékező rekurzió** | memoization | a már kiszámolt eredményeket eltárolja, hogy ne kelljen újra kiszámolni őket | 27.7 |
+| **értéktípus** | value type | a változó magát az értéket tárolja; értékadáskor másolat készül | 3.5 |
+| **fa** | tree | adatszerkezet: a gyökérből kiinduló csomópontok, mindegyik alatt további csomópontok lehetnek | 28.5 |
+| **fejlesztőkészlet** | software development kit, SDK | a programok elkészítéséhez szükséges eszközök, köztük a fordító | 1.4 |
+| **felsorolás** | enumeration | típus, amelynek az értékei névvel megadott, rögzített lehetőségek (`enum`) | 11.4 |
+| **feltételes operátor** | conditional operator | kifejezés, amely egy feltételtől függően két érték egyikét adja (`?:`) | 2.2 |
+| **felülírás** | override | a leszármazott a maga módján valósítja meg az őstől örökölt metódust | 8.2,&nbsp;22.1 |
+| **felülírható metódus** | virtual method | olyan metódus, amelyet a leszármazott felülírhat (`virtual`) | 22.1 |
+| **fordítási hiba** | compile error | hiba, amelyet a fordító jelez; a program el sem indul | 1.1 |
+| **fordító** | compiler | program, amely a forráskódból futtatható programot készít | 1.1 |
+| **forráskód** | source code | a program szövege, ahogy a programozó leírja | 1.1 |
+| **futási hiba** | runtime error | hiba, amely futás közben állítja le a programot | 2.7 |
+| **futó összeg** | running total | az addigi elemek összege, elemenként frissítve | 17.1 |
+| **futtatókörnyezet** | runtime | a .NET része, amely elindítja a programot, és futás közben felügyeli | 1.4 |
+| **generikus típus** | generic type | típus, amelynek a neve után megadod, milyen elemekkel dolgozzon (`List<int>`) | 3.2 |
+| **gyártó metódus** | factory method | statikus metódus, amely objektumot készít, és azt adja vissza | 20.1 |
+| **gyorsrendezés** | quicksort | egy kiválasztott elemnél (támpont) kisebbeket előre, a többit hátra teszi, majd a két részt ugyanígy rendezi | 27.8 |
+| **gyökér** | root | a fa legfelső csomópontja | 28.5 |
+| **gyűjteménykifejezés** | collection expression | elemek felsorolása szögletes zárójelben tömb vagy lista létrehozásakor: `[1, 2, 3]` | 3.1 |
+| **halmaz** | set | gyűjtemény, amelyben minden érték egyszer szerepel, és gyors benne a keresés (`HashSet<T>`) | 7.2,&nbsp;15.2 |
+| **halom** | heap | a memória része, ahol a tömbök, a listák, a szövegek és az objektumok vannak | 3.5 |
+| **hasítófüggvény, hasítókód** | hash function, hash code | a függvény az adatból egész számot készít: ez a hasítókód | 28.4 |
+| **hasítótábla** | hash table | a hasítókód szerint vödrökbe osztott tárolás; erre épül a szótár és a halmaz | 28.4 |
+| **hatókör** | scope | a programnak az a része, ahol egy változó elérhető | 2.3 |
+| **hátultesztelő ciklus** | post-test loop | a feltétel a ciklusmag után dől el; a mag legalább egyszer lefut (`do`–`while`) | 2.4 |
+| **hibakereső** | debugger | eszköz, amellyel a program lépésenként futtatható, és közben a változók értéke megnézhető | 2.7 |
+| **idegen kulcs** | foreign key | oszlop, amely egy másik tábla egy sorára mutat | 26.4 |
+| **index** | index | az elem sorszáma a tömbben vagy a listában; az első elemé 0 | 3.1 |
+| **információelrejtés** | information hiding | az osztály belső részletei kívülről nem látszanak | 18.2 |
+| **interfész** | interface | szerződés: előírja, milyen tagjai legyenek annak az osztálynak, amely megvalósítja | 24.&nbsp;fejezet |
+| **JSON** | JavaScript Object Notation | szöveges adatformátum, amelyben minden adat mellett ott a neve | 9.7 |
+| **kacsatípusosság** | duck typing | nem az számít, mi az érték típusa, hanem az, hogy mit lehet vele csinálni | 1.3,&nbsp;24.2 |
+| **kapcsolati szöveg** | connection string | megmondja, melyik adatbázishoz kapcsolódjon a program | 26.1 |
+| **karakterkódolás** | encoding | szabály arra, hogy melyik betűt milyen bájtok tárolják (például UTF-8) | 9.6 |
+| **késleltetett végrehajtás** | deferred execution | a LINQ-lekérdezés csak akkor fut le, amikor az eredményét bejárod | 14.6 |
+| **kétdimenziós tömb** | two-dimensional array | sorokból és oszlopokból álló tömb | 3.4 |
+| **kimutatás** | pivot table | csoportonként összesített adatok táblázata | 16.5 |
+| **kiválogatás** | filtering | programozási tétel: a feltételnek megfelelő elemek kigyűjtése (`Where`) | 6.5 |
+| **kivétel** | exception | futás közbeni hiba jelzése; ha a program nem kapja el (`try`–`catch`), leáll | 1.6,&nbsp;10.1 |
+| **kivétel dobása** | throw | a program maga jelez hibát egy kivétellel | 10.3 |
+| **kódkiegészítés** | IntelliSense | gépelés közben a Visual Studio felkínálja a lehetséges folytatásokat | 1.2 |
+| **konstans** | constant | névvel ellátott érték, amely a program futása alatt nem változik | 1.3 |
+| **konstruktor** | constructor | az objektum létrehozásakor lefutó metódus; beállítja a kezdőadatokat | 8.2 |
+| **köztes kód** | intermediate language, IL | ezt készíti a fordító; a futtatókörnyezet fordítja tovább a gép utasításaira | 1.4 |
+| **kulcs, kulcs–érték pár** | key, key–value pair | a szótárban a kulcs alapján érhető el a hozzá tartozó érték | 3.7 |
+| **különbség** | difference | az egyik sorozat azon elemei, amelyek a másikban nincsenek benne | 7.2,&nbsp;15.1 |
+| **különleges érték** | sentinel value | érték, amely azt jelzi, hogy nincs eredmény (például a −1 index) | 13.5 |
+| **lambdakifejezés** | lambda expression | név nélküli, rövid függvény, amelyet egy metódusnak adsz át: `t => t.Delay > 0` | 12.1 |
+| **láncolás** | method chaining | metódushívások egymás után, ponttal összefűzve | 12.4 |
+| **láncolt lista** | linked list | csomópontok sora, amelyben minden csomópont a következőre hivatkozik | 28.3 |
+| **legrosszabb eset** | worst case | az a bemenet, amelyen az algoritmus a legtöbb lépést teszi | 27.1 |
+| **leképezés** | projection | minden elemből egy új érték készül (`Select`) | 14.3 |
+| **leszármazott** | derived class | osztály, amely egy másik osztály tagjait örökli, és újakkal egészíti ki | 21.1 |
+| **levél** | leaf | a fa olyan csomópontja, amelynek nincs gyereke | 28.5 |
+| **lezárt osztály** | sealed class | osztály, amelyből nem készíthető leszármazott | 22.4 |
+| **lineáris keresés** | linear search | az elemeket sorban vizsgálja, amíg meg nem találja a keresettet; O(n) | 6.3 |
+| **LINQ** | Language Integrated Query | lekérdező metódusok a gyűjteményekhez (`Where`, `Count`, `OrderBy`, …) | 12.&nbsp;fejezet |
+| **lista** | list | sorszámozott elemek gyűjteménye, amelynek a mérete változhat (`List<T>`) | 3.2 |
+| **logikai hiba** | logic error | a program lefut, de rossz eredményt ad | 2.7 |
+| **maradék** | remainder | az egész osztás maradéka (`%`): `17 % 5` → `2` | 1.5 |
+| **medián** | median | a rendezett sor középső eleme; páros elemszámnál a két középső átlaga | 6.8 |
+| **megállási feltétel** | base case | a rekurzió olyan esete, amely már nem indít újabb hívást | 27.6 |
+| **megjegyzés** | comment | a programba írt magyarázat; a fordító figyelmen kívül hagyja | 1.1 |
+| **megoldás** | solution | a Visual Studióban a projekteket összefogó keret; egy megoldásban több projekt is lehet | 1.1 |
+| **megszámlálás** | counting | programozási tétel: hány elem felel meg egy feltételnek? (`Count`) | 6.1 |
+| **metódus** | method | névvel ellátott programrész; paramétereket kaphat, és értéket adhat vissza | 5.&nbsp;fejezet |
+| **metszet** | intersection | két sorozat közös elemei | 7.2,&nbsp;15.1 |
+| **mező** | field | az osztály változója: az objektum belső adata | 18.2 |
+| **minimumkiválasztásos rendezés** | selection sort | a legkisebb elemet az első helyre cseréli, majd a maradékkal ugyanígy folytatja; O(n²) | 7.5 |
+| **nagy O jelölés** | big O notation | azt írja le, hogyan nő a lépések száma az adatok számával | 27.1 |
+| **névtelen típus** | anonymous type | név nélküli típus, amelyet a `new { … }` kifejezés hoz létre | 16.5 |
+| **névtér** | namespace | a típusok közös „vezetékneve”: megkülönbözteti az azonos nevű osztályokat | 25.4 |
+| **NuGet-csomag** | NuGet package | letölthető, kész osztálykönyvtár, amelyet a projekthez adhatsz | 26.1 |
+| **null** | null | „nincs objektum”: a változó nem hivatkozik semmire | 8.4 |
+| **objektum, példány** | object, instance | az osztály alapján létrehozott, saját adatokkal rendelkező elem | 8.1 |
+| **objektuminicializáló** | object initializer | a `new` utáni kapcsos zárójeles rész, amely a tulajdonságoknak értéket ad | 8.1 |
+| **objektumorientált programozás** | object-oriented programming, OOP | a program objektumokból épül fel, amelyek maguk vigyáznak az adataikra | 18.&nbsp;fejezet |
+| **osztály** | class | saját típus: leírja, milyen adatai és műveletei vannak az objektumainak | 8.1 |
+| **osztálykönyvtár** | class library | más programokban felhasználható osztályok gyűjteménye; önmagában nem indítható el | 1.4,&nbsp;25.4 |
+| **őrfeltétel** | guard clause | a metódus elején álló vizsgálat, amely a különleges esetet rögtön elintézi | 7.7 |
+| **öröklődés** | inheritance | a leszármazott osztály megkapja az ősosztály tagjait | 21.1 |
+| **ősosztály** | base class | osztály, amelynek a tagjait más osztályok öröklik | 21.1 |
+| **összefésülő rendezés** | merge sort | a sorozat két felét külön rendezi, majd összefuttatja őket | 7.3 |
+| **összefuttatás** | merge | programozási tétel: két rendezett sorozatból egy rendezett sorozat | 7.3 |
+| **összegzés** | summation | programozási tétel: az elemek összege (`Sum`) | 2.3,&nbsp;6.1 |
+| **paraméter** | parameter | a metódus bemenő adata | 5.1 |
+| **paraméteres lekérdezés** | parameterized query | SQL-parancs, amelybe az értékek paraméterként kerülnek, nem a szövegbe fűzve | 26.3 |
+| **polimorfizmus** | polymorphism | ugyanaz a hívás az objektum típusától függően más-más metódust futtat | 23.1 |
+| **programozási tétel** | – | gyakori feladattípus kipróbált megoldása (összegzés, keresés, kiválogatás, …) | 6.&nbsp;fejezet |
+| **projekt** | project | egy program forrásfájljai és beállításai együtt | 1.1 |
+| **projekthivatkozás** | project reference | az egyik projekt használhatja a másik projekt osztályait | 25.4 |
+| **refaktorálás** | refactoring | a kód szerkezetének javítása úgy, hogy a működése nem változik | 5.1 |
+| **referenciatípus** | reference type | a változó hivatkozást tárol; értékadáskor a hivatkozás másolódik, nem az adat | 3.5 |
+| **reguláris kifejezés** | regular expression | szövegminta leírása kereséshez és ellenőrzéshez | 4.8 |
+| **rekord** | record | egy sorban megírható típus: csak olvasható adatok, adat szerinti egyenlőség | 11.3 |
+| **rekurzió** | recursion | a metódus önmagát hívja egy kisebb feladattal | 27.6 |
+| **relációs minta** | relational pattern | összehasonlítás a `switch` egyik ágában: `>= 88` | 2.1 |
+| **relatív útvonal** | relative path | a program futási helyéhez viszonyított elérési út | 9.1 |
+| **részfa** | subtree | egy csomópont a fában, az alatta lévő összes csomóponttal együtt | 28.5 |
+| **rövidzáras kiértékelés** | short-circuit evaluation | a `&&` és a `\|\|` jobb oldala csak akkor értékelődik ki, ha a bal oldal nem döntötte el az eredményt | 2.2 |
+| **sor** | queue | gyűjtemény: az új elem a végére kerül, kivenni az elejéről lehet | 28.2 |
+| **sorosítás** | serialization | objektumból szöveg készítése (például JSON); a fordítottja a visszaalakítás (deserialization) | 9.7 |
+| **SQL injection** | SQL injection | támadás: a bemenetként megadott szöveg SQL-utasításként fut le | 26.3 |
+| **stabil rendezés** | stable sort | az egyenlő elemek megtartják az eredeti sorrendjüket | 7.4 |
+| **statikus osztály** | static class | csak statikus tagjai vannak; objektum nem készíthető belőle | 20.2 |
+| **statikus tag** | static member | nem egy objektumhoz, hanem magához az osztályhoz tartozik | 20.1 |
+| **statikusan típusos nyelv** | statically typed language | a típus a változóhoz tartozik; a fordító már futtatás előtt ellenőrzi a műveleteket (C#) | 1.3 |
+| **string interpoláció** | string interpolation | változók és kifejezések beillesztése a szövegbe: `$"Név: {name}"` | 1.2 |
+| **struktúra** | struct | saját értéktípus | 11.1 |
+| **strukturált programozás** | structured programming | minden program megírható három szerkezetből: egymásután, elágazás, ciklus | 7.7 |
+| **`switch` kifejezés** | switch expression | több eset közül választ, és egy értéket ad | 2.1 |
+| **`switch` utasítás** | switch statement | több eset közül választ, és az esethez tartozó utasításokat hajtja végre | 2.8 |
+| **számított tulajdonság** | computed property | tulajdonság, amely nem tárol adatot, hanem a többi adatból számol | 8.3 |
+| **számlálós ciklus** | count-controlled loop | ciklus, amelyben egy változó számolja a köröket (`for`) | 2.3 |
+| **szélsőérték-kiválasztás** | – | programozási tétel: a legnagyobb vagy a legkisebb elem megkeresése (`Max`, `MinBy`) | 6.2 |
+| **szemétgyűjtő** | garbage collector | felszabadítja azt a memóriát, amelyre már semmi sem hivatkozik | 3.5 |
+| **szétválogatás** | partition | programozási tétel: az elemek egy feltétel szerint két csoportba kerülnek | 7.1 |
+| **szó szerinti szöveg** | verbatim string | `@` jellel kezdett szöveg: a `\` jel benne közönséges karakter | 4.8 |
+| **szótár** | dictionary | kulcs–érték párok gyűjteménye; az érték a kulcs alapján érhető el (`Dictionary<TKey, TValue>`) | 3.7 |
+| **szűkítő átalakítás** | narrowing conversion | átalakítás kisebb típusba; adat veszhet el, ezért külön kérni kell | 1.3 |
+| **típus** | type | megmondja, milyen értékeket tárolhat a változó, és mit lehet velük csinálni | 1.2 |
+| **típuskényszerítés** | cast | kért átalakítás másik típusra: `(double)count` | 1.5 |
+| **típusparaméter** | type parameter | a generikus típus `T` jele: annak a helye, ahová az elemek típusa kerül | 3.2 |
+| **tömb** | array | rögzített számú, azonos típusú elem, sorszámmal elérve | 3.1 |
+| **töréspont** | breakpoint | megjelölt sor, ahol a hibakereső megállítja a programot | 2.7 |
+| **tranzakció** | transaction | több adatbázis-utasítás együtt: vagy mind végrehajtódik, vagy egyik sem | 26.4 |
+| **tulajdonság** | property | az objektum kívülről elérhető adata (`{ get; set; }`) | 8.1 |
+| **túlterhelés** | overloading | több azonos nevű metódus vagy konstruktor, eltérő paraméterekkel | 5.&nbsp;fejezet, 19.1 |
+| **tuple** | tuple | néhány összetartozó érték zárójelben összefogva, külön osztály nélkül | 5.4 |
+| **ugróutasítás** | jump statement | megszakítja a ciklus vagy a metódus menetét (`break`, `continue`, `return`) | 7.7 |
+| **Unicode** | Unicode | szabvány, amely a világ írásainak minden jeléhez számot rendel | 4.1 |
+| **unió** | union | két sorozat összes eleme, mindegyik egyszer | 7.2,&nbsp;15.1 |
+| **üres igazság** | vacuous truth | üres sorozatra a „minden elem ilyen” állítás igaz (`All`) | 13.1 |
+| **ütközés** | collision | két különböző elem ugyanabba a vödörbe kerül | 28.4 |
+| **változó** | variable | névvel ellátott tárolóhely, amelynek típusa és értéke van | 1.2 |
+| **változtathatatlan objektum** | immutable object | objektum, amelynek az adatai a létrehozása után nem változnak | 18.4 |
+| **védett tag** | protected member | az osztály és a leszármazottai érik el, kívülről nem látszik | 21.2 |
+| **véges állapotú gép** | finite-state machine | állapotok és a köztük megengedett átmenetek rendszere | 11.4 |
+| **végtelen ciklus** | infinite loop | ciklus, amelynek a feltétele sosem lesz hamis | 2.&nbsp;fejezet, 7.7 |
+| **véletlenszám magja** | seed | a véletlenszám-előállító kezdőértéke; ugyanazzal a maggal ugyanaz a számsor jön ki | 6.1 |
+| **verem** | stack | gyűjtemény, amelynek csak a teteje érhető el (`Stack<T>`); a memóriának a változókat és a hívásokat tároló része is | 3.5,&nbsp;28.1 |
+| **veremnyom** | stack trace | a hibaüzenet része: megmutatja, mely metódushívásokon át jutott el a program a hibáig | 10.4 |
+| **veremtúlcsordulás** | stack overflow | a verem betelik, mert egy metódus vég nélkül hívja önmagát | 10.4,&nbsp;27.6 |
+| **visszatérési érték** | return value | az az érték, amelyet a metódus a hívás helyére visszaad (`return`) | 5.1 |
+| **vödör** | bucket | a hasítótábla egy rekesze | 28.4 |
+| **zárt forma** | – | a ciklus feltétele mondja meg, mikor áll meg a ciklus; a programrésznek egy bejárata és egy kijárata van | 7.7 |
