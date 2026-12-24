@@ -73,7 +73,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | lektorálásra&nbsp;vár |
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
 |  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
-|  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | készül |
+|  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | lektorálásra&nbsp;vár |
 | IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | átdolgozás&nbsp;alatt |
@@ -7685,7 +7685,7 @@ K101,ütvefúró,2026-09-03,2026-09-03,3500
 >
 > ```csharp
 > DateTime pickedUp = DateTime.Parse("2026-10-12");
-> DateTime returned = DateTime.Parse("2026-10-19");
+> DateTime returned = new(2026, 10, 19);         // számokból: év, hónap, nap
 >
 > TimeSpan difference = returned - pickedUp;     // két dátum különbsége: időtartam
 > int days = difference.Days;                     // 7
@@ -9060,55 +9060,826 @@ Console.WriteLine($"A legnagyobb: {largestName}, {largest:N0} Ft");
 
 | | |
 |---|---|
-| **Témakör** | értéktípus és referenciatípus saját típuson: osztály (`class`) és struktúra (`struct`); értékadás és paraméterátadás; egyenlőség: `==` és `Equals`; rekord (`record`): értékegyenlőség, `with`; felsorolás (`enum`), `switch` kifejezés, `Enum.TryParse` |
-| **Előfeltétel** | 08. fejezet: osztály, tulajdonság, konstruktor, a változó hivatkozást tárol (8.4); 03. fejezet: érték- és referenciatípus (3.5); 10. fejezet: `throw` |
+| **Témakör** | értéktípus és referenciatípus saját típuson: osztály (`class`) és struktúra (`struct`); értékadás és paraméterátadás; egyenlőség: `==` és `Equals`; rekord (`record`): adat szerinti egyenlőség, `with`; felsorolás (`enum`): átalakítás számmá és szöveggé, `Enum.TryParse`, `switch` kifejezés; állapotdiagram |
+| **Előfeltétel** | 03. fejezet: érték- és referenciatípus (3.5), szótár (3.7); 08. fejezet: osztály, tulajdonság, konstruktor, a változó hivatkozást tárol (8.4); 02. fejezet: `switch` kifejezés; 10. fejezet: `try`–`catch`, `throw` |
+| **Törzsfeladatok** | 11.1, 11.2, 11.3, 11.4, 11.5 |
+| **Becsült idő** | kb. 9 tanóra |
 
-A 3.5 és a 8.4 feladatban láttad, hogy a tömb, a lista és az objektum változója hivatkozást tárol, a számé magát az értéket. Ebben a fejezetben saját típuson nézed meg ugyanezt: mi a különbség az osztály és a struktúra között, mikor egyenlő két objektum, mit ad ehhez készen a rekord, és hogyan lehet egy tulajdonságnak csak néhány megengedett értéke (felsorolás).
+A 3.5 és a 8.4 feladatban láttad, hogy a tömb, a lista és az objektum változója hivatkozást tárol, a számé magát az értéket. Ebben a fejezetben saját típuson nézed meg ugyanezt: mi a különbség az osztály és a struktúra között, mikor egyenlő két objektum, mit ad ehhez készen a rekord, és hogyan lehet egy adatnak csak néhány megengedett értéke (felsorolás). A fejezet végére négyféle saját típust ismersz, és el tudod dönteni, melyik mire való.
 
-<!-- revízió: készül -->
-*Új fejezet, a revízió során készül el.*
+**Olvasnivaló a fejezethez:** [A C# típusrendszere](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/) (Microsoft Learn).
 
 ---
 
 ## 11.1 Osztály vagy struktúra?
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** két típus, amely egyetlen szóban különbözik: a `PointClass` osztály, a `PointStruct` struktúra. Az alábbi program hat kérdésre ír ki választ. Futtatás **előtt** írd le mindegyikre a tippedet, és indokold meg egy mondatban.
+
+**A két típus, külön fájlban:**
+
+<table class="compare">
+<tr><th><code>PointClass.cs</code></th><th><code>PointStruct.cs</code></th></tr>
+<tr>
+<td valign="top">
+
+```csharp
+#nullable disable
+class PointClass
+{
+    public int X { get; set; }
+    public int Y { get; set; }
+}
+```
+
+</td>
+<td valign="top">
+
+```csharp
+#nullable disable
+struct PointStruct
+{
+    public int X { get; set; }
+    public int Y { get; set; }
+}
+```
+
+</td>
+</tr>
+</table>
+
+**A `Program.cs` fájl eleje, az 1–3. kérdés:**
+
+```csharp
+#nullable disable
+PointClass c1 = new() { X = 1, Y = 2 };
+PointClass c2 = c1;
+c2.X = 5;
+Console.WriteLine($"1. {c1.X} {c2.X}");
+
+PointStruct s1 = new() { X = 1, Y = 2 };
+PointStruct s2 = s1;
+s2.X = 5;
+Console.WriteLine($"2. {s1.X} {s2.X}");
+
+MoveClass(c1);
+MoveStruct(s1);
+Console.WriteLine($"3. {c1.X} {s1.X}");
+```
+
+**A folytatása, a 4–6. kérdés:**
+
+```csharp
+PointClass[] classPoints = new PointClass[3];
+PointStruct[] structPoints = new PointStruct[3];
+Console.WriteLine($"4. {classPoints[0] == null} {structPoints[0].X}");
+
+List<PointClass> classList = [c1];
+PointClass firstClass = classList[0];
+firstClass.Y = 9;
+Console.WriteLine($"5. {classList[0].Y}");
+
+List<PointStruct> structList = [s1];
+PointStruct firstStruct = structList[0];
+firstStruct.Y = 9;
+Console.WriteLine($"6. {structList[0].Y}");
+```
+
+**A két metódus a `Program.cs` végén:**
+
+```csharp
+static void MoveClass(PointClass point)
+{
+    point.X += 100;
+}
+
+static void MoveStruct(PointStruct point)
+{
+    point.X += 100;
+}
+```
+
+> **Új elem: struktúra (`struct`)**
+>
+> <!-- pdf-breakable -->
+>
+> A struktúrát ugyanúgy írod meg, mint az osztályt, csak a `class` szó helyén `struct` áll (`struct PointStruct`): lehet tulajdonsága, konstruktora, metódusa, `ToString` metódusa. A különbség az, hogy mit tárol a **változó**.
+>
+> ![A program változói a 2. kérdés után: a c1 és a c2 változó ugyanarra az objektumra hivatkozik, az s1 és az s2 változó két külön értéket tárol.](img/fig-11-class-struct.svg)
+>
+> | | Osztály (`class`) | Struktúra (`struct`) |
+> |---|---|---|
+> | A változóban | hivatkozás van az objektumra (8.4) | maga az adat van |
+> | Értékadás (`b = a;`) | a hivatkozást másolja: egy objektum, két név | az adatot másolja: két külön példány |
+> | Metódus paramétereként | a metódus az eredeti objektumot módosíthatja | a metódus másolatot kap, az eredeti nem változik |
+> | Listából kiolvasva (`list[0]`) | a listában lévő objektumot kapod | másolatot kapsz |
+> | Lehet `null`? | igen | nem |
+> | Új tömb elemei (`new T[3]`) | `null` | kész példányok, minden adatuk 0 |
+>
+> - Az osztály **referenciatípus**, a struktúra **értéktípus** (3.5).
+> - Struktúrát eddig is használtál: az `int`, a `double`, a `bool`, a `char`, a `DateTime` és a `TimeSpan` mind az. Ezért nem változik meg egy szám vagy egy dátum attól, hogy a másolatával számolsz tovább.
+> - Mikor melyik? Ebben a jegyzetben saját típusnak szinte mindig osztályt készítünk. Struktúra akkor jó választás, ha az adat kicsi, egyetlen értéket ír le (pont, időpont, pénzösszeg), és létrehozás után nem változik.
+>
+> Bővebben: [Struktúrák](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct), [Osztály vagy struktúra?](https://learn.microsoft.com/dotnet/standard/design-guidelines/choosing-between-class-and-struct)
+
+**Működés:**
+
+1. Írd le a hat tippedet indoklással.
+2. Készítsd el a projektet (`PointClass.cs`, `PointStruct.cs`, `Program.cs`; a `Program.cs` három részlete ebben a sorrendben kerül egymás alá), és futtasd. Ahol tévedtél, keresd meg a táblázat megfelelő sorát.
+3. A `PointStruct.cs` fájlban írd át a `struct` szót `class` szóra, és futtasd újra. Mely válaszok változtak meg? Utána állítsd vissza.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A program | `1. 5 5`, `2. 1 5`, `3. 105 1`, `4. True 0`, `5. 9`, `6. 2` |
+| 3. lépés | `2. 5 5`, `3. 105 105`, a 4. kérdésnél pedig a program leáll (`NullReferenceException`): az új tömb elemei most `null` értékűek |
+| `PointStruct p = null;` | fordítási hiba: `CS0037: Cannot convert null to 'PointStruct' because it is a non-nullable value type` |
+| `structList[0].Y = 9;` | fordítási hiba (`CS1612`): a lista másolatot ad vissza, és a másolat módosításának nem volna értelme. Osztállyal működik: `classList[0].Y = 9;` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írj `PointStruct Moved(PointStruct point, int distance)` metódust, amely az elmozdított pontot **visszaadja**. A hívó így teszi el: `s1 = Moved(s1, 100);`. Struktúránál ez a szokásos megoldás.
+- Adj mindkét típusnak konstruktort és `ToString` metódust (8.2): a struktúrában ugyanúgy írod meg őket, mint az osztályban.
+- Próbáld ki dátummal is: `DateTime trip = new(2027, 5, 10);`, `DateTime reserve = trip;`, `reserve = reserve.AddDays(14);`. Melyik változó értéke változott meg? És ha a harmadik sor csak ennyi: `reserve.AddDays(14);`?
+
+> **Háttér: miért van kétféle típus?**
+>
+> Egy 1920 × 1080 képpontos kép több mint kétmillió képpontból áll. Ha a képpont osztály, a tömb kétmillió hivatkozást tárol, a halomban pedig kétmillió külön objektum van, amelyeket a szemétgyűjtőnek (3.5) mind számon kell tartania. Ha a képpont struktúra, a tömb egyetlen összefüggő memóriadarab, benne sorban az adatok: kevesebb hely kell, és gyorsabb a bejárás.
+>
+> A C# tervezői ezért a kezdetektől (2002) megengedték, hogy a programozó saját értéktípust készítsen. A Javában ez sokáig nem volt lehetséges: ott csak a beépített számtípusok értéktípusok, és a nyelv fejlesztői 2014 óta dolgoznak a pótlásán.
+>
+> Az ár a másolás: a struktúra minden értékadáskor és metódushíváskor teljes egészében lemásolódik. Ezért szól úgy az ajánlás, hogy a struktúra legyen kicsi.
 
 ---
 
 ## 11.2 Mikor egyenlő kettő?
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy mozi pénztárprogramja listában tartja a foglalt székeket. Amikor a pénztáros rákérdez az 5. sor 7. székére, a program azt feleli, hogy szabad, pedig a szék ott van a listában. Az ok: az egyenlőség mást jelent osztálynál, és mást struktúránál. Az alábbi program hét kérdésre ír ki választ; futtatás **előtt** írd le a tippedet.
+
+**A `SeatClass.cs` fájl:**
+
+```csharp
+#nullable disable
+class SeatClass
+{
+    public int Row { get; }
+    public int Number { get; }
+
+    public SeatClass(int row, int number)
+    {
+        Row = row;
+        Number = number;
+    }
+}
+```
+
+A `SeatStruct` ugyanez, csak `struct` kulcsszóval (a konstruktor neve is `SeatStruct`).
+
+**A `Program.cs` fájl:**
+
+```csharp
+#nullable disable
+SeatClass a = new(5, 7);
+SeatClass b = new(5, 7);
+SeatClass c = a;
+Console.WriteLine($"1. {a == b} {a == c}");
+Console.WriteLine($"2. {a.Equals(b)} {a.Equals(c)}");
+
+SeatStruct x = new(5, 7);
+SeatStruct y = new(5, 7);
+Console.WriteLine($"3. {x.Equals(y)}");
+
+int row = 5;
+string first = "5. sor";
+string second = $"{row}. sor";
+Console.WriteLine($"4. {first == second}");
+
+List<SeatClass> classSeats = [new(5, 7), new(5, 8), a];
+Console.WriteLine($"5. {classSeats.Contains(b)} {classSeats.Contains(a)}");
+Console.WriteLine($"6. {classSeats.IndexOf(b)} {classSeats.IndexOf(a)}");
+
+List<SeatStruct> structSeats = [new(5, 7), new(5, 8)];
+Console.WriteLine($"7. {structSeats.Contains(y)} {structSeats.IndexOf(y)}");
+```
+
+> **Új elem: egyenlőség: `==` és `Equals`**
+>
+> Két dolgot kétféleképpen lehet egyenlőnek tekinteni: **ugyanaz** a kettő (egy objektum, két név), vagy **egyforma** a kettő (két külön példány, azonos adatokkal). Hogy a `==` művelet és az `Equals` metódus melyiket vizsgálja, az a típustól függ.
+>
+> | Típus | `a == b` | `a.Equals(b)` |
+> |---|---|---|
+> | szám, `bool`, `char`, `DateTime` | egyforma az érték? | egyforma az érték? |
+> | `string` | egyforma a szöveg? | egyforma a szöveg? |
+> | saját osztály | ugyanaz az objektum? | ugyanaz az objektum? |
+> | saját struktúra | fordítási hiba (`CS0019`) | egyforma minden adat? |
+> | rekord (11.3) | egyforma minden adat? | egyforma minden adat? |
+>
+> - A lista `Contains`, `IndexOf` és `Remove` metódusa és a szótár kulcskeresése az `Equals` metódust használja. Ezért nem találja meg a lista az „ugyanolyan” széket, ha a szék osztály.
+> - A `string` referenciatípus, mégis a tartalma szerint hasonlítható össze: a nyelv tervezői így írták meg, mert szövegnél szinte mindig ez kell (3.5).
+> - Osztálynál az adatok szerinti összehasonlítást neked kell megírnod: tulajdonságonként (`a.Row == b.Row && a.Number == b.Number`), keresésnél pedig az eldöntés tételével (6.3).
+> - Az `Equals` metódus osztályban felüldefiniálható, ahogy a `ToString` (8.2); erről a 22.3 feladat szól. Többnyire egyszerűbb megoldás a rekord: ez a következő feladat.
+>
+> Bővebben: [Egyenlőség vizsgálata](https://learn.microsoft.com/dotnet/csharp/programming-guide/statements-expressions-operators/equality-comparisons)
+
+**Működés:**
+
+1. Írd le a hét tippedet indoklással.
+2. Készítsd el a projektet (`SeatClass.cs`, `SeatStruct.cs`, `Program.cs`), és futtasd. Ahol tévedtél, keresd meg a táblázat megfelelő sorát.
+3. Írj a `Program.cs` végére `bool IsReserved(List<SeatClass> seats, int row, int number)` metódust, amely az **adatokat** hasonlítja össze (eldöntés, 6.3). Nyolcadik kérdésként írasd ki vele: `{IsReserved(classSeats, 5, 7)} {IsReserved(classSeats, 6, 1)}`.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A program | `1. False True`, `2. False True`, `3. True`, `4. True`, `5. False True`, `6. -1 2`, `7. True 0` |
+| 6. kérdés | a `b` nincs a listában (−1), pedig a 0. elem adatai ugyanezek. Az `a` a 2. indexen van: ott **ugyanaz** az objektum áll |
+| 3. lépés | `8. True False` |
+| `Console.WriteLine(x == y);` | fordítási hiba: `CS0019: Operator '==' cannot be applied to operands of type 'SeatStruct' and 'SeatStruct'` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írj a `SeatClass` osztályba `bool SameAs(SeatClass other)` metódust, és használd az `IsReserved` ciklusában.
+- Írd meg az `int IndexOfSeat(List<SeatClass> seats, int row, int number)` metódust is: az első egyforma adatú szék indexét adja vissza, vagy −1-et (keresés, 6.3).
+
+> **Háttér: Thészeusz hajója**
+>
+> Plutarkhosz görög író jegyezte fel, hogy az athéniak évszázadokon át őrizték Thészeusz király hajóját: az elkorhadt deszkákat egyenként újakra cserélték. A filozófusok azóta vitatják: ha már egyetlen eredeti deszka sincs benne, **ugyanaz** a hajó-e még? És ha a kidobott deszkákból valaki összerakná a régit, melyik volna az igazi?
+>
+> A programozó ugyanezt a kérdést dönti el, amikor típust választ. Az osztály objektumának **azonossága** van: a könyvtár egy kötete ugyanaz a kötet marad, akárhányszor kölcsönzik ki, két egyforma kötet pedig mégis két külön könyv. A struktúra és a rekord **érték**: két ötszáz forintos érme egyenlő, és senkit nem érdekel, melyik melyik.
 
 ---
 
 ## 11.3 Rekord
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** az előző feladat mozijának helyfoglaló programja, most már jól. A szék **rekord**: egyetlen sorban megírható típus, amely adat szerint hasonlítható össze. A program kirajzolja az ötsoros, soronként nyolcszékes nézőteret, bekéri a kért helyet, és lefoglalja, ha szabad. Ha foglalt, megnézi a mellette lévő széket is.
+
+**Minta kimenet:**
+
+<!-- színek: 9:3-28 piros; 12:3-28 piros; 16:3-42 zöld -->
+```text
+    1 2 3 4 5 6 7 8
+1.  . . . . . . . .
+2.  . . . X X . . .
+3.  . . . . . . . .
+4.  X . . . . . . .
+5.  . . . . . . . .
+Sor (1–5, 0: vége): «2»
+Szék (1–8): «4»
+  A 2. sor 4. széke foglalt.
+Sor (1–5, 0: vége): «4»
+Szék (1–8): «1»
+  A 4. sor 1. széke foglalt.
+  A mellette lévő 2. szék szabad.
+Sor (1–5, 0: vége): «4»
+Szék (1–8): «2»
+  Lefoglalva: Seat { Row = 4, Number = 2 }
+Sor (1–5, 0: vége): «0»
+    1 2 3 4 5 6 7 8
+1.  . . . . . . . .
+2.  . . . X X . . .
+3.  . . . . . . . .
+4.  X X . . . . . .
+5.  . . . . . . . .
+Foglalt helyek: 4
+```
+
+> **Új elem: rekord (`record`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> record Seat(int Row, int Number);
+> ```
+>
+> Ez az egy sor egy teljes típus. A fordító megírja helyetted mindazt, amit a 08. fejezetben kézzel írtál, és azt is, ami az előző feladatban hiányzott:
+>
+> | Mit kapsz? | Példa |
+> |---|---|
+> | konstruktor a zárójelben felsorolt adatokkal | `Seat seat = new(2, 4);` |
+> | csak olvasható tulajdonságok | `seat.Row`, `seat.Number` |
+> | adat szerinti egyenlőség | `new Seat(2, 4) == new Seat(2, 4)` értéke `True`; a `Contains`, az `IndexOf`, a `Remove` és a szótár is megtalálja |
+> | olvasható szöveges alak (`ToString`) | `Seat { Row = 2, Number = 4 }` |
+> | másolat egy-két eltérő adattal (`with`) | `Seat next = seat with { Number = 5 };` |
+>
+> - A zárójelben álló nevekből tulajdonság lesz, ezért nagybetűvel kezdődnek (PascalCase).
+> - A rekord adatai létrehozás után **nem módosíthatók**: a `seat.Number = 5;` fordítási hiba. Ha más adat kell, új rekord készül, legkönnyebben a `with` kifejezéssel; az eredeti változatlan marad.
+> - A rekord is osztály, tehát referenciatípus. Mivel azonban nem módosítható, nem okoz meglepetést, ha két változó ugyanarra a rekordra hivatkozik.
+> - A rekordnak is lehet törzse: a sor végi pontosvessző helyén, kapcsos zárójelek között számított tulajdonság vagy metódus állhat, például saját `ToString`.
+> - A rekord saját fájlba kerül, mint az osztály (`Seat.cs`).
+>
+> Bővebben: [Rekordok](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/records), [with kifejezés](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/with-expression)
+
+> **Kapaszkodó: melyik saját típust válaszd?**
+>
+> | Ha az adat… | …akkor |
+> |---|---|
+> | élete során változik, és számít, **melyik** példányról van szó (könyv a könyvtárban, bankszámla, játékos) | osztály |
+> | leírás, amelyet a tartalma azonosít, és nem változik (hely a nézőtéren, koordináta, egy beolvasott sor) | rekord |
+> | néhány megengedett érték egyike (állapot, típus, a hét napja) | felsorolás (11.4) |
+> | kicsi, számszerű érték (pont, pénzösszeg) | struktúra; saját programban ritkán kell |
+
+**Működés:**
+
+1. A `Seat.cs` fájlba kerül a rekord. A foglalt helyek listája három foglalással indul: 2. sor 4. és 5. szék, 4. sor 1. szék.
+2. Írj `PrintHall` metódust, amely két egymásba ágyazott ciklussal kirajzolja a nézőteret. Hogy egy hely foglalt-e, azt a `reserved.Contains(new Seat(row, number))` dönti el: új rekordot hozol létre, és a lista megtalálja a vele egyenlőt.
+3. A sor és a szék számát a `ReadInt` metódus (5.1) kéri be; a 0. sor a program vége.
+4. Ha a hely szabad, vedd fel a listába, és írd ki zölddel; a rekordot közvetlenül is kiírhatod (`{wanted}`).
+5. Ha foglalt, írd ki pirossal. A jobb oldali szomszédot a `with` kifejezéssel állítsd elő; ha van ilyen szék, és szabad, ajánld fel.
+6. A végén rajzold ki újra a nézőteret, és írd ki a foglalt helyek számát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti bemenetek | a fenti kimenet |
+| 2. sor 5. szék | foglalt, és `A mellette lévő 6. szék szabad.` |
+| 2. sor 8. szék kétszer egymás után | először lefoglalja; másodszor foglalt, és nem ajánl szomszédot, mert 9. szék nincs |
+| `wanted.Number = 5;` | fordítási hiba (`CS8852`): a rekord tulajdonsága csak létrehozáskor kaphat értéket |
+| Gondold végig: mi történne, ha a `Seat` a 11.2 feladat osztálya volna? | a rajzon egyetlen `X` sem jelenne meg, és ugyanaz a hely akárhányszor lefoglalható volna |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Adj a rekordnak saját szöveges alakot: `record Seat(int Row, int Number) { public override string ToString() => $"{Row}. sor {Number}. szék"; }`.
+- Lehessen foglalást törölni is: a `reserved.Remove(new Seat(row, number))` igazat ad vissza, ha volt mit törölnie.
+- A foglaláshoz név is tartozzon: a lista helyett `Dictionary<Seat, string>` (3.7), amelynek a rekord a kulcsa.
+
+> **Háttér: adat, amely nem változik**
+>
+> A rekord 2020-ban, a C# 9-cel került a nyelvbe, de az ötlet régi: a funkcionális programozási nyelvekből származik (ilyen az 1973-ban megjelent ML, a .NET-en pedig az F#). Ezekben a nyelvekben az adat alapesetben **nem módosítható**: ha más érték kell, új példány készül.
+>
+> Ez elsőre pazarlásnak tűnik, pedig sok hibától megóv. A 8.4 feladatban láttad, mi történik, ha két változó ugyanarra az objektumra hivatkozik, és az egyiken át módosítod: a másik „magától” megváltozik. Ami nem módosítható, azzal ez nem fordulhat elő, nyugodtan odaadhatod bármelyik metódusnak. A `string` és a `DateTime` a kezdetektől ilyen, és ma egyre több adattípus készül így.
 
 ---
 
 ## 11.4 Rendelés állapota
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy pizzéria rendelései a `pizza-orders.csv` fájlban vannak. Minden rendelésnek állapota van: beérkezett, készül, átvehető, kiszállítva vagy törölve. Az állapot **felsorolás** (enum): olyan típus, amelynek csak néhány, névvel megadott értéke lehet. A program beolvassa a rendeléseket, kiírja őket az állapotuk szerint színezve, megszámolja őket állapotonként, és a kért rendelést a következő állapotba lépteti.
+
+**Adatfájl:** `pizza-orders.csv` (UTF-8, fejléccel, az elválasztó vessző). Két sorában hibás az állapot.
+
+```text
+Azonosito,Pizza,Allapot
+101,Margherita,Delivered
+102,Hawaii,Delivered
+```
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-34 piros; 2:1-36 piros; 4:22-32 szürke; 5:22-32 szürke; 6:22-29 zöld; 7:22-27 sárga; 8:22-27 sárga; 9:22-28 piros; 10:22-31 sárga; 11:22-31 sárga; 20:3-23 piros -->
+```text
+Hibás állapot a(z) 8. sorban: Redy
+Hibás állapot a(z) 11. sorban: ready
+Rendelések:
+  101  Margherita    kiszállítva
+  102  Hawaii        kiszállítva
+  103  Songoku       átvehető
+  104  Négysajtos    készül
+  105  Margherita    készül
+  106  Vegetáriánus  törölve
+  108  Diavola       beérkezett
+  109  Songoku       beérkezett
+Állapotonként: beérkezett: 2, készül: 2, átvehető: 1, kiszállítva: 2, törölve: 1
+Melyik rendelés lép tovább (0: vége)? «104»
+  104: készül, mostantól átvehető
+Melyik rendelés lép tovább (0: vége)? «101»
+  A(z) 101. rendelés állapota már nem változik (kiszállítva).
+Melyik rendelés lép tovább (0: vége)? «106»
+  A(z) 106. rendelés állapota már nem változik (törölve).
+Melyik rendelés lép tovább (0: vége)? «120»
+  Nincs ilyen rendelés.
+Melyik rendelés lép tovább (0: vége)? «0»
+Állapotonként: beérkezett: 2, készül: 1, átvehető: 2, kiszállítva: 2, törölve: 1
+```
+
+> **Új elem: felsorolás (`enum`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> enum OrderStatus
+> {
+>     Received,
+>     Preparing,
+>     Ready,
+>     Delivered,
+>     Cancelled
+> }
+> ```
+>
+> A felsorolás saját fájlba kerül, mint az osztály (`OrderStatus.cs`); a rövid felsorolás egy sorba is írható: `enum Level { Easy, Medium, Hard }`. Az `OrderStatus` típusú változó csak ezt az öt értéket veheti fel: `OrderStatus status = OrderStatus.Ready;`. Felsorolást eddig is használtál: a `ConsoleColor.Red` (1.2) és a `DayOfWeek.Saturday` (9.5) is az.
+>
+> Miért nem szöveg vagy szám az állapot? Ha szöveg (`"Ready"`), az elgépelt `"Redy"` is lefordul, és a hiba csak futás közben derül ki, ha kiderül egyáltalán. Ha szám (`2`), senki nem tudja fejből, mit jelent. A felsorolást a fordító ellenőrzi: az `OrderStatus.Redy` fordítási hiba, a szerkesztő pedig a pont után felkínálja a lehetséges értékeket.
+>
+> | Művelet | Példa |
+> |---|---|
+> | összehasonlítás | `status == OrderStatus.Ready`; `status < OrderStatus.Delivered` (a felsorolás sorrendje szerint) |
+> | a név szövegként | `status.ToString()`, szövegközi kifejezésben `{status}`: `Ready` |
+> | a sorszám | `(int)status`: `2` (a számozás 0-tól indul) |
+> | sorszámból érték | `(OrderStatus)3`: `Delivered` |
+> | szövegből érték, ha a rossz szöveg várható | `Enum.TryParse("Ready", out OrderStatus status)`: `true`, ha van ilyen nevű érték |
+> | szövegből érték, kivétellel | `Enum.Parse<OrderStatus>("Ready")`: ismeretlen névre `ArgumentException` |
+> | az összes érték tömbje | `Enum.GetValues<OrderStatus>()` |
+>
+> - A felsorolás értéktípus: a háttérben egész szám. Az alapértéke a 0 sorszámú, vagyis az első érték.
+> - A `switch` kifejezés (2.1) jól illik hozzá: értékenként egy ág. Ha kihagysz egy értéket, és nincs `_` ág, a fordító figyelmeztet (`CS8509`). Így ha később új állapotot veszel fel, megtudod, hol kell még kiegészítened a programot.
+> - A `TryParse` megkülönbözteti a kis- és a nagybetűt (a `"ready"` nem jó), és van egy csapdája: a számot is elfogadja (`"7"`), akkor is, ha ilyen sorszámú érték nincs.
+>
+> Bővebben: [Felsorolások](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/enum), [Enum.TryParse](https://learn.microsoft.com/dotnet/api/system.enum.tryparse)
+
+> **Jó tudni: állapotok és átmenetek**
+>
+> ![A rendelés állapotai és a megengedett lépések: beérkezett, készül, átvehető, kiszállítva; a beérkezett és a készülő rendelés törölhető.](img/fig-11-order-states.svg)
+>
+> A rendelés mindig pontosan egy állapotban van, és nem léphet bárhonnan bárhová: az `Advance` metódus a folytonos nyilak mentén lépteti. A kiszállított és a törölt rendelés állapota már nem változik. Az ilyen rajz neve állapotdiagram; érdemes a kódolás **előtt** elkészíteni, mert a `switch` ágai egyenként leolvashatók róla.
+
+**Működés:**
+
+1. Készítsd el az `OrderStatus` felsorolást.
+2. Az `Order` osztály: `Id` és `Pizza` (csak olvasható), `Status` (módosítható), konstruktor a három adattal. A `bool Advance()` metódus a rendelést a következő állapotba lépteti; a következő állapotot `switch` kifejezés adja meg. Hamisat ad vissza, ha az állapot már nem változhat (mint a 8.6 feladat `Borrow` metódusa).
+3. Beolvasás: az állapot szövegét az `Enum.TryParse` alakítja át. Ha nem sikerül, piros üzenet jelzi a sor számával, és a sor kimarad.
+4. A listában az állapot magyar nevét a `StatusText`, a színét a `StatusColor` metódus adja meg; mindkettő `switch` kifejezés a `Program.cs` végén. Az átvehető rendelés zöld, a törölt piros, a kiszállított szürke (`ConsoleColor.DarkGray`), a többi sárga.
+5. Megszámlálás: számlálótömb, amelynek indexe az állapot sorszáma (`(int)order.Status`, 6.6). A kiíráshoz járd be az összes állapotot (`Enum.GetValues`). Mivel kétszer kell, kerüljön metódusba.
+6. Ciklus: a rendelés azonosítójának bekérése (0: vége), keresés, léptetés, üzenet. A végén újra a megszámlálás.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti bemenetek | a fenti kimenet: 8 rendelés, 2 hibás sor |
+| 103 kétszer egymás után | először `átvehető, mostantól kiszállítva`, másodszor már nem változik |
+| `OrderStatus s = OrderStatus.Redy;` | fordítási hiba: `CS0117: 'OrderStatus' does not contain a definition for 'Redy'` |
+| A `StatusText` metódusból kiveszed a `Cancelled` ágát és a `_` ágat | figyelmeztetés (`CS8509`); a szövege megnevezi a hiányzó értéket: `the pattern 'OrderStatus.Cancelled' is not covered` |
+| A fájl egy másolatában a `Redy` helyére `7` kerül | a 107-es rendelés bekerül a listába `ismeretlen` állapottal, a megszámlálásnál pedig a program leáll (`IndexOutOfRangeException`): a rossz érték messze a beolvasástól okoz hibát |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Fogadd el a kisbetűvel írt állapotot is: `Enum.TryParse(parts[2], true, out OrderStatus status)`. Ekkor csak egy hibás sor marad.
+- Szűrd ki a számként megadott állapotot: a sor csak akkor jó, ha a `TryParse` után az `Enum.IsDefined(status)` is igaz.
+- Írj `bool Cancel()` metódust: törölni csak beérkezett vagy készülő rendelést lehet (az ábra szaggatott nyilai).
+- Mentsd a rendeléseket az új állapotukkal a `pizza-orders-new.csv` fájlba (9.6). A `{order.Status}` a felsorolás nevét írja ki, így a fájl ugyanezzel a programmal visszaolvasható.
+
+> **Háttér: az állapotgép**
+>
+> Az a rendszer, amely véges sok állapot egyikében van, és meghatározott szabályok szerint lép az egyikből a másikba, a számítástudomány egyik legrégebbi modellje: a **véges állapotú gép** (finite-state machine). Az elméletét az 1950-es években dolgozták ki; a két alaptípusa ma is a leírói, George Mealy (1955) és Edward Moore (1956) nevét viseli.
+>
+> Állapotgép vezérli a közlekedési lámpát, a liftet, az italautomatát és a mosógép programját. A játékokban az ellenfelek viselkedését is többnyire így írják le: őrjárat, üldözés, támadás, menekülés. Ha egy feladatban azt olvasod, hogy valami „éppen” valamilyen, és ettől függ, mi történhet vele, gondolj állapotgépre, és rajzold le.
 
 ---
 
-## 11.5 Záró feladat
+## 11.5 Parkolóház
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** záró feladat. Egy háromszintes parkolóház (szintenként 20 hely) egy napjának parkolásai a `parking.csv` fájlban vannak. A díj megkezdett óránként értendő, és a jármű típusától függ: motorkerékpár 200 Ft, személyautó 400 Ft, kisteherautó 700 Ft. A program hat kérdésre válaszol.
+
+**Adatfájl:** `parking.csv` (UTF-8, fejléccel, az elválasztó vessző): rendszám, típus (`Motorcycle`, `Car` vagy `Van`), szint, hely, érkezés, távozás. A fájlban két hibás sor van.
+
+```text
+Rendszam,Tipus,Szint,Hely,Erkezes,Tavozas
+KLM-204,Car,1,5,2026-10-05 06:48,2026-10-05 08:15
+RBX-771,Car,1,6,2026-10-05 07:02,2026-10-05 16:30
+```
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-80 piros; 2:1-78 piros; 11:1-66 zöld -->
+```text
+13. sor, szabálytalan adat: BNM-431,Truck,2,16,2026-10-05 09:10,2026-10-05 11:00
+16. sor, szabálytalan adat: AAZT-880,Car,4,3,2026-10-05 10:15,2026-10-05 12:00
+1. Érvényes parkolás: 28, hibás sor: 2
+2. Típusonként: motorkerékpár: 4, személyautó: 19, kisteherautó: 5
+3. Bevétel: 44 500 Ft; a leghosszabb parkolás: RBX-771, 9 óra 28 perc
+4. Használt helyek: 18; a legforgalmasabb: 1. szint 5. hely (3 jármű)
+5. Szint (1–3): «2»
+   Hely (1–20): «14»
+   TZS-090 (kisteherautó), 07:15–09:15
+   DFG-209 (személyautó), 09:40–13:05
+6. A hosszú parkolások listája elkészült: parking-long.txt (5 sor)
+```
+
+**A létrejövő `parking-long.txt` fájl:**
+
+```text
+RBX-771;Car;10;4000
+AABD-147;Car;8;3200
+JKL-026;Motorcycle;9;1800
+UIO-777;Car;9;3600
+ERT-354;Car;10;4000
+```
+
+Ez a feladat a 08–11. fejezetet is összefoglalja: osztály számított tulajdonságokkal (08.), fájl olvasása és írása (09.), hibás sorok kezelése (10.), felsorolás és rekord (11.).
+
+> **Kapaszkodó: melyik adat milyen típus legyen?**
+>
+> | Adat | Típus | Miért? |
+> |---|---|---|
+> | a jármű típusa | felsorolás (`VehicleType`) | három megengedett érték; a díj és a magyar név `switch` kifejezéssel adható meg |
+> | a parkolóhely: szint és szám | rekord (`ParkingSpot`) | a tartalma azonosítja: két sor „2. szint 14. hely” adata ugyanazt a helyet jelenti. Ezért lehet szótár kulcsa, és ezért hasonlítható össze `==` jellel |
+> | egy parkolás | osztály (`Parking`) | sok adat, számított tulajdonságok, szabályok a konstruktorban |
+
+**Működés:**
+
+1. Készítsd el a `VehicleType` felsorolást és a `ParkingSpot` rekordot.
+2. A `Parking` osztály tulajdonságai csak olvashatók: `Plate`, `Type`, `Spot`, `Arrived`, `Left`. A szintek és a szintenkénti helyek száma konstans az osztályban (8.5). Számított tulajdonságok: `Duration` (időtartam), `BilledHours` (a megkezdett órák száma: felfelé kerekítés, 9.8), `HourlyFee` (`switch` kifejezés a típus szerint) és `Fee`.
+3. A konstruktor kivételt dob, ha nincs ilyen parkolóhely, vagy ha a távozás korábbi az érkezésnél (10.3).
+4. Beolvasás: a `try` egyetlen sort véd (10.2). A típus szövegét az `Enum.Parse<VehicleType>(…)` alakítja át: ismeretlen névre `ArgumentException` kivételt dob, így a szabálytalan hellyel közös `catch` ágba kerül. A hibás sorok pirossal jelennek meg.
+5. A 2–4. kérdéshez egyetlen bejárás kell: megszámlálás típusonként (számlálótömb, 11.4), összegzés, szélsőérték, és megszámlálás helyenként szótárral (6.7), amelynek kulcsa a `ParkingSpot`.
+6. Az 5. kérdésnél a bekért szintből és helyből készíts rekordot, és azzal hasonlítsd össze a parkolások helyét (`parking.Spot == wanted`).
+7. A legalább 8 megkezdett órás parkolásokat írd a `parking-long.txt` fájlba: rendszám, típus, órák száma, díj, pontosvesszővel elválasztva. A sikert zöld sor jelezze.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A program | a fenti kimenet; 28 + 2 = 30, a fájl sorai a fejléc nélkül |
+| A `PLD-663` (1 óra 1 perc) és az `AARV-905` (pontosan 1 óra) díja | 800 Ft és 400 Ft |
+| 5. kérdés: 1. szint, 5. hely | három jármű: `KLM-204`, `MNO-885`, `UIO-777` |
+| 5. kérdés: 3. szint, 20. hely | `Ezen a helyen ma senki nem állt.` |
+| A megkezdett órák helyett a befejezett órák számítanak (`(int)Duration.TotalHours`) | a bevétel 34 500 Ft: tízezerrel kevesebb |
+| Gondold végig: mi történne, ha a `ParkingSpot` osztály volna? | a 4. kérdésre `28` használt hely jönne ki, a legforgalmasabb helyen 1 járművel; az 5. kérdés senkit nem találna |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki a bevételt típusonként is (még egy tömb a számlálók mellé).
+- Melyik szint volt a legforgalmasabb?
+- Ellenőrizd az adatokat: állt-e ugyanazon a helyen két jármű egyszerre? A fájlban nincs ilyen; a kipróbáláshoz írj be egy ilyen sort egy másolatba.
 
 ---
 
 ## Összefoglalás
 
-<!-- revízió: készül -->
-*A fejezet zárása (összefoglalás, „Mit ír ki?”, kapott program, gyakorló feladatok) a revízió során készül el.*
+- Az **osztály** referenciatípus: a változó hivatkozást tárol, az értékadás és a paraméterátadás a hivatkozást másolja. A **struktúra** értéktípus: a változó maga az adat, az értékadás és a paraméterátadás az egész adatot másolja.
+- A `==` és az `Equals` osztálynál azt nézi, **ugyanaz-e** a két objektum; struktúránál és rekordnál azt, **egyformák-e** az adatok. A lista `Contains`, `IndexOf`, `Remove` metódusa és a szótár az `Equals` szerint keres.
+- A **rekord** (`record Seat(int Row, int Number);`) egysoros típus: konstruktor, csak olvasható tulajdonságok, adat szerinti egyenlőség, szöveges alak. Nem módosítható; a `with` módosított másolatot készít.
+- A **felsorolás** (`enum`) néhány névvel megadott érték. A fordító ellenőrzi, a `switch` kifejezés ágai rá épülnek. Számmá: `(int)status`; szövegből: `Enum.TryParse`.
+- Melyiket válaszd? Ami változik, és számít, melyik példányról van szó: osztály. Amit a tartalma azonosít: rekord. Ami néhány érték egyike: felsorolás. Struktúrát ritkán kell írnod, de sokat használsz (`int`, `DateTime`).
+- Állapotot és megengedett lépéseket érdemes előbb lerajzolni (állapotdiagram), és csak utána kódolni.
+
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+// Felsorolás: a változó csak a felsorolt értékek egyikét veheti fel.
+Level level = Level.Medium;
+Console.WriteLine($"{level} {(int)level} {level > Level.Easy}");
+
+// Rekord: adat szerint egyenlő, nem módosítható; a with másolatot készít.
+Card first = new("tök", 7);
+Card second = new("tök", 7);
+Card third = first with { Rank = 8 };
+Console.WriteLine($"{first == second} {first == third} {third}");
+
+// Osztály: a változó hivatkozás; két külön objektum akkor sem egyenlő, ha az adataik egyformák.
+Player anna = new() { Name = "Anna", Score = 10 };
+Player same = anna;
+Player other = new() { Name = "Anna", Score = 10 };
+same.Score = 20;
+Console.WriteLine($"{anna.Score} {anna == same} {anna == other}");
+
+// Struktúra: a változó maga az érték; az értékadás másol.
+Size small = new() { Width = 2, Height = 3 };
+Size copy = small;
+copy.Width = 9;
+Console.WriteLine($"{small.Width} {copy.Width} {small.Equals(copy)}");
+
+// A típusok a rövidség kedvéért itt egy fájlban állnak; a saját projektedben külön fájlba kerülnek.
+enum Level { Easy, Medium, Hard }
+
+record Card(string Suit, int Rank);
+
+class Player
+{
+    public string Name { get; set; }
+    public int Score { get; set; }
+}
+
+struct Size
+{
+    public int Width { get; set; }
+    public int Height { get; set; }
+}
+```
+
+A program kimenete:
+
+```text
+Medium 1 True
+True False Card { Suit = tök, Rank = 8 }
+20 True False
+2 9 False
+```
+
+## Mit ír ki?
+
+Előbb gondold végig papíron, utána futtasd le. A típusok minden blokk végén állnak.
+
+**1.** Osztály és struktúra:
+
+```csharp
+#nullable disable
+Box a = new() { Width = 2 };
+Box b = a;
+b.Width = 7;
+Tile c = new() { Width = 2 };
+Tile d = c;
+d.Width = 7;
+GrowBox(a);
+GrowTile(c);
+Console.WriteLine($"{a.Width} {b.Width} {c.Width} {d.Width}");
+
+static void GrowBox(Box box)
+{
+    box.Width++;
+}
+
+static void GrowTile(Tile tile)
+{
+    tile.Width++;
+}
+
+class Box
+{
+    public int Width { get; set; }
+}
+
+struct Tile
+{
+    public int Width { get; set; }
+}
+```
+
+**2.** Egyenlőség:
+
+```csharp
+#nullable disable
+Coin x = new("euró", 2);
+Coin y = new("euró", 2);
+Coin z = y with { Value = 1 };
+Token p = new() { Value = 2 };
+Token q = new() { Value = 2 };
+Token r = p;
+Console.WriteLine($"A: {x == y}");
+Console.WriteLine($"B: {y == z}");
+Console.WriteLine($"C: {p == q}");
+Console.WriteLine($"D: {p == r}");
+Console.WriteLine($"E: {p.Value == q.Value}");
+List<Coin> coins = [x, z];
+Console.WriteLine($"F: {coins.Contains(y)} {coins.IndexOf(new Coin("euró", 1))}");
+List<Token> tokens = [p];
+Console.WriteLine($"G: {tokens.Contains(q)} {tokens.Contains(r)}");
+
+record Coin(string Currency, int Value);
+
+class Token
+{
+    public int Value { get; set; }
+}
+```
+
+**3.** Felsorolás:
+
+```csharp
+#nullable disable
+Season season = Season.Autumn;
+Console.WriteLine($"A: {season}");
+Console.WriteLine($"B: {(int)season}");
+Console.WriteLine($"C: {(Season)1}");
+Console.WriteLine($"D: {season > Season.Summer}");
+Console.WriteLine($"E: {Enum.TryParse("winter", out Season parsed)} {parsed}");
+Console.WriteLine($"F: {Next(season)} {Next(Season.Winter)}");
+
+static Season Next(Season season)
+{
+    return season switch
+    {
+        Season.Winter => Season.Spring,
+        _ => (Season)((int)season + 1),
+    };
+}
+
+enum Season { Spring, Summer, Autumn, Winter }
+```
+
+**4.** Egy gyakori hiba. Mit ír ki, és miért? Hogyan javítanád?
+
+```csharp
+#nullable disable
+List<Item> items = [];
+Item item = new();
+string[] names = ["alma", "körte", "szilva"];
+foreach (string name in names)
+{
+    item.Name = name;
+    items.Add(item);
+}
+Console.WriteLine($"{items.Count} {items[0].Name} {items[2].Name} {items[0] == items[2]}");
+
+class Item
+{
+    public string Name { get; set; }
+}
+```
+
+## Kapott program: hibajegyek
+
+A `ch11-tickets.cs` fájl a jegyzet `given-programs` mappájában van. Az iskola géptermeinek hibajegyeit összesíti. Lefut, nem jelez hibát, és **két számot rosszul** ír ki.
+
+```csharp
+#nullable disable
+List<Ticket> tickets =
+[
+    new(new Workstation("B12", 3), "nem kapcsol be a projektor", "nyitott"),
+    new(new Workstation("A04", 1), "ragad a szóköz billentyű", "lezárt"),
+    new(new Workstation("B12", 3), "recseg a hangszóró", "folyamatban"),
+    new(new Workstation("C21", 7), "nem mozog az egér", "nyitott"),
+    new(new Workstation("A04", 1), "villog a monitor", "Nyitott"),
+    new(new Workstation("B12", 5), "hiányzik a tápkábel", "lezárt"),
+    new(new Workstation("C21", 7), "két betű nem működik", "folyamatban"),
+    new(new Workstation("B12", 3), "nincs hálózat", "nyitott")
+];
+
+int open = 0;
+List<Workstation> machines = [];
+foreach (Ticket ticket in tickets)
+{
+    if (ticket.Status == "nyitott")
+    {
+        open++;
+    }
+    if (!machines.Contains(ticket.Machine))
+    {
+        machines.Add(ticket.Machine);
+    }
+}
+Console.WriteLine($"Hibajegyek: {tickets.Count}, ebből nyitott: {open}");
+Console.WriteLine($"Érintett gépek: {machines.Count}");
+
+class Workstation
+{
+    public string Room { get; }
+    public int Number { get; }
+
+    public Workstation(string room, int number)
+    {
+        Room = room;
+        Number = number;
+    }
+}
+
+class Ticket
+{
+    public Workstation Machine { get; }
+    public string Problem { get; }
+    public string Status { get; }
+
+    public Ticket(Workstation machine, string problem, string status)
+    {
+        Machine = machine;
+        Problem = problem;
+        Status = status;
+    }
+}
+```
+
+**Előbb értsd meg:**
+
+1. Futtasd le. Hány nyitott hibajegyet számolt, és hány van valójában? Melyik sor okozza az eltérést?
+2. Hány gépet írt ki érintettként, és hány különböző gép szerepel a listában? Miért nem működik a `Contains`?
+3. Mi történne, ha valaki a `"lezárt"` helyett `"lezart"` állapotot írna be? Jelezné bármi?
+
+**Módosítsd:**
+
+1. Az állapot legyen felsorolás (`TicketStatus`: `Open`, `InProgress`, `Closed`); a magyar nevét `switch` kifejezés adja meg.
+2. A `Workstation` legyen rekord.
+3. Számold meg a hibajegyeket állapotonként (számlálótömb), és írd ki mindhárom számot.
+4. Számold meg, melyik gépre hány hibajegy érkezett (szótár, amelynek kulcsa a gép), és írd ki azokat a gépeket, amelyekre egynél több.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | `Hibajegyek: 8, ebből nyitott: 3`, `Érintett gépek: 8` |
+| A javított program | 4 nyitott, 2 folyamatban, 2 lezárt; 4 érintett gép |
+| Több hibajegy | B12 terem 3. gép: 3; A04 terem 1. gép: 2; C21 terem 7. gép: 2 |
+| A javított programban `TicketStatus.Opne` | fordítási hiba: az elgépelést most a fordító találja meg |
+
+## Gyakorló feladatok
+
+1. **Idő struktúrában.** Készíts `ClockTime` struktúrát (`Hour`, `Minute`) konstruktorral és `ToString` metódussal (`07:05` alak). Írj `ClockTime AddMinutes(ClockTime time, int minutes)` metódust, amely az új időt **visszaadja** (az óra és a nap átfordulására figyelj). Mutasd meg, hogy az eredeti változó nem változott.
+2. **Színek.** Az `Rgb` rekord három adata a vörös, a zöld és a kék összetevő (0–255). Hozz létre két egyforma színt, és hasonlítsd össze őket. Készíts a `with` kifejezéssel egy változatot, amelyben a kék összetevő 0. Írj `Rgb Darker(Rgb color)` metódust, amely mindhárom összetevőt megfelezi.
+3. **Dominó.** A `Domino` rekord két száma a két fél pöttyeinek száma. A `(2, 5)` és az `(5, 2)` ugyanaz a dominó, a rekord szerint mégsem egyenlők. Írj `bool SameTile(Domino a, Domino b)` metódust, és keresd meg vele, benne van-e egy dominó egy listában.
+4. **A hét napjai.** A beépített `DayOfWeek` felsorolással: kérd be, hány nap múlva lesz egy esemény, és írd ki, a hét melyik napjára esik, ha ma `DateTime.Today.DayOfWeek` van. A nap magyar nevét `switch` kifejezés adja. (Segítség: a napok sorszáma 0-tól 6-ig tart, a maradékos osztás visszaforgatja.)
+5. **Közlekedési lámpa.** Készíts `Light` felsorolást (`Red`, `RedYellow`, `Green`, `Yellow`) és `Light Next(Light light)` metódust. Rajzold le előbb az állapotdiagramot. A program nyolc lépésen át írja ki a lámpa állapotát magyarul, a megfelelő színnel.
+6. **A robot útja.** Egy robot a (0, 0) pontból indul, és az `FFJJLLBFJ` betűsor szerint lép (`F`: fel, `L`: le, `J`: jobbra, `B`: balra). A meglátogatott pontokat `Point` rekordok listájában tárold. Melyik az első pont, ahová a robot másodszor is odalép, és hányadik lépésben?
+7. **Osztályzat.** Készíts `Grade` felsorolást (`Fail`, `Pass`, `Fair`, `Good`, `Excellent`) úgy, hogy a sorszámozás 1-től induljon: az első érték után írd oda, hogy `= 1`. Írj metódust, amely a százalékból osztályzatot ad a 2.1 feladat ponthatáraival, és egy másikat, amely a magyar nevét adja meg. Mit ír ki a `(int)Grade.Good`?
+8. **Létszámtartományok.** A `boardgames.csv` (9.3) minden játékához tartozik egy legkisebb és egy legnagyobb létszám. Készíts `PlayerRange(int Min, int Max)` rekordot, és számold meg szótárral (6.7), melyik tartomány hányszor fordul elő. Melyik a leggyakoribb?
+9. **Melyik típus?** Döntsd el, és indokold egy-egy mondatban, minek készítenéd el: bankszámla; GPS-koordináta; a tanuló egy tantárgyi jegye; kártyaszín (pikk, kőr, káró, treff); egy webáruház kosara; egy sakkfigura helye a táblán; a nyomtató állapota; pénzösszeg a pénznemével.
+10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `DayOfWeek` felsorolás leírását: melyik nap sorszáma a 0? Írj programot, amely kiírja mind a hét nap nevét és sorszámát (`Enum.GetValues`). Utána nézd meg a `ConsoleColor` leírását: hány értéke van, és melyik szín a 12-es? Ellenőrizd programmal is: `(ConsoleColor)12`.
+
+> **Vizsgaszemmel.** A konzolos vizsgafeladathoz jellemzően elég a megszokott adatosztály; struktúrát, rekordot vagy felsorolást akkor használj, ha biztosan megy. A fejezet három tanulsága viszont minden beolvasó és kereső programban számít.
+>
+> - **Minden sorhoz új objektum:** a beolvasó ciklusban a `new` a cikluson **belül** áll. Ha egyetlen objektumot töltesz fel újra meg újra, a lista minden eleme az utolsó sor adatait mutatja.
+> - **Adat szerint keress:** a listában a keresett **adatot** hasonlítsd össze (`item.Name == name`), ne egy frissen létrehozott objektumot keress a `Contains` metódussal.
+> - **A dátum és a szöveg nem változik meg magától:** a `date.AddDays(1);` és a `text.ToUpper();` eredményét el kell tenni (`date = date.AddDays(1);`).
+> - **Ellenőrizd a darabszámot:** ha egy megszámlálás gyanúsan kicsi, nézd meg, nincs-e kétféleképpen írva ugyanaz az érték a fájlban (kis- és nagybetű, szóköz a végén).
 
 <!-- pdf-page-break -->
 

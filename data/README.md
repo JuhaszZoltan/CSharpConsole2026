@@ -25,6 +25,8 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 |---|---|---|
 | `donations.csv` | 10.1–10.3, a 10. fejezet kapott programja | 15 adomány, `;` az elválasztó, **szándékosan hibás sorokkal**: szöveg az összeg helyén (6. sor), hiányzó mező (9.), nem létező dátum, november 31. (12.), negatív összeg (14.) |
 | `camp-registrations.csv` | 10.5 Tábori jelentkezések | 20 jelentkezés három turnusra, **szándékosan hibás sorokkal**: szöveg az összeg helyén (6. sor), hiányzó mező (9.), nem létező dátum, február 30. (11.), nem létező turnus (13.), üres név (16.), a díjnál nagyobb befizetés (17.); befizetés a határokon (0 és 48 000 Ft) |
+| `pizza-orders.csv` | 11.4 Rendelés állapota | 10 rendelés; az állapot a felsorolás angol neve; **két hibás állapottal**: elgépelt név (`Redy`, 8. sor) és kisbetűs név (`ready`, 11. sor); mind az öt állapot előfordul |
+| `parking.csv` | 11.5 Parkolóház | 30 parkolás egy napról, három járműtípus; **két hibás sorral**: ismeretlen típus (13. sor), nem létező szint (16. sor); időtartam a határon (pontosan 1, 2 és 3 óra; 1 óra 1 perc); többször használt helyek (az 1. szint 5. helyén három jármű); ugyanazon a helyen nincs két jármű egyszerre |
 
 ## 19–20. fejezet: egységbe zárás, statikus tagok
 

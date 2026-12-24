@@ -1,4 +1,4 @@
-# Adatgenerátor a jegyzet 10., 17., 25. és 29. fejezetéhez. Rögzített seed, kitalált adatok.
+# Adatgenerátor a jegyzet 10., 11., 17., 25. és 29. fejezetéhez. Rögzített seed, kitalált adatok.
 # Futtatás a jegyzet gyökeréből: python tools/gen_data_2.py
 import random, datetime
 SEED = 20261223
@@ -175,6 +175,26 @@ write('camp-registrations.csv', ['Nev,Szuletett,Turnus,Befizetve_Ft', 'Ács Bál
     'Kardos Milán,2011-08-19,3,48000', 'Lakatos Emma,2012-05-27,4,48000', 'Mohos Ádám,2013-10-03,2,48000', 'Nyári Zoé,2012-12-12,3,24000',
     ',2011-06-06,1,48000', 'Orosz Gréta,2013-03-08,2,60000', 'Pintér Áron,2011-09-15,1,0', 'Rigó Kata,2014-01-20,3,48000',
     'Sipos Dávid,2012-04-01,2,48000', 'Tordai Jázmin,2013-08-08,1,36000'])
+
+# ---------- 11.4 pizza-orders.csv (két hibás állapottal) ----------
+write('pizza-orders.csv', ['Azonosito,Pizza,Allapot', '101,Margherita,Delivered', '102,Hawaii,Delivered', '103,Songoku,Ready',
+    '104,Négysajtos,Preparing', '105,Margherita,Preparing', '106,Vegetáriánus,Cancelled', '107,Húsimádó,Redy', '108,Diavola,Received',
+    '109,Songoku,Received', '110,Tonhalas,ready'])
+
+# ---------- 11.5 parking.csv (két hibás sorral; a rendszámok kitaláltak) ----------
+PARKING = ['KLM-204,Car,1,5,06:48,08:15', 'RBX-771,Car,1,6,07:02,16:30', 'AAKP-318,Motorcycle,1,1,07:10,07:55', 'TZS-090,Van,2,14,07:15,09:15',
+    'HGF-512,Car,3,2,07:31,12:04', 'PLD-663,Car,1,7,07:40,08:41', 'AABD-147,Car,2,3,07:55,15:20', 'MNO-885,Car,1,5,08:20,10:05',
+    'ZXC-340,Van,2,15,08:32,11:47', 'JKL-026,Motorcycle,1,2,08:45,17:10', 'AAMC-552,Car,2,8,09:05,09:50', 'BNM-431,Truck,2,16,09:10,11:00',
+    'DFG-209,Car,2,14,09:40,13:05', 'VBN-615,Van,3,10,10:02,10:58', 'AAZT-880,Car,4,3,10:15,12:00', 'UIO-777,Car,1,5,10:30,18:45',
+    'ERT-354,Car,2,9,10:44,19:58', 'YXC-102,Motorcycle,3,1,11:05,11:35', 'SDF-476,Car,1,12,11:20,14:20', 'GHJ-833,Car,3,7,11:48,16:12',
+    'CVB-298,Car,2,8,12:10,12:40', 'QWE-918,Car,3,2,12:30,13:30', 'AAEK-061,Van,2,15,13:00,17:30', 'TGB-727,Car,3,3,14:05,15:50',
+    'OLP-183,Motorcycle,1,1,15:20,19:05', 'NHZ-469,Car,2,3,15:45,22:30', 'WER-540,Car,1,6,16:45,21:10', 'AARV-905,Car,1,13,17:15,18:15',
+    'IKM-312,Car,3,7,17:40,20:20', 'BGT-658,Van,2,16,18:05,18:25']
+rows = []
+for line in PARKING:
+    plate, kind, level, spot, arrived, left = line.split(',')
+    rows.append(f'{plate},{kind},{level},{spot},2026-10-05 {arrived},2026-10-05 {left}')
+write('parking.csv', ['Rendszam,Tipus,Szint,Hely,Erkezes,Tavozas'] + rows)
 
 # ---------- 25.1 albums.csv, albums-old.txt (ugyanaz az adat két alakban; a másodikban egy hibás sor) ----------
 write('albums.csv', ['Cim;Eloado;Ev;Perc', 'Hazafelé;Borostyán;2019;41', 'Papírhajó;Kavicsok;2021;38', 'Üres peron;Réz Angéla;2017;45',

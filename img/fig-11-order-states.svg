@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" role="img" aria-label="A rendelés állapotdiagramja: beérkezett, készül, átvehető, kiszállítva egymás után; a beérkezett és a készülő rendelés törölhető.">
+  <defs>
+    <marker id="arrow11s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506b"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .state { font-size: 13px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .hu { font-size: 11px; fill: #5d6878; text-anchor: middle; }
+      .label { font-size: 11px; fill: #5d6878; }
+      .box { fill: #ffffff; stroke: #5d6878; stroke-width: 1; }
+      .final { fill: #e6f0f4; stroke: #5d6878; stroke-width: 1; }
+      .go { fill: none; stroke: #14506b; stroke-width: 1.4; }
+      .cancel { fill: none; stroke: #14506b; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect class="box" x="14" y="44" width="136" height="48" rx="10"/>
+  <text class="mono state" x="82" y="65">Received</text>
+  <text class="sans hu" x="82" y="82">beérkezett</text>
+
+  <rect class="box" x="186" y="44" width="136" height="48" rx="10"/>
+  <text class="mono state" x="254" y="65">Preparing</text>
+  <text class="sans hu" x="254" y="82">készül</text>
+
+  <rect class="box" x="358" y="44" width="136" height="48" rx="10"/>
+  <text class="mono state" x="426" y="65">Ready</text>
+  <text class="sans hu" x="426" y="82">átvehető</text>
+
+  <rect class="final" x="530" y="44" width="136" height="48" rx="10"/>
+  <text class="mono state" x="598" y="65">Delivered</text>
+  <text class="sans hu" x="598" y="82">kiszállítva</text>
+
+  <rect class="final" x="186" y="164" width="136" height="48" rx="10"/>
+  <text class="mono state" x="254" y="185">Cancelled</text>
+  <text class="sans hu" x="254" y="202">törölve</text>
+
+  <path class="go" d="M 150 68 L 183 68" marker-end="url(#arrow11s)"/>
+  <path class="go" d="M 322 68 L 355 68" marker-end="url(#arrow11s)"/>
+  <path class="go" d="M 494 68 L 527 68" marker-end="url(#arrow11s)"/>
+  <text class="mono label" x="254" y="30" text-anchor="middle">Advance()</text>
+  <path class="go" d="M 166 34 L 166 62" stroke-width="0.8"/>
+  <path class="go" d="M 338 34 L 338 62" stroke-width="0.8"/>
+  <path class="go" d="M 166 34 L 218 34" stroke-width="0.8"/>
+  <path class="go" d="M 290 34 L 510 34" stroke-width="0.8"/>
+  <path class="go" d="M 510 34 L 510 62" stroke-width="0.8"/>
+
+  <path class="cancel" d="M 82 92 C 82 150, 120 188, 183 188" marker-end="url(#arrow11s)"/>
+  <path class="cancel" d="M 254 92 L 254 161" marker-end="url(#arrow11s)"/>
+  <text class="mono label" x="264" y="132">Cancel()</text>
+
+  <text class="sans label" x="358" y="180">folytonos nyíl: a rendelés továbblép</text>
+  <text class="sans label" x="358" y="198">szaggatott nyíl: a rendelést törlik</text>
+  <text class="sans label" x="358" y="216">színezett doboz: végállapot, innen nincs tovább</text>
+</svg>

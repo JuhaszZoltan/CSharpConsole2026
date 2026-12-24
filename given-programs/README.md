@@ -14,6 +14,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch08-shopping-cart.cs` | 08 – bevásárlókosár | – | – |
 | `ch09-hikes.cs` | 09 – túranapló | `hikes.txt` | – |
 | `ch10-donations.cs` | 10 – elnyelt hiba | `donations.csv` | – |
+| `ch11-tickets.cs` | 11 – hibajegyek | – | – |
 | `ch12-station.cs` | 12 – a pályaudvar adatai ciklussal | `trains.csv` | `Train` |
 | `ch13-train-info.cs` | 13 – járatinformáció | `trains.csv` | `Train` |
 | `ch14-top-list.cs` | 14 – a Nagyszínpad toplistája | `concerts.csv` | `Concert` |

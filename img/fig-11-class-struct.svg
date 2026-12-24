@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="A 11.1 feladat változói a 2. kérdés után: a c1 és a c2 változó ugyanarra a PointClass objektumra hivatkozik, az s1 és az s2 változó két külön PointStruct értéket tárol.">
+  <defs>
+    <marker id="arrow11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14506b"/>
+    </marker>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .name { font-size: 13px; fill: #1b2330; text-anchor: end; }
+      .prop { font-size: 11px; fill: #5d6878; }
+      .pval { font-size: 13px; fill: #1b2330; }
+      .type { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .panel { fill: #f3f5f8; stroke: #d9dee6; stroke-width: 1; }
+      .box { fill: #ffffff; stroke: #5d6878; stroke-width: 1; }
+      .head { fill: #e6f0f4; stroke: #5d6878; stroke-width: 1; }
+      .ref { fill: none; stroke: #14506b; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <!-- verem -->
+  <rect class="panel" x="10" y="30" width="310" height="250" rx="4"/>
+  <text class="sans title" x="22" y="22">Verem (stack): a változók</text>
+
+  <text class="sans note" x="64" y="56">osztály: a változóban hivatkozás van</text>
+  <text class="mono name" x="52" y="84">c1</text>
+  <rect class="box" x="64" y="64" width="100" height="30" rx="2"/>
+  <circle cx="114" cy="79" r="3.5" fill="#14506b"/>
+  <text class="mono name" x="52" y="122">c2</text>
+  <rect class="box" x="64" y="102" width="100" height="30" rx="2"/>
+  <circle cx="114" cy="117" r="3.5" fill="#14506b"/>
+
+  <text class="sans note" x="64" y="172">struktúra: a változóban maga az adat van</text>
+  <text class="mono name" x="52" y="200">s1</text>
+  <rect class="box" x="64" y="180" width="90" height="30" rx="2"/>
+  <rect class="box" x="154" y="180" width="90" height="30" rx="2"/>
+  <text class="mono prop" x="74" y="199">X</text>
+  <text class="mono pval" x="104" y="200">1</text>
+  <text class="mono prop" x="164" y="199">Y</text>
+  <text class="mono pval" x="194" y="200">2</text>
+  <text class="mono name" x="52" y="238">s2</text>
+  <rect class="box" x="64" y="218" width="90" height="30" rx="2"/>
+  <rect class="box" x="154" y="218" width="90" height="30" rx="2"/>
+  <text class="mono prop" x="74" y="237">X</text>
+  <text class="mono pval" x="104" y="238" font-weight="700">5</text>
+  <text class="mono prop" x="164" y="237">Y</text>
+  <text class="mono pval" x="194" y="238">2</text>
+  <text class="sans note" x="64" y="266">két változó, két külön érték</text>
+
+  <!-- halom -->
+  <rect class="panel" x="380" y="30" width="290" height="250" rx="4"/>
+  <text class="sans title" x="392" y="22">Halom (heap): az objektumok</text>
+
+  <text class="sans note" x="446" y="56">két változó, egy objektum</text>
+  <rect class="head" x="446" y="64" width="184" height="24"/>
+  <text class="mono type" x="456" y="81">PointClass</text>
+  <rect class="box" x="446" y="88" width="184" height="54"/>
+  <text class="mono prop" x="456" y="107">X</text>
+  <text class="mono pval" x="540" y="107" font-weight="700">5</text>
+  <text class="mono prop" x="456" y="131">Y</text>
+  <text class="mono pval" x="540" y="131">2</text>
+
+  <!-- hivatkozások -->
+  <path class="ref" d="M 114 79 C 250 79, 360 84, 443 96" marker-end="url(#arrow11)"/>
+  <path class="ref" d="M 114 117 C 250 117, 360 116, 443 112" marker-end="url(#arrow11)"/>
+</svg>
