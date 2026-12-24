@@ -19661,7 +19661,7 @@ class Ticket
 | **Törzsfeladatok** | 24.1, 24.2, 24.3, 24.4, 24.5 |
 | **Becsült idő** | kb. 9 tanóra |
 
-A 23. fejezetben egy listába sokféle objektum került, de mindnek közös őse volt. Közös ős azonban nincs mindig. Egy sas és egy drón egyaránt repül, mégsem egyfajta dolog. Egy termék és egy versenyző egyaránt sorba rendezhető, de semmi más közük egymáshoz. Ráadásul egy osztálynak csak egy őse lehet (21.1), és az sokszor már foglalt.
+A 23. fejezetben egy listába sokféle objektum került, de mindnek közös őse volt. Közös ős azonban nincs mindig. Egy sas és egy drón egyaránt repül, mégsem egyfajta dolog. Egy termék és egy versenyző egyaránt sorba rendezhető, de semmi más közük egymáshoz. Ráadásul egy osztálynak csak egy őse lehet (21.3), és az sokszor már foglalt.
 
 Az ősosztály azt mondja meg, **mi** valami: a teherautó jármű. Az **interfész** (interface) azt, hogy **mit tud**: rendezhető, szállít, repül. Az interfész szerződés: felsorolja, milyen tagjai vannak annak, aki vállalja, de egyiket sem írja meg. Aki vállalja, annak mindet meg kell írnia; cserébe minden olyan kód elfogadja, amely ezt a szerződést várja.
 
@@ -19927,8 +19927,9 @@ Mindkét szakasz:
 | Repülés | Hápi 22,5; Hóka 24,0; Vihar 30,0; D-7 40,0 perc |
 | Úszás | Jégcsap 12,0; Hápi 30,0; Hóka 40,0 perc |
 | Mindkét szakasz | Hápi 52,5 perc, Hóka 64,0 perc |
+| A táv is egész szám, és az időt így számolod: `km / speed * 60` | Hápi ideje `0,0 perc`: két egész szám hányadosa egész (1.5). A táv legyen `double` |
 | `class Heron : IFlyer, Animal` | fordítási hiba (`CS1722`): az ősnek kell elöl állnia |
-| Két saját osztályból: `class Goose : FlyingAnimal, SwimmingAnimal` | fordítási hiba (`CS1721`), mint a 21.1 feladatban |
+| Két saját osztályból: `class Goose : FlyingAnimal, SwimmingAnimal` | fordítási hiba (`CS1721`), mint a 21.3 feladatban |
 | A `Duck` osztályból törlöd a `SwimSpeed` tulajdonságot | fordítási hiba (`CS0535`) |
 | `IFlyer flyer = new Penguin("Jégcsap");` | fordítási hiba (`CS0266`): a pingvin nem vállalta ezt a szerződést |
 | `Console.WriteLine(entrants[0].Name);` | fordítási hiba (`CS1061`): az `object` típusnak nincs `Name` tagja |
@@ -20093,7 +20094,7 @@ szolgáltatás,díszcsomagolás,590,1,-
   …
   díszcsomagolás                  1 db     590 Ft  szolgáltatás
 3. feladat: a kosár értéke 110 880 Ft
-4. feladat: a csomag tömege 10,30 kg (7 darabból, a dobozzal együtt)
+4. feladat: a csomag tömege 10,30 kg (6 tétel és a doboz)
 5. feladat:
   futár           4 140 Ft
   posta           3 490 Ft
@@ -20110,7 +20111,7 @@ szolgáltatás,díszcsomagolás,590,1,-
 > - Mi közös minden tételben? Az az ősbe kerül. „Tétel” önmagában nincs a kosárban: az ős legyen absztrakt, és vele a fajta neve is.
 > - A tételeket az összegük szerint kell rendezni, a legnagyobbal kezdve. A szerződést elég az ősnek vállalnia (24.1); azonos összegnél a név döntsön.
 > - Tömege csak a terméknek van, és a doboznak, amely nem is tétel. Ami bennük közös, az nem ős, hanem képesség: `IShippable` interfész egyetlen `WeightKg` tulajdonsággal.
-> - A csomag egy `List<IShippable>` lista: a kosár szállítható tételei (`OfType`) és egy doboz.
+> - A csomag egy `List<IShippable>` lista: a kosár szállítható tételei (`OfType`) és egy doboz. Egy tétel egy elem: a tömegében a darabszám is benne van.
 > - A 24.2 osztályai úgy használhatók, ahogy vannak: nekik mindegy, honnan jön a tömeg.
 > - Az objektumokat a fájl soraiból külön metódus hozza létre, `switch` kifejezéssel (23.5).
 
@@ -20119,7 +20120,7 @@ szolgáltatás,díszcsomagolás,590,1,-
 1. Olvasd be a kosarat egy listába. Írd ki, hány tétel van benne, és fajtánként hány.
 2. Írd ki a tételeket összeg szerint csökkenő sorrendben (`Sort()`): név, darab, összeg, fajta.
 3. Mennyi a kosár értéke összesen?
-4. Mennyi a csomag tömege a dobozzal együtt, és hány darabból áll?
+4. Mennyi a csomag tömege a dobozzal együtt, és hány tétel kerül bele?
 5. Mely szállítási módok viszik el a csomagot, és mennyiért? Melyik a legolcsóbb?
 6. Mennyi a fizetendő összeg a legolcsóbb szállítással?
 7. Hány e-könyv van a kosárban, és mennyi az összméretük?
@@ -20131,7 +20132,7 @@ szolgáltatás,díszcsomagolás,590,1,-
 |---|---|
 | 1. feladat | 11 tétel: 6 termék, 3 e-könyv, 2 szolgáltatás |
 | 2. feladat | elöl a monitor (52 900 Ft), a végén a díszcsomagolás; a két 2 990 Ft-os e-könyv közül a `Hálózatok röviden` áll elöl |
-| 3. és 4. feladat | `110 880 Ft`; `10,30 kg`, 7 darabból |
+| 3. és 4. feladat | `110 880 Ft`; `10,30 kg` (6 tétel és a doboz) |
 | 5. és 6. feladat | futár 4 140 Ft, posta 3 490 Ft; a csomagautomata már nem viszi el; fizetendő `114 370 Ft` |
 | 7. és 8. feladat | 3 e-könyv, `36,0 MB`; a másolópapír (2 csomag, 4,6 kg) |
 | A dobozt kifelejted a csomagból | `9,90 kg`; a legolcsóbb a csomagautomata (1 290 Ft), a fizetendő `112 170 Ft` |
