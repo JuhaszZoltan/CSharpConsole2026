@@ -17306,6 +17306,7 @@ A győztes: Bátor, 30 életerővel, 7 kör alatt.
 | `mage.Heal(50);` a főprogramban | fordítási hiba (`CS0122`) |
 | `Health = MaxHealth;` a `Mage` egyik metódusában | fordítási hiba (`CS0272`) |
 | A `Heal` elé `protected` helyett `private` kerül | a `Mage` nem fordul le (`CS0122`) |
+| `enemy.Heal(10);` a `Mage` `TakeTurn` metódusában | fordítási hiba (`CS1540`): a védett tagot a `Mage` csak `Mage` típusú változón át éri el, a `Character` típusú ellenfélen nem |
 | `warrior.TakeDamage(-50);` | `ArgumentOutOfRangeException`. Ellenőrzés nélkül ez kívülről hívható gyógyítás lenne |
 
 **Továbbfejlesztési lehetőségek:**
@@ -17325,13 +17326,13 @@ A győztes: Bátor, 30 életerővel, 7 kör alatt.
 Az eszközök:
   Device     INF-0031  szerver  2020
   Computer   INF-0104  A12      2021, 16 GB memória
-  Laptop     INF-0153  tanári   2023, 8 GB memória, 1,38 kg
+  Laptop     INF-0153  tanári   2023, 16 GB memória, 1,38 kg
   Projector  INF-0077  A12      2019, 3200 lumen
 A laptop ősei: Laptop : Computer : Device : Object
 A 42 ősei: Int32 : ValueType : Object
 Egy kivétel ősei: FormatException : SystemException : Exception : Object
 Bármi lehet object:
-  Laptop     INF-0153  tanári   2023, 8 GB memória, 1,38 kg
+  Laptop     INF-0153  tanári   2023, 16 GB memória, 1,38 kg
   Int32      42
   String     leltár
   Double     3,5
@@ -17398,7 +17399,7 @@ Bármi lehet object:
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A laptop sora | `INF-0153  tanári   2023, 8 GB memória, 1,38 kg`: három `ToString` közös munkája |
+| A laptop sora | `INF-0153  tanári   2023, 16 GB memória, 1,38 kg`: három `ToString` közös munkája |
 | Ideiglenes kiírás mindhárom konstruktor elejére (`Console.Write("[Device]");` és társai), majd `new Laptop(…)` | `[Device][Computer][Laptop]` |
 | A laptop ősei | `Laptop : Computer : Device : Object` |
 | A `42` ősei | `Int32 : ValueType : Object`: a struktúrák (11.1) is az `object` leszármazottai |
@@ -17500,13 +17501,13 @@ Másold át a 21.3 feladat négy osztályát. A beolvasáshoz írj `CreateDevice
 | 3. és 4. feladat | `144 GB`; `INF-0162` (1,24 kg) |
 | 6. feladat | öt eszköz: egy projektor és négy 4 GB-os gép, köztük egy laptop (`INF-0090`) |
 | 7. feladat: `INF-0122`, `INF-0170`, `INF-9999` | `laptop: …`; `projektor: …`; `Nincs ilyen eszköz.` |
-| A `TypeName` metódusban a `Computer` ágat a `Laptop` ág elé teszed | az `INF-0122` megnevezése `asztali gép` |
+| A `TypeName` metódus `if` láncában a `Computer` vizsgálatát a `Laptop` elé teszed | az `INF-0122` megnevezése `asztali gép` |
 | `Laptop laptop = (Laptop)devices[0];` | lefordul, de futás közben `InvalidCastException`: a lista első eleme asztali gép |
 | `Projector projector = (Projector)lightest;` (a `lightest` típusa `Laptop`) | fordítási hiba (`CS0030`): laptopból sosem lehet projektor |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Most már megválaszolható a 21.1 feladatból kimaradt két kérdés: típusonként hány jármű van, és hány ülőhely van összesen a személyautókban?
+- Termenként mennyi memória van összesen a számítógépekben? (A laptop is számítógép, a projektornak viszont nincs memóriája.)
 - Írd ki a 2023 előtt vásárolt laptopokat tömeg szerint növekvő sorrendben.
 
 ---
@@ -17571,7 +17572,7 @@ telek,Szélmalom,1200,7900000,nem
 
 1. Olvasd be a hirdetéseket egy listába. Hány hirdetés van, és típusonként hány?
 2. Írd ki az összes hirdetést ár szerint növekvő sorrendben.
-3. Mennyi az átlagos négyzetméterár a lakásoknál, és mennyi a házaknál? (Egy hirdetés négyzetméterára egész forint; az átlagot is egészre kerekítve írd ki.)
+3. Mennyi az átlagos négyzetméterár a lakásoknál, és mennyi a házaknál? (Egy hirdetés négyzetméterárát egész osztással számold, a törtrész elmarad; az átlagot egészre kerekítve írd ki.)
 4. Melyik ház telke a legnagyobb?
 5. Hány lakás van a földszinten, és melyik van a legmagasabban?
 6. Mely telkek közművesek? Írd ki a területüket és a négyzetméterárukat is.
