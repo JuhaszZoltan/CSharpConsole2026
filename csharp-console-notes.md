@@ -1081,13 +1081,13 @@ Az 1. fejezet programjai felülről lefelé, minden sort pontosan egyszer hajtot
 **Minta kimenet:**
 
 ```text
-Pontszám (0–100): «73»
+Pontszám (0-100): «73»
 Jegy: 4 (jó)
 ```
 
 <!-- színek: 2:1-34 piros -->
 ```text
-Pontszám (0–100): «101»
+Pontszám (0-100): «101»
 A pontszám 0 és 100 között legyen.
 ```
 
@@ -1348,18 +1348,18 @@ Legalább 5 km-es edzés: 3
 
 <!-- színek: 2:3-35 piros; 4:3-35 piros; 6:3-35 piros; 9:3-34 piros; 11:3-34 piros -->
 ```text
-Hány napra kéred (1–14)? «0»
+Hány napra kéred (1-14)? «0»
   1 és 14 közötti egész számot írj!
-Hány napra kéred (1–14)? «15»
+Hány napra kéred (1-14)? «15»
   1 és 14 közötti egész számot írj!
-Hány napra kéred (1–14)? «hét»
+Hány napra kéred (1-14)? «hét»
   1 és 14 közötti egész számot írj!
-Hány napra kéred (1–14)? «7»
-Hány darabot (1–5)? «6»
+Hány napra kéred (1-14)? «7»
+Hány darabot (1-5)? «6»
   1 és 5 közötti egész számot írj!
-Hány darabot (1–5)? «0»
+Hány darabot (1-5)? «0»
   1 és 5 közötti egész számot írj!
-Hány darabot (1–5)? «2»
+Hány darabot (1-5)? «2»
 2 db, 7 napra: 49 000 Ft
 ```
 
@@ -1372,7 +1372,7 @@ A hibaüzenetek pirosak.
 > bool valid;
 > do
 > {
->     Console.Write("Hány napra kéred (1–14)? ");
+>     Console.Write("Hány napra kéred (1-14)? ");
 >     valid = int.TryParse(Console.ReadLine(), out days) && days >= 1 && days <= 14;
 >     if (!valid)
 >     {
@@ -1394,7 +1394,7 @@ A hibaüzenetek pirosak.
 > while (!int.TryParse(text, out pieces) || pieces < 1 || pieces > 5)
 > {
 >     Console.WriteLine("  1 és 5 közötti egész számot írj!");
->     Console.Write("Hány darabot (1–5)? ");
+>     Console.Write("Hány darabot (1-5)? ");
 >     text = Console.ReadLine();
 > }
 > ```
@@ -1439,17 +1439,17 @@ A hibaüzenetek pirosak.
 
 <!-- színek: 6:3-19 piros; 12:1-31 zöld -->
 ```text
-Tipp (1–50): «25»
+Tipp (1-50): «25»
   A gondolt szám nagyobb.
-Tipp (1–50): «40»
+Tipp (1-50): «40»
   A gondolt szám kisebb.
-Tipp (1–50): «harminc»
+Tipp (1-50): «harminc»
   Egész számot írj!
-Tipp (1–50): «31»
+Tipp (1-50): «31»
   A gondolt szám nagyobb.
-Tipp (1–50): «36»
+Tipp (1-50): «36»
   A gondolt szám nagyobb.
-Tipp (1–50): «37»
+Tipp (1-50): «37»
 Eltaláltad: 37. Tippek száma: 5
 ```
 
@@ -1669,7 +1669,7 @@ Alapműveletek gyakorlása
   2. Kivonás
   3. Szorzás
   4. Osztás
-Válassz menüpontot (1–4): «1»
+Válassz menüpontot (1-4): «1»
  1. 20 + 44 = «64»
     helyes
  2. 34 + 3 = «37»
@@ -1762,7 +1762,7 @@ int score;
 bool valid;
 do                                                          // hátultesztelő: legalább egyszer lefut
 {
-    Console.Write($"Pontszám (0–{MaxScore}): ");
+    Console.Write($"Pontszám (0-{MaxScore}): ");
     valid = int.TryParse(Console.ReadLine(), out score)
         && score >= 0 && score <= MaxScore;                 // összetett feltétel
 } while (!valid);
@@ -2165,15 +2165,15 @@ A felsorolás címsora cián.
 
 <!-- színek: 3:3-23 piros; 5:3-35 piros; 11:1-18 sárga -->
 ```text
-1. tipp (1–90): «7»
-2. tipp (1–90): «7»
+1. tipp (1-90): «7»
+2. tipp (1-90): «7»
   Ezt már megtippelted.
-2. tipp (1–90): «91»
+2. tipp (1-90): «91»
   1 és 90 közötti egész számot írj!
-2. tipp (1–90): «13»
-3. tipp (1–90): «42»
-4. tipp (1–90): «88»
-5. tipp (1–90): «55»
+2. tipp (1-90): «13»
+3. tipp (1-90): «42»
+4. tipp (1-90): «88»
+5. tipp (1-90): «55»
 Kihúzott számok: 7, 13, 42, 55, 80
 Találatok száma: 4
 ```
@@ -2246,7 +2246,7 @@ Sor és szék (például 3 5; Enter: vége): «3 5»
 Sor és szék (például 3 5; Enter: vége): «1 1»
 Sor és szék (például 3 5; Enter: vége): «5 8»
 Sor és szék (például 3 5; Enter: vége): «6 1»
-  Hibás hely. A sor 1–5, a szék 1–8.
+  Hibás hely. A sor 1-5, a szék 1-8.
 Sor és szék (például 3 5; Enter: vége): «3 6»
 Sor és szék (például 3 5; Enter: vége): «»
 
@@ -2469,7 +2469,7 @@ A gyorshajtók sora sárga. Ha nem volt gyorshajtó, az erről szóló sor zöld
 
 <!-- színek: 1:1-32 cián; 5:3-34 sárga; 9:1-21 cián -->
 ```text
-Angol–magyar szótárfüzet (4 szó)
+Angol-magyar szótárfüzet (4 szó)
 Angol szó (Enter: vége): «mouse»
   mouse: egér
 Angol szó (Enter: vége): «printer»
@@ -2816,7 +2816,7 @@ Hossza: 28 karakter
 Nagybetűvel: HOLNAP IS   ESNI FOG AZ ESŐ?
 Kisbetűvel: holnap is   esni fog az eső?
 Visszafelé: ?őse za gof inse   si panloH
-Az „e” betűk száma: 2
+Az 'e' betűk száma: 2
 Szavak száma: 6
 Mondattípus: kérdő
 ```
@@ -3065,7 +3065,7 @@ Anagramma
 
 <!-- színek: 2:1-27 piros; 3:1-27 piros -->
 ```text
-Hány jelszót kérsz (1–10)? «0»
+Hány jelszót kérsz (1-10)? «0»
 1 és 10 közötti számot írj: «három»
 1 és 10 közötti számot írj: «4»
  1. !793h1ab  (2. próbálkozásra)
@@ -3127,7 +3127,7 @@ Hány jelszót kérsz (1–10)? «0»
 Mondatok száma: 5
 A leghosszabb mondat (17 szó): A matrózok a hullámokat figyelték, a kapitány a térképet nézte, a szakács pedig  már a vacsorán gondolkodott
 Átlagosan 7,4 szó egy mondatban
-Szerepel-e a „hullám” szó: igen
+Szerepel-e a 'hullám' szó: igen
 ```
 
 A szöveg (a programban egy konstans; a „pedig” után szándékosan két szóköz áll):
@@ -3374,7 +3374,7 @@ string name = fields[0];
 Console.WriteLine($"{name.Length} karakter, első: {name[0]}, utolsó: {name[^1]}");
 Console.WriteLine($"Vezetéknév: {name[..name.IndexOf(' ')]}");  // tartomány: [..vége)
 Console.WriteLine($"Nagybetűvel: {name.ToUpper()}");           // új szöveg, name változatlan
-Console.WriteLine($"Van benne „nn”: {name.Contains("nn")}");
+Console.WriteLine($"Van benne 'nn': {name.Contains("nn")}");
 
 StringBuilder builder = new();                    // sok hozzáfűzéshez
 foreach (char c in name)
@@ -3387,7 +3387,7 @@ foreach (char c in name)
 Console.WriteLine($"Monogram: {builder}");
 ```
 
-A program kimenete: `3 mező, a név: Kovács Anna`, `11 karakter, első: K, utolsó: a`, `Vezetéknév: Kovács`, `Nagybetűvel: KOVÁCS ANNA`, `Van benne „nn”: True`, `Monogram: K.A.`.
+A program kimenete: `3 mező, a név: Kovács Anna`, `11 karakter, első: K, utolsó: a`, `Vezetéknév: Kovács`, `Nagybetűvel: KOVÁCS ANNA`, `Van benne 'nn': True`, `Monogram: K.A.`.
 
 ## Mit ír ki?
 
@@ -3513,18 +3513,18 @@ Az eddigi programjaid felülről lefelé futottak, és ha valamit kétszer kelle
 
 <!-- színek: 1:1-24 cián; 2:1-24 cián; 6:4-12 zöld; 9:4-24 piros; 11:1-33 piros; 13:1-35 piros; 14:4-12 zöld; 15:1-36 sárga -->
 ```text
-Hullámvasút – beléptetés
+Hullámvasút - beléptetés
 ========================
-Hány fő áll a sorban (1–6)? «3»
-1. fő életkora (3–99): «12»
-1. fő magassága (cm, 80–220): «151»
+Hány fő áll a sorban (1-6)? «3»
+1. fő életkora (3-99): «12»
+1. fő magassága (cm, 80-220): «151»
    Felülhet.
-2. fő életkora (3–99): «8»
-2. fő magassága (cm, 80–220): «145»
+2. fő életkora (3-99): «8»
+2. fő magassága (cm, 80-220): «145»
    Sajnos nem ülhet fel.
-3. fő életkora (3–99): «húsz»
+3. fő életkora (3-99): «húsz»
 3 és 99 közötti egész számot írj: «35»
-3. fő magassága (cm, 80–220): «250»
+3. fő magassága (cm, 80-220): «250»
 80 és 220 közötti egész számot írj: «182»
    Felülhet.
 Felülhet: 2 fő, nem ülhet fel: 1 fő.
@@ -3536,7 +3536,7 @@ A cím cián, a `Felülhet.` zöld, a `Sajnos nem ülhet fel.` és a hibás vál
 >
 > ```csharp
 > WriteLineColored("   Felülhet.", ConsoleColor.Green);                   // hívás
-> int visitors = ReadInt("Hány fő áll a sorban (1–6)? ", 1, 6);         // hívás; az eredmény változóba kerül
+> int visitors = ReadInt("Hány fő áll a sorban (1-6)? ", 1, 6);         // hívás; az eredmény változóba kerül
 >
 > static void WriteLineColored(string text, ConsoleColor color)         // fej
 > {                                                                     // törzs
@@ -3596,7 +3596,7 @@ A cím cián, a `Felülhet.` zöld, a `Sajnos nem ülhet fel.` és a hibás vál
 
 - Írj `bool AskYesNo(string question)` metódust, amely `i` vagy `n` választ fogad el, és a program a végén kérdezze meg, jön-e még egy csoport.
 - Emeld ki a döntést egy `bool CanRide(int age, int height)` metódusba (5.3).
-- Írj `void PrintTitle(string title)` metódust, amely ciánnal kiírja a címet, alá az `=` jeleket. A főprogramban így egyetlen hívás marad: `PrintTitle("Hullámvasút – beléptetés");`.
+- Írj `void PrintTitle(string title)` metódust, amely ciánnal kiírja a címet, alá az `=` jeleket. A főprogramban így egyetlen hívás marad: `PrintTitle("Hullámvasút - beléptetés");`.
 
 > **Háttér: az első alprogramok**
 >
@@ -3621,10 +3621,10 @@ A cím cián, a `Felülhet.` zöld, a `Sajnos nem ülhet fel.` és a hibás vál
 4: jó
 5: jeles
 6: érvénytelen osztályzat
-„január”: a(z) 1. hónap
-„Május”: a(z) 5. hónap
-„ december ”: a(z) 12. hónap
-„Smarch”: nincs ilyen hónap
+'január': a(z) 1. hónap
+'Május': a(z) 5. hónap
+' december ': a(z) 12. hónap
+'Smarch': nincs ilyen hónap
 ```
 
 Az ismeretlen hónap sora piros.
@@ -3672,11 +3672,11 @@ Az ismeretlen hónap sora piros.
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A minta kimenet | 0 és 6: `érvénytelen osztályzat`; `„ december ”`: 12. hónap |
+| A minta kimenet | 0 és 6: `érvénytelen osztályzat`; `' december '`: 12. hónap |
 | A `_` ág nélkül | figyelmeztetés: `CS8509`; futáskor a `GradeName(0)` hívásnál `SwitchExpressionException` (*Unmatched value was 0.*) |
 | A `MonthNumber` utolsó sorában `i + 1` helyett `i` | minden hónap eggyel kisebb, a január `nincs ilyen hónap` lesz |
-| Töréspont a `while` sorára, majd **F10** többször, a `„Május”` névnél | az `i` 0-ról 4-re nő, ott a ciklus megáll: megvan a találat, a hátralevő hét hónapot nem nézi meg |
-| A ciklus feltételében felcseréled a két felét: `months[i] != cleaned && i < months.Length` | a `„Smarch”` névnél futási hiba: `IndexOutOfRangeException`. A létező hónapokra jól működik, ezért könnyű nem észrevenni |
+| Töréspont a `while` sorára, majd **F10** többször, a `'Május'` névnél | az `i` 0-ról 4-re nő, ott a ciklus megáll: megvan a találat, a hátralevő hét hónapot nem nézi meg |
+| A ciklus feltételében felcseréled a két felét: `months[i] != cleaned && i < months.Length` | a `'Smarch'` névnél futási hiba: `IndexOutOfRangeException`. A létező hónapokra jól működik, ezért könnyű nem észrevenni |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -3762,11 +3762,11 @@ A két eredmény sárga; a hibaüzenetek pirosak.
 **Minta kimenet:**
 
 ```text
-nappali      4 × 3,5 m: kerület 15,0 m, terület 14,00 m²
-gyerekszoba  3,2 × 2,8 m: kerület 12,0 m, terület 8,96 m²
-konyha       5,5 × 4 m: kerület 19,0 m, terület 22,00 m²
-Összes alapterület: 44,96 m²
-Ugyanez out paraméterekkel (nappali): 15,0 m, 14,00 m²
+nappali      4 × 3,5 m: kerület 15,0 m, terület 14,00 m2
+gyerekszoba  3,2 × 2,8 m: kerület 12,0 m, terület 8,96 m2
+konyha       5,5 × 4 m: kerület 19,0 m, terület 22,00 m2
+Összes alapterület: 44,96 m2
+Ugyanez out paraméterekkel (nappali): 15,0 m, 14,00 m2
 ```
 
 > **Új elem: több visszatérési érték (tuple és `out`)**
@@ -3889,7 +3889,7 @@ Az eredeti szó: INFORMATIKA
 **Minta kimenet:**
 
 ```text
-Pozitív egész szám (1–100000): «360»
+Pozitív egész szám (1-100000): «360»
 Osztói (24 db): 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360
 Nem prímszám.
 Prímek 50-ig: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
@@ -4046,11 +4046,11 @@ kávé     vegyes hangrendű
 <!-- színek: 9:1-30 sárga -->
 ```text
 Add meg az időpontot!
-Év (1901–2100): «2026»
-Hónap (1–12): «12»
-Nap (1–31): «9»
-Óra (0–23): «19»
-Perc (0–59): «30»
+Év (1901-2100): «2026»
+Hónap (1-12): «12»
+Nap (1-31): «9»
+Óra (0-23): «19»
+Perc (0-59): «30»
 2026. nem szökőév, 365 napos.
 Ez az év 343. napja.
 Az évből eddig 93,92% telt el.
@@ -4075,7 +4075,7 @@ Az utolsó sor sárga. Ez a fejezet záró feladata: új elem nincs benne, a met
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | 2026. 12. 09. 19:30 | 343. nap, 93,92% |
-| 2024. 02. `30`, majd `29`, 12:00 | a 30-at nem fogadja el (`Nap (1–29)`, piros újrakérdezés); 60. nap, 16,26% |
+| 2024. 02. `30`, majd `29`, 12:00 | a 30-at nem fogadja el (`Nap (1-29)`, piros újrakérdezés); 60. nap, 16,26% |
 | 2026. 01. 01. 0:00 | 1. nap, 0,00% |
 | 2024. 07. 02. 0:00 | 184. nap, 50,00%: a szökőév pontosan fele |
 | 2100. 12. 31. 23:59 | `nem szökőév` (100-zal osztható, 400-zal nem); 100,00%, mert a hiányzó egy perc két tizedesjegyre kerekítve eltűnik |
@@ -4572,7 +4572,7 @@ A legtöbb nála magasabb diák (15 fő) a 18. sorszámú diák előtt áll.
 
 Van 10 éves, helyezése: 53.
 Van-e kiskorú (14 év alatti): igen
-Van-e fiatalkorú (14–17 éves): igen
+Van-e fiatalkorú (14-17 éves): igen
 Mindenki elmúlt 12 éves: nem
 A nagykorúak (84 fő) átlagéletkora: 49,4 év
 ```
@@ -4757,16 +4757,16 @@ Nagybetűvel: ALMA KÖRTE SZILVA BARACK MEGGY NARANCSSÁRGA SZŐLŐ
 
 <!-- színek: 4:1-32 piros; 5:1-32 piros; 18:1-22 sárga -->
 ```text
-1. jegy (1–5, 0: vége): «5»
-2. jegy (1–5, 0: vége): «4»
-3. jegy (1–5, 0: vége): «6»
+1. jegy (1-5, 0: vége): «5»
+2. jegy (1-5, 0: vége): «4»
+3. jegy (1-5, 0: vége): «6»
 0 és 5 közötti egész számot írj: «kettő»
 0 és 5 közötti egész számot írj: «2»
-4. jegy (1–5, 0: vége): «5»
-5. jegy (1–5, 0: vége): «3»
-6. jegy (1–5, 0: vége): «4»
-7. jegy (1–5, 0: vége): «5»
-8. jegy (1–5, 0: vége): «0»
+4. jegy (1-5, 0: vége): «5»
+5. jegy (1-5, 0: vége): «3»
+6. jegy (1-5, 0: vége): «4»
+7. jegy (1-5, 0: vége): «5»
+8. jegy (1-5, 0: vége): «0»
 Bevitt jegyek: 7 db, átlag: 4,00
 Leggyengébb: 2, legjobb: 5
 1:  (0)
@@ -5004,7 +5004,7 @@ Az eredménylista címsora cián, a három dobogós sora sárga.
 Egyik szám sem jött ki pontosan 20 alkalommal.
 Legtöbbször: 6 (26 db), legkevesebbszer: 3 (12 db)
 Minden számot legalább 10-szer dobott: igen
-Az első ismétlődés: 3–4. dobás (6).
+Az első ismétlődés: 3-4. dobás (6).
 ```
 
 Ez a fejezet záró feladata: az eddigi tételek egy adatsoron. Mielőtt kódolsz, írd fel minden kérdés mellé, melyik tétel kell hozzá.
@@ -5451,7 +5451,7 @@ Mindkettőre jár (3): Bence, Dani, Gréta
 Legalább az egyikre jár (10): Anna, Bence, Csilla, Dani, Emese, Feri, Gréta, Hanna, Imre, Janka
 Csak robotikára jár (4): Anna, Csilla, Emese, Feri
 Csak sakkra jár (3): Hanna, Imre, Janka
-Ellenőrzés: 7 + 6 − 3 = 10, rendben.
+Ellenőrzés: 7 + 6 - 3 = 10, rendben.
 ```
 
 Az ellenőrző sor zöld, ha a létszámok stimmelnek, és piros, ha nem.
@@ -5496,9 +5496,9 @@ Az ellenőrző sor zöld, ha a létszámok stimmelnek, és piros, ha nem.
 |---|---|
 | A fenti adatok | a minta kimenet: 3 közös név, 10 név összesen, 4 és 3 „csak” |
 | A sakk névsorában `"Bence"` helyett `"bence"` | `Mindkettőre jár (2): Dani, Gréta`; az összes név 11, köztük `Bence` és `bence` is: a `Contains` megkülönbözteti a kis- és nagybetűt |
-| Az `Union` metódusból kiveszed a `Contains` vizsgálatot | `Legalább az egyikre jár (13)`: Bence, Dani és Gréta kétszer szerepel; az ellenőrző sor piros: `7 + 6 − 3 = 13, ez hibás!` |
+| Az `Union` metódusból kiveszed a `Contains` vizsgálatot | `Legalább az egyikre jár (13)`: Bence, Dani és Gréta kétszer szerepel; az ellenőrző sor piros: `7 + 6 - 3 = 13, ez hibás!` |
 | A „csak robotika” hívásában felcseréled a két argumentumot | a „Csak robotikára jár” sorban a csak sakkra járók állnak (3 név): a különbségnél számít a sorrend |
-| A sakk névsora üres (`List<string> chess = [];`) | a metszet üres, az unió és a „csak robotika” a teljes robotikanévsor; `7 + 0 − 0 = 7, rendben.` |
+| A sakk névsora üres (`List<string> chess = [];`) | a metszet üres, az unió és a „csak robotika” a teljes robotikanévsor; `7 + 0 - 0 = 7, rendben.` |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -5889,7 +5889,7 @@ Az első 81 éves indexe: zártan -1, ugróutasítással -1: egyezik
 Van-e 14 év alatti: zártan True, ugróutasítással True: egyezik
 Prímek száma 1000-ig: zártan 168, ugróutasítással 168: egyezik
 A nagykorúak életkorának összege: zártan 4153, ugróutasítással 4153: egyezik
-Melyik életkort keresed (8–80)? «abc»
+Melyik életkort keresed (8-80)? «abc»
 8 és 80 közötti egész számot írj: «99»
 8 és 80 közötti egész számot írj: «15»
 Van 15 éves, helyezése: 38.
@@ -7010,30 +7010,30 @@ Rendelni kell:
 
 <!-- színek: 1:1-72 cián; 4:1-29 zöld; 6:1-72 cián; 9:1-34 piros; 11:1-72 cián; 14:1-31 piros; 24:1-72 cián -->
 ```text
-1 – lista, 2 – kölcsönzés, 3 – visszahozás, 4 – statisztika, 0 – kilépés
+1 - lista, 2 - kölcsönzés, 3 - visszahozás, 4 - statisztika, 0 - kilépés
 Választás: «2»
-Sorszám (1–6): «2»
+Sorszám (1-6): «2»
 Kikölcsönözve: Egri csillagok
 
-1 – lista, 2 – kölcsönzés, 3 – visszahozás, 4 – statisztika, 0 – kilépés
+1 - lista, 2 - kölcsönzés, 3 - visszahozás, 4 - statisztika, 0 - kilépés
 Választás: «2»
-Sorszám (1–6): «2»
+Sorszám (1-6): «2»
 Ez a könyv már ki van kölcsönözve.
 
-1 – lista, 2 – kölcsönzés, 3 – visszahozás, 4 – statisztika, 0 – kilépés
+1 - lista, 2 - kölcsönzés, 3 - visszahozás, 4 - statisztika, 0 - kilépés
 Választás: «3»
-Sorszám (1–6): «5»
+Sorszám (1-6): «5»
 Ez a könyv nincs kikölcsönözve.
 …
 Választás: «1»
-1. Molnár Ferenc: A Pál utcai fiúk (1907) – kölcsönözve
-2. Gárdonyi Géza: Egri csillagok (1899) – kölcsönözve
+1. Molnár Ferenc: A Pál utcai fiúk (1907) - kölcsönözve
+2. Gárdonyi Géza: Egri csillagok (1899) - kölcsönözve
 3. Madách Imre: Az ember tragédiája (1861)
 4. Móricz Zsigmond: Légy jó mindhalálig (1920)
-5. Jókai Mór: A kőszívű ember fiai (1869) – kölcsönözve
+5. Jókai Mór: A kőszívű ember fiai (1869) - kölcsönözve
 6. Fekete István: Tüskevár (1957)
 
-1 – lista, 2 – kölcsönzés, 3 – visszahozás, 4 – statisztika, 0 – kilépés
+1 - lista, 2 - kölcsönzés, 3 - visszahozás, 4 - statisztika, 0 - kilépés
 Választás: «4»
 Kint van: 3 könyv, bent: 3
 Legtöbbször kölcsönözték: A Pál utcai fiúk (1 alkalommal)
@@ -7043,7 +7043,7 @@ Ez a fejezet záró feladata: osztály konstruktorral, `ToString`-gel és állap
 
 **Működés:**
 
-1. A `Book` osztály: `Title`, `Author`, `Year`, `IsBorrowed`, `BorrowCount`; konstruktor a címmel, a szerzővel és az évvel; `ToString` (kölcsönzött könyvnél ` – kölcsönözve` a végén).
+1. A `Book` osztály: `Title`, `Author`, `Year`, `IsBorrowed`, `BorrowCount`; konstruktor a címmel, a szerzővel és az évvel; `ToString` (kölcsönzött könyvnél ` - kölcsönözve` a végén).
 2. `bool Borrow()`: ha a könyv kint van, `false`; különben kikölcsönzöttre állítja, növeli a számlálót, és `true`. `bool Return()` hasonlóan.
 3. A `Program.cs`-ben a lista és a menü: `do`–`while` ciklus, benne `switch` utasítás. A sorszámot a `ReadInt` kéri be (1-től a könyvek számáig), a könyv a `books[sorszám - 1]`. A menü sora cián, a sikeres művelet üzenete zöld, az elutasításé piros.
 4. A statisztika egy ciklusban: megszámlálás (kint lévők) és szélsőérték (legtöbbször kölcsönzött). Ha még senki nem kölcsönzött, azt írd ki.
@@ -7443,7 +7443,7 @@ A kórusnak 12 tagja van.
 
 <!-- színek: 1:1-70 cián; 5:1-42 sárga -->
 ```text
-Tóparti strand, a víz hőmérséklete reggel 8 órakor, 2026. július 1–21.
+Tóparti strand, a víz hőmérséklete reggel 8 órakor, 2026. július 1-21.
 Mérések száma: 21
 Átlag: 24,2 °C
 Legalább 24 fokos reggelek: 12
@@ -7518,7 +7518,7 @@ Várépítők,2,5,90,14990,8.4
 
 ```text
 1. Játékok száma: 16
-2. A legdrágább: Űrkikötő (1–4 fő, 120 perc, 21 990 Ft, 8,9)
+2. A legdrágább: Űrkikötő (1-4 fő, 120 perc, 21 990 Ft, 8,9)
 3. Ketten is játszható: 12 játék
 4. Átlagos értékelés: 7,46
 5. Legfeljebb egyórás játékok:
@@ -7709,7 +7709,7 @@ K101,ütvefúró,2026-09-03,2026-09-03,3500
 ```text
 1. Kölcsönzések száma: 20
 2. Összes bevétel: 351 000 Ft
-3. A leghosszabb kölcsönzés: K111, parkettacsiszoló, 8 nap (2026. 10. 12. – 2026. 10. 19.)
+3. A leghosszabb kölcsönzés: K111, parkettacsiszoló, 8 nap (2026. 10. 12. - 2026. 10. 19.)
 4. Októberben kiadott eszközök: 8
 5. Hétvégén visszahozott eszközök:
    K103 utánfutó (09. 13., vasárnap)
@@ -7856,6 +7856,16 @@ Piaci Nap,2,4,30,6490,7.0
 >
 > Bővebben: [Encoding](https://learn.microsoft.com/dotnet/api/system.text.encoding), [Encoding](https://csharptutorial.hu/docs/hellovilag-hellocsharp/9-fajl-es-konyvtar-kezeles/encoding/)
 
+> **Jó tudni: a konzolablaknak is van kódolása**
+>
+> A Windows konzolablaka alaphelyzetben egy régi, 256 jelből álló táblával dolgozik (magyar nyelvű gépen ez a 852-es kódlap). A magyar ékezetes betűk benne vannak, sok más jel nincs. A hosszú gondolatjelből (–) kiíráskor rövid kötőjel lesz, a magyar idézőjelből („ ”) egyenes idézőjel, a négyzet jeléből (²) sima 2; a három pont egyetlen karakterként (…) nyom nélkül eltűnik. A jegyzet programjai ezért csak olyan jelet írnak ki, amely ebben a táblában megvan: kötőjelet, három külön pontot, `m2`-t.
+>
+> Ha a programodnak más jel is kell (például az euró jele), ez legyen az első utasítása:
+>
+> ```csharp
+> Console.OutputEncoding = System.Text.Encoding.UTF8;
+> ```
+
 **Működés:**
 
 1. Új projektet készíts; a `Game` osztályt és a beolvasást a 9.3 feladatból vedd át. A fejlécsort most ne dobd el, hanem tedd el egy változóba.
@@ -7901,8 +7911,8 @@ Piaci Nap,2,4,30,6490,7.0
 Beolvasva a CSV-fájlból: 16 játék
 Mentve: games.json
 Visszaolvasva a JSON-fájlból: 16 játék
-Az első: Kincses Sziget (2–4 fő, 45 perc, 8 990 Ft, 7,8)
-Az utolsó: Szüret (1–5 fő, 90 perc, 21 990 Ft, 8,6)
+Az első: Kincses Sziget (2-4 fő, 45 perc, 8 990 Ft, 7,8)
+Az utolsó: Szüret (1-5 fő, 90 perc, 21 990 Ft, 8,6)
 ```
 
 A létrejövő `games.json` eleje:
@@ -8741,7 +8751,7 @@ Fájl neve (Enter: camp-registrations.csv): «»
 2. Létszám turnusonként: 1. turnus: 6, 2. turnus: 3, 3. turnus: 5
 3. Befizetve: 480 000 Ft, hátralék: 192 000 Ft
 4. A legfiatalabb jelentkező: Rigó Kata (2014. 01. 20.)
-5. Melyik turnus névsora kell (1–3)? «négy»
+5. Melyik turnus névsora kell (1-3)? «négy»
 1 és 3 közötti egész számot írj: «4»
 1 és 3 közötti egész számot írj: «2»
    Bakos Lilla (hátralék: 24 000 Ft)
@@ -9371,17 +9381,17 @@ Console.WriteLine($"7. {structSeats.Contains(y)} {structSeats.IndexOf(y)}");
 3.  . . . . . . . .
 4.  X . . . . . . .
 5.  . . . . . . . .
-Sor (1–5, 0: vége): «2»
-Szék (1–8): «4»
+Sor (1-5, 0: vége): «2»
+Szék (1-8): «4»
   A 2. sor 4. széke foglalt.
-Sor (1–5, 0: vége): «4»
-Szék (1–8): «1»
+Sor (1-5, 0: vége): «4»
+Szék (1-8): «1»
   A 4. sor 1. széke foglalt.
   A mellette lévő 2. szék szabad.
-Sor (1–5, 0: vége): «4»
-Szék (1–8): «2»
+Sor (1-5, 0: vége): «4»
+Szék (1-8): «2»
   Lefoglalva: Seat { Row = 4, Number = 2 }
-Sor (1–5, 0: vége): «0»
+Sor (1-5, 0: vége): «0»
     1 2 3 4 5 6 7 8
 1.  . . . . . . . .
 2.  . . . X X . . .
@@ -9597,10 +9607,10 @@ RBX-771,Car,1,6,2026-10-05 07:02,2026-10-05 16:30
 2. Típusonként: motorkerékpár: 4, személyautó: 19, kisteherautó: 5
 3. Bevétel: 44 500 Ft; a leghosszabb parkolás: RBX-771, 9 óra 28 perc
 4. Használt helyek: 18; a legforgalmasabb: 1. szint 5. hely (3 jármű)
-5. Szint (1–3): «2»
-   Hely (1–20): «14»
-   TZS-090 (kisteherautó), 07:15–09:15
-   DFG-209 (személyautó), 09:40–13:05
+5. Szint (1-3): «2»
+   Hely (1-20): «14»
+   TZS-090 (kisteherautó), 07:15-09:15
+   DFG-209 (személyautó), 09:40-13:05
 6. A hosszú parkolások listája elkészült: parking-long.txt (5 sor)
 ```
 
@@ -11170,19 +11180,19 @@ Fordulo,Datum,Hazai,Vendeg,HazaiGol,VendegGol,Nezok
 1. feladat: 30 mérkőzés
 2. feladat: volt gól nélküli mérkőzés
 3. feladat: minden mérkőzésen volt legalább 100 néző
-4. feladat: az első vendéggyőzelem: 1. forduló, 08. 15.: Rétköz SK – Homokhát SC 1:2
-5. feladat: a Bükkalja FC utolsó hazai mérkőzése: 10. forduló, 10. 17.: Bükkalja FC – Tiszakanyar SE 2:0
-6. feladat: az egyetlen mérkőzés 1000-nél több nézővel: 6. forduló, 09. 19.: Homokhát SC – Rétköz SK 5:4 (1240 néző)
+4. feladat: az első vendéggyőzelem: 1. forduló, 08. 15.: Rétköz SK - Homokhát SC 1:2
+5. feladat: a Bükkalja FC utolsó hazai mérkőzése: 10. forduló, 10. 17.: Bükkalja FC - Tiszakanyar SE 2:0
+6. feladat: az egyetlen mérkőzés 1000-nél több nézővel: 6. forduló, 09. 19.: Homokhát SC - Rétköz SK 5:4 (1240 néző)
 7. feladat: volt legalább négygólos győzelem
-8. feladat: a legtöbb gól: 6. forduló, 09. 19.: Homokhát SC – Rétköz SK 5:4 (9 gól)
+8. feladat: a legtöbb gól: 6. forduló, 09. 19.: Homokhát SC - Rétköz SK 5:4 (9 gól)
 9. feladat: az első gól nélküli mérkőzés a(z) 2. fordulóban volt
 10. feladat: csapat neve: «Homokhát SC»
-    Az első hazai győzelem: 5. forduló, 09. 12.: Homokhát SC – Vadvirág TE 4:0
+    Az első hazai győzelem: 5. forduló, 09. 12.: Homokhát SC - Vadvirág TE 4:0
 ```
 
 **Működés:**
 
-1. Készíts `Match` osztályt: `Round`, `Date`, `Home`, `Away`, `HomeGoals`, `AwayGoals`, `Spectators`; számított tulajdonság: `Goals` (a mérkőzés összes gólja). A `ToString()` a mintában látható alakot adja: `1. forduló, 08. 15.: Rétköz SK – Homokhát SC 1:2`. Olvasd be a fájlt, és írd ki a mérkőzések számát.
+1. Készíts `Match` osztályt: `Round`, `Date`, `Home`, `Away`, `HomeGoals`, `AwayGoals`, `Spectators`; számított tulajdonság: `Goals` (a mérkőzés összes gólja). A `ToString()` a mintában látható alakot adja: `1. forduló, 08. 15.: Rétköz SK - Homokhát SC 1:2`. Olvasd be a fájlt, és írd ki a mérkőzések számát.
 2. Volt-e gól nélküli mérkőzés?
 3. Igaz-e, hogy minden mérkőzésen volt legalább 100 néző?
 4. Melyik volt az idény első vendéggyőzelme?
@@ -12368,7 +12378,7 @@ Pénteken és szombaton is fellép (7):
 Pénteken igen, szombaton nem (8):
   Búzavirág Banda, Cserebogár, Kék Bolygó, Kontraszt, Piccola Luna, Static Garden, Tengerszem, Villanyfény
 Pénteken vagy szombaton fellép: 23 előadó
-Ellenőrzés: 15 + 15 − 7 = 23
+Ellenőrzés: 15 + 15 - 7 = 23
 Mindhárom napon fellép: Los Girasoles, Mákvirág
 Csak vasárnap lép fel: Parázs, Velvet Harbour, Zápor
 ```
@@ -12418,7 +12428,7 @@ Csak vasárnap lép fel: Parázs, Velvet Harbour, Zápor
 | Pénteken és szombaton is | 7 előadó, névsorban az első az Árnyékbokszoló |
 | Pénteken igen, szombaton nem | 8 előadó |
 | Felcseréled: `saturday.Except(friday)` | szintén 8 előadó, de mások: DJ Tücsök, Éjjeli Őrjárat, Kaltwasser, Mare Blu, Neon Liget, Northern Lanterns, Öreg Híd, Rozsda |
-| Az unió és az ellenőrző sor | 23 előadó; `15 + 15 − 7 = 23` |
+| Az unió és az ellenőrző sor | 23 előadó; `15 + 15 - 7 = 23` |
 | Mindhárom napon | Los Girasoles, Mákvirág |
 | Csak vasárnap | Parázs, Velvet Harbour, Zápor |
 | A csak vasárnap fellépőket így számolod: `sunday.Except(friday.Union(saturday))` | ugyanaz a három név: „se pénteken, se szombaton” annyi, mint „a kettő uniójában nincs benne” |
@@ -12458,7 +12468,7 @@ Előadók
   Csak a Nagyszínpadon: 6, csak a Tóparti színpadon: 9
   Pontosan az egyiken: 15 (a másik képlettel is 15)
   Névsorban az első három: DJ Tücsök, Éjjeli Őrjárat, Kaltwasser
-  Ellenőrzés: 11 + 14 − 2 · 5 = 15
+  Ellenőrzés: 11 + 14 - 2 * 5 = 15
   Halmazzal (HashSet): 15
 ```
 
@@ -12517,10 +12527,10 @@ Előadók
 |---|---|
 | Műfajok csak az egyik színpadon | öt műfaj; a pop hiányzik, mert az mindkettőn szól |
 | Előadók pontosan az egyik színpadon | 15, mindkét képlettel |
-| Az ellenőrző sor | `11 + 14 − 2 · 5 = 15` |
+| Az ellenőrző sor | `11 + 14 - 2 * 5 = 15` |
 | A `mainSet.Count` értéke a `SymmetricExceptWith` előtt és után | előtte 11, utána 15: a hívás magát a halmazt alakította át |
 | Az első képletben felcseréled a két színpadot | ugyanaz a 15 előadó; névsorba rendezve ugyanaz a lista |
-| Az előadók névsorából elhagyod a `Distinct` hívást | `Nagyszínpad: 15`, az ellenőrző sor `15 + 15 − 2 · 5 = 20`, pedig a helyes érték 15: létszámokkal csak ismétlődés nélküli névsoron lehet számolni |
+| Az előadók névsorából elhagyod a `Distinct` hívást | `Nagyszínpad: 15`, az ellenőrző sor `15 + 15 - 2 * 5 = 20`, pedig a helyes érték 15: létszámokkal csak ismétlődés nélküli névsoron lehet számolni |
 | Egy sorozat szimmetrikus különbsége önmagával | üres sorozat |
 
 **Továbbfejlesztési lehetőségek:**
@@ -12650,11 +12660,11 @@ Rekorddal: mindkét napon 7, a két napon összesen 23 előadó
 Péntek és szombat együtt: 30 fellépés, 23 előadó
 
 Nagyszínpad, július 17.
-  17:00–18:00 Static Garden
-  18:30–20:15 Villanyfény
-  20:00–21:30 Mákvirág
-  21:45–23:30 Hajnali Járat
-  23:30–00:45 Kék Bolygó
+  17:00-18:00 Static Garden
+  18:30-20:15 Villanyfény
+  20:00-21:30 Mákvirág
+  21:45-23:30 Hajnali Járat
+  23:30-00:45 Kék Bolygó
 Váltások:
   Static Garden és Villanyfény: 30 perc szünet
   Villanyfény és Mákvirág: 15 perc átfedés!
@@ -13534,7 +13544,7 @@ elektronikus (10 koncert)
    külföldi: 12 fellépés, átlagosan 2 990 néző
 3. A koncertek mérete:
    kicsi (1000 fő alatt): 15
-   közepes (1000–4999 fő): 16
+   közepes (1000-4999 fő): 16
    nagy (legalább 5000 fő): 14
 4. Naponta és színpadonként:
    07. 17. Akusztik sátor    2 300 néző
@@ -15651,12 +15661,12 @@ A feladatokban továbbra is minden osztály, rekord és felsorolás külön fáj
 
 ```text
 A mai foglalások:
-  08:00–08:30  Fehér Zalán (30 perc)
-  08:15–09:00  Cseh Anna (45 perc)
-  09:30–10:00  Barta Olivér (30 perc)
-  10:00–10:30  Dudás Bence (30 perc)
-  10:30–12:00  Erdős Dóra (90 perc)
-  11:45–12:00  Gál Hanna (15 perc)
+  08:00-08:30  Fehér Zalán (30 perc)
+  08:15-09:00  Cseh Anna (45 perc)
+  09:30-10:00  Barta Olivér (30 perc)
+  10:00-10:30  Dudás Bence (30 perc)
+  10:30-12:00  Erdős Dóra (90 perc)
+  11:45-12:00  Gál Hanna (15 perc)
 Ütközések:
   Fehér Zalán és Cseh Anna
   Erdős Dóra és Gál Hanna
@@ -15680,7 +15690,7 @@ Foglalások száma: 6
 >     }
 >     if (minutes < 15 || minutes > 180)
 >     {
->         throw new ArgumentOutOfRangeException(nameof(minutes), minutes, "A hossz 15–180 perc lehet.");
+>         throw new ArgumentOutOfRangeException(nameof(minutes), minutes, "A hossz 15-180 perc lehet.");
 >     }
 >     Guest = guest;
 >     Start = start;
@@ -15708,7 +15718,7 @@ Foglalások száma: 6
 1. `Appointment` osztály: `Guest`, `Start` (`TimeOnly`, 12.1) és `Minutes`, mindhárom csak olvasható. Az `End` számított tulajdonság: a kezdés és a hossz összege (`AddMinutes`). A `DefaultMinutes` konstans értéke 30.
 2. A teljes konstruktor (`guest`, `start`, `minutes`) ellenőriz: üres névre `ArgumentException`, 15 percnél rövidebb vagy 180 percnél hosszabb foglalásra `ArgumentOutOfRangeException` jár (10.3).
 3. Két rövidebb konstruktor: az egyik nevet és kezdést kap (a foglalás 30 perces), a másik nevet és egy egész órát (a foglalás kerek órakor kezdődik, és 30 perces). Mindkettő `this(…)` hívással épít egy másikra, a törzsük üres.
-4. `bool OverlapsWith(Appointment other)`: két foglalás akkor ütközik, ha mindkettő előbb kezdődik, mint ahogy a másik véget ér. A `ToString` alakja: `08:15–09:00  Cseh Anna (45 perc)`.
+4. `bool OverlapsWith(Appointment other)`: két foglalás akkor ütközik, ha mindkettő előbb kezdődik, mint ahogy a másik véget ér. A `ToString` alakja: `08:15-09:00  Cseh Anna (45 perc)`.
 5. A főprogram egy listában létrehozza a minta kimenetben látható hat foglalást (használd mindhárom konstruktort), és kiírja őket. Utána minden párt megvizsgál, és kiírja az ütközőket: két egymásba ágyazott `for` ciklus kell hozzá, a belső az `i + 1` indextől indul, így minden pár egyszer kerül sorra.
 6. Végül két hibás foglalással próbálkozik (egy 5 perces és egy üres nevű). Mindkettőt külön `try`–`catch` védi, és a hibás paraméter nevét írja ki (`ex.ParamName`, 10.3).
 
@@ -15740,7 +15750,7 @@ Foglalások száma: 6
 **Továbbfejlesztési lehetőségek:**
 
 - A szalon 8-tól 18 óráig van nyitva: foglalás csak ekkor kezdődhet és érhet véget. Hány helyen kell ehhez módosítanod?
-- Rendezd a foglalásokat kezdés szerint, és írd ki a közöttük maradt szabad időket is (például `09:00–09:30 szabad`).
+- Rendezd a foglalásokat kezdés szerint, és írd ki a közöttük maradt szabad időket is (például `09:00-09:30 szabad`).
 
 ---
 
@@ -16698,7 +16708,7 @@ Bevétel: 8 130 Ft, ebből esti: 2 730 Ft
 5 km, eredmények:
   1. FZ  Fehér Zalán       18:45
   2. CA  Cseh Anna         19:02
-  3. SB  Szentgyörgyvári…  20:03
+  3. SB  Szentgyörgyvá...  20:03
   4. BO  Barta Olivér      21:57
   5. ED  Erdős Dóra        25:58
 Az első és az utolsó között: 7:13
@@ -16735,7 +16745,7 @@ True
 2. `FormatExtensions` statikus osztály, benne négy bővítő metódus:
    - `ToClock` (`int`): `1125` → `18:45`;
    - `Initials` (`string`): a név szavainak kezdőbetűi: `Fehér Zalán` → `FZ`;
-   - `Shorten` (`string`, plusz a megengedett hossz): a hosszabb szöveg végére `…` kerül úgy, hogy az eredmény éppen a megengedett hosszú legyen;
+   - `Shorten` (`string`, plusz a megengedett hossz): a hosszabb szöveg végére három pont (`...`) kerül úgy, hogy az eredmény éppen a megengedett hosszú legyen;
    - `Spread` (`List<int>`): a legnagyobb és a legkisebb elem különbsége.
 3. Az öt eredmény: Fehér Zalán 1125, Cseh Anna 1142, Szentgyörgyvári Boglárka 1203, Barta Olivér 1317, Erdős Dóra 1558 másodperc. A főprogram idő szerint növekvő sorrendben írja ki őket: helyezés, monogram, a név legfeljebb 16 karakteren, idő.
 4. Írd ki az első és az utolsó idő különbségét, majd az átlagos időt, mindkettőt `perc:másodperc` alakban.
@@ -16746,7 +16756,7 @@ True
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | Az öt eredmény | a fenti lista; a különbség 7:13, az átlag 21:09 |
-| `Szentgyörgyvári Boglárka` 16 karakteren | `Szentgyörgyvári…`: 15 betű és a `…` karakter |
+| `Szentgyörgyvári Boglárka` 16 karakteren | `Szentgyörgyvá...`: 13 betű és a három pont |
 | `"Cseh Anna".Shorten(16)` | változatlan |
 | `65.ToClock()`, illetve `600.ToClock()` | `1:05`, illetve `10:00` |
 | A két utolsó sor | `True`, `True` |
@@ -17184,9 +17194,9 @@ teherautó,AI WD-154,Iveco,2018,1500
 ```text
 1. feladat: 14 jármű
 2. feladat:
-  AC BB-928  Honda          2022  motor, 125 cm³
+  AC BB-928  Honda          2022  motor, 125 cm3
   AV VF-556  Kia            2016  személyautó, 9 ülés
-  AI BS-594  Honda          2018  motor, 650 cm³
+  AI BS-594  Honda          2018  motor, 650 cm3
   AI WD-154  Iveco          2018  teherautó, 1500 kg teherbírás
   AN KZ-113  Opel           2023  személyautó, 5 ülés
   AC RB-812  Škoda          2019  személyautó, 5 ülés
@@ -17196,7 +17206,7 @@ teherautó,AI WD-154,Iveco,2018,1500
   AY VP-407  Iveco          2015  teherautó, 3501 kg teherbírás
   AN KY-607  Ford           2016  személyautó, 9 ülés
   AZ GP-673  Suzuki         2019  személyautó, 5 ülés
-  AT WA-780  Yamaha         2024  motor, 125 cm³
+  AT WA-780  Yamaha         2024  motor, 125 cm3
   AK CE-768  Dacia          2020  személyautó, 9 ülés
 3. feladat: a legrégebbi (2015): AY VP-407
 4. feladat: 8 évnél idősebb: 4 jármű
@@ -17580,31 +17590,31 @@ telek,Szélmalom,1200,7900000,nem
 ```text
 1. feladat: 20 hirdetés: 8 lakás, 7 ház, 5 telek
 2. feladat:
-  Szélmalom   1200 m²     7,9 M Ft  telek, közmű nélkül
-  Kőhíd        940 m²    11,9 M Ft  telek, közmű nélkül
-  Szélmalom   3400 m²    12,8 M Ft  telek, közmű nélkül
-  Kőhíd        850 m²    14,5 M Ft  telek, közműves
+  Szélmalom   1200 m2     7,9 M Ft  telek, közmű nélkül
+  Kőhíd        940 m2    11,9 M Ft  telek, közmű nélkül
+  Szélmalom   3400 m2    12,8 M Ft  telek, közmű nélkül
+  Kőhíd        850 m2    14,5 M Ft  telek, közműves
   …
-  Nyárliget    165 m²   118,5 M Ft  ház, 830 m² telekkel
+  Nyárliget    165 m2   118,5 M Ft  ház, 830 m2 telekkel
 3. feladat: átlagos négyzetméterár: lakás 629 741 Ft, ház 509 137 Ft
-4. feladat: a legnagyobb telkű ház: Szélmalom, 2100 m²
+4. feladat: a legnagyobb telkű ház: Szélmalom, 2100 m2
 5. feladat: 2 földszinti lakás; a legmagasabban: Nyárliget, 7. emelet
 6. feladat: közműves telkek:
-  Kőhíd, 850 m², 17 058 Ft/m²
-  Nyárliget, 620 m², 38 548 Ft/m²
+  Kőhíd, 850 m2, 17 058 Ft/m2
+  Nyárliget, 620 m2, 38 548 Ft/m2
 7. feladat:
   Kőhíd      7 hirdetés, átlagár 35,6 M Ft
   Nyárliget  7 hirdetés, átlagár 60,6 M Ft
   Szélmalom  6 hirdetés, átlagár 23,4 M Ft
 8. feladat: mennyi pénzed van (millió Ft)? «25»
-  Kőhíd         47 m²    24,9 M Ft  lakás, 1. emelet
-  Szélmalom     78 m²    24,8 M Ft  ház, 980 m² telekkel
-  Nyárliget    620 m²    23,9 M Ft  telek, közműves
-  Szélmalom     58 m²    19,9 M Ft  lakás, 1. emelet
-  Kőhíd        850 m²    14,5 M Ft  telek, közműves
-  Szélmalom   3400 m²    12,8 M Ft  telek, közmű nélkül
-  Kőhíd        940 m²    11,9 M Ft  telek, közmű nélkül
-  Szélmalom   1200 m²     7,9 M Ft  telek, közmű nélkül
+  Kőhíd         47 m2    24,9 M Ft  lakás, 1. emelet
+  Szélmalom     78 m2    24,8 M Ft  ház, 980 m2 telekkel
+  Nyárliget    620 m2    23,9 M Ft  telek, közműves
+  Szélmalom     58 m2    19,9 M Ft  lakás, 1. emelet
+  Kőhíd        850 m2    14,5 M Ft  telek, közműves
+  Szélmalom   3400 m2    12,8 M Ft  telek, közmű nélkül
+  Kőhíd        940 m2    11,9 M Ft  telek, közmű nélkül
+  Szélmalom   1200 m2     7,9 M Ft  telek, közmű nélkül
 ```
 
 > **Kapaszkodó: tervezés öröklődéssel**
@@ -20530,7 +20540,7 @@ Zsebrádió - Két megálló (2012), 39 perc
 **Minta kimenet:**
 
 ```text
-albums-old.txt, 3. sor: nem „Előadó - Cím (év), hossz perc” alakú
+albums-old.txt, 3. sor: nem 'Előadó - Cím (év), hossz perc' alakú
 8 album:
   Négy Évszak: Hóesés (2009), 47 perc
   Velvet Moon: Satellites (2011), 61 perc
@@ -21320,7 +21330,7 @@ static void PrintFare(int km)
 4. **Szállítás, tesztekkel.** A 24.2 feladat három szállítási módjához írj teszteket az „Ellenőrizd” táblázat alapján: a posta sávhatárai (2 és 10 kg), a súlyhatárok (10, 20 és 30 kg), és a futár felfelé kerekítése (0,5 kg).
 5. **Kockajáték, tesztekkel.** A 24.4 feladat `Game` osztályát teszteld próbakockával (`ScriptedDice`): a 6, 6, 6, 2 dobások után Anna a győztes; a 3, 4 dobások után még nincs győztes; a játék vége után a `PlayTurn` kivételt dob. Mely típusoknak kell nyilvánosnak lenniük? A pontszámot most csak a kör szövegéből lehet kiolvasni: mivel bővítenéd az osztályt, hogy könnyebb legyen tesztelni?
 6. **Oda-vissza.** A 25.1 feladat továbbfejlesztésében az `AlbumParser.ToCsv` metódus sort készít egy albumból. Írj tesztet arra, hogy a `FromCsv(ToCsv(album))` ugyanazokat az adatokat adja vissza, mint amiből kiindultál. Miért nem kell ehhez a teszthez fájl? Mi történik, ha egy album címében pontosvessző van?
-7. **Szállítási díjak könyvtárból.** A 24.2 feladat interfésze és három osztálya költözzön `Shipping.Core` osztálykönyvtárba. Hivatkozzon rá az eredeti program és egy új: díjtáblázat 1, 5, 10, 20 és 30 kg-ra, mindhárom szállítási móddal; ahol a mód nem viszi el a csomagot, gondolatjel álljon.
+7. **Szállítási díjak könyvtárból.** A 24.2 feladat interfésze és három osztálya költözzön `Shipping.Core` osztálykönyvtárba. Hivatkozzon rá az eredeti program és egy új: díjtáblázat 1, 5, 10, 20 és 30 kg-ra, mindhárom szállítási móddal; ahol a mód nem viszi el a csomagot, kötőjel álljon.
 8. **Ötöslottó.** `Lottery.Draw(Random random)`: öt különböző szám 1 és 90 között, növekvő sorrendben. A számokat nem tudod előre, a metódus mégis tesztelhető: öt szám van, mind különböző, mind 1 és 90 közé esik (`Assert.True(feltétel)`), és ugyanaz a mag kétszer ugyanazt adja.
 9. **Tesztelhető-e?** Döntsd el mindegyikről, tesztelhető-e úgy, ahogy van; ha nem, mit változtatnál rajta? (a) `static int Age(int birthYear) => DateTime.Now.Year - birthYear;` (b) `static double Average(List<int> marks) => marks.Average();` (c) `static void PrintTotal(List<int> prices)`, amely kiírja az összeget; (d) `static int ReadPositive()`, amely addig kérdez, amíg pozitív számot nem kap; (e) `static int RollTwo() => Random.Shared.Next(1, 7) + Random.Shared.Next(1, 7);`
 10. **Keresd meg!** A Microsoft Learn [Unit testing best practices](https://learn.microsoft.com/dotnet/core/testing/unit-testing-best-practices) oldala öt tulajdonságot sorol fel a jó egységtesztről. Melyek ezek? Melyiket sérti az a teszt, amelynek az eredménye a pillanatnyi időtől függ?
@@ -22059,7 +22069,7 @@ Választás: «2»
 Választás: «3»
   Eszköz kódja: «S3»
   Visszahozás (óó:pp): «14:25»
-  S3: 12:10–14:25, 5 megkezdett fél óra, 7 000 Ft.
+  S3: 12:10-14:25, 5 megkezdett fél óra, 7 000 Ft.
 Választás: «3»
   Eszköz kódja: «S1»
   A(z) S1 nincs kint.
@@ -22602,10 +22612,10 @@ A 2.5 feladat számkitalálójában ügyes stratégiával legfeljebb 6 tipp elé
 ```text
 Keresett rajtszám: «173»
 Lineáris keresés: 11 lépés
-1. lépés: 1–15. hely, középen (8.) 152 áll: ez kisebb, jobbra megyünk
-2. lépés: 9–15. hely, középen (12.) 180 áll: ez nagyobb, balra megyünk
-3. lépés: 9–11. hely, középen (10.) 167 áll: ez kisebb, jobbra megyünk
-4. lépés: 11–11. hely, középen (11.) 173 áll: megvan
+1. lépés: 1-15. hely, középen (8.) 152 áll: ez kisebb, jobbra megyünk
+2. lépés: 9-15. hely, középen (12.) 180 áll: ez nagyobb, balra megyünk
+3. lépés: 9-11. hely, középen (10.) 167 áll: ez kisebb, jobbra megyünk
+4. lépés: 11-11. hely, középen (11.) 173 áll: megvan
 Bináris keresés: 4 lépés, a rajtszám helye: 11.
 ```
 
@@ -22661,7 +22671,7 @@ Bináris keresés: 4 lépés, a rajtszám helye: 11.
 | `150` (nincs ilyen rajtszám) | lineárisan 15, binárisan 4 lépés; `nincs ilyen rajtszám` |
 | `100`, majd `300` | mindkétszer 4 lépés; a vizsgált rész a tömb elején, illetve a végén fogy el |
 | A tömbben megcseréled a 104-et és a 203-at, és a `203`-at keresed | `nincs ilyen rajtszám`, pedig a szám benne van. Rendezetlen tömbön a bináris keresés hibaüzenet nélkül téved |
-| `low = middle + 1` helyett `low = middle`, keresett szám: `203` | a program nem áll meg: a `14–15. hely` sor ismétlődik (Ctrl+C). A `+ 1` és a `- 1` gondoskodik róla, hogy a rész minden lépésben rövidüljön |
+| `low = middle + 1` helyett `low = middle`, keresett szám: `203` | a program nem áll meg: a `14-15. hely` sor ismétlődik (Ctrl+C). A `+ 1` és a `- 1` gondoskodik róla, hogy a rész minden lépésben rövidüljön |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -22688,7 +22698,7 @@ Módszer                            Találat         Lépés        Idő
 Lineáris, rendezetlen tömbön           247   377 085 991   429,1 ms
 Lineáris, rendezett tömbön             247   251 042 794   286,2 ms
 Bináris, rendezett tömbön              247         9 740     0,6 ms
-Halmaz (Contains)                      247             –     1,1 ms
+Halmaz (Contains)                      247             -     1,1 ms
 A rendezetlen tömb rendezése (Array.Sort): 165,1 ms
 ```
 
@@ -23136,11 +23146,11 @@ F(90) ciklussal: 2 880 067 194 370 816 120
 <!-- színek: 8:1-14 cián -->
 ```text
 Kiinduló sorrend: 762 715 801 715 698 845 733 770
-1–8. hely felosztva: 762 715 715 698 733 [770] 801 845
-  1–5. hely felosztva: 715 715 698 [733] 762
-    1–3. hely felosztva: [698] 715 715
-      2–3. hely felosztva: [715] 715
-  7–8. hely felosztva: 801 [845]
+1-8. hely felosztva: 762 715 715 698 733 [770] 801 845
+  1-5. hely felosztva: 715 715 698 [733] 762
+    1-3. hely felosztva: [698] 715 715
+      2-3. hely felosztva: [715] 715
+  7-8. hely felosztva: 801 [845]
 Rendezve:         698 715 715 733 762 770 801 845
 Eredménylista:
  1. Dénes Panna    11:38
@@ -23214,7 +23224,7 @@ A támpont szögletes zárójelben áll; a behúzás a rekurzió mélységét mu
 > ```csharp
 > static void WriteSegment(Runner[] runners, int low, int high, int pivotIndex, int depth)
 > {
->     string text = new string(' ', 2 * depth) + $"{low + 1}–{high + 1}. hely felosztva:";
+>     string text = new string(' ', 2 * depth) + $"{low + 1}-{high + 1}. hely felosztva:";
 >     for (int i = low; i <= high; i++)
 >     {
 >         text += i == pivotIndex ? $" [{runners[i].Time}]" : $" {runners[i].Time}";
@@ -23228,7 +23238,7 @@ A támpont szögletes zárójelben áll; a behúzás a rekurzió mélységét mu
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | A fenti program | a fenti kimenet: öt felosztás. Egy felosztás eggyel kevesebb összehasonlítás, mint ahány elemű a szakasz: 7 + 4 + 2 + 1 + 1 = 15 |
-| A kiinduló tömb már rendezett (698, 715, 715, 733, 762, 770, 801, 845) | hat felosztás, egyre beljebb húzva (`1–8.`, `1–7.`, …, `1–3. hely`), 27 összehasonlítás. Az első ötben a támpont a szakasz végén marad. A hatodik (`698 [715] 715`) előre viszi, mert a másik 715 nem kisebb nála: az eredménylistán Erdős Bence megelőzi Antal Mátét, pedig a tömbben mögötte állt. A gyorsrendezés nem stabil |
+| A kiinduló tömb már rendezett (698, 715, 715, 733, 762, 770, 801, 845) | hat felosztás, egyre beljebb húzva (`1-8.`, `1-7.`, …, `1-3. hely`), 27 összehasonlítás. Az első ötben a támpont a szakasz végén marad. A hatodik (`698 [715] 715`) előre viszi, mert a másik 715 nem kisebb nála: az eredménylistán Erdős Bence megelőzi Antal Mátét, pedig a tömbben mögötte állt. A gyorsrendezés nem stabil |
 | Kovács Lili és Dénes Panna helyet cserél a kiinduló tömbben | a két egyforma idejű futó sorrendje itt is megfordul |
 | A `QuickSort` metódusból kiveszed az `if (low < high)` feltételt | három felosztás után `IndexOutOfRangeException` a `Partition` metódusban: az üres szakasznak nincs utolsó eleme |
 
@@ -23265,7 +23275,7 @@ Véletlen sorrend (10 000 szám)
   Minimumkiválasztás       49 995 000    212,5 ms   igen
   Beszúrásos               25 362 110    116,2 ms   igen
   Gyorsrendezés               162 894      1,9 ms   igen
-  Array.Sort                        –      2,4 ms
+  Array.Sort                        -      2,4 ms
 
 Már rendezett sorozat (10 000 szám)
   Módszer             Összehasonlítás         Idő   Helyes?
@@ -23273,7 +23283,7 @@ Már rendezett sorozat (10 000 szám)
   Minimumkiválasztás       49 995 000    211,2 ms   igen
   Beszúrásos                    9 999      0,1 ms   igen
   Gyorsrendezés               113 652      0,9 ms   igen
-  Array.Sort                        –      0,8 ms
+  Array.Sort                        -      0,8 ms
 
 Fordított sorrend (10 000 szám)
   Módszer             Összehasonlítás         Idő   Helyes?
@@ -23281,7 +23291,7 @@ Fordított sorrend (10 000 szám)
   Minimumkiválasztás       49 995 000    215,9 ms   igen
   Beszúrásos               49 994 999    244,6 ms   igen
   Gyorsrendezés               117 499      0,9 ms   igen
-  Array.Sort                        –      3,3 ms
+  Array.Sort                        -      3,3 ms
 ```
 
 > **Kapaszkodó: az ős, a verseny ciklusa és egy leszármazott**
@@ -24571,9 +24581,9 @@ A mappa fája:
 100 000 elem, 2 000 ismétlés; az idők ezredmásodpercben
 Művelet                                List  LinkedList  HashSet  SortedSet
 Feltöltés (a végére)                    0,7         4,2     14,8       86,9
-Feltöltés (mindig az elejére)         373,4         4,5        –          –
+Feltöltés (mindig az elejére)         373,4         4,5        -          -
 Keresés (2 000 szám)                   36,8       412,1      1,9        3,2
-Elérés sorszám szerint (2 000)          0,1       310,8        –          –
+Elérés sorszám szerint (2 000)          0,1       310,8        -          -
 A legkisebb kivétele (2 000)           80,6      1107,5   1907,6        4,0
 Ellenőrzés: találatok: 198, 198, 198, 198; az összegek egyeznek: True; a legkisebb megmaradt elem: 20 000.
 ```
@@ -24602,7 +24612,7 @@ Ellenőrzés: találatok: 198, 198, 198, 198; az összegek egyeznek: True; a leg
 
 1. Két konstans: `Count` (100 000 elem) és `Repeat` (2 000 ismétlés). A számok a 0, 10, 20, … sorozat összekeverve (`random.Shuffle`, 27.1), a keresett értékek véletlen számok 0 és `Count * 10` között (`random.Next(Count * 10)`): nagyjából minden tizedik szerepel a sorozatban. A véletlent itt is a `Random random = new(28);` adja; a minta találatszámai ezzel a maggal jönnek ki.
 2. Egy mérés mindig ugyanaz a három lépés: `watch.Restart();`, a művelet ciklusban, utána az idő kiolvasása: `watch.Elapsed.TotalMilliseconds` (27.1). A sorszám szerinti elérés `Step` lépésközzel halad végig a sorozaton (`Count / Repeat`).
-3. Egy táblázatsor négy mérés eredménye. A sort a `WriteRow` metódus írja ki; ha egy szerkezetnek nincs ilyen művelete, a helyére negatív szám kerül, ebből a `Cell` metódus gondolatjelet készít.
+3. Egy táblázatsor négy mérés eredménye. A sort a `WriteRow` metódus írja ki; ha egy szerkezetnek nincs ilyen művelete, a helyére negatív szám kerül, ebből a `Cell` metódus kötőjelet készít.
 4. A keresésnél mind a négy szerkezet megszámolja a találatait; a négy számnak egyeznie kell, ezt az utolsó sor mutatja meg.
 5. A legkisebb elem kivétele a listánál, a láncolt listánál és a halmaznál `Remove(x.Min())`, a rendezett halmaznál `sorted.Remove(sorted.Min)`: ott a `Min` tulajdonság, nem LINQ-metódus.
 
@@ -24632,7 +24642,7 @@ Ellenőrzés: találatok: 198, 198, 198, 198; az összegek egyeznek: True; a leg
 >
 > static string Cell(double time)
 > {
->     return time < 0 ? "–" : $"{time:F1}";       // negatív érték: a szerkezetnek nincs ilyen művelete
+>     return time < 0 ? "-" : $"{time:F1}";       // negatív érték: a szerkezetnek nincs ilyen művelete
 > }
 > ```
 >
@@ -24648,7 +24658,7 @@ Ellenőrzés: találatok: 198, 198, 198, 198; az összegek egyeznek: True; a leg
 
 **Továbbfejlesztési lehetőségek:**
 
-- Ötödik oszlop: `Queue<int>`. Melyik sorokba kerül gondolatjel?
+- Ötödik oszlop: `Queue<int>`. Melyik sorokba kerül kötőjel?
 - Hatodik művelet: törlés érték szerint (`Remove(x)`) kétezer véletlen értékkel. Melyik szerkezet nyer, és miért?
 - Mérd meg a memóriát is, ahogy a 27.1 feladat továbbfejlesztésében. Egymillió `int` a tömbben 4 MB; mennyi a láncolt listában, a halmazban és a rendezett halmazban?
 
