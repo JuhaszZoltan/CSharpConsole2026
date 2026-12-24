@@ -21432,7 +21432,7 @@ Az étlap betöltve: 12 pizza.
 5. A könyvtárban készítsd el a `PizzeriaDb` osztályt az alábbi doboz szerint. Az `AddPizza(string name, int price, bool isVegetarian)` metódust te írod meg a négy lépés mintájára.
 6. A `Program.cs` létrehozza a `PizzeriaDb` objektumot és a táblát, soronként beolvassa a fájlt (9.1), minden sorra meghívja az `AddPizza` metódust, a végén kiírja a pizzák számát.
 
-![A NuGet-csomagkezelő a Pizzeria.Core projekthez. A Browse fülön (1) a keresőbe írt név (2) találatai közül a Microsoft.Data.Sqlite kell (3). Jobbra a Version lista (4) és az Install gomb (5). A kereső nem különbözteti meg a kis- és nagybetűt.](img/shot-15-nuget.jpg)
+![A NuGet-csomagkezelő a Pizzeria.Core projekthez. A Browse fülön (1) a keresőbe írt név (2) találatai közül a Microsoft.Data.Sqlite kell (3). Jobbra a Version lista (4): a képen még a 11.0.1 áll, ezt előbb állítsd a legfrissebb 10.0.x változatra; utána jöhet az Install gomb (5). A kereső nem különbözteti meg a kis- és nagybetűt.](img/shot-15-nuget.jpg)
 
 > **Jó tudni: melyik változat kell a csomagból?**
 >
@@ -21441,8 +21441,8 @@ Az étlap betöltve: 12 pizza.
 > - A .NET-tel együtt készülő csomagok száma a .NET változatát követi (ilyen a `Microsoft.Data.Sqlite` is): az első két szám, a 10.0, a .NET változata; a harmadik a javítás sorszáma.
 > - Nem minden csomag ilyen: az xUnit csomagjai (25.3) a saját számozásukat követik. Azokból megfelel az a változat, amelyet a sablon a projektbe írt.
 > - Van csomag, amelynek az újabb változata a régebbi .NET-re fel sem települ (ilyenkor a hiba kódja `NU1202`). Ezért ne azt nézd, mi áll a lista tetején: mindig a saját .NET-változatodhoz illőt válaszd.
-> - A javítások mindig a legfrissebb változatba kerülnek, és nagyjából havonta jelenik meg új. **A jegyzetben álló 10.0.16 ezért csak példa:** ami ma a legfrissebb, az néhány hét múlva már nem az.
-> - Ha a fordító `NU1903` figyelmeztetést ír, a telepített változatban időközben ismert biztonsági hibát találtak. Ez bármelyik változattal megtörténhet, azzal is, amelyik ma a legfrissebb: frissítsd a csomagot ugyanitt, az *Updates* fülön.
+> - A .NET 10-hez tartozó javítások mindig új 10.0.x számmal jelennek meg, nagyjából havonta. **A jegyzetben álló 10.0.16 ezért csak példa:** ami ma a legfrissebb, az néhány hét múlva már nem az.
+> - Ha a fordító `NU1903` figyelmeztetést ír, a telepített változatban időközben ismert biztonsági hibát találtak. Ez bármelyik változattal megtörténhet, azzal is, amelyik ma a legfrissebb. Ilyenkor frissítsd a csomagot ugyanígy: keresd meg, és a *Version* listából most is a legfrissebb **10.0.x** változatot válaszd, ne a felajánlott legújabbat.
 
 > **Kapaszkodó: az adatbázis osztálya és a közös `data` mappa**
 >
