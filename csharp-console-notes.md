@@ -23139,7 +23139,7 @@ A támpont szögletes zárójelben áll; a behúzás a rekurzió mélységét mu
 > - **Rekurzió:** a támpont a helyén van, hozzá többé nem kell nyúlni. A tőle balra és a tőle jobbra álló szakaszt egy-egy újabb `QuickSort` hívás rendezi, ugyanezzel a módszerrel.
 > - **Megállási feltétel:** az egyelemű vagy üres szakasz (`low >= high`) rendezett, ott nincs teendő.
 > - **Lépésszám:** egy felosztás a szakasz minden elemét egyszer hasonlítja a támponthoz. Ha a támpont nagyjából középre kerül, a szakaszok minden szinten feleződnek: log n szint van, szintenként legfeljebb n összehasonlítással, ez összesen O(n log n). A nyolc futónál ez 15 összehasonlítás. Ezer véletlen számnál nagyjából tízezer; a négyzetes rendezéseknél több százezer.
-> - **A gyenge pontja:** ha a támpont mindig a szakasz legnagyobb vagy legkisebb eleme, az egyik rész üres, a másik csak eggyel rövidebb. Az utolsó elemet választó változatnál éppen a **már rendezett** sorozat ilyen: ezer rendezett számon 499 500 összehasonlítás kell (O(n²)), és a rekurzió ezer hívás mélyre megy. A gyógymód a jobb támpontválasztás, például a szakasz középső eleme (lásd az első továbbfejlesztést).
+> - **A gyenge pontja:** ha a támpont mindig a szakasz legnagyobb vagy legkisebb eleme, az egyik rész üres, a másik csak eggyel rövidebb. Az utolsó elemet választó változatnál éppen a **már rendezett** sorozat ilyen: ezer rendezett számon 499 500 összehasonlítás kell (O(n²)), és a rekurzió ezer hívás mélyre megy. A gyógymód a jobb támpontválasztás, például a szakasz középső eleme (lásd az első továbbfejlesztést). **A sok egyforma elemen ez sem segít:** a `<` miatt a támponttal egyenlő elemek mind a támpont mögé kerülnek, az egyik rész megint üres. Tízezer egyforma számon a középső támpontos változat is 49 995 000 összehasonlítást végez.
 > - **Nem stabil:** a távoli cserék miatt az egyforma elemek sorrendje megfordulhat.
 > - **A beépített rendezés** (`Array.Sort`, `List<T>.Sort`) is gyorsrendezésre épül, két kiegészítéssel: a 16 elemnél nem hosszabb részeket beszúrásos rendezéssel rendezi, és ha a rekurzió túl mélyre menne, másik módszerre, kupacrendezésre (heapsort) vált. Ez a rendezés sem stabil; a LINQ `OrderBy` metódusa viszont az.
 >
@@ -23172,8 +23172,8 @@ A támpont szögletes zárójelben áll; a behúzás a rekurzió mélységét mu
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | A fenti program | a fenti kimenet: öt felosztás. Egy felosztás eggyel kevesebb összehasonlítás, mint ahány elemű a szakasz: 7 + 4 + 2 + 1 + 1 = 15 |
-| A kiinduló tömb már rendezett | hat felosztás, egyre beljebb húzva (`1–8.`, `1–7.`, …, `1–3. hely`); a támpont mindig a szakasz végén marad. 27 összehasonlítás |
-| Kovács Lili és Dénes Panna helyet cserél a kiinduló tömbben | az eredménylistán Erdős Bence megelőzi Antal Mátét, pedig a tömbben mögötte állt: a gyorsrendezés nem stabil |
+| A kiinduló tömb már rendezett (698, 715, 715, 733, 762, 770, 801, 845) | hat felosztás, egyre beljebb húzva (`1–8.`, `1–7.`, …, `1–3. hely`), 27 összehasonlítás. Az első ötben a támpont a szakasz végén marad. A hatodik (`698 [715] 715`) előre viszi, mert a másik 715 nem kisebb nála: az eredménylistán Erdős Bence megelőzi Antal Mátét, pedig a tömbben mögötte állt. A gyorsrendezés nem stabil |
+| Kovács Lili és Dénes Panna helyet cserél a kiinduló tömbben | a két egyforma idejű futó sorrendje itt is megfordul |
 | A `QuickSort` metódusból kiveszed az `if (low < high)` feltételt | három felosztás után `IndexOutOfRangeException` a `Partition` metódusban: az üres szakasznak nincs utolsó eleme |
 
 **Továbbfejlesztési lehetőségek:**
@@ -23326,6 +23326,7 @@ Fordított sorrend (10 000 szám)
 
 - Ötödik versenyző: `BuiltInSort` osztály, amely az `Array.Sort` metódust hívja (a számlálója 0 marad). Mit kellett ehhez a főprogramban megváltoztatni?
 - Negyedik sorozat: „majdnem rendezett” (a rendezett tömbben tíz véletlen helyen cserélj meg két elemet). Melyik módszer nyer?
+- Ötödik sorozat: tízezer egyforma szám, utána tízezer osztályzat (1 és 5 közötti véletlen számok). Mi történik a gyorsrendezéssel, és miért? (A 27.8 feladat doboza megmondja.) Kétszázezer egyforma számmal a program le is áll: `Stack overflow`.
 - Írj egységteszteket (25.3) a négy rendezésre: üres tömb, egyelemű tömb, ismétlődő elemek, már rendezett tömb.
 
 ---
