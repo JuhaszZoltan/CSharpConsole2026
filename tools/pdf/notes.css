@@ -39,8 +39,30 @@ p:has(+ p.figure) { break-after: avoid; }
 p.figure.diagram img { border: none; max-width: 100%; }
 
 /* A fejezetvégi összefoglaló, a „Mit ír ki?” és a kapott program kódblokkja két oldalra törhet:
-   így nem marad fél oldal üresen előtte. Legalább öt sor marad együtt a törés két oldalán. */
-.summary pre, .summary div.sourceCode { break-inside: auto; orphans: 5; widows: 5; }
+   így nem marad fél oldal üresen előtte. A sorait a page_breaks.js szakaszokba (span.seg) csomagolja:
+   oldaltörés csak két szakasz közé eshet, egy ciklus vagy egy metódus nem törik ketté. */
+.summary pre.segmented, .summary div.sourceCode:has(> pre.segmented) { break-inside: auto; }
+/* A hosszú kimeneti minta is szakaszokra oszlik: a csoportjai között törhet. */
+pre.segmented { break-inside: auto; }
+/* A code elem is blokk legyen: soron belüli elemben álló blokkok között a böngésző nem szívesen tör. */
+pre.segmented > code { display: block; }
+pre > code > span.seg { display: block; break-inside: avoid; }
+/* A szakaszolt blokk hátterét és keretét a szakaszok viselik: így nem marad üres szürke sáv az oldal alján,
+   ha a következő szakasz már a következő oldalra kerül. */
+pre.segmented { background: none; border: 0; padding: 0; }
+pre.segmented > code > span.seg { background: var(--soft); border-left: 0.6pt solid var(--line); border-right: 0.6pt solid var(--line); padding: 0 9pt !important; }
+pre.segmented > code > span.seg:first-child { border-top: 0.6pt solid var(--line); border-radius: 4pt 4pt 0 0; padding-top: 6pt !important; }
+pre.segmented > code > span.seg:last-child { border-bottom: 0.6pt solid var(--line); border-radius: 0 0 4pt 4pt; padding-bottom: 6pt !important; }
+pre.dark.segmented { background: none !important; border: 0 !important; }
+pre.dark.segmented > code > span.seg { background: #1b1d21; border-color: #1b1d21; print-color-adjust: exact; }
+
+/* Táblázat: a törés mindkét oldalán legalább három sor marad; az öt sornál rövidebb táblázat így nem törik. */
+table:not(.compare) > tbody > tr:nth-child(-n+2) { break-after: avoid; }
+table:not(.compare) > tbody > tr:nth-last-child(-n+2) { break-before: avoid; }
+
+/* A csak címkéből álló bekezdés („Működés:”) és a címsor utáni egysoros bekezdés (page_breaks.js)
+   ne maradjon egyedül az oldal alján. */
+p.label-only { break-after: avoid; }
 
 /* Borító két intézménnyel: a két címer egy magasságban, alattuk a saját nevük */
 .cover-school.cover-two { justify-content: space-between; align-items: flex-start; gap: 24pt; }

@@ -6,6 +6,12 @@ Jegyzet és feladatgyűjtemény a C# nyelv alapjaitól a szakmai vizsga konzolos
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest
 
+A kiadás oldaláról három fájl tölthető le (a név végén a verziószám áll):
+
+- `CSharpConsoleNotes2026ByJZv….pdf`: a jegyzet;
+- `CSharpConsoleExtras2026ByJZv….pdf`: a kiegészítő füzet (konzolgrafika és játékok);
+- `CSharpConsoleFiles2026ByJZv….zip`: a feladatok fájljai, vagyis a `data` és a `given-programs` mappa.
+
 > **Ez a munkaág (`revision`) a következő kiadást készíti elő.** A fejezetek új rendben állnak (29 fejezet), több fejezet átdolgozás alatt van vagy még készül. A kiadott változat a `main` ágon és a kiadások között található.
 
 ## Jegyzet
@@ -65,6 +71,7 @@ CSharpConsole2026/
 ├── img/                      az iskolák címere a borítóhoz és a jegyzet ábrái (fig-….svg)
 ├── tools/
 │   ├── build.sh              a két PDF újraépítése egy lépésben
+│   ├── release.sh            a kiadás három letölthető fájlja a release mappába (két PDF, egy zip)
 │   ├── gen_data_1.py         a 09., a 12–14. és a 16. fejezet adatfájljainak előállítása rögzített seeddel
 │   ├── gen_data_2.py         a 10., a 17., a 25. és a 29. fejezet adatfájljainak előállítása rögzített seeddel
 │   ├── conshot.py            minta kimenet rögzítése egy program tényleges futásából, a színekkel együtt
@@ -75,6 +82,7 @@ CSharpConsole2026/
 │       ├── build_collection.sh       Markdown → HTML (pandoc) → PDF (Chromium)
 │       ├── collection_preprocess.py  PDF-előkészítés: fedőlap, oldaltörések, összetartozó blokkok, színes minták
 │       ├── build_pdf.js              HTML → PDF Playwrighttal, lábléccel
+│       ├── page_breaks.js            oldaltörések: a hosszú kód és kimenet csak logikai határon törik
 │       ├── test_sheet.css            alapstílus
 │       ├── task_collection.css       fedőlap, dobozok, tördelés
 │       └── notes.css                 a jegyzet saját kiegészítései

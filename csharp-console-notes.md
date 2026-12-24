@@ -131,6 +131,7 @@ A jegyzet végén **fogalomtár** áll: a fontosabb fogalmak betűrendben, magya
 
 ### Adatfájlok és kapott programok
 
+- **Honnan töltöd le őket?** A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest): a PDF mellett ott van a `CSharpConsoleFiles2026ByJZ` kezdetű zip fájl. Kicsomagolva a `data` és a `given-programs` mappát találod benne.
 - Az adatfájlok a jegyzet `data` mappájában vannak. Ahol egy feladat fájlt olvas, a fájlt a **saját projekted** `data` mappájába kell másolnod; a 9.1 feladat lépésről lépésre megmutatja, hogyan.
 - A fejezetvégi kapott programok a `given-programs` mappában vannak (`ch01-pizza.cs`, `ch02-pin.cs`, …). Új projektet készítesz, és a fájl tartalmát a `Program.cs` fájlba másolod.
 - **Egy osztály, egy fájl.** A fő program a `Program.cs` fájlban van, minden osztály a saját fájljában (*Solution Explorer → jobb klikk a projekten → Add → Class…*; a fájl neve egyezzen az osztály nevével).
@@ -1610,6 +1611,8 @@ Az átlag: 3,00
 A javított program öt jegyet kér, és az 5, 4, 3, 5, 4 jegyekre `Az átlag: 4,20` választ adja.
 
 > **Új elem: töréspont és léptetés**
+>
+> <!-- pdf-breakable -->
 >
 > | Mit akarsz? | Hogyan? |
 > |---|---|
@@ -3466,9 +3469,9 @@ Az eredmény sárga.
 >
 > Turing a háború előtt és után is alapvetőt alkotott. 1936-ban leírt egy elképzelt gépet, amely egy szalagon jeleket olvas és ír, néhány egyszerű szabály szerint. Megmutatta, hogy egyetlen ilyen gép a kapott utasításoktól függően bármelyik másik ilyen gép munkáját el tudja végezni: ez a programozható számítógép gondolata, évekkel az első ilyen gépek megépülése előtt. 1950-ben azt kérdezte, tud-e gondolkodni egy gép, és próbát is javasolt rá, amelyet ma Turing-tesztnek hívunk.
 >
-> Az élete méltatlanul ért véget. 1952-ben elítélték, mert férfival volt kapcsolata: az akkori brit törvények a homoszexualitást bűncselekménynek tekintették. A börtönt csak úgy kerülhette el, hogy hormonkezelést vállalt, a titkos kormányzati munkát pedig nem folytathatta. 1954-ben, 41 évesen halt meg.
+> Az élete méltatlanul ért véget. Turing homoszexuális volt. 1952-ben elítélték, mert férfival volt kapcsolata: az akkori brit törvények ezt bűncselekménynek tekintették. A börtönt csak úgy kerülhette el, hogy hormonkezelést vállalt, a titkos kormányzati munkát pedig nem folytathatta. 1954-ben, 41 évesen halt meg.
 >
-> Ami vele történt, igazságtalanság volt: senkit sem szabad azért büntetni, hogy kit szeret. Ezt később a brit állam is kimondta. A kormány 2009-ben nyilvánosan bocsánatot kért azért, ahogyan bántak vele, 2013-ban pedig posztumusz (a halála után) kegyelmet kapott. A 2017-es törvényt, amely a hasonló okból elítélt emberek ezreinek adott kegyelmet, az ő nevén emlegetik: „Turing-törvény”.
+> Ami vele történt, igazságtalanság volt: senkit sem szabad azért büntetni, hogy kit szeret. Ezt később a brit állam is kimondta. A kormány 2009-ben nyilvánosan bocsánatot kért azért, ahogyan bántak vele, 2013-ban pedig posztumusz (a halála után) kegyelmet kapott. A 2017-es törvényt, amely a hasonló okból elítélt emberek ezreinek adott posztumusz kegyelmet, az ő nevén emlegetik: „Turing-törvény”.
 >
 > Az informatika legrangosabb elismerése 1966 óta a Turing-díj, Turing arcképe pedig 2021 óta az angol 50 fontos bankjegyen látható.
 
@@ -13507,6 +13510,8 @@ Előadók országonként:
 
 > **Új elem: szűrés a csoportosítás előtt és után**
 >
+> <!-- pdf-breakable -->
+>
 > A `Where` helye dönti el, mit szűr:
 >
 > ```csharp
@@ -16761,6 +16766,8 @@ Bevétel: 8 130 Ft, ebből esti: 2 730 Ft
 
 > **Új elem: `const` és `static readonly`**
 >
+> <!-- pdf-breakable -->
+>
 > A közös, nem változó értéknek kétféle írásmódja van:
 >
 > | &nbsp; | `const` | `static readonly` |
@@ -16838,6 +16845,8 @@ True
 ```
 
 > **Új elem: bővítő metódus (`this` a paraméter előtt)**
+>
+> <!-- pdf-breakable -->
 >
 > ```csharp
 > static class FormatExtensions

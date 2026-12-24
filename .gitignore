@@ -6,6 +6,8 @@ review-and-learning-path.md
 # A build ideiglenes fájljai
 *.tmp.md
 *.tmp.html
+# A kiadás letölthető fájljai (sh tools/release.sh <verzió>)
+release/
 # .NET (ha valaki a mappában próbálja ki a feladatokat)
 bin/
 obj/

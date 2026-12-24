@@ -1,0 +1,10 @@
+# A kiadások oldalán a GitHub magától ad egy-egy „Source code” csomagot (zip és tar.gz).
+# Ezekbe csak az kerüljön, ami a feladatok megoldásához kell: a README, a licenc, a változásnapló,
+# az adatfájlok (data) és a kapott programok (given-programs). A jegyzet forrása és a PDF-építő
+# eszközök a repóban maradnak, csak a csomagból maradnak ki.
+/csharp-console-notes.md export-ignore
+/csharp-console-extras.md export-ignore
+/img export-ignore
+/tools export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

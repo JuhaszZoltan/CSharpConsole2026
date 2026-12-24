@@ -1,5 +1,6 @@
 // használat: node build_pdf.js <bemenet.html> <kimenet.pdf> <láblécszöveg>
 const { chromium } = require('playwright');
+const pageBreaks = require('./page_breaks.js');
 const [,, input, output, footer = ''] = process.argv;
 // A CSS méretei 100%-ra vannak megadva; a nyomtatási kép ennyire kicsinyítve fér el jól A4-en.
 const SCALE = 0.9;
@@ -39,6 +40,9 @@ const SCALE = 0.9;
       }
     }
   });
+  // Szakaszok a hosszú kódblokkokban, címkesorok megjelölése (page_breaks.js).
+  const breaks = await pageBreaks.run(page);
+  if (breaks.heightChanged.length) console.error('FIGYELEM: a szakaszolás megváltoztatta a kódblokk magasságát:', JSON.stringify(breaks.heightChanged));
   await page.pdf({
     path: output, format: 'A4', printBackground: true, scale: SCALE,
     displayHeaderFooter: true, headerTemplate: '<span></span>',
