@@ -19212,7 +19212,7 @@ A fajtától függő részek `switch` kifejezések: ahány ilyen tulajdonság va
 > | | Típuskód (`enum` és `switch`) | Felülírás (fajtánként egy osztály) |
 > |---|---|---|
 > | Új fajta | a felsorolás és **minden** `switch` bővül; ha egy kimarad, legfeljebb figyelmeztetés jelzi | egy új osztály, a meglévőkhöz nem nyúlsz; ha valami kimarad, fordítási hiba |
-> | Új művelet | egy új metódus, egy `switch` | az ős és **minden** leszármazott bővül |
+> | Új művelet | egy új metódus, egy `switch` | az ős és a leszármazottak is bővülnek (absztrakt tagnál **mindegyik**) |
 > | Hol állnak egy fajta szabályai? | szétszórva, minden `switch` egy-egy ágában | egy helyen, a saját osztályában |
 >
 > - **Típuskód akkor való,** ha kevés a fajta, ritkán jön új, és a fajták inkább adatban térnek el egymástól.
@@ -19238,7 +19238,7 @@ A fajtától függő részek `switch` kifejezések: ahány ilyen tulajdonság va
 2. Készíts másolatot a projektről, és alakítsd át a második változatra: absztrakt `Plan` és három leszármazott (`PrepaidPlan`, `MonthlyPlan`, `UnlimitedPlan`). A díjszabás számai az osztályok privát konstansai legyenek. A kimenet nem változhat.
 3. **Új fajta, mindkét változatban:** diákcsomag, 1 900 Ft havidíjjal, amelyben 50 perc benne van; a további percek ára 30 Ft. Számold meg, hány helyen kellett a meglévő kódhoz nyúlnod az egyik és a másik változatban.
 4. Az első változatban „felejtsd ki” a diákcsomagot a `MonthlyCost` metódusból. Mit ír ki a program? Töröld a metódus `_` ágát is: mit mond a fordító, és mi történik futáskor? A második változatban hagyd ki a `StudentPlan` osztályból a `MonthlyCost` metódust: ott mit mond a fordító?
-5. **Új művelet, mindkét változatban:** `HasMonthlyFee` tulajdonság (van-e a csomagnak havidíja). Megint számold meg, hány helyen kellett módosítani.
+5. **Új művelet, mindkét változatban:** `HasMonthlyFee` tulajdonság (van-e a csomagnak havidíja). Megint számold meg, hány helyen kellett módosítani. A második változatban két út is van: absztrakt tulajdonság, vagy `virtual` tulajdonság `true` alapértékkel, amelyet csak a feltöltős csomag ír felül. Melyiket választanád, és mit veszítesz vele?
 
 **Ellenőrizd:**
 
@@ -19250,7 +19250,7 @@ A fajtától függő részek `switch` kifejezések: ahány ilyen tulajdonság va
 | 4. lépés, első változat, a `_` ággal | mindhárom sorban `diák 0 Ft`, és ez „a legolcsóbb”; a fordító nem szól |
 | 4. lépés, első változat, a `_` ág nélkül | figyelmeztetés (`CS8509`), a szövege megnevezi a kimaradt értéket; futáskor `SwitchExpressionException` |
 | 4. lépés, második változat | fordítási hiba (`CS0534`): a program el sem indul |
-| 5. lépés | első változat: egyetlen új tulajdonság, egy `switch`; második: absztrakt tulajdonság az ősben, és mind a négy leszármazott bővül |
+| 5. lépés | első változat: egyetlen új tulajdonság, egy `switch`; második: absztrakt tulajdonsággal az ős és mind a négy leszármazott bővül, `virtual` tulajdonsággal csak az ős és a feltöltős csomag. Az utóbbi rövidebb, de ha egy új csomagnál elfelejted felülírni, a fordító nem szól (23.2) |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -19278,6 +19278,8 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 - kutya: a tömege (kg) szorozva 15-tel, 20-szal vagy 25-tel (kicsi, közepes, illetve nagy mozgásigény);
 - macska: a tömege szorozva 15-tel;
 - nyúl: 100, és a tömege szorozva 20-szal.
+
+A táp tört szám (`double`); csak a kiírásnál kerekítsd egészre, az `F0` formátummal.
 
 **A mai nap** a feladatban 2026. december 1.; tárold egy `DateOnly` típusú változóban.
 
@@ -19339,8 +19341,9 @@ kutya,Tappancs,2013,10.8,2026-03-26,nagy
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
 | 1. feladat | 17 állat: 8 kutya, 6 macska, 3 nyúl |
-| `Morzsa`, 34,5 kg, kicsi mozgásigény | `518 g/nap` |
+| `Tappancs`, 10,8 kg, nagy mozgásigény | `270 g/nap` |
 | `Hópihe`, 2,6 kg-os nyúl | `152 g/nap` |
+| `Bajusz`, 5,9 kg-os macska | `88 g/nap`, pedig 5,9 × 15 = 88,5: az `F0` formátum a `double` értéket úgy kerekíti, mint a `Math.Round` (1.5), vagyis ,5-nél a páros szomszéd felé. Aki `(int)` átalakítással vág, annál `Szotyi` 73 grammot kap 74 helyett |
 | 3. feladat | `5,12 kg` |
 | 4. feladat | két állat: `Bodri (kutya), Mirr (macska)` |
 | 5. feladat | `Csoki` pontosan 365 napja van ott, ezért szerepel; `Bodri` (363 nap) nem |
