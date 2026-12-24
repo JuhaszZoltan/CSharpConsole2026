@@ -36,7 +36,7 @@ foreach (Concert concert in concerts)
     concertsByStage[concert.Stage]++;
 }
 
-foreach (var pair in audienceByStage)
+foreach (KeyValuePair<string, int> pair in audienceByStage)
 {
     double average = (double)pair.Value / concertsByStage[pair.Key];
     Console.WriteLine($"{pair.Key}: {concertsByStage[pair.Key]} koncert, {pair.Value} néző, átlag: {average:F0}");
@@ -44,7 +44,7 @@ foreach (var pair in audienceByStage)
 
 string busiest = "";
 int most = -1;
-foreach (var pair in audienceByStage)
+foreach (KeyValuePair<string, int> pair in audienceByStage)
 {
     if (pair.Value > most)
     {

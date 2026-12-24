@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 228" width="720" height="228" role="img" aria-label="Bal oldalon nyolc koncert a fájl sorrendjében, jobb oldalon ugyanezek műfaj szerint öt csoportban; minden csoportnak kulcsa és elemei vannak.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .cell { font-size: 12px; fill: #1b2330; }
+      .genre { font-size: 11px; fill: #1b2330; }
+      .key { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .code { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .head { font-size: 11px; font-weight: 700; fill: #5d6878; }
+    </style>
+  </defs>
+  <text class="sans title" x="10" y="18">concerts: a lista eleje</text>
+  <text class="sans note" x="10" y="34">nyolc koncert, a fájl sorrendjében</text>
+  <rect x="10" y="44" width="196" height="22" fill="#f3e3b3" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="59">Szélkakas</text>
+  <text class="sans genre" x="134" y="59">népzene</text>
+  <rect x="10" y="66" width="196" height="22" fill="#f6c9d0" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="81">Los Girasoles</text>
+  <text class="sans genre" x="134" y="81">pop</text>
+  <rect x="10" y="88" width="196" height="22" fill="#cfe3f1" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="103">Kaltwasser</text>
+  <text class="sans genre" x="134" y="103">elektronikus</text>
+  <rect x="10" y="110" width="196" height="22" fill="#dcdce2" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="125">Éjjeli Őrjárat</text>
+  <text class="sans genre" x="134" y="125">rock</text>
+  <rect x="10" y="132" width="196" height="22" fill="#d5ebd0" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="147">Holdvilág Kvartett</text>
+  <text class="sans genre" x="134" y="147">jazz</text>
+  <rect x="10" y="154" width="196" height="22" fill="#f3e3b3" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="169">Búzavirág Banda</text>
+  <text class="sans genre" x="134" y="169">népzene</text>
+  <rect x="10" y="176" width="196" height="22" fill="#dcdce2" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="191">Hajnali Járat</text>
+  <text class="sans genre" x="134" y="191">rock</text>
+  <rect x="10" y="198" width="196" height="22" fill="#f6c9d0" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="18" y="213">Kék Bolygó</text>
+  <text class="sans genre" x="134" y="213">pop</text>
+  <text class="mono code" x="294.0" y="120">GroupBy(c =&gt; c.Genre)</text>
+  <path d="M 214 132 L 366 132" stroke="#14506b" stroke-width="2" fill="none"/>
+  <path d="M 374 132 l -10 -6 l 0 12 z" fill="#14506b"/>
+  <text class="sans note" x="294.0" y="152" text-anchor="middle">az azonos kulcsúak</text>
+  <text class="sans note" x="294.0" y="166" text-anchor="middle">egy csoportba kerülnek</text>
+  <text class="sans title" x="384" y="18">a csoportok sorozata</text>
+  <text class="sans note" x="384" y="34">öt csoport, a kulcsok első előfordulásának sorrendjében</text>
+  <text class="sans head" x="392" y="56">Key</text>
+  <text class="sans head" x="504" y="56">a csoport elemei</text>
+  <rect x="384" y="64" width="326" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <path d="M 496 64 L 496 90" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono key" x="392" y="81">"népzene"</text>
+  <rect x="502" y="68" width="68" height="18" rx="3" fill="#f3e3b3" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="536.0" y="81" text-anchor="middle" style="font-size: 11px">Szélkakas</text>
+  <rect x="576" y="68" width="104" height="18" rx="3" fill="#f3e3b3" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="628.0" y="81" text-anchor="middle" style="font-size: 11px">Búzavirág Banda</text>
+  <rect x="384" y="96" width="326" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <path d="M 496 96 L 496 122" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono key" x="392" y="113">"pop"</text>
+  <rect x="502" y="100" width="92" height="18" rx="3" fill="#f6c9d0" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="548.0" y="113" text-anchor="middle" style="font-size: 11px">Los Girasoles</text>
+  <rect x="600" y="100" width="74" height="18" rx="3" fill="#f6c9d0" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="637.0" y="113" text-anchor="middle" style="font-size: 11px">Kék Bolygó</text>
+  <rect x="384" y="128" width="326" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <path d="M 496 128 L 496 154" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono key" x="392" y="145">"elektronikus"</text>
+  <rect x="502" y="132" width="74" height="18" rx="3" fill="#cfe3f1" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="539.0" y="145" text-anchor="middle" style="font-size: 11px">Kaltwasser</text>
+  <rect x="384" y="160" width="326" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <path d="M 496 160 L 496 186" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono key" x="392" y="177">"rock"</text>
+  <rect x="502" y="164" width="98" height="18" rx="3" fill="#dcdce2" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="551.0" y="177" text-anchor="middle" style="font-size: 11px">Éjjeli Őrjárat</text>
+  <rect x="606" y="164" width="92" height="18" rx="3" fill="#dcdce2" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="652.0" y="177" text-anchor="middle" style="font-size: 11px">Hajnali Járat</text>
+  <rect x="384" y="192" width="326" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <path d="M 496 192 L 496 218" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono key" x="392" y="209">"jazz"</text>
+  <rect x="502" y="196" width="122" height="18" rx="3" fill="#d5ebd0" stroke="#5d6878" stroke-width="0.75"/>
+  <text class="sans cell" x="563.0" y="209" text-anchor="middle" style="font-size: 11px">Holdvilág Kvartett</text>
+</svg>

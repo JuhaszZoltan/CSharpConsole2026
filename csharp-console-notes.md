@@ -78,7 +78,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | lektorálásra&nbsp;vár |
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | lektorálásra&nbsp;vár |
 |  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
-|  | 16 | Sorozatból csoportok: csoportosítás és szótár | átdolgozás&nbsp;alatt |
+|  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
 |  | 17 | Vizsgaszintű feladatsorok | átdolgozás&nbsp;alatt |
 | V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | átdolgozás&nbsp;alatt |
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | átdolgozás&nbsp;alatt |
@@ -13008,8 +13008,8 @@ Az 1–5. feladat a `concerts.csv`, a 6–9. a korábbi fejezetek fájljaival do
 
 | | |
 |---|---|
-| **Témakör** | szótár (`Dictionary<TKey, TValue>`): kulcs és érték, `ContainsKey`, `TryGetValue`; csoportosítás (`GroupBy`), a csoport kulcsa (`Key`) és elemei; összesítés csoportonként; csoportok rendezése és szűrése; névtelen típus (`new { … }`); számított és összetett kulcs; két fájl összekapcsolása (`ToDictionary`) |
-| **Előfeltétel** | 14. fejezet: `Where`, `Select`, `OrderBy`, `Take`, `var`, `ToList`; 12. fejezet: `Count`, `Sum`, `Average`, `MaxBy`; 09. fejezet: fájlba írás |
+| **Témakör** | megszámlálás szótárral (ismétlés), `TryGetValue`; csoportosítás (`GroupBy`), a csoport kulcsa (`Key`) és elemei; összesítés csoportonként; csoportok rendezése és szűrése; névtelen típus (`new { … }`); számított és összetett kulcs; két fájl összekapcsolása (`ToDictionary`) |
+| **Előfeltétel** | 14. fejezet: `Where`, `Select`, `OrderBy`, `Take`, `var`, `ToList`; 12. fejezet: `Count`, `Sum`, `Average`, `MaxBy`; 3.7 és 6.7 feladat: szótár, megszámlálás szótárral; 09. fejezet: fájlba írás |
 | **Törzsfeladatok** | 16.1, 16.2, 16.3, 16.4, 16.5, 16.8 |
 | **Becsült idő** | kb. 14 tanóra |
 | **Forrás** | a 16.8 feladat Molnár Judit Zita feladata alapján készült |
@@ -13018,7 +13018,7 @@ Eddig egy-egy kategóriára kérdeztél rá: „hány jazzkoncert volt?”. Ha m
 
 A kérdésben erről a **-nként** végződésről ismered fel: műfaj**onként**, nap**onként**, színpad**onként**, csapat**onként**. Ha ilyet látsz, csoportosítás kell.
 
-Ez a LINQ legnehezebb része, mert két szinten kell gondolkodnod: a csoportok sorozata a külső szint, egy-egy csoport elemei a belső. Ezért a fejezet lassan halad: előbb „kézzel”, szótárral számolsz, hogy lásd, mi történik; utána jön a `GroupBy`, amely ugyanezt egy lépésben adja.
+Ez a LINQ legnehezebb része, mert két szinten kell gondolkodnod: a csoportok sorozata a külső szint, egy-egy csoport elemei a belső. Ezért a fejezet lassan halad: előbb a 6.7 feladatból ismert módon, szótárral számolsz, hogy lásd, mi történik; utána jön a `GroupBy`, amely ugyanezt egy lépésben adja.
 
 A fejezet a 14. fejezet `concerts.csv` fájljával és `Concert` osztályával dolgozik.
 
@@ -13045,51 +13045,52 @@ Melyik műfaj érdekel? «jazz»
 5 jazz koncert volt.
 ```
 
-> **Új elem: szótár (`Dictionary<TKey, TValue>`)**
+> **Kapaszkodó: megszámlálás szótárral (ismétlés)**
 >
-> A listában az elemeket a **sorszámuk** (index) alapján éred el: `names[3]`. A **szótárban** (dictionary) egy tetszőleges **kulcs** (key) alapján: `counts["jazz"]`. Minden kulcshoz egy **érték** (value) tartozik, és egy kulcs csak egyszer szerepelhet.
+> A szótárat a 3.7, a szótáras megszámlálást a 6.7 feladatban ismerted meg. Most a kulcs a műfaj, az érték a darabszám. A minta kétágú, mert nem létező kulcs értékét növelni nem lehet:
 >
 > ```csharp
 > Dictionary<string, int> counts = [];     // a kulcs szöveg (a műfaj), az érték egész (a darabszám)
->
-> counts["jazz"] = 1;                      // új kulcs-érték pár, vagy a meglévő érték felülírása
-> counts["jazz"]++;                        // a meglévő érték módosítása
-> Console.WriteLine(counts["jazz"]);       // 2
-> Console.WriteLine(counts.Count);         // a párok száma: 1
-> ```
->
-> | Mit szeretnél? | Hogyan? |
-> |---|---|
-> | Van-e ilyen kulcs? | `counts.ContainsKey("jazz")` |
-> | Érték kiolvasása, ha biztosan van | `counts["jazz"]` |
-> | Érték kiolvasása, ha lehet, hogy nincs | `counts.TryGetValue("jazz", out int value)` |
-> | Bejárás | `foreach (var pair in counts)`, benne `pair.Key` és `pair.Value` |
-> | Csak a kulcsok, csak az értékek | `counts.Keys`, `counts.Values` |
->
-> **Nem létező kulcs olvasása hiba:** a `counts["metál"]` leállítja a programot (`KeyNotFoundException`). Ezért a megszámlálás mintája mindig kétágú: ha a kulcs már megvan, növeled; ha nincs, 1-gyel felveszed.
->
-> ```csharp
 > foreach (Concert concert in concerts)
 > {
 >     if (counts.ContainsKey(concert.Genre))
 >     {
->         counts[concert.Genre]++;
+>         counts[concert.Genre]++;         // volt már ilyen műfaj: eggyel több
 >     }
 >     else
 >     {
->         counts[concert.Genre] = 1;
+>         counts[concert.Genre] = 1;       // új műfaj: ez az első koncertje
 >     }
 > }
 > ```
 >
-> A `TryGetValue` a `TryParse` rokona: igazat ad, ha a kulcs megvan, és az értéket az `out` változóba teszi; így egy lépésben kérdezel és olvasol.
+> - A `counts.Count` a **különböző** műfajok száma, nem a koncerteké.
+> - Bejárás: `foreach (KeyValuePair<string, int> pair in counts)`; a pár két része a `pair.Key` és a `pair.Value`.
+> - A `counts.Keys` a kulcsok, a `counts.Values` az értékek sorozata. Mindkettőre működik, amit a LINQ-ról eddig tanultál: a `counts.Values.Sum()` az összes koncert száma.
+
+> **Új elem: kérdezés és olvasás egy lépésben (`TryGetValue`)**
+>
+> Nem létező kulcs olvasása leállítja a programot (`KeyNotFoundException`). Ezért eddig előbb rákérdeztél a kulcsra (`ContainsKey`), és csak utána olvastál. A `TryGetValue` a kettőt egy lépésben végzi el. A `TryParse` (1.6) rokona: igazat ad, ha a kulcs megvan, és az értéket az `out` változóba teszi.
+>
+> ```csharp
+> if (counts.TryGetValue(genre, out int count))
+> {
+>     Console.WriteLine($"{count} {genre} koncert volt.");
+> }
+> else
+> {
+>     Console.WriteLine("Ilyen műfaj nem volt a fesztiválon.");
+> }
+> ```
+>
+> Ha a kulcs nincs meg, a `count` értéke 0 lesz, de ez nem darabszám: a hamis eredmény azt jelzi, hogy nincs mit kiolvasni. A szótár közben nem változik, a hiányzó kulcs nem kerül bele.
 >
 > Bővebben: [Dictionary](https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2), [Asszociatív tömb (Dictionary)](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/asszociativ-tomb-dictionary/)
 
 **Működés:**
 
 1. Új projekt a `Concert` osztállyal és a beolvasással.
-2. Hozz létre egy `Dictionary<string, int>` szótárat, és a fenti mintával számold meg, melyik műfajban hány koncert volt.
+2. Hozz létre egy `Dictionary<string, int>` szótárat, és a kétágú mintával számold meg, melyik műfajban hány koncert volt.
 3. Írd ki a műfajok számát (a szótár `Count` tulajdonsága), majd a párokat.
 4. Kérj be egy műfajt. Ha van ilyen, írd ki a koncertek számát; ha nincs: `Ilyen műfaj nem volt a fesztiválon.` Használd a `TryGetValue` metódust.
 
@@ -13097,8 +13098,8 @@ Melyik műfaj érdekel? «jazz»
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A hat darabszám összege | 45, az összes koncert |
-| A műfajok sorrendje | ahogy a fájlban először előfordulnak: népzene, pop, elektronikus, … |
+| A hat darabszám összege (`counts.Values.Sum()`) | 45, az összes koncert |
+| A műfajok sorrendje | ahogy a fájlban először előfordulnak: népzene, pop, elektronikus, … (a szótár ezt nem ígéri, 3.7; a következő feladat `GroupBy` metódusa igen) |
 | `jazz` | `5 jazz koncert volt.` |
 | `metál` | `Ilyen műfaj nem volt a fesztiválon.` |
 | `Jazz` (nagy kezdőbetűvel) | `Ilyen műfaj nem volt…`: a kulcs betűre pontos |
@@ -13110,6 +13111,7 @@ Melyik műfaj érdekel? «jazz»
 - Írd ki a párokat darabszám szerint csökkenő sorrendben: `counts.OrderByDescending(pair => pair.Value)`.
 - Készíts másik szótárat, amely műfajonként a nézők **összegét** tárolja.
 - Számold meg szótárral, hány koncert volt az egyes színpadokon és az egyes napokon (a nap kulcsa `DateTime`).
+- Megszámlálás elágazás nélkül: a ciklus magja `counts.TryGetValue(concert.Genre, out int n);`, utána `counts[concert.Genre] = n + 1;`. Miért működik új műfajnál is? Mennyi az `n`, ha a kulcs még nincs meg?
 
 ---
 
@@ -13148,18 +13150,9 @@ Előadók országonként:
 > var byGenre = concerts.GroupBy(c => c.Genre);
 > ```
 >
-> A lambda azt mondja meg, **mi szerint** csoportosítasz: ez a csoport **kulcsa**. A `GroupBy` végigmegy a koncerteken, és az azonos kulcsúakat egy csoportba teszi. Az eredmény **csoportok sorozata**: itt hat csoport, mert hatféle műfaj van.
+> A lambda azt mondja meg, **mi szerint** csoportosítasz: ez a csoport **kulcsa**. A `GroupBy` végigmegy a koncerteken, és az azonos kulcsúakat egy csoportba teszi. Az eredmény **csoportok sorozata**: a teljes listán hat csoport, mert hatféle műfaj van. Az ábra a lista első nyolc koncertjén mutatja meg, mi történik:
 >
-> ```text
-> concerts (45 koncert)                    byGenre (6 csoport)
-> ┌──────────────────────────┐             ┌─ Key: "népzene" ── 5 koncert
-> │ Szélkakas      népzene   │             ├─ Key: "pop" ────── 13 koncert
-> │ Los Girasoles  pop       │  GroupBy    ├─ Key: "elektronikus" 10 koncert
-> │ Kaltwasser     elektr.   │ ─────────►  ├─ Key: "rock" ───── 9 koncert
-> │ Éjjeli Őrjárat rock      │             ├─ Key: "jazz" ───── 5 koncert
-> │ …                        │             └─ Key: "hiphop" ─── 3 koncert
-> └──────────────────────────┘
-> ```
+> ![A GroupBy a kulcsuk szerint csoportokba rendezi az elemeket. Bal oldalon nyolc koncert a fájl sorrendjében, jobb oldalon ugyanezek műfaj szerint öt csoportban; minden csoportnak kulcsa és elemei vannak.](img/fig-16-groupby.svg)
 >
 > Egy csoportnak két oldala van:
 >
@@ -13206,6 +13199,12 @@ Előadók országonként:
 - Csoportosítsd a koncerteket nap szerint, és minden nap alatt sorold fel az előadókat időrendben (`group.OrderBy(c => c.Start)`).
 - Írd ki műfajonként az előadók nevét egy sorban, ismétlődés nélkül (`group.Select(…).Distinct()`, `string.Join`).
 - Ha csak darabszám kell, a .NET újabb változataiban a `CountBy` is használható: `concerts.CountBy(c => c.Genre)` kulcs–darabszám párokat ad. Próbáld ki.
+
+> **Háttér: negyven számláló**
+>
+> A csoportonkénti megszámlálás régebbi, mint a számítógép. Az Egyesült Államok 1880-as népszámlálásának feldolgozása nyolc évig tartott. A következőhöz, 1890-re Herman Hollerith (7.3 feladat) gépet épített. Az adatok lyukkártyára kerültek; egy-egy lyuk egy tulajdonságot jelölt (nem, életkor, állampolgárság). Ahol a gép tűje lyukat talált, áramkör záródott, és a hozzá tartozó számláló eggyel előrelépett. Negyven számlálója volt: ugyanazt tette, amit a 16.1 feladat szótára, kulcsonként egy számlálóval. A gép mellett rekeszes láda állt, abba kerültek a kártyák a tulajdonságaik szerint szétválogatva: ez a `GroupBy`.
+>
+> Az eredmény hónapokkal a határidő előtt elkészült. Hollerith 1896-ban céget alapított a gépeire; ebből lett több cég egyesülése után, 1924-től, az IBM.
 
 ---
 
@@ -13345,7 +13344,7 @@ Előadók országonként:
 >
 > A második fajta feltétel mindig egy **összesített** értékre vonatkozik (`g.Count()`, `g.Sum(…)`, `g.Average(…)`): ilyet a csoportosítás előtt még nem lehet kérdezni, mert az egyes koncertek nem tudják, hányan vannak a csoportjukban.
 >
-> Aki SQL-t tanult: az első a `WHERE`, a második a `HAVING`.
+> *Más nyelvben:* az SQL-ben az első a `WHERE`, a második a `HAVING`.
 >
 > A „hány olyan csoport van, amely…” kérdésre a csoportok sorozatán hívott `Count` felel, feltétellel: `concerts.GroupBy(c => c.Performer).Count(g => g.Count() == 1)`. A külső `Count` csoportokat számol, a belső egy csoport elemeit.
 
@@ -13454,6 +13453,14 @@ elektronikus (10 koncert)
 - Készítsd el ugyanezt színpadonként, és mentsd fájlba (`stage-cards.txt`).
 - Írd át úgy, hogy névtelen típus helyett saját `GenreStats` osztályt használsz. Melyik változat mikor előnyösebb?
 
+> **Háttér: ugyanez a táblázatkezelőben**
+>
+> Amit ebben a feladatban írtál (csoportosítás, csoportonként darabszám és átlag, a végén rendezés), azt a táblázatkezelők **kimutatás** (pivot table) néven ismerik: megvan az Excelben, a LibreOffice Calcban és a Google Táblázatokban is. Ott egérrel húzod a helyére, mi legyen a csoport kulcsa, és mit kell összesíteni.
+>
+> A mintát a Lotus cég 1991-ben megjelent Improv nevű programja adta. Tervezője, Pito Salas azt vette észre, hogy a táblázatok adataiban minták ismétlődnek, és olyan eszközt akart, amely ezeket láthatóvá teszi. Az Excelbe 1994-ben került be, PivotTable néven.
+>
+> Ha bizonytalan vagy egy csoportosító lekérdezés eredményében, így ellenőrizheted: nyisd meg a CSV-fájlt táblázatkezelőben, és készíts belőle kimutatást.
+
 ---
 
 ## 16.6 Számított kulcs
@@ -13503,7 +13510,7 @@ elektronikus (10 koncert)
 > | `c => c.Performer[0]` | `char` | ahány különböző kezdőbetű |
 > | `c => c.Day.DayOfWeek` | `DayOfWeek` | ahány különböző nap |
 >
-> **Sávok.** Ha számértékeket sávokba sorolnál, a kulcsot `switch` kifejezés adhatja:
+> Sávok: ha számértékeket sávokba sorolnál, a kulcsot `switch` kifejezés (2.1) adhatja:
 >
 > ```csharp
 > var bySize = concerts.GroupBy(c => c.Audience switch
@@ -13514,7 +13521,7 @@ elektronikus (10 koncert)
 > });
 > ```
 >
-> **Két szempont egyszerre.** „Naponta és színpadonként” azt jelenti: egy csoportba azok kerülnek, amelyeknek a napja **és** a színpada is egyezik. A kulcs ilyenkor névtelen típus, két tulajdonsággal:
+> Két szempont egyszerre: a „naponta és színpadonként” azt jelenti: egy csoportba azok kerülnek, amelyeknek a napja **és** a színpada is egyezik. A kulcs ilyenkor névtelen típus, két tulajdonsággal:
 >
 > ```csharp
 > var byDayAndStage = concerts.GroupBy(c => new { c.Day, c.Stage });
@@ -13774,6 +13781,14 @@ foreach (Student student in students)
     }
 }
 Console.WriteLine($"A B csoport létszáma: {headcount["B"]}");
+if (headcount.TryGetValue("D", out int size))                  // kérdezés és olvasás egy lépésben
+{
+    Console.WriteLine($"A D csoport létszáma: {size}");
+}
+else
+{
+    Console.WriteLine("D csoport nincs.");
+}
 
 foreach (var group in students.GroupBy(s => s.Group))          // ugyanez csoportosítással
 {
@@ -13809,6 +13824,7 @@ A kimenete:
 
 ```text
 A B csoport létszáma: 2
+D csoport nincs.
 A: 3 fő, átlag: 84,7
 B: 2 fő, átlag: 46,5
 C: 1 fő, átlag: 64,0
@@ -13822,7 +13838,10 @@ A legnagyobb csoport: A
 
 Előbb gondold végig papíron, utána futtasd le. Segít, ha felrajzolod a csoportokat: a kulcsot és mellé az elemeket.
 
+**1.** Szótár és csoportok egyszerű tömbökön:
+
 ```csharp
+#nullable disable
 string[] words = ["alma", "szilva", "dió", "barack", "meggy", "áfonya", "eper", "som"];
 int[] numbers = [4, 9, 2, 9, 5, 4, 9];
 
@@ -13848,7 +13867,56 @@ Console.WriteLine($"E: {string.Join(" ", byLength.OrderBy(g => g.Key).Select(g =
 Console.WriteLine($"F: {byLength.MaxBy(g => g.Count()).Key}");
 Console.WriteLine($"G: {string.Join(" ", byLength.Where(g => g.Count() >= 2).Select(g => g.First()))}");
 Console.WriteLine($"H: {string.Join(" ", numbers.GroupBy(n => n % 2 == 0).Select(g => $"{g.Key}:{g.Sum()}"))}");
-Console.WriteLine($"I: {string.Join(" ", numbers.GroupBy(n => n).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).Select(g => $"{g.Key}x{g.Count()}"))}");
+var byCount = numbers.GroupBy(n => n).OrderByDescending(g => g.Count()).ThenBy(g => g.Key);
+Console.WriteLine($"I: {string.Join(" ", byCount.Select(g => $"{g.Key}x{g.Count()}"))}");
+```
+
+**2.** Objektumok listáján. Ha a tíz sorral megvagy: mit írna ki a D sor, ha a `Where` a `GroupBy` után állna, és csoportokat szűrne (`g => g.Count() >= 2`)?
+
+```csharp
+#nullable disable
+List<Sale> sales =
+[
+    new() { Shop = "Buda", Item = "kifli", Pieces = 12 },
+    new() { Shop = "Pest", Item = "zsemle", Pieces = 20 },
+    new() { Shop = "Buda", Item = "zsemle", Pieces = 8 },
+    new() { Shop = "Pest", Item = "kifli", Pieces = 5 },
+    new() { Shop = "Buda", Item = "kakaós csiga", Pieces = 6 },
+    new() { Shop = "Óbuda", Item = "kifli", Pieces = 9 },
+];
+
+var byShop = sales.GroupBy(s => s.Shop);
+Console.WriteLine($"A: {byShop.Count()} {byShop.First().Key} {byShop.First().Count()}");
+Console.WriteLine($"B: {string.Join(" ", byShop.Select(g => g.Sum(s => s.Pieces)))}");
+Console.WriteLine($"C: {byShop.MaxBy(g => g.Sum(s => s.Pieces)).Key}");
+var bigByShop = sales.Where(s => s.Pieces >= 8).GroupBy(s => s.Shop);
+Console.WriteLine($"D: {string.Join(" ", bigByShop.Select(g => g.Count()))}");
+Console.WriteLine($"E: {string.Join(" ", byShop.Where(g => g.Count() >= 2).Select(g => g.Key))}");
+
+var stats = sales
+    .GroupBy(s => s.Item)
+    .Select(g => new { Item = g.Key, Total = g.Sum(s => s.Pieces), Shops = g.Count() })
+    .OrderByDescending(x => x.Total);
+Console.WriteLine($"F: {stats.First().Item} {stats.First().Total}");
+Console.WriteLine($"G: {string.Join(" ", stats.Select(x => x.Shops))}");
+
+var byItem = stats.ToDictionary(x => x.Item);
+Console.WriteLine($"H: {byItem["kifli"].Total} {byItem.ContainsKey("perec")}");
+
+Dictionary<string, int> prices = [];
+prices["kifli"] = 90;
+prices["zsemle"] = 80;
+bool known = prices.TryGetValue("perec", out int price);
+Console.WriteLine($"I: {known} {price} {prices.Count}");
+var byShopAndItem = sales.GroupBy(s => new { s.Shop, s.Item });
+Console.WriteLine($"J: {byShopAndItem.Count()} {sales.GroupBy(s => s.Pieces > 8).Count()}");
+
+class Sale          // a rövidség kedvéért itt egy fájlban
+{
+    public string Shop { get; set; }
+    public string Item { get; set; }
+    public int Pieces { get; set; }
+}
 ```
 
 ## Kapott program: nézőszámok színpadonként
@@ -13869,7 +13937,7 @@ foreach (Concert concert in concerts)
     concertsByStage[concert.Stage]++;
 }
 
-foreach (var pair in audienceByStage)
+foreach (KeyValuePair<string, int> pair in audienceByStage)
 {
     double average = (double)pair.Value / concertsByStage[pair.Key];
     Console.WriteLine($"{pair.Key}: {concertsByStage[pair.Key]} koncert, {pair.Value} néző, átlag: {average:F0}");
@@ -13877,7 +13945,7 @@ foreach (var pair in audienceByStage)
 
 string busiest = "";
 int most = -1;
-foreach (var pair in audienceByStage)
+foreach (KeyValuePair<string, int> pair in audienceByStage)
 {
     if (pair.Value > most)
     {
@@ -13918,14 +13986,14 @@ Mindegyik feladat csoportosítást kér; a fájlok a korábbi fejezetekből isme
 
 1. **Vonatok típusonként.** A `trains.csv` alapján írd ki típusonként a járatok számát, az összes utast és az átlagos késést, az átlagos késés szerint csökkenő sorrendben.
 2. **Célállomások.** Melyik célállomásra indult a legtöbb járat? Hány célállomásra megy pontosan egy járat (13.3 feladat)? Sorold fel a legalább négy járatos célállomásokat az első és az utolsó indulás idejével.
-3. **Vágányok.** Írd ki vágányonként, növekvő sorrendben az onnan induló járatok számát. Melyik vágány volt a legforgalmasabb az utasok száma szerint?
-4. **Óránkénti forgalom.** Hány vonat indult az egyes órákban? Melyik órában volt a legtöbb késő járat?
-5. **Tabella.** A `matches.csv` alapján készítsd el a bajnokság tabelláját: csapatonként a lejátszott mérkőzések, a győzelmek, a döntetlenek, a vereségek, a lőtt és kapott gólok száma és a pontszám (győzelem 3, döntetlen 1 pont), pontszám szerint csökkenő sorrendben. (Egy csapat hazaiként és vendégként is szerepel: szótárral, két ágon gyűjtve a legegyszerűbb.)
-6. **Fordulók.** Írd ki fordulónként a gólok és a nézők számát. Melyik forduló volt a leggólgazdagabb?
-7. **Színház.** A `theatre.csv` alapján: műfajonként az előadások száma, az összes néző és a bevétel; termenként az átlagos kihasználtság; a hét napjai szerint az átlagos nézőszám.
-8. **Autók.** A `used-cars.csv` alapján: márkánként a darabszám és az átlagár; telephelyenként a legdrágább autó; üzemanyag és telephely szerint a darabszám (összetett kulcs).
-9. **Kölcsönző.** A `rentals.csv` alapján: eszközfajtánként a kölcsönzések száma, az összes nap és a bevétel, bevétel szerint csökkenő sorrendben; havonta a bevétel.
-10. **Hívások.** A `calls.csv` alapján: a három legtöbbször hívott szám; naponként a hívások száma és díja; a hívás típusa (mobil, budapesti, vidéki) és a napszak (csúcsidő vagy nem) szerint a hívások száma.
+3. **Vágányok és órák.** Írd ki vágányonként, növekvő sorrendben az onnan induló járatok számát. Melyik vágány volt a legforgalmasabb az utasok száma szerint? Hány vonat indult az egyes órákban, és melyik órában volt a legtöbb késő járat?
+4. **Tabella.** A `matches.csv` alapján készítsd el a bajnokság tabelláját: csapatonként a lejátszott mérkőzések, a győzelmek, a döntetlenek, a vereségek, a lőtt és kapott gólok száma és a pontszám (győzelem 3, döntetlen 1 pont), pontszám szerint csökkenő sorrendben. (Egy csapat hazaiként és vendégként is szerepel: szótárral, két ágon gyűjtve a legegyszerűbb.)
+5. **Fordulók.** Írd ki fordulónként a gólok és a nézők számát. Melyik forduló volt a leggólgazdagabb?
+6. **Színház.** A `theatre.csv` alapján: műfajonként az előadások száma, az összes néző és a bevétel; termenként az átlagos kihasználtság; a hét napjai szerint az átlagos nézőszám.
+7. **Autók.** A `used-cars.csv` alapján: márkánként a darabszám és az átlagár; telephelyenként a legdrágább autó; üzemanyag és telephely szerint a darabszám (összetett kulcs).
+8. **Kölcsönző.** A `rentals.csv` alapján: eszközfajtánként a kölcsönzések száma, az összes nap és a bevétel, bevétel szerint csökkenő sorrendben; havonta a bevétel.
+9. **Hívások.** A `calls.csv` alapján: a három legtöbbször hívott szám; naponként a hívások száma és díja; a hívás típusa (mobil, budapesti, vidéki) és a napszak (csúcsidő vagy nem) szerint a hívások száma.
+10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `GroupBy` kétlambdás változatát: mit ad a `concerts.GroupBy(c => c.Genre, c => c.Performer)`? Nézd meg a `ToLookup` metódust is: miben hasonlít a `GroupBy` eredményére, és mit ad egy nem létező kulcsra (`lookup["metál"]`), szemben a szótárral? Mindkettőt próbáld ki a `concerts` listán.
 
 > **Vizsgaszemmel.** A csoportosítás a vizsgafeladatok legnehezebb része, és többnyire a feladatsor végén áll.
 >

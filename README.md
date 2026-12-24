@@ -29,7 +29,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | lektorálásra&nbsp;vár |
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | lektorálásra&nbsp;vár |
 |  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
-|  | 16 | Sorozatból csoportok: csoportosítás és szótár | átdolgozás&nbsp;alatt |
+|  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
 |  | 17 | Vizsgaszintű feladatsorok | átdolgozás&nbsp;alatt |
 | V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | átdolgozás&nbsp;alatt |
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | átdolgozás&nbsp;alatt |
