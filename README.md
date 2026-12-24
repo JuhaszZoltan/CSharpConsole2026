@@ -40,7 +40,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
 |  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
-| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | készül |
+| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | lektorálásra&nbsp;vár |
 |  | 28 | Adatszerkezetek | készül |
 | VIII. Vizsga | 29 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
 

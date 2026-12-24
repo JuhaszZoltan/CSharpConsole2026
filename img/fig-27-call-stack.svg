@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-label="A Factorial(4) hívási verme hét pillanatban. A verem négy keretig nő (Factorial(4), Factorial(3), Factorial(2), Factorial(1)), majd a visszatérésekkel (1, 2, 6) fogy; a végeredmény 24.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .cell { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .cellb { font-size: 12px; font-weight: 700; fill: #1b2330; text-anchor: middle; }
+      .cellw { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .off { font-size: 12px; fill: #a3acb9; text-anchor: middle; }
+      .idx { font-size: 10px; fill: #5d6878; text-anchor: middle; }
+      .lab { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11.5px; fill: #5d6878; }
+      .notec { font-size: 11.5px; fill: #5d6878; text-anchor: middle; }
+      .key { font-size: 11.5px; font-weight: 700; fill: #14506b; }
+      .keyc { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .axis { font-size: 11px; fill: #5d6878; }
+      .axisc { font-size: 11px; fill: #5d6878; text-anchor: middle; }
+      .axise { font-size: 11px; fill: #5d6878; text-anchor: end; }
+    </style>
+  </defs>
+  <rect x="20" y="122" width="84" height="24" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="62.0" y="138" font-size="11">Factorial(4)</text>
+  <path d="M 18 150 L 106 150" stroke="#5d6878" stroke-width="1.5"/>
+  <text class="sans notec" x="62.0" y="167">hívás</text>
+  <rect x="116" y="122" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="158.0" y="138" font-size="11">Factorial(4)</text>
+  <rect x="116" y="94" width="84" height="24" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="158.0" y="110" font-size="11">Factorial(3)</text>
+  <path d="M 114 150 L 202 150" stroke="#5d6878" stroke-width="1.5"/>
+  <text class="sans notec" x="158.0" y="167">hívás</text>
+  <rect x="212" y="122" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="254.0" y="138" font-size="11">Factorial(4)</text>
+  <rect x="212" y="94" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="254.0" y="110" font-size="11">Factorial(3)</text>
+  <rect x="212" y="66" width="84" height="24" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="254.0" y="82" font-size="11">Factorial(2)</text>
+  <path d="M 210 150 L 298 150" stroke="#5d6878" stroke-width="1.5"/>
+  <text class="sans notec" x="254.0" y="167">hívás</text>
+  <rect x="308" y="122" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="350.0" y="138" font-size="11">Factorial(4)</text>
+  <rect x="308" y="94" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="350.0" y="110" font-size="11">Factorial(3)</text>
+  <rect x="308" y="66" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="350.0" y="82" font-size="11">Factorial(2)</text>
+  <rect x="308" y="38" width="84" height="24" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="350.0" y="54" font-size="11">Factorial(1)</text>
+  <path d="M 306 150 L 394 150" stroke="#5d6878" stroke-width="1.5"/>
+  <text class="sans notec" x="350.0" y="167">megállási feltétel</text>
+  <rect x="404" y="122" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="446.0" y="138" font-size="11">Factorial(4)</text>
+  <rect x="404" y="94" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="446.0" y="110" font-size="11">Factorial(3)</text>
+  <rect x="404" y="66" width="84" height="24" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="446.0" y="82" font-size="11">Factorial(2)</text>
+  <path d="M 402 150 L 490 150" stroke="#5d6878" stroke-width="1.5"/>
+  <text class="sans notec" x="446.0" y="167">visszatérés</text>
+  <text class="sans keyc" x="446.0" y="183">érték: 1</text>
+  <rect x="500" y="122" width="84" height="24" rx="3" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="542.0" y="138" font-size="11">Factorial(4)</text>
+  <rect x="500" y="94" width="84" height="24" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="542.0" y="110" font-size="11">Factorial(3)</text>
+  <path d="M 498 150 L 586 150" stroke="#5d6878" stroke-width="1.5"/>
+  <text class="sans notec" x="542.0" y="167">visszatérés</text>
+  <text class="sans keyc" x="542.0" y="183">érték: 2</text>
+  <rect x="596" y="122" width="84" height="24" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="638.0" y="138" font-size="11">Factorial(4)</text>
+  <path d="M 594 150 L 682 150" stroke="#5d6878" stroke-width="1.5"/>
+  <text class="sans notec" x="638.0" y="167">visszatérés</text>
+  <text class="sans keyc" x="638.0" y="183">érték: 6</text>
+  <text class="sans keyc" x="698" y="140" text-anchor="start">= 24</text>
+  <path d="M 20.0 200.0 L 680.0 200.0" stroke="#5d6878" stroke-width="1.5" fill="none"/>
+  <path d="M 680.0 200.0 L 671.8 203.8 L 671.8 196.2 z" fill="#5d6878" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans note" x="20" y="216">idő: balról jobbra; a sárga keret az éppen futó hívás, alatta azok, amelyek a folytatásra várnak</text>
+</svg>

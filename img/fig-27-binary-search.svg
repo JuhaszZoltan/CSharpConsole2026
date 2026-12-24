@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 264" width="682" height="264" role="img" aria-label="A 173 keresése tizenöt rendezett szám között, négy sorban. Minden sorban a még vizsgált rész középső eleme van kiemelve: előbb a 152 (8. hely), aztán a 180 (12. hely), a 167 (10. hely), végül a 173 (11. hely). A kiesett elemek halványak.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .cell { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .cellb { font-size: 12px; font-weight: 700; fill: #1b2330; text-anchor: middle; }
+      .cellw { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .off { font-size: 12px; fill: #a3acb9; text-anchor: middle; }
+      .idx { font-size: 10px; fill: #5d6878; text-anchor: middle; }
+      .lab { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11.5px; fill: #5d6878; }
+      .notec { font-size: 11.5px; fill: #5d6878; text-anchor: middle; }
+      .key { font-size: 11.5px; font-weight: 700; fill: #14506b; }
+      .keyc { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .axis { font-size: 11px; fill: #5d6878; }
+      .axisc { font-size: 11px; fill: #5d6878; text-anchor: middle; }
+      .axise { font-size: 11px; fill: #5d6878; text-anchor: end; }
+    </style>
+  </defs>
+  <text class="sans idx" x="111.0" y="24">1.</text>
+  <text class="sans idx" x="149.0" y="24">2.</text>
+  <text class="sans idx" x="187.0" y="24">3.</text>
+  <text class="sans idx" x="225.0" y="24">4.</text>
+  <text class="sans idx" x="263.0" y="24">5.</text>
+  <text class="sans idx" x="301.0" y="24">6.</text>
+  <text class="sans idx" x="339.0" y="24">7.</text>
+  <text class="sans idx" x="377.0" y="24">8.</text>
+  <text class="sans idx" x="415.0" y="24">9.</text>
+  <text class="sans idx" x="453.0" y="24">10.</text>
+  <text class="sans idx" x="491.0" y="24">11.</text>
+  <text class="sans idx" x="529.0" y="24">12.</text>
+  <text class="sans idx" x="567.0" y="24">13.</text>
+  <text class="sans idx" x="605.0" y="24">14.</text>
+  <text class="sans idx" x="643.0" y="24">15.</text>
+  <text class="sans lab" x="14" y="47">1. lépés</text>
+  <rect x="92" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="111.0" y="47.0">104</text>
+  <rect x="130" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="149.0" y="47.0">111</text>
+  <rect x="168" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="187.0" y="47.0">118</text>
+  <rect x="206" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="225.0" y="47.0">123</text>
+  <rect x="244" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="263.0" y="47.0">131</text>
+  <rect x="282" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="301.0" y="47.0">140</text>
+  <rect x="320" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="339.0" y="47.0">146</text>
+  <rect x="358" y="30" width="38" height="26" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="377.0" y="47.0">152</text>
+  <rect x="396" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="415.0" y="47.0">159</text>
+  <rect x="434" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="453.0" y="47.0">167</text>
+  <rect x="472" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="491.0" y="47.0">173</text>
+  <rect x="510" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="529.0" y="47.0">180</text>
+  <rect x="548" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="567.0" y="47.0">188</text>
+  <rect x="586" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="605.0" y="47.0">195</text>
+  <rect x="624" y="30" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="643.0" y="47.0">203</text>
+  <text class="sans note" x="92" y="71">152 kisebb, mint 173: az 1–8. hely kiesik</text>
+  <text class="sans lab" x="14" y="107">2. lépés</text>
+  <rect x="92" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="111.0" y="107.0">104</text>
+  <rect x="130" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="149.0" y="107.0">111</text>
+  <rect x="168" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="187.0" y="107.0">118</text>
+  <rect x="206" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="225.0" y="107.0">123</text>
+  <rect x="244" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="263.0" y="107.0">131</text>
+  <rect x="282" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="301.0" y="107.0">140</text>
+  <rect x="320" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="339.0" y="107.0">146</text>
+  <rect x="358" y="90" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="377.0" y="107.0">152</text>
+  <rect x="396" y="90" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="415.0" y="107.0">159</text>
+  <rect x="434" y="90" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="453.0" y="107.0">167</text>
+  <rect x="472" y="90" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="491.0" y="107.0">173</text>
+  <rect x="510" y="90" width="38" height="26" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="529.0" y="107.0">180</text>
+  <rect x="548" y="90" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="567.0" y="107.0">188</text>
+  <rect x="586" y="90" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="605.0" y="107.0">195</text>
+  <rect x="624" y="90" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="643.0" y="107.0">203</text>
+  <text class="sans note" x="92" y="131">180 nagyobb, mint 173: a 12–15. hely kiesik</text>
+  <text class="sans lab" x="14" y="167">3. lépés</text>
+  <rect x="92" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="111.0" y="167.0">104</text>
+  <rect x="130" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="149.0" y="167.0">111</text>
+  <rect x="168" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="187.0" y="167.0">118</text>
+  <rect x="206" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="225.0" y="167.0">123</text>
+  <rect x="244" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="263.0" y="167.0">131</text>
+  <rect x="282" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="301.0" y="167.0">140</text>
+  <rect x="320" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="339.0" y="167.0">146</text>
+  <rect x="358" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="377.0" y="167.0">152</text>
+  <rect x="396" y="150" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="415.0" y="167.0">159</text>
+  <rect x="434" y="150" width="38" height="26" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="453.0" y="167.0">167</text>
+  <rect x="472" y="150" width="38" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="491.0" y="167.0">173</text>
+  <rect x="510" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="529.0" y="167.0">180</text>
+  <rect x="548" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="567.0" y="167.0">188</text>
+  <rect x="586" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="605.0" y="167.0">195</text>
+  <rect x="624" y="150" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="643.0" y="167.0">203</text>
+  <text class="sans note" x="92" y="191">167 kisebb, mint 173: a 9–10. hely kiesik</text>
+  <text class="sans lab" x="14" y="227">4. lépés</text>
+  <rect x="92" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="111.0" y="227.0">104</text>
+  <rect x="130" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="149.0" y="227.0">111</text>
+  <rect x="168" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="187.0" y="227.0">118</text>
+  <rect x="206" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="225.0" y="227.0">123</text>
+  <rect x="244" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="263.0" y="227.0">131</text>
+  <rect x="282" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="301.0" y="227.0">140</text>
+  <rect x="320" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="339.0" y="227.0">146</text>
+  <rect x="358" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="377.0" y="227.0">152</text>
+  <rect x="396" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="415.0" y="227.0">159</text>
+  <rect x="434" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="453.0" y="227.0">167</text>
+  <rect x="472" y="210" width="38" height="26" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <text class="mono cellw" x="491.0" y="227.0">173</text>
+  <rect x="510" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="529.0" y="227.0">180</text>
+  <rect x="548" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="567.0" y="227.0">188</text>
+  <rect x="586" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="605.0" y="227.0">195</text>
+  <rect x="624" y="210" width="38" height="26" fill="#f6f7f9" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="mono off" x="643.0" y="227.0">203</text>
+  <text class="sans note" x="92" y="251">173: megvan, a 11. helyen</text>
+</svg>

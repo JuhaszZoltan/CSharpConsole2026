@@ -46,7 +46,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 
 | Fájl | Feladat | Mit tesztelnek a sorok |
 |---|---|---|
-| `trains.csv` | 12.1–12.5, 13.1–13.6 és a két kapott program | egy pályaudvar 51 induló vonata, időrendben; négy típus (16 InterCity, 16 személy, 13 gyors, 6 nemzetközi); holtverseny a legnagyobb késésnél (47 perc kétszer); egy telt vonat (IC972: 6 kocsi, kocsinként 80 hely, 480 utas); késés nélküli és késő vonatok vegyesen |
+| `trains.csv` | 12.1–12.5, 13.1–13.6, 27.4 és a két kapott program | egy pályaudvar 51 induló vonata, időrendben; négy típus (16 InterCity, 16 személy, 13 gyors, 6 nemzetközi); holtverseny a legnagyobb késésnél (47 perc kétszer); egy telt vonat (IC972: 6 kocsi, kocsinként 80 hely, 480 utas); késés nélküli és késő vonatok vegyesen |
 | `theatre.csv` | 12.6 Színházi november | 30 előadás; telt ház (eladott jegy = férőhely) három előadáson, köztük a legkisebb teremben; holtverseny a legkevesebb nézőnél |
 | `matches.csv` | 13.7 Bajnokság | 6 csapat, oda-visszavágós körmérkőzés: 10 forduló, 30 mérkőzés; három gól nélküli mérkőzés (az első a 2. fordulóban); egy csapat (Vadvirág TE) otthon egyszer sem nyer („mind” kérdéshez); pontosan 1000 néző a 8. fordulóban (nem „több mint 1000”) és egyetlen 1000 fő feletti nézőszám (1240) |
 

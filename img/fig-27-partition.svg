@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 174" width="720" height="174" role="img" aria-label="A gyorsrendezés első felosztása. Felosztás előtt: 762, 715, 801, 715, 698, 845, 733, 770; a támpont az utolsó elem, a 770. Felosztás után: 762, 715, 715, 698, 733, majd a 770 a végleges, hatodik helyén, utána 801 és 845. A bal oldali öt elemet és a jobb oldali kettőt külön QuickSort hívás rendezi.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .cell { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .cellb { font-size: 12px; font-weight: 700; fill: #1b2330; text-anchor: middle; }
+      .cellw { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .off { font-size: 12px; fill: #a3acb9; text-anchor: middle; }
+      .idx { font-size: 10px; fill: #5d6878; text-anchor: middle; }
+      .lab { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11.5px; fill: #5d6878; }
+      .notec { font-size: 11.5px; fill: #5d6878; text-anchor: middle; }
+      .key { font-size: 11.5px; font-weight: 700; fill: #14506b; }
+      .keyc { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .axis { font-size: 11px; fill: #5d6878; }
+      .axisc { font-size: 11px; fill: #5d6878; text-anchor: middle; }
+      .axise { font-size: 11px; fill: #5d6878; text-anchor: end; }
+    </style>
+  </defs>
+  <text class="sans idx" x="175.0" y="20">1.</text>
+  <text class="sans idx" x="225.0" y="20">2.</text>
+  <text class="sans idx" x="275.0" y="20">3.</text>
+  <text class="sans idx" x="325.0" y="20">4.</text>
+  <text class="sans idx" x="375.0" y="20">5.</text>
+  <text class="sans idx" x="425.0" y="20">6.</text>
+  <text class="sans idx" x="475.0" y="20">7.</text>
+  <text class="sans idx" x="525.0" y="20">8.</text>
+  <text class="sans lab" x="14" y="43">felosztás előtt</text>
+  <rect x="150" y="26" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="175.0" y="43.0">762</text>
+  <rect x="200" y="26" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="225.0" y="43.0">715</text>
+  <rect x="250" y="26" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="275.0" y="43.0">801</text>
+  <rect x="300" y="26" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="325.0" y="43.0">715</text>
+  <rect x="350" y="26" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="375.0" y="43.0">698</text>
+  <rect x="400" y="26" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="425.0" y="43.0">845</text>
+  <rect x="450" y="26" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="475.0" y="43.0">733</text>
+  <rect x="500" y="26" width="50" height="26" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="525.0" y="43.0">770</text>
+  <text class="sans note" x="562" y="43">támpont: az utolsó elem</text>
+  <path d="M 525.0 54.0 L 425.0 93.0" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 425.0 93.0 L 431.2 86.5 L 434.0 93.6 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <text class="sans lab" x="14" y="113">felosztás után</text>
+  <rect x="150" y="96" width="50" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="175.0" y="113.0">762</text>
+  <rect x="200" y="96" width="50" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="225.0" y="113.0">715</text>
+  <rect x="250" y="96" width="50" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="275.0" y="113.0">715</text>
+  <rect x="300" y="96" width="50" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="325.0" y="113.0">698</text>
+  <rect x="350" y="96" width="50" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="375.0" y="113.0">733</text>
+  <rect x="400" y="96" width="50" height="26" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <text class="mono cellw" x="425.0" y="113.0">770</text>
+  <rect x="450" y="96" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="475.0" y="113.0">801</text>
+  <rect x="500" y="96" width="50" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="525.0" y="113.0">845</text>
+  <path d="M 152 128 L 152 134 L 398 134 L 398 128" stroke="#14506b" stroke-width="1.3" fill="none"/>
+  <text class="sans keyc" x="275.0" y="149">kisebbek a támpontnál</text>
+  <text class="sans notec" x="275.0" y="164">QuickSort: 1–5. hely</text>
+  <path d="M 452 128 L 452 134 L 548 134 L 548 128" stroke="#14506b" stroke-width="1.3" fill="none"/>
+  <text class="sans keyc" x="500" y="149">a többiek</text>
+  <text class="sans notec" x="500" y="164">QuickSort: 7–8. hely</text>
+  <text class="sans note" x="562" y="107">a támpont a végleges</text>
+  <text class="sans note" x="562" y="121">helyére került (6.)</text>
+</svg>

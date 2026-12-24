@@ -89,7 +89,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
 |  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
-| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | készül |
+| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | lektorálásra&nbsp;vár |
 |  | 28 | Adatszerkezetek | készül |
 | VIII. Vizsga | 29 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
 
@@ -22413,8 +22413,1283 @@ while (reader.Read())
 
 # 27 – Futásidő, keresés, rendezés, rekurzió
 
-<!-- revízió: készül -->
-*Új fejezet, a revízió során készül el.*
+| | |
+|---|---|
+| **Témakör** | lépésszám és futásidő: stopper (`Stopwatch`), nagy O jelölés, memóriaigény; bináris keresés; a keresések összevetése (lineáris, bináris, halmaz); `Array.BinarySearch`; beszúrásos rendezés; rekurzió: megállási feltétel, hívási verem; gyorsrendezés; a rendezések összevetése |
+| **Előfeltétel** | 6.3 feladat: lineáris keresés; 7.4–7.5 feladat: buborékrendezés, minimumkiválasztás; 5.4 feladat: több visszatérési érték; 10.4 feladat: hívási verem; 15.2 feladat: halmaz; a záró feladathoz a 23.2 feladat: absztrakt osztály |
+| **Törzsfeladatok** | 27.1, 27.2, 27.3, 27.5, 27.6, 27.8 |
+| **Becsült idő** | kb. 18 tanóra |
+
+Eddig egy programról azt kérdeztük: jó eredményt ad-e. Ebben a fejezetben egy második kérdés is jön: **mennyi munkával** adja. Tíz adatnál ez mindegy. Százezer adatnál az egyik megoldás egy szempillantás alatt végez, a másik percekig dolgozik, pedig mindkettő helyes.
+
+A 7.4 feladat megígérte, hogy megmérjük a rendezések közti különbséget, és gyorsabb módszereket is mutatunk. Ez a fejezet ezt váltja be. Megtanulod megszámolni és megmérni egy algoritmus lépéseit; megismered a bináris keresést, a beszúrásos rendezést és a gyorsrendezést; közben pedig a rekurziót, amely nélkül a gyorsrendezést nehéz volna leírni.
+
+A beépített `Sort`, `OrderBy` és `Contains` ezután is a mindennapi eszközöd marad. A fejezet célja az, hogy tudd, mi történik a nevük mögött, és meg tudd becsülni, melyik megoldás bírja el a sok adatot.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Bináris keresés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/binaris-kereses/), [Beszúró rendezés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/beszuro-rendezes/), [Metódusok – Rekurzió](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-rekurzio/).
+
+---
+
+## 27.1 Hány lépés?
+
+**Cél:** egy tombola jegyeinek sorszámai egy tömbben vannak, összekeverve. A program két kérdésre felel: melyik a legnagyobb sorszám, és hány egyforma sorszámú pár van a jegyek között (ha van ilyen, valaki hamisított). Közben megszámolja, hány összehasonlításba került a válasz, a párok keresésének idejét pedig meg is méri. Mindezt négyszer teszi meg: 2 000, 4 000, 8 000 és 16 000 jeggyel.
+
+**Minta kimenet** (a lépésszám mindig ennyi; az idő gépenként és futásonként más):
+
+```text
+Jegyek   Legnagyobb    Lépés   Egyforma pár         Lépés      Idő
+  2000      101 999    1 999              0     1 999 000     3 ms
+  4000      103 999    3 999              0     7 998 000    13 ms
+  8000      107 999    7 999              0    31 996 000    52 ms
+ 16000      115 999   15 999              0   127 992 000   214 ms
+```
+
+> **Új elem: lépésszám, stopper (`Stopwatch`), nagy O jelölés**
+>
+> <!-- pdf-breakable -->
+>
+> - **Lépésszám:** egy algoritmus munkáját azzal mérjük, hányszor hajtja végre a jellemző műveletét. Keresésnél és rendezésnél ez az összehasonlítás. A lépésszám nem függ a géptől: ugyanarra az adatra mindig ugyanannyi.
+> - **A bemenet mérete (n):** itt a jegyek száma. A kérdés mindig az, hogyan nő a lépésszám, ha n nő.
+> - **Az idő** attól is függ, milyen gyors a gép, és mi fut rajta éppen. Ezért a lépésszámmal érvelünk, az idővel ellenőrzünk.
+>
+> ```csharp
+> using System.Diagnostics;                     // a program elejére, a #nullable disable után
+>
+> Stopwatch watch = Stopwatch.StartNew();       // a stopper elindul
+> (int pairs, long pairSteps) = CountSamePairs(tickets);
+> watch.Stop();                                 // a stopper megáll
+> ```
+>
+> - **`Stopwatch`:** stopperóra. A `StartNew()` új, már futó stoppert ad; a `Stop()` megállítja. Az eltelt idő egész ezredmásodpercben: `watch.ElapsedMilliseconds`. Finomabban: `watch.Elapsed.TotalMilliseconds` (az `Elapsed` egy `TimeSpan`, 9.8). A `Restart()` nulláról újraindítja.
+>
+> Nézd meg a minta kimenetet. Ha a jegyek száma **megduplázódik**, a legnagyobb sorszám keresése kétszer annyi lépés, a párok átnézése viszont **négyszer** annyi. Ezt a viselkedést írja le a **nagy O jelölés** (big O notation):
+>
+> | Jelölés | Név | Ha n megduplázódik, a lépésszám… | Példa |
+> |---|---|---|---|
+> | O(1) | állandó | nem változik | a tömb egy elemének kiolvasása: `tickets[0]` |
+> | O(log n) | logaritmikus | eggyel nő | bináris keresés (27.2) |
+> | O(n) | lineáris | megduplázódik | legnagyobb elem, összegzés, lineáris keresés (6.3) |
+> | O(n log n) | | kicsivel több mint a kétszerese | gyorsrendezés (27.8), a beépített `Sort` |
+> | O(n²) | négyzetes | megnégyszereződik | minden pár átnézése; buborékrendezés (7.4) |
+>
+> - **A nagy O a növekedés jellegét mutatja,** a pontos lépésszámot nem. A párok száma n · (n − 1) / 2, vagyis n²/2 − n/2. Nagy n-nél ebből az n² a lényeg, ezért mondjuk: O(n²).
+> - **Általában a legrosszabb esetet nézzük** (worst case). A lineáris keresés szerencsés esetben elsőre talál; a legrosszabb esete az, ha a keresett elem az utolsó, vagy nincs is a sorozatban: ilyenkor mind az n elemet meg kell nézni.
+>
+> Bővebben: [Stopwatch](https://learn.microsoft.com/dotnet/api/system.diagnostics.stopwatch)
+
+![Így nő a lépésszám az elemszámmal: az O(n²) görbéje 15 elemnél már 200 lépés fölött jár, az O(log n) 32 elemnél is csak 5 lépés.](img/fig-27-growth.svg)
+
+> **Jó tudni: a memória is számít**
+>
+> - **Egy `int` 4 bájt:** egymillió szám tömbben 4 MB. A program két metódusa a tömbön **helyben** dolgozik: néhány változón kívül nem kér további memóriát, akármekkora a tömb. A memóriaigényre is a nagy O jelölést használjuk: ez O(1).
+> - **Az időt gyakran memóriával lehet megvenni.** Az egyforma sorszámot a 15.2 feladat halmazával (`HashSet<int>`) n lépésben meg lehet találni (lásd az első továbbfejlesztést), cserébe a halmaz minden sorszámot még egyszer eltárol: ennek a megoldásnak a memóriaigénye O(n). A mi mérésünkben egymillió `int` tömbben 4 MB, halmazban körülbelül 22 MB.
+
+**Működés:**
+
+1. A program elejére: `using System.Diagnostics;`. A véletlen legyen rögzített: `Random random = new(27);` (6.1), hogy minden futás ugyanazt a sorozatot adja.
+2. Ciklus a jegyek számára: 2 000-től 16 000-ig, minden körben duplázva (`n *= 2`).
+3. A jegyek tömbje: az `i` indexű elem `100_000 + i`, így biztosan nincs két egyforma. Utána a `random.Shuffle(tickets);` összekeveri a tömböt.
+4. `FindMax`: szélsőérték-kiválasztás (6.2). Minden összehasonlításnál növeli a `steps` számlálót, és a legnagyobb értéket a lépésszámmal együtt adja vissza (5.4).
+5. `CountSamePairs`: minden párt megnéz, és megszámolja az egyformákat (lásd a dobozt). A lépésszámláló `long`, mert a lépésszám gyorsan nő.
+6. A párok keresését mérd stopperrel, és írd ki a táblázat sorát. A számokat ezres tagolással írd ki (`N0`).
+
+> **Kapaszkodó: minden pár egyszer**
+>
+> ```csharp
+> static (int Pairs, long Steps) CountSamePairs(int[] numbers)
+> {
+>     long steps = 0;
+>     int pairs = 0;
+>     for (int i = 0; i < numbers.Length - 1; i++)
+>     {
+>         for (int j = i + 1; j < numbers.Length; j++)
+>         {
+>             steps++;                          // egy összehasonlítás
+>             if (numbers[i] == numbers[j])
+>             {
+>                 pairs++;
+>             }
+>         }
+>     }
+>     return (pairs, steps);
+> }
+> ```
+>
+> A belső ciklus `i + 1`-ről indul: így minden pár egyszer kerül sorra, és egy elemet sem hasonlítunk önmagához. A 6.3 feladat megszámlálása ez, csak nem elemeken, hanem elempárokon.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a lépésszámok egyeznek a mintával; az idők nem |
+| Kiszámolod: 2 000 · 1 999 / 2 | 1 999 000: ennyi pár van 2 000 jegy között |
+| Kétszer futtatod egymás után | a lépésszámok ugyanazok, az idők kicsit eltérnek |
+| A ciklus 32 000-ig megy | új sor: 31 999, illetve 511 984 000 lépés; az idő nagyjából négyszerese az előző sorénak |
+| A keverés után: `tickets[5] = tickets[10];` | az `Egyforma pár` oszlopban 1 áll; a lépésszám nem változik, mert a megszámláláshoz minden párt meg kell nézni |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Keresd meg az egyforma sorszámot halmazzal: menj végig a jegyeken, és tedd mindet egy `HashSet<int>` halmazba. Az `Add` hamisat ad, ha az elem már benne volt (15.2). Számold a lépéseket, mérd az időt (`Elapsed.TotalMilliseconds`), és vesd össze a párok átnézésével.
+- A program csak azt döntse el, **van-e** egyforma pár, és álljon meg az első találatnál (az eldöntés mintája, 6.3). Mikor végez gyorsan? Mi a legrosszabb esete?
+- Harmadik megoldás: rendezd a tömb másolatát (`Array.Sort`), és egyetlen ciklussal nézd meg a szomszédos elemeket. Hány összehasonlítás kell a rendezés után?
+
+---
+
+## 27.2 Bináris keresés
+
+**Cél:** egy futóverseny rajtszámai növekvő sorrendben állnak egy tömbben. A program kétféleképpen keres meg egy rajtszámot: elölről, egyesével (lineáris keresés, 6.3), és felezéssel (**bináris keresés**, binary search). Kiírja, melyik hány lépésbe került, a bináris keresés minden lépését pedig megmutatja.
+
+A 2.5 feladat számkitalálójában ügyes stratégiával legfeljebb 6 tipp elég volt 1 és 50 között: mindig a még lehetséges tartomány közepére kellett tippelni. A bináris keresés ugyanez a gondolat, rendezett tömbön.
+
+**Minta kimenet:**
+
+```text
+Keresett rajtszám: «173»
+Lineáris keresés: 11 lépés
+1. lépés: 1–15. hely, középen (8.) 152 áll: ez kisebb, jobbra megyünk
+2. lépés: 9–15. hely, középen (12.) 180 áll: ez nagyobb, balra megyünk
+3. lépés: 9–11. hely, középen (10.) 167 áll: ez kisebb, jobbra megyünk
+4. lépés: 11–11. hely, középen (11.) 173 áll: megvan
+Bináris keresés: 4 lépés, a rajtszám helye: 11.
+```
+
+![A 173 keresése: minden lépés a még szóba jövő rész közepét nézi meg, és a rész felét kizárja.](img/fig-27-binary-search.svg)
+
+> **Új elem: bináris keresés**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> int low = 0;                                    // a vizsgált rész első helye
+> int high = numbers.Length - 1;                  // a vizsgált rész utolsó helye
+> int position = -1;                              // -1: még nincs meg
+> while (low <= high && position == -1)
+> {
+>     int middle = low + (high - low) / 2;
+>     if (numbers[middle] == target)
+>     {
+>         position = middle;
+>     }
+>     else if (numbers[middle] < target)
+>     {
+>         low = middle + 1;                       // a keresett szám csak jobbra lehet
+>     }
+>     else
+>     {
+>         high = middle - 1;                      // a keresett szám csak balra lehet
+>     }
+> }
+> ```
+>
+> - **Csak rendezett sorozaton működik.** A középső elemből csak akkor tudjuk, merre van a keresett szám, ha tőle balra minden elem kisebb, jobbra minden elem nagyobb.
+> - **A `low` és a `high`** azt a részt határolja, ahol a keresett elem még lehet. Minden lépés kizárja a rész felét.
+> - **A ciklus két okból állhat meg,** ahogy a 6.3 feladat keresése: megvan az elem (`position` már nem −1), vagy a rész elfogyott (`low > high`). Az utóbbi azt jelenti: nincs ilyen elem.
+> - **`middle = low + (high - low) / 2`:** a rész közepe. Az osztás egész osztás; páros elemszámnál a két középső közül a bal oldalit adja. (A kézenfekvő `(low + high) / 2` ugyanezt az értéket adná; hogy miért nem azt írjuk, arról a feladat végén a Háttér doboz szól.)
+> - **Lépésszám:** 15 elemnél legfeljebb 4 lépés, 1 000 elemnél 10, egymillió elemnél 20, egymilliárd elemnél 30. Ahányszor megduplázódik az elemszám, annyiszor kell eggyel több lépés: O(log n). A lineáris keresés legrosszabb esete n lépés: O(n).
+
+**Működés:**
+
+1. A rajtszámok tömbje: `[104, 111, 118, 123, 131, 140, 146, 152, 159, 167, 173, 180, 188, 195, 203]`. Kérd be a keresett számot.
+2. Lineáris keresés a 6.3 feladat mintájára. A lépésszám annyi, ahány elemet meg kellett nézni: találatnál `index + 1`, egyébként a tömb hossza (`Math.Min(index + 1, numbers.Length)`).
+3. Bináris keresés a doboz szerint. Számold a lépéseket (`steps`), és minden lépésben írd ki a vizsgált rész határait, a középső elemet és a döntést. A helyeket 1-től számozva írd ki (`low + 1`).
+4. A végén írd ki a lépésszámot és a rajtszám helyét, vagy azt, hogy nincs ilyen rajtszám.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `173` | a fenti kimenet: lineárisan 11, binárisan 4 lépés |
+| `152` | binárisan 1 lépés (éppen a középső elem), lineárisan 8 |
+| `104` | lineárisan 1, binárisan 4 lépés: a tömb elején álló elemet a lineáris keresés találja meg hamarabb |
+| `203` | lineárisan 15, binárisan 4 lépés |
+| `150` (nincs ilyen rajtszám) | lineárisan 15, binárisan 4 lépés; `nincs ilyen rajtszám` |
+| `100`, majd `300` | mindkétszer 4 lépés; a vizsgált rész a tömb elején, illetve a végén fogy el |
+| A tömbben megcseréled a 104-et és a 203-at, és a `203`-at keresed | `nincs ilyen rajtszám`, pedig a szám benne van. Rendezetlen tömbön a bináris keresés hibaüzenet nélkül téved |
+| `low = middle + 1` helyett `low = middle`, keresett szám: `203` | a program nem áll meg: a `14–15. hely` sor ismétlődik (Ctrl+C). A `+ 1` és a `- 1` gondoskodik róla, hogy a rész minden lépésben rövidüljön |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Keresd meg egy ciklusban mind a 15 rajtszámot mindkét módszerrel (a lépések kiírása nélkül). Mennyi az átlagos lépésszám lineárisan, és mennyi binárisan?
+- A tömb csökkenő sorrendben áll. Mit kell megfordítani a keresésben?
+
+> **Háttér: húsz sor, amelyet évtizedekig elrontottak**
+>
+> A bináris keresés ötlete egyszerű, a pontos megírása nem az. Az első leírása 1946-ból való, John Mauchly egyik előadásából; olyan változat viszont, amely minden tömbhosszra jól működik, csak 1960-ban jelent meg. Jon Bentley hivatásos programozóknak adta fel feladatként egy tanfolyamon: több óra alatt is csak nagyjából minden tizedik írt hibátlan megoldást.
+>
+> A leghíresebb hiba a közép kiszámításában bújt meg. A `(low + high) / 2` összege nagyon nagy tömbnél (egymilliárd elem fölött) kilép az `int` típus tartományából, és negatív szám lesz belőle. A Java nyelv beépített keresésében ez a hiba körülbelül kilenc évig észrevétlen maradt; Joshua Bloch 2006-ban írta meg a történetét. A `low + (high - low) / 2` alak nem tud túlcsordulni: ezért ezt szokjuk meg.
+
+---
+
+## 27.3 Keresések versenye
+
+**Cél:** egymillió szám között kell megkeresni ötszáz számot, négyféleképpen: lineárisan a rendezetlen tömbben; lineárisan a rendezett tömbben, megállva, amint a keresettnél nagyobb elemhez érünk; binárisan a rendezett tömbben; és halmazzal. A program mindegyik módszernél kiírja a találatok számát, az összes lépést és az időt.
+
+**Minta kimenet** (az idők gépenként mások):
+
+```text
+500 keresés 1 000 000 szám között
+Módszer                            Találat         Lépés        Idő
+Lineáris, rendezetlen tömbön           247   377 085 991   429,1 ms
+Lineáris, rendezett tömbön             247   251 042 794   286,2 ms
+Bináris, rendezett tömbön              247         9 740     0,6 ms
+Halmaz (Contains)                      247             –     1,1 ms
+A rendezetlen tömb rendezése (Array.Sort): 165,1 ms
+```
+
+> **Jó tudni: mit mutat a táblázat?**
+>
+> <!-- pdf-breakable -->
+>
+> - **Mind a négy módszer ugyanazt találja meg** (247 találat). A különbség a munka mennyisége.
+> - **Lineáris keresés rendezetlen tömbön:** a találathoz átlagosan a tömb felét, a hiányzó számhoz az egész tömböt át kell nézni. O(n).
+> - **Lineáris keresés rendezett tömbön:** megállhat, amint a keresettnél nagyobb elemhez ér, ezért a hiányzó számnál sem megy végig. A lépésszám így a harmadával kisebb, de a nagyságrend ugyanaz: O(n).
+> - **Bináris keresés:** keresésenként legfeljebb 20 lépés, O(log n). A 251 millió lépésből kevesebb mint tízezer lett.
+> - **Halmaz (`HashSet<int>`):** a `Contains` nem lépked végig az elemeken. A keresett számból kiszámolja, hol kell lennie, és csak ott nézi meg: ez jellemzően O(1). Ugyanígy keres kulcsot a szótár is (3.7). Hogy hogyan, azt a 28. fejezet mutatja meg.
+> - **Semmi sincs ingyen.** A bináris kereséshez előbb rendezni kell (a minta utolsó sora), és a tömböt később is rendezve kell tartani. A halmaz több memóriát foglal (27.1), és nem őriz sorrendet: nincs benne „első” vagy „következő” elem.
+>
+> | Módszer | Mi kell hozzá? | Egy keresés | Mikor jó? |
+> |---|---|---|---|
+> | lineáris keresés | semmi | O(n) | kevés adat, ritka keresés, vagy ha nem kulcsra, hanem tetszőleges feltételre keresel |
+> | bináris keresés | rendezett tömb vagy lista | O(log n) | sok keresés ritkán változó adatban; „az első, amelyik legalább ekkora” típusú kérdés (27.4) |
+> | halmaz, szótár | kulcs és több memória | jellemzően O(1) | sok keresés pontos egyezésre |
+
+**Működés:**
+
+1. Két konstans: `Count` (1 000 000) és `SearchCount` (500). A véletlen rögzített: `Random random = new(27);`.
+2. A rendezett tömb: minden elem 1, 2 vagy 3 egységgel nagyobb az előzőnél (`value += random.Next(1, 4);`). Így a tömb növekvő, nincs benne ismétlődés, és a számoknak nagyjából a fele hiányzik belőle.
+3. A rendezetlen tömb a rendezett másolata (`[.. sorted]`, 3.5) összekeverve. A halmaz ugyanezekből a számokból áll: `HashSet<int> set = [.. sorted];`.
+4. A keresett számok tömbje: 500 véletlen szám 1 és a legnagyobb elem között.
+5. Három metódus; mindegyik azt adja vissza, megvan-e a szám, és hány lépés kellett hozzá (`(bool Found, int Steps)`): `LinearSearch`, `LinearSearchSorted` és `BinarySearch`.
+6. Négy mérés ugyanazzal a szerkezettel (lásd a dobozt): stopper indul, ciklus a keresett számokon, stopper megáll, kiírás. Az időt egy tizedesjeggyel írd ki.
+7. A végén mérd meg, mennyi ideig tart a kevert tömb rendezése (`Array.Sort`).
+
+> **Kapaszkodó: egy mérés, és a rendezett tömb lineáris keresése**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> Stopwatch watch = Stopwatch.StartNew();
+> int found = 0;
+> long steps = 0;
+> foreach (int target in targets)
+> {
+>     (bool isFound, int searchSteps) = LinearSearch(shuffled, target);
+>     steps += searchSteps;
+>     if (isFound) { found++; }
+> }
+> watch.Stop();
+> ```
+>
+> A következő mérés előtt a stoppert a `watch.Restart();` indítja újra, a két számlálót pedig nullázni kell.
+>
+> ```csharp
+> static (bool Found, int Steps) LinearSearchSorted(int[] numbers, int target)
+> {
+>     int index = 0;
+>     while (index < numbers.Length && numbers[index] < target)      // megáll a nem kisebb elemnél
+>     {
+>         index++;
+>     }
+>     return (index < numbers.Length && numbers[index] == target, Math.Min(index + 1, numbers.Length));
+> }
+> ```
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a találatok száma és a lépésszámok egyeznek a mintával; az idők nem |
+| Megnézed a `Találat` oszlopot | mind a négy sorban ugyanaz a szám áll; ha nem, valamelyik keresés hibás |
+| `SearchCount` értéke 5 000 | minden lépésszám nagyjából tízszeres (a bináris keresésé 97 350); a lineáris keresések már másodpercekig tartanak, a bináris keresés ideje továbbra is néhány ezredmásodperc |
+| `Count` értéke 2 000 000 (500 kereséssel) | a lineáris keresések lépésszáma megduplázódik; a bináris keresésé alig nő (9 740 helyett 10 184: keresésenként egy lépéssel több) |
+| A bináris keresést a kevert tömbön futtatod | `0` találat a 247 helyett, hibaüzenet nélkül |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Mérd meg azt is, mennyi ideig tart a halmaz felépítése az egymillió számból.
+- Számold ki a saját gépeden mért időkből: hány keresés után éri meg előbb rendezni, és utána binárisan keresni?
+- A számok mellé tartozzon név is (például `Vásárló 1`, `Vásárló 2`, …), és a keresés a nevet adja vissza. Melyik gyűjtemény való erre? (3.7)
+
+---
+
+## 27.4 A következő vonat
+
+**Cél:** a 12. fejezet pályaudvarán állsz. A program megkérdezi, mikor érsz ki, megmondja, melyik vonat indul leghamarabb, és hány indul még utána. A `trains.csv` időrendben tartalmazza a vonatokat, ezért binárisan lehet benne keresni. Most nem pontos egyezést keresünk, hanem **az első olyan elemet, amely legalább akkora**, mint a megadott érték.
+
+**Adatfájl:** `trains.csv` (12.1): egy pályaudvar 51 induló vonata, az indulás ideje szerint növekvő sorrendben.
+
+**Minta kimenet:**
+
+```text
+Mikor érsz ki a pályaudvarra (óó:pp)? «14:30»
+A következő vonat: G638, Győr, 14:41, 7. vágány
+Utána ma még 20 vonat indul.
+(51 vonat közül 6 lépésben)
+Array.BinarySearch: -31, átfordítva: 30 (a saját keresés eredménye: 30)
+```
+
+> **Új elem: az első megfelelő elem keresése; `Array.BinarySearch`**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> int low = 0;
+> int high = trains.Count - 1;
+> int next = -1;                                  // az eddigi legjobb jelölt helye; -1: még nincs
+> while (low <= high)
+> {
+>     int middle = low + (high - low) / 2;
+>     if (trains[middle].Departure >= arrival)
+>     {
+>         next = middle;                          // ez jó, de hátha van korábbi is: balra megyünk
+>         high = middle - 1;
+>     }
+>     else
+>     {
+>         low = middle + 1;                       // ez már elment: jobbra megyünk
+>     }
+> }
+> ```
+>
+> - **Objektumok között** a keresés egy kiválasztott adatot, a **kulcsot** hasonlítja: itt az indulás idejét (`Departure`). A lista e szerint rendezett. Célállomás szerint nem az: arra továbbra is csak lineárisan lehet keresni.
+> - **Találatnál sem állunk meg,** mert balra lehet még korábbi megfelelő vonat. A ciklus akkor ér véget, amikor a vizsgált rész elfogy; a lépésszám így is legfeljebb 6, mert 51 elemet ennyiszer lehet felezni.
+> - **Ha a végén a `next` értéke −1,** egyetlen elem sem felelt meg: a megadott időpont után már nem indul vonat.
+>
+> A beépített keresés:
+>
+> ```csharp
+> TimeOnly[] departures = trains.Select(t => t.Departure).ToArray();
+> int result = Array.BinarySearch(departures, arrival);
+> ```
+>
+> - **`Array.BinarySearch(tömb, érték)`:** rendezett tömbben keres pontos egyezést. Ha megtalálja az értéket, az indexét adja vissza. Ha nem, **negatív számot** ad. Ebből a `~` művelet (bitenkénti negálás) állítja elő annak a helynek az indexét, ahol az első nagyobb elem áll: `result = ~result;`. Ha minden elem kisebb a keresettnél, ez az index a tömb hossza.
+> - **Ismétlődő értékeknél** a beépített keresés az egyforma elemek valamelyikének indexét adja vissza, nem feltétlenül az elsőét. A listának is van ilyen metódusa: `list.BinarySearch(érték)`.
+> - *Más nyelvben:* a Pythonban a `bisect` modul `bisect_left(lista, érték)` függvénye rögtön ezt a helyet adja vissza, találatnál és hiánynál egyaránt. A JavaScript tömbjének nincs beépített bináris keresése: az `indexOf` és a `find` elölről, egyesével keres.
+>
+> Bővebben: [Array.BinarySearch](https://learn.microsoft.com/dotnet/api/system.array.binarysearch)
+
+**Működés:**
+
+1. A `Train` osztály és a beolvasás a 12.1 feladatból való.
+2. Kérd be az időpontot, és alakítsd át: `TimeOnly.Parse` (12.1).
+3. Keresd meg a doboz ciklusával az első olyan vonatot, amely nem indul el az érkezésed előtt. Számold a lépéseket.
+4. Ha van ilyen vonat, írd ki az adatait, és azt, hány vonat indul még utána (`trains.Count - next - 1`). Ha nincs: `Ma már nem indul több vonat.`
+5. Ellenőrzésül keresd meg ugyanezt az `Array.BinarySearch` metódussal. Írd ki a nyers eredményt; ha negatív, a `~` utáni értéket is.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `14:30` | a fenti kimenet; a beépített keresés eredménye −31, átfordítva 30: ugyanaz az index |
+| `07:53` (pontosan ekkor indul egy vonat) | `IC714, Szeged, 07:53`; a beépített keresés eredménye 9, nincs mit átfordítani |
+| `04:00` | az első vonat: `EC824, Pozsony, 05:05`; utána még 50 indul |
+| `23:50` | `Ma már nem indul több vonat.` A beépített keresés eredménye −52, átfordítva 51: ez a tömb hossza |
+| `25:00` | a program leáll: `FormatException` (`String '25:00' was not recognized as a valid TimeOnly.`) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki a következő három vonatot (ha van még annyi).
+- Lekésted? Írd ki azt a vonatot is, amelyik utoljára indult el az érkezésed előtt. (Melyik indexen áll?)
+- Kérj be célállomást is: mikor indul a következő vonat oda? Miért nem lehet itt a célállomásra binárisan keresni? Innen már lineárisan keress, a `next` helytől.
+
+---
+
+## 27.5 Beszúrásos rendezés
+
+**Cél:** a 7.4 feladat futóversenyének eredménylistája készül el harmadszor, új módszerrel. A **beszúrásos rendezés** (insertion sort) úgy dolgozik, ahogy a kártyalapokat rendezed a kezedben: a következő lapot a már rendezett lapok közé, a helyére csúsztatod. A program minden beszúrás után kiírja a sorozatot, és megszámolja az összehasonlításokat és a léptetéseket.
+
+**Minta kimenet:**
+
+<!-- színek: 9:1-52 sárga; 10:1-14 cián -->
+```text
+Kiinduló sorrend: 762 715 801 715 698 845 733 770
+1. beszúrás (715): 715 762 801 715 698 845 733 770   (1 léptetés)
+2. beszúrás (801): 715 762 801 715 698 845 733 770   (0 léptetés)
+3. beszúrás (715): 715 715 762 801 698 845 733 770   (2 léptetés)
+4. beszúrás (698): 698 715 715 762 801 845 733 770   (4 léptetés)
+5. beszúrás (845): 698 715 715 762 801 845 733 770   (0 léptetés)
+6. beszúrás (733): 698 715 715 733 762 801 845 770   (3 léptetés)
+7. beszúrás (770): 698 715 715 733 762 770 801 845   (2 léptetés)
+Beszúrásos rendezés: 17 összehasonlítás, 12 léptetés
+Eredménylista:
+ 1. Dénes Panna    11:38
+ 2. Antal Máté     11:55
+ 3. Erdős Bence    11:55
+ 4. Gál Rita       12:13
+ 5. Kovács Lili    12:42
+ 6. Hegedűs Ákos   12:50
+ 7. Bodnár Zsófi   13:21
+ 8. Fekete Ádám    14:05
+```
+
+Az összesítő sor sárga, az `Eredménylista:` cím cián.
+
+![A beszúrásos rendezés lépései: a rendezett rész balról nő, a kézbe vett elem a helyére csúszik.](img/fig-27-insertion-sort.svg)
+
+> **Új elem: beszúrásos rendezés**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> for (int i = 1; i < runners.Length; i++)
+> {
+>     Runner current = runners[i];                // a kézbe vett elem
+>     int j = i - 1;
+>     while (j >= 0 && runners[j].Time > current.Time)
+>     {
+>         runners[j + 1] = runners[j];            // a nagyobb elem eggyel jobbra lép
+>         j--;
+>     }
+>     runners[j + 1] = current;                   // a kézbe vett elem a megüresedett helyre kerül
+> }
+> ```
+>
+> - **A sorozat eleje mindig rendezett.** Kezdetben ez egyetlen elem. Az `i` indexű elemet a tőle balra álló, már rendezett részbe kell beszúrni.
+> - **A belső ciklus hátulról halad** a rendezett részen: amíg a kézbe vett elemnél nagyobbat talál, azt eggyel jobbra lépteti. Megáll, ha elfogyott a sor (`j` már −1), vagy ha nem nagyobb elemhez ért. A kézbe vett elem helye ekkor `j + 1`.
+> - **A feltétel két felének sorrendje számít:** előbb `j >= 0`, csak utána `runners[j]` (a `&&` rövidzáras, 5.2). Fordítva a program a tömb elé indexelne.
+> - **Stabil:** az egyforma idejű futók sorrendje megmarad (Antal Máté és Erdős Bence), mert a feltételben `>` áll: az egyforma elemet a kézbe vett elem nem lépi át.
+> - **Lépésszám:** a legrosszabb eset a fordított sorrend, ott n · (n − 1) / 2 összehasonlítás kell: O(n²), mint a buborékrendezésnél. Már rendezett sorozaton viszont elég n − 1 összehasonlítás, és nincs léptetés. **Minél rendezettebb az adat, annál gyorsabb:** ezért használják kicsi vagy majdnem rendezett sorozatokra a gyors rendezések belsejében is (27.8).
+> - **Helyben rendez:** a tömbön kívül egyetlen elemnyi hely kell hozzá (`current`).
+>
+> | Módszer (ugyanazon a nyolc időn) | Összehasonlítás | Mozgatás |
+> |---|---|---|
+> | buborékrendezés (7.4) | 25 | 12 csere |
+> | minimumkiválasztásos rendezés (7.5) | 28 | 4 csere |
+> | beszúrásos rendezés | 17 | 12 léptetés |
+
+**Működés:**
+
+1. A futó rekord, külön fájlban: `record Runner(string Name, int Time);` (11.3). A nyolc futó tömbje a 7.4 feladat neveiből és időiből áll.
+2. Írd ki a kiinduló sorrendet: `string.Join(" ", runners.Select(r => r.Time))`.
+3. Rendezz a doboz szerint, két számlálóval kiegészítve. **Léptetés:** a belső ciklus minden lefutása. **Összehasonlítás:** a belső ciklus minden lefutása, és még egy, ha a ciklust nem a sor eleje állította meg (`j >= 0`): az volt az az összehasonlítás, amelyik hamisat adott.
+4. Minden beszúrás után írd ki a sorozatot és a beszúrás léptetéseinek számát.
+5. Az összesítő sor sárga; az eredménylista formája a 7.4 feladaté.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | 17 összehasonlítás, 12 léptetés; a listán Antal Máté megelőzi Erdős Bencét |
+| A kiinduló tömb már rendezett (698, 715, 715, 733, 762, 770, 801, 845) | 7 összehasonlítás, 0 léptetés |
+| A kiinduló tömb fordított sorrendű | 28 összehasonlítás, 27 léptetés (a két 715 nem lépi át egymást) |
+| Majdnem rendezett: 698, 715, 715, 733, 770, 762, 801, 845 | 8 összehasonlítás, 1 léptetés |
+| A feltételben `>` helyett `>=` | a sorozat rendezett, de Erdős Bence megelőzi Antal Mátét: a rendezés már nem stabil (és 13 léptetés kell) |
+| A feltétel két felét megcseréled | `IndexOutOfRangeException` rögtön az első beszúrásnál: a 715 a sor elejére kerül, és a ciklus a −1. elemet is megnézné |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Rendezz csökkenő sorrendbe (a leglassabb futó álljon elöl). Mit kell megfordítani?
+- Tedd a rendezést metódusba, amely a két számlálót adja vissza (5.4), és próbáld ki 1 000 véletlen idővel. Nagyjából hány összehasonlítás kell? Vesd össze az n · (n − 1) / 2 értékkel.
+
+---
+
+## 27.6 Rekurzió
+
+**Cél:** három rövid metódus, amely **önmagát hívja**: egy visszaszámláló, a faktoriális (n! = 1 · 2 · … · n), és a faktoriálisnak egy olyan változata, amely kiírja, mikor indul el és mivel tér vissza egy-egy hívás. A rekurzióra a következő feladatoknak van szükségük: a gyorsrendezés (27.8) és a 28. fejezet fái erre épülnek.
+
+**Minta kimenet:**
+
+```text
+Visszaszámlálás: 3 2 1 Start!
+A hívások egymásban:
+  Factorial(4) elindul
+    Factorial(3) elindul
+      Factorial(2) elindul
+        Factorial(1) elindul
+        Factorial(1) visszaadja: 1
+      Factorial(2) visszaadja: 2
+    Factorial(3) visszaadja: 6
+  Factorial(4) visszaadja: 24
+4! = 24
+5! = 120
+10! = 3 628 800
+15! = 1 307 674 368 000
+20! = 2 432 902 008 176 640 000
+```
+
+![A Factorial(4) hívási verme: a hívások egymásra kerülnek, majd fordított sorrendben térnek vissza.](img/fig-27-call-stack.svg)
+
+> **Új elem: rekurzió (recursion)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> static long Factorial(int n)
+> {
+>     long result = 1;                            // megállási feltétel: 1! = 1 (és 0! = 1)
+>     if (n > 1)
+>     {
+>         result = n * Factorial(n - 1);          // n! = n · (n − 1)!
+>     }
+>     return result;
+> }
+> ```
+>
+> - **Rekurzív** az a metódus, amely önmagát hívja. Az ötlet: a feladatot visszavezetjük **ugyanannak a feladatnak egy kisebb változatára**. A 4! kiszámításához elég a 3!, ahhoz a 2!, ahhoz az 1!.
+> - **Megállási feltétel** (base case): kell egy eset, amelyet a metódus további hívás nélkül megold. Itt ez az `n <= 1`: ilyenkor az eredmény 1.
+> - **Közelítés:** minden rekurzív hívásnak a megállási feltétel felé kell haladnia. Itt a paraméter `n - 1`, tehát előbb-utóbb eléri az 1-et.
+> - **Minden hívásnak saját változói vannak.** A `Factorial(4)` hívásban az `n` értéke 4, a `Factorial(3)` hívásban 3: nem írják felül egymást. A hívások a **hívási veremben** várnak egymásra (10.4): a `Factorial(4)` addig nem tud szorozni, amíg a `Factorial(3)` vissza nem tért.
+> - **Ha nincs megállási feltétel,** a hívások addig halmozódnak, amíg a verem be nem telik: `Stack overflow.` Ezt a hibát nem lehet elkapni (10.4); a 18.3 feladatban egy elírt tulajdonság okozta.
+> - **Ciklus vagy rekurzió?** Amit rekurzióval meg lehet írni, azt ciklussal is, és fordítva. A faktoriális ciklussal egyszerűbb. A rekurzió ott éri meg, ahol a feladat maga is önmagába ágyazott: egy sorozat két fele (27.8), mappák a mappában (28. fejezet).
+> - *Más nyelvben:* a Python és a JavaScript ugyanígy tud rekurziót, és ott is betelhet a verem. A Python előre megszabja a hívások mélységét (alaphelyzetben 1000), és elkapható `RecursionError` kivételt dob; a JavaScript hibája `RangeError`: `Maximum call stack size exceeded`.
+>
+> Bővebben: [Metódusok – Rekurzió](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-rekurzio/)
+
+**Működés:**
+
+1. `Countdown(int n)`: ha `n` nulla, kiírja: `Start!`. Különben kiírja a számot, és meghívja önmagát eggyel kisebb számmal.
+2. `Factorial(int n)` a doboz szerint. A visszatérési érték `long`, mert a faktoriális nagyon gyorsan nő.
+3. `TracedFactorial(int n, int depth)`: ugyanaz a számítás, de a hívás elején és végén kiír egy-egy sort (lásd a dobozt).
+4. A főprogram: visszaszámlálás 3-tól; a nyomkövetett 4!; végül az 5!, a 10!, a 15! és a 20! értéke ezres tagolással.
+
+> **Kapaszkodó: a nyomkövető változat**
+>
+> ```csharp
+> static long TracedFactorial(int n, int depth)
+> {
+>     string indent = new string(' ', 2 * depth); // minden hívás beljebb kezdi a sorait
+>     Console.WriteLine($"{indent}Factorial({n}) elindul");
+>     long result = 1;
+>     if (n > 1)
+>     {
+>         result = n * TracedFactorial(n - 1, depth + 1);
+>     }
+>     Console.WriteLine($"{indent}Factorial({n}) visszaadja: {result}");
+>     return result;
+> }
+> ```
+>
+> Olvasd a kimenetet a behúzások szerint: ami beljebb kezdődik, az egy mélyebb hívás. A `visszaadja` sorok fordított sorrendben következnek, mint az `elindul` sorok: az a hívás végez először, amelyik utoljára indult. Így működik a verem: ami utoljára került rá, az kerül le róla elsőnek.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet |
+| `Countdown(3)` helyett `Countdown(0)` | csak ennyi: `Start!` |
+| A `Countdown` metódusban megcseréled a kiírást és a rekurzív hívást | a `Start!` kerül előre, a számok utána, növekvő sorrendben jönnek (`1 2 3`): ami a hívás után áll, az visszafelé jövet fut le |
+| `Factorial(21)` | `-4 249 290 049 419 214 848`: a 21! már nem fér el a `long` típusban, és a program hibaüzenet nélkül hibás számot ír ki |
+| A `Countdown` metódusból kiveszed a feltételt (csak a kiírás és a hívás marad) | a számok a nulla alatt is futnak tovább, majd: `Stack overflow.`, utána hosszú lista a veremben várakozó hívásokról. Hogy hány hívás fér el, az géptől függ |
+
+**Továbbfejlesztési lehetőségek:**
+
+- `SumTo(int n)`: az 1 + 2 + … + n összeg rekurzívan. Mi a megállási feltétel?
+- `CountUp(int n)`: kiírja a számokat 1-től n-ig, rekurzívan. Hová kerül a kiírás: a hívás elé vagy mögé?
+- Írd meg a faktoriálist ciklussal is, és ellenőrizd egy ciklusban, hogy 1-től 20-ig ugyanazt adja, mint a rekurzív változat.
+
+---
+
+## 27.7 Fibonacci kétféleképpen
+
+**Cél:** a Fibonacci-sorozat (0, 1, 1, 2, 3, 5, 8, 13, …) minden tagja az előző kettő összege. A sorozatot Európában Leonardo Pisano, ismertebb nevén Fibonacci 1202-ben megjelent könyve tette ismertté, egy nyúlpár szaporodásáról szóló feladattal. A szabály szó szerint átírható rekurzióra. A program megmutatja, mibe kerül ez: megszámolja a hívásokat, megméri az időt, és összeveti a ciklusos megoldással.
+
+**Minta kimenet** (az idők gépenként mások):
+
+```text
+ n          F(n)   Rekurzív hívások       Idő   A ciklus lépései
+10            55                177      0 ms                 10
+20         6 765             21 891      0 ms                 20
+30       832 040          2 692 537     19 ms                 30
+40   102 334 155        331 160 281   2573 ms                 40
+F(40) emlékező rekurzióval: 102 334 155, 79 hívás
+F(40) ciklussal: 102 334 155
+F(90) ciklussal: 2 880 067 194 370 816 120
+```
+
+![Az F(5) hívási fája: a program ugyanazt a részfeladatot többször is kiszámolja.](img/fig-27-fibonacci-tree.svg)
+
+> **Jó tudni: amikor a rekurzió drága**
+>
+> - **Két rekurzív hívás:** az `F(n)` az `F(n − 1)` és az `F(n − 2)` értékét kéri, azok megint kettőt-kettőt. A hívások fája lefelé egyre szélesebb, és ugyanaz a részfeladat sokszor szerepel benne.
+> - **A hívások száma szorzódik:** tízzel nagyobb n-hez nagyjából 123-szor annyi hívás kell. Ez **exponenciális** növekedés, és az O(n²)-nél is sokkal rosszabb: az `F(50)` kiszámításához ezzel a módszerrel már több mint 40 milliárd hívás kellene.
+> - **A ciklus** n lépésben végez, mert csak az utolsó két tagot tartja fejben: O(n).
+> - **Emlékező rekurzió** (memoization): a rekurzió megtartható, ha a már kiszámolt értékeket szótárba tesszük (3.7), és mindegyiket csak egyszer számoljuk ki. Az `F(40)` így 79 hívás.
+> - **A tanulság:** nem a rekurzió lassú, hanem az, ha ugyanazt a munkát sokszor végezzük el.
+
+**Működés:**
+
+1. Statikus osztály külön fájlban (20.2): `Fibonacci`. A `Calls` statikus tulajdonság a hívásszámláló.
+2. `Recursive(int n)`: növeli a számlálót. Ha `n` 0 vagy 1, maga az `n` az eredmény (megállási feltétel); különben a két előző tag összege.
+3. `Loop(int n)`: két változó, `current` (kezdetben 0) és `next` (kezdetben 1). A ciklus n-szer lépteti őket: `(current, next) = (next, current + next);` (5.4). Az eredmény a `current`.
+4. `Remembering(int n)`: mint a rekurzív változat, de privát statikus szótárral (lásd a dobozt).
+5. A főprogram táblázatot ír ki az n = 10, 20, 30, 40 értékekre: a tag értéke, a hívások száma, az idő és a ciklus lépésszáma. Minden sor előtt nullázd a számlálót. Utána jön az emlékező változat hívásszáma, végül két érték a ciklussal.
+
+> **Kapaszkodó: a rekurzív és az emlékező változat**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> public static long Recursive(int n)
+> {
+>     Calls++;
+>     long result = n;                        // megállási feltétel: F(0) = 0, F(1) = 1
+>     if (n > 1)
+>     {
+>         result = Recursive(n - 1) + Recursive(n - 2);
+>     }
+>     return result;
+> }
+> ```
+>
+> Az emlékező változat szótára az osztály privát statikus mezője:
+>
+> ```csharp
+> private static Dictionary<int, long> known = [];
+>
+> public static long Remembering(int n)
+> {
+>     Calls++;
+>     long result = n;
+>     if (n > 1)
+>     {
+>         if (!known.ContainsKey(n))
+>         {
+>             known[n] = Remembering(n - 1) + Remembering(n - 2);   // csak egyszer számoljuk ki
+>         }
+>         result = known[n];
+>     }
+>     return result;
+> }
+> ```
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | az értékek és a hívásszámok egyeznek a mintával; az idők nem |
+| `Fibonacci.Loop(n)` n = 0, 1, …, 10 értékre | `0 1 1 2 3 5 8 13 21 34 55` |
+| Mindhárom metódus az `F(30)` értékére | mindhárom 832 040 |
+| A táblázat sorai előtt nem nullázod a számlálót | a hívások összeadódnak: a 20-as sorban 22 068 áll (177 + 21 891) |
+| Az emlékező változatot másodszor is meghívod 40-nel | 1 hívás: az érték már a szótárban van |
+| `Fibonacci.Loop(93)` | negatív szám: a 93. tag már nem fér el a `long` típusban. Az utolsó, amelyik elfér: `F(92)` = 7 540 113 804 746 346 429 |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Becsüld meg a táblázatból, mennyi ideig tartana az `F(45)` rekurzívan, utána mérd meg.
+- A rekurzív hívások száma képlettel is megadható: 2 · `F(n + 1)` − 1. Ellenőrizd a táblázat négy során.
+- Írasd ki behúzással, milyen sorrendben indulnak az `F(5)` hívásai (a 27.6 feladat nyomkövető faktoriálisának mintájára: a metódus kapjon egy `depth` paramétert). A 15 sort vesd össze az ábrával: a program előbb mindig a bal oldali ágat járja végig, csak utána kezd a jobb oldaliba.
+
+---
+
+## 27.8 Gyorsrendezés
+
+**Cél:** a futók eredménylistája negyedszer, a **gyorsrendezéssel** (quicksort). Az ötlet: válassz ki egy elemet (ez a **támpont**, pivot), tedd elé a nála kisebbeket, mögé a többit. Ezzel a támpont a végleges helyére került. Ezután ugyanezt kell megtenni a tőle balra és a tőle jobbra álló résszel: ez rekurzió. A program minden felosztás után kiírja a felosztott részt.
+
+**Minta kimenet:**
+
+<!-- színek: 8:1-14 cián -->
+```text
+Kiinduló sorrend: 762 715 801 715 698 845 733 770
+1–8. hely felosztva: 762 715 715 698 733 [770] 801 845
+  1–5. hely felosztva: 715 715 698 [733] 762
+    1–3. hely felosztva: [698] 715 715
+      2–3. hely felosztva: [715] 715
+  7–8. hely felosztva: 801 [845]
+Rendezve:         698 715 715 733 762 770 801 845
+Eredménylista:
+ 1. Dénes Panna    11:38
+ 2. Antal Máté     11:55
+ 3. Erdős Bence    11:55
+ 4. Gál Rita       12:13
+ 5. Kovács Lili    12:42
+ 6. Hegedűs Ákos   12:50
+ 7. Bodnár Zsófi   13:21
+ 8. Fekete Ádám    14:05
+```
+
+A támpont szögletes zárójelben áll; a behúzás a rekurzió mélységét mutatja. Az `Eredménylista:` cím cián.
+
+![Az első felosztás: a támpont (770) a végleges helyére kerül, a két részt egy-egy újabb hívás rendezi.](img/fig-27-partition.svg)
+
+> **Új elem: gyorsrendezés (quicksort)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> static void QuickSort(Runner[] runners, int low, int high)
+> {
+>     if (low < high)                             // megállási feltétel: az egyelemű szakasz rendezett
+>     {
+>         int pivotIndex = Partition(runners, low, high);
+>         QuickSort(runners, low, pivotIndex - 1);        // a támpontnál kisebbek
+>         QuickSort(runners, pivotIndex + 1, high);       // a többiek
+>     }
+> }
+> ```
+>
+> ```csharp
+> static int Partition(Runner[] runners, int low, int high)
+> {
+>     int pivot = runners[high].Time;             // támpont: a szakasz utolsó eleme
+>     int border = low;                           // ide kerül a következő, támpontnál kisebb elem
+>     for (int i = low; i < high; i++)
+>     {
+>         if (runners[i].Time < pivot)
+>         {
+>             (runners[i], runners[border]) = (runners[border], runners[i]);
+>             border++;
+>         }
+>     }
+>     (runners[border], runners[high]) = (runners[high], runners[border]);     // a támpont a helyére kerül
+>     return border;
+> }
+> ```
+>
+> - **Felosztás** (`Partition`): a `border` választja el a már megtalált kisebb elemeket a többitől. A ciklus minden, a támpontnál kisebb elemet a határra cserél, és a határt eggyel jobbra tolja. A végén a támpont a határra kerül: előtte csak nála kisebb elemek állnak, mögötte csak olyanok, amelyek nem kisebbek nála. A metódus a támpont új indexét adja vissza.
+> - **Rekurzió:** a támpont a helyén van, hozzá többé nem kell nyúlni. A tőle balra és a tőle jobbra álló szakaszt egy-egy újabb `QuickSort` hívás rendezi, ugyanezzel a módszerrel.
+> - **Megállási feltétel:** az egyelemű vagy üres szakasz (`low >= high`) rendezett, ott nincs teendő.
+> - **Lépésszám:** egy felosztás a szakasz minden elemét egyszer hasonlítja a támponthoz. Ha a támpont nagyjából középre kerül, a szakaszok minden szinten feleződnek: log n szint van, szintenként legfeljebb n összehasonlítással, ez összesen O(n log n). A nyolc futónál ez 15 összehasonlítás. Ezer véletlen számnál nagyjából tízezer; a négyzetes rendezéseknél több százezer.
+> - **A gyenge pontja:** ha a támpont mindig a szakasz legnagyobb vagy legkisebb eleme, az egyik rész üres, a másik csak eggyel rövidebb. Az utolsó elemet választó változatnál éppen a **már rendezett** sorozat ilyen: ezer rendezett számon 499 500 összehasonlítás kell (O(n²)), és a rekurzió ezer hívás mélyre megy. A gyógymód a jobb támpontválasztás, például a szakasz középső eleme (lásd az első továbbfejlesztést).
+> - **Nem stabil:** a távoli cserék miatt az egyforma elemek sorrendje megfordulhat.
+> - **A beépített rendezés** (`Array.Sort`, `List<T>.Sort`) is gyorsrendezésre épül, két kiegészítéssel: a 16 elemnél nem hosszabb részeket beszúrásos rendezéssel rendezi, és ha a rekurzió túl mélyre menne, másik módszerre, kupacrendezésre (heapsort) vált. Ez a rendezés sem stabil; a LINQ `OrderBy` metódusa viszont az.
+>
+> Bővebben: [Array.Sort](https://learn.microsoft.com/dotnet/api/system.array.sort)
+
+**Működés:**
+
+1. A `Runner` rekord és a futók tömbje a 27.5 feladatból való.
+2. `Partition` a doboz szerint.
+3. `QuickSort` a doboz szerint, egy negyedik paraméterrel (`int depth`): a felosztás után írja ki a szakaszt (`WriteSegment`), a két rekurzív hívás pedig `depth + 1` értéket adjon tovább.
+4. `WriteSegment`: kiírja a szakasz határait 1-től számozva, utána az elemeit; a támpont szögletes zárójelbe kerül (lásd a dobozt).
+5. A főprogram: kiinduló sorrend, `QuickSort(runners, 0, runners.Length - 1, 0);`, a rendezett sorozat, végül az eredménylista.
+
+> **Kapaszkodó: a szakasz kiírása**
+>
+> ```csharp
+> static void WriteSegment(Runner[] runners, int low, int high, int pivotIndex, int depth)
+> {
+>     string text = new string(' ', 2 * depth) + $"{low + 1}–{high + 1}. hely felosztva:";
+>     for (int i = low; i <= high; i++)
+>     {
+>         text += i == pivotIndex ? $" [{runners[i].Time}]" : $" {runners[i].Time}";
+>     }
+>     Console.WriteLine(text);
+> }
+> ```
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet: öt felosztás. Egy felosztás eggyel kevesebb összehasonlítás, mint ahány elemű a szakasz: 7 + 4 + 2 + 1 + 1 = 15 |
+| A kiinduló tömb már rendezett | hat felosztás, egyre beljebb húzva (`1–8.`, `1–7.`, …, `1–3. hely`); a támpont mindig a szakasz végén marad. 27 összehasonlítás |
+| Kovács Lili és Dénes Panna helyet cserél a kiinduló tömbben | az eredménylistán Erdős Bence megelőzi Antal Mátét, pedig a tömbben mögötte állt: a gyorsrendezés nem stabil |
+| A `QuickSort` metódusból kiveszed az `if (low < high)` feltételt | három felosztás után `IndexOutOfRangeException` a `Partition` metódusban: az üres szakasznak nincs utolsó eleme |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Legyen a támpont a szakasz középső eleme: a `Partition` elején cseréld meg a középső és az utolsó elemet (`int middle = low + (high - low) / 2;`), a többi sor változatlan. Próbáld ki a már rendezett tömbbel: hány felosztás kell most?
+- Rendezz csökkenő sorrendbe.
+- Rendezd a futókat név szerint (`CompareTo`, 24.1).
+
+> **Háttér: egy szótár Moszkvában**
+>
+> A gyorsrendezést Tony Hoare brit informatikus találta ki 1959-ben, huszonöt évesen, amikor vendéghallgató volt a moszkvai egyetemen. Egy gépi fordítási kísérleten dolgozott: az orosz mondatok szavait ábécérendbe kellett tennie, mielőtt kikereste őket a mágnesszalagon tárolt orosz–angol szótárban. Először a beszúrásos rendezésre gondolt, de lassúnak találta; ekkor jutott eszébe a felosztás ötlete. Az algoritmus 1961-ben jelent meg nyomtatásban, és a .NET beépített rendezése ma is erre épül. Hoare nevével már találkoztál: a 8.4 feladat Háttér doboza szerint ő vezette be a `null` hivatkozást is.
+
+---
+
+## 27.9 Melyik rendezés a leggyorsabb?
+
+**Cél:** záró feladat. A négy megismert rendezés (buborék, minimumkiválasztás, beszúrásos, gyors) versenyez egymással és a beépített `Array.Sort` metódussal. Tízezer számot rendeznek háromféle kiinduló sorrendből: véletlen, már rendezett és fordított. Minden rendezés külön osztály, közös absztrakt őssel (23.2): a főprogram egyetlen listán megy végig, és nem kell tudnia, melyik módszer hogyan dolgozik.
+
+**A megoldás szerkezete:**
+
+| Fájl | Tartalom |
+|---|---|
+| `SortMethod.cs` | absztrakt ős: név (`Name`), összehasonlítás-számláló (`Comparisons`), rendezés (`Sort`) |
+| `BubbleSort.cs`, `SelectionSort.cs`, `InsertionSort.cs`, `QuickSort.cs` | a négy leszármazott |
+| `Program.cs` | a három sorozat előállítása és a verseny (`Race`) |
+
+**Minta kimenet** (az idők gépenként mások):
+
+```text
+Véletlen sorrend (10 000 szám)
+  Módszer             Összehasonlítás         Idő   Helyes?
+  Buborék                  49 967 505    350,5 ms   igen
+  Minimumkiválasztás       49 995 000    212,5 ms   igen
+  Beszúrásos               25 362 110    116,2 ms   igen
+  Gyorsrendezés               162 894      1,9 ms   igen
+  Array.Sort                        –      2,4 ms
+
+Már rendezett sorozat (10 000 szám)
+  Módszer             Összehasonlítás         Idő   Helyes?
+  Buborék                       9 999      0,0 ms   igen
+  Minimumkiválasztás       49 995 000    211,2 ms   igen
+  Beszúrásos                    9 999      0,1 ms   igen
+  Gyorsrendezés               113 652      0,9 ms   igen
+  Array.Sort                        –      0,8 ms
+
+Fordított sorrend (10 000 szám)
+  Módszer             Összehasonlítás         Idő   Helyes?
+  Buborék                  49 995 000    263,4 ms   igen
+  Minimumkiválasztás       49 995 000    215,9 ms   igen
+  Beszúrásos               49 994 999    244,6 ms   igen
+  Gyorsrendezés               117 499      0,9 ms   igen
+  Array.Sort                        –      3,3 ms
+```
+
+> **Kapaszkodó: az ős, a verseny ciklusa és egy leszármazott**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> abstract class SortMethod
+> {
+>     public abstract string Name { get; }
+>     public long Comparisons { get; protected set; }     // a számlálót csak a leszármazottak írhatják
+>
+>     public abstract void Sort(int[] numbers);
+> }
+> ```
+>
+> - **`protected set` (21.2):** a számlálót bárki olvashatja, de csak az osztály és a leszármazottai írhatják.
+>
+> A verseny ciklusa csak az ős tagjait használja, ezért mindegy neki, melyik rendezés dolgozik éppen:
+>
+> ```csharp
+> foreach (SortMethod method in methods)
+> {
+>     int[] copy = [.. numbers];              // minden módszer ugyanazt a sorozatot kapja
+>     watch.Restart();
+>     method.Sort(copy);
+>     watch.Stop();
+>     string correct = copy.SequenceEqual(expected) ? "igen" : "NEM";
+> ```
+>
+> - **`copy.SequenceEqual(expected)`:** igaz, ha a két sorozat ugyanannyi elemből áll, és elemről elemre egyezik. Az elvárt sorozat a beépített rendezés eredménye.
+>
+> A négy leszármazott közül a beszúrásos rendezés:
+>
+> ```csharp
+> class InsertionSort : SortMethod
+> {
+>     public override string Name => "Beszúrásos";
+>
+>     public override void Sort(int[] numbers)
+>     {
+>         Comparisons = 0;
+>         for (int i = 1; i < numbers.Length; i++)
+>         {
+>             int current = numbers[i];
+>             int j = i - 1;
+>             while (j >= 0 && numbers[j] > current)
+>             {
+>                 Comparisons++;
+>                 numbers[j + 1] = numbers[j];
+>                 j--;
+>             }
+>             if (j >= 0)
+>             {
+>                 Comparisons++;
+>             }
+>             numbers[j + 1] = current;
+>         }
+>     }
+> }
+> ```
+>
+> - **A `Sort` elején a számláló nullázódik,** így ugyanaz az objektum többször is versenyezhet.
+> - **A gyorsrendezés osztályában** a rekurzív rész és a felosztás privát metódus. A támpont itt a szakasz középső eleme (a 27.8 feladat első továbbfejlesztése), hogy a rendezett sorozat ne a legrosszabb eset legyen.
+
+> **Jó tudni: mit mutat a táblázat?**
+>
+> - **Véletlen sorrend:** a három négyzetes rendezés 25–50 millió összehasonlítást végez, a gyorsrendezés 163 ezret: a buborékrendezés munkájának nagyjából a háromszázadát.
+> - **Már rendezett sorozat:** a buborékrendezés (a korai megállás miatt) és a beszúrásos rendezés egyetlen menetben végez: 9 999 összehasonlítás, vagyis n − 1. A minimumkiválasztás nem veszi észre, hogy nincs dolga: mindig n · (n − 1) / 2 összehasonlítást végez.
+> - **Fordított sorrend:** mindhárom négyzetes rendezés a legrosszabb esetét mutatja.
+> - **A lépésszám jó becslés, de nem maga az idő.** A buborékrendezés véletlen sorrenden ugyanannyit hasonlít, mint a minimumkiválasztás, mégis lassabb: sokkal többet cserél.
+> - **A beépített rendezés** ideje a saját gyorsrendezésünkével egy nagyságrendbe esik. Az előnye, hogy kipróbált, és semmilyen bemeneten nem lassul le négyzetesre.
+
+**Működés:**
+
+1. A `SortMethod` absztrakt osztály a doboz szerint.
+2. A négy leszármazott a 7.4, a 7.5, a 27.5 és a 27.8 feladat rendezése, `int` tömbre átírva. Mindegyik `Sort` metódusa nullázza, majd számolja az összehasonlításokat.
+3. A főprogramban `const int Count = 10_000;`. A véletlen tömb rögzített maggal készül (`new Random(27)`, a számok 1 és 999 999 közöttiek). A rendezett és a fordított változat: `randomNumbers.Order().ToArray()` és `randomNumbers.OrderDescending().ToArray()` (14.4).
+4. A versenyzők listája egyetlen sor, ős típusú elemekkel (23.1):
+
+   ```csharp
+   List<SortMethod> methods = [new BubbleSort(), new SelectionSort(), new InsertionSort(), new QuickSort()];
+   ```
+
+5. `Race(string title, int[] numbers, List<SortMethod> methods)`: előbb a beépített rendezés dolgozik egy másolaton; az eredménye lesz az elvárt sorozat, az ideje a táblázat utolsó sora. Utána a doboz ciklusa minden módszert lefuttat egy-egy saját másolaton, és kiírja a táblázat sorát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a lépésszámok egyeznek a mintával, a `Helyes?` oszlopban mindenütt `igen` áll |
+| Megnézed a minimumkiválasztás három sorát | mindhárom 49 995 000, vagyis 10 000 · 9 999 / 2 |
+| A `QuickSort` osztályban a támpont újra az utolsó elem (kiveszed a cserét) | a rendezett sorozaton 49 722 620, a fordítotton 49 854 176 összehasonlítás; az idő a négyzetes rendezésekével vetekszik |
+| Az `InsertionSort` feltételében `>` helyett `<` | a `Helyes?` oszlopban `NEM`: a sorozat csökkenő lett |
+| `Count` értéke 20 000 | a négyzetes rendezések lépésszáma és ideje nagyjából négyszeres, a gyorsrendezésé alig több mint kétszeres (330 537 összehasonlítás) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Ötödik versenyző: `BuiltInSort` osztály, amely az `Array.Sort` metódust hívja (a számlálója 0 marad). Mit kellett ehhez a főprogramban megváltoztatni?
+- Negyedik sorozat: „majdnem rendezett” (a rendezett tömbben tíz véletlen helyen cserélj meg két elemet). Melyik módszer nyer?
+- Írj egységteszteket (25.3) a négy rendezésre: üres tömb, egyelemű tömb, ismétlődő elemek, már rendezett tömb.
+
+---
+
+## Összefoglalás
+
+- **Lépésszám és nagy O:** egy algoritmus munkáját a jellemző művelet (itt az összehasonlítás) darabszámával mérjük, és azt nézzük, hogyan nő az elemszámmal. O(1): állandó; O(log n): duplázáskor eggyel több; O(n): duplázáskor kétszeres; O(n²): duplázáskor négyszeres. Általában a legrosszabb eset számít.
+- **Mérés:** `Stopwatch.StartNew()`, `Stop()`, `Restart()`; az eredmény `ElapsedMilliseconds` vagy `Elapsed.TotalMilliseconds`. A lépésszám ugyanarra az adatra mindig ugyanannyi, az idő gépenként más.
+- **Memória:** a helyben dolgozó algoritmus memóriaigénye O(1); a másolatot vagy halmazt építőé O(n). Az időt gyakran memóriával lehet megvenni.
+- **Keresés:** a lineáris keresés bármilyen sorozaton működik, O(n). A bináris keresés rendezett sorozatot kér, és O(log n): egymillió elem között 20 lépés. A halmaz és a szótár jellemzően O(1) lépésben keres, több memóriáért cserébe.
+- **Beépített bináris keresés:** `Array.BinarySearch`, `list.BinarySearch`. A negatív eredményből a `~` művelet adja meg azt a helyet, ahová az érték beszúrható.
+- **Rekurzió:** a metódus önmagát hívja egy kisebb feladattal. Kell megállási feltétel, és minden hívásnak felé kell haladnia. A hívások a hívási veremben várnak egymásra; ha ugyanazt a részfeladatot sokszor számoljuk ki, a rekurzió nagyon drága lehet.
+- **Rendezések:**
+
+| Rendezés | Legjobb eset | Átlagos eset | Legrosszabb eset | Stabil? |
+|---|---|---|---|---|
+| buborékrendezés (korai megállással) | O(n) | O(n²) | O(n²) | igen |
+| minimumkiválasztásos rendezés | O(n²) | O(n²) | O(n²) | nem |
+| beszúrásos rendezés | O(n) | O(n²) | O(n²) | igen |
+| gyorsrendezés | O(n log n) | O(n log n) | O(n²) | nem |
+
+A fejezet három algoritmusa egy programban:
+
+```csharp
+#nullable disable
+int[] numbers = [42, 7, 19, 73, 5, 28, 61, 34];
+
+InsertionSort(numbers);
+Console.WriteLine($"Rendezve: {string.Join(" ", numbers)}");
+Console.WriteLine($"A 28 indexe: {BinarySearch(numbers, 28)}");
+Console.WriteLine($"A 30 indexe: {BinarySearch(numbers, 30)}");
+Console.WriteLine($"Az elemek összege rekurzívan: {Sum(numbers, numbers.Length)}");
+
+static void InsertionSort(int[] numbers)
+{
+    for (int i = 1; i < numbers.Length; i++)
+    {
+        int current = numbers[i];
+        int j = i - 1;
+        while (j >= 0 && numbers[j] > current)
+        {
+            numbers[j + 1] = numbers[j];
+            j--;
+        }
+        numbers[j + 1] = current;
+    }
+}
+
+static int BinarySearch(int[] numbers, int target)
+{
+    int low = 0;
+    int high = numbers.Length - 1;
+    int position = -1;
+    while (low <= high && position == -1)
+    {
+        int middle = low + (high - low) / 2;
+        if (numbers[middle] == target)
+        {
+            position = middle;
+        }
+        else if (numbers[middle] < target)
+        {
+            low = middle + 1;
+        }
+        else
+        {
+            high = middle - 1;
+        }
+    }
+    return position;
+}
+
+static int Sum(int[] numbers, int count)        // az első count darab elem összege
+{
+    int result = 0;                             // megállási feltétel: nulla darab elem összege 0
+    if (count > 0)
+    {
+        result = Sum(numbers, count - 1) + numbers[count - 1];
+    }
+    return result;
+}
+```
+
+A kimenete:
+
+```text
+Rendezve: 5 7 19 28 34 42 61 73
+A 28 indexe: 3
+A 30 indexe: -1
+Az elemek összege rekurzívan: 269
+```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd!
+
+**1.** Bináris keresés: a `Search` metódus sorban összegyűjti a megnézett elemeket, a nyíl után a találat indexe áll.
+
+```csharp
+int[] numbers = [3, 8, 12, 17, 21, 26, 30, 35, 41];
+
+Console.WriteLine($"A: {Search(numbers, 30)}");
+Console.WriteLine($"B: {Search(numbers, 3)}");
+Console.WriteLine($"C: {Search(numbers, 20)}");
+Console.WriteLine($"D: {Search(numbers, 41)}");
+
+static string Search(int[] numbers, int target)
+{
+    string visited = "";
+    int low = 0;
+    int high = numbers.Length - 1;
+    int position = -1;
+    while (low <= high && position == -1)
+    {
+        int middle = low + (high - low) / 2;
+        visited += numbers[middle] + " ";
+        if (numbers[middle] == target)
+        {
+            position = middle;
+        }
+        else if (numbers[middle] < target)
+        {
+            low = middle + 1;
+        }
+        else
+        {
+            high = middle - 1;
+        }
+    }
+    return $"{visited}-> {position}";
+}
+```
+
+**2.** Beépített bináris keresés: mit ír ki az öt sor? A negatív eredményből a `~` művelet adja meg a beszúrás helyét (27.4).
+
+```csharp
+int[] numbers = [3, 8, 12, 17, 21, 26, 30, 35, 41];
+
+Console.WriteLine($"A: {Array.BinarySearch(numbers, 21)}");
+Console.WriteLine($"B: {Array.BinarySearch(numbers, 22)}");
+Console.WriteLine($"C: {~Array.BinarySearch(numbers, 22)}");
+Console.WriteLine($"D: {Array.BinarySearch(numbers, 50)}");
+Console.WriteLine($"E: {Array.BinarySearch(numbers, 1)}");
+```
+
+**3.** Hat rekurzív metódus. Mindegyiknél keresd meg előbb a megállási feltételt. Az utolsó kétszer hívja önmagát: hány számot írna ki a `Twice(10)`?
+
+```csharp
+Console.WriteLine($"A: {Mystery(472)}");
+Console.Write("B: ");
+Up(4);
+Console.WriteLine();
+Console.Write("C: ");
+Mirror(3);
+Console.WriteLine();
+Console.WriteLine($"D: {Power(2, 10)}");
+Console.WriteLine($"E: {Halvings(100)}");
+Console.Write("F: ");
+Twice(3);
+Console.WriteLine();
+
+static int Mystery(int n)
+{
+    int result = 0;
+    if (n > 0)
+    {
+        result = n % 10 + Mystery(n / 10);
+    }
+    return result;
+}
+
+static void Up(int n)
+{
+    if (n > 0)
+    {
+        Up(n - 1);
+        Console.Write($"{n} ");
+    }
+}
+
+static void Mirror(int n)
+{
+    if (n > 0)
+    {
+        Console.Write($"{n} ");
+        Mirror(n - 1);
+        Console.Write($"{n} ");
+    }
+}
+
+static int Power(int number, int exponent)
+{
+    int result = 1;
+    if (exponent > 0)
+    {
+        result = number * Power(number, exponent - 1);
+    }
+    return result;
+}
+
+static int Halvings(int n)
+{
+    int result = 0;
+    if (n > 1)
+    {
+        result = 1 + Halvings(n / 2);
+    }
+    return result;
+}
+
+static void Twice(int n)
+{
+    if (n > 0)
+    {
+        Twice(n - 1);
+        Console.Write($"{n} ");
+        Twice(n - 1);
+    }
+}
+```
+
+**4.** Az `A` sorok egy beszúrásos rendezés első három lépését, a `B` sor egy felosztást mutat; a `C`, a `D` és az `E` sor lépéseket számol.
+
+```csharp
+int[] numbers = [5, 2, 9, 1, 7];
+for (int i = 1; i <= 3; i++)                    // csak az első három beszúrás
+{
+    int current = numbers[i];
+    int j = i - 1;
+    while (j >= 0 && numbers[j] > current)
+    {
+        numbers[j + 1] = numbers[j];
+        j--;
+    }
+    numbers[j + 1] = current;
+    Console.WriteLine($"A{i}: {string.Join(" ", numbers)}");
+}
+
+int[] values = [6, 3, 8, 2, 5];
+int pivot = values[^1];
+int border = 0;
+for (int i = 0; i < values.Length - 1; i++)
+{
+    if (values[i] < pivot)
+    {
+        (values[i], values[border]) = (values[border], values[i]);
+        border++;
+    }
+}
+(values[border], values[^1]) = (values[^1], values[border]);
+Console.WriteLine($"B: {string.Join(" ", values)} (a támpont indexe: {border})");
+
+int n = 16;
+int pairs = 0;
+for (int i = 0; i < n; i++)
+{
+    for (int j = 0; j < n; j++)
+    {
+        pairs++;
+    }
+}
+Console.WriteLine($"C: {pairs}");
+
+int halvings = 0;
+for (int size = n; size > 1; size /= 2)
+{
+    halvings++;
+}
+Console.WriteLine($"D: {halvings}");
+
+int both = 0;
+for (int i = 0; i < n; i++)
+{
+    for (int size = n; size > 1; size /= 2)
+    {
+        both++;
+    }
+}
+Console.WriteLine($"E: {both}");
+```
+
+## Kapott program: közös törzsvásárlók
+
+A `ch27-common-customers.cs` fájl a jegyzet `given-programs` mappájában van. Egy üzletlánc két boltjában húszezer-húszezer törzsvásárlói kártyát használtak; a program megszámolja, hány kártya fordult meg mindkét boltban. Jól működik, csak lassú.
+
+```csharp
+#nullable disable
+const int Count = 20_000;
+
+Random random = new(27);
+int[] northCards = MakeCards(random, Count);    // az északi bolt törzsvásárlói kártyái
+int[] southCards = MakeCards(random, Count);    // a déli bolt kártyái
+
+int common = 0;
+foreach (int card in northCards)
+{
+    int index = 0;
+    while (index < southCards.Length && southCards[index] != card)
+    {
+        index++;
+    }
+    if (index < southCards.Length)
+    {
+        common++;
+    }
+}
+Console.WriteLine($"Északi bolt: {northCards.Length:N0} kártya, déli bolt: {southCards.Length:N0} kártya.");
+Console.WriteLine($"Mindkét boltban vásárolt: {common:N0} kártya.");
+
+static int[] MakeCards(Random random, int count)
+{
+    int[] pool = new int[3 * count];            // háromszor annyi kártyaszám közül választunk
+    for (int i = 0; i < pool.Length; i++)
+    {
+        pool[i] = 500_000 + i;
+    }
+    random.Shuffle(pool);
+    return pool.Take(count).ToArray();          // az első count darab: nincs köztük két egyforma
+}
+```
+
+**Előbb értsd meg:**
+
+1. Milyen keresést végez a belső ciklus, és hányszor fut le a külső? Legfeljebb hány összehasonlítást végez a program?
+2. Miért nincs egy bolton belül két egyforma kártyaszám? (Nézd meg a `MakeCards` metódust.)
+3. Mi történne az idővel, ha mindkét boltban kétszer annyi kártya volna? Becsüld meg, utána próbáld ki (`Count = 40_000`).
+
+**Módosítsd:**
+
+1. Mérd meg a számolás idejét stopperrel, és számold meg a lépéseket is (27.2).
+2. Rendezd a déli bolt kártyáinak másolatát (`Array.Sort`), és keress benne binárisan. A stopper a rendezést is mérje.
+3. Harmadik megoldás: tedd a déli bolt kártyáit halmazba, és a `Contains` metódussal keress.
+4. Negyedik megoldás egyetlen sorban: `Intersect` (15.1).
+5. Írd ki mind a négy megoldás eredményét és idejét egymás alá.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | `Mindkét boltban vásárolt: 6 752 kártya.` |
+| Az 1. módosítás | 332 605 553 lépés; az idő néhány tized másodperc |
+| A 2. módosítás | ugyanúgy 6 752 közös kártya; 280 474 lépés, az idő néhány ezredmásodperc, a rendezéssel együtt |
+| A 3. és a 4. módosítás | ugyanúgy 6 752; az idő néhány ezredmásodperc |
+| `Count = 40_000`, eredeti módszer | a lépésszám és az idő nagyjából négyszeres; a másik három módszer ideje nagyjából kétszeres |
+
+## Gyakorló feladatok
+
+1. **Becsüld meg!** Ezt a feladatot papíron oldd meg. Egy program 10 000 adatot 0,4 másodperc alatt dolgoz fel. Mennyi idő kell 20 000, 40 000 és 100 000 adathoz, ha az algoritmusa O(n)? És ha O(n²)? Melyik nagy O illik az alábbiakra: egy ciklus, amely egyszer megy végig az adatokon; két egymásba ágyazott ciklus az adatokon; egy ciklus, amely minden lépésben megfelezi a hátralévő részt; n darab bináris keresés egymás után?
+2. **A gép kitalálja.** Fordítsd meg a 2.5 feladat számkitalálóját: te gondolsz egy számot 1 és 100 között, a program tippel, mindig a lehetséges tartomány közepére. A válaszod `k` (a számod kisebb), `n` (nagyobb) vagy `e` (eltalálta). Legfeljebb hány tippre van szüksége? Mit vesz észre a program, ha nem mondasz igazat?
+3. **Első előfordulás.** Egy dolgozat pontszámai növekvő sorrendben: `[41, 47, 52, 52, 58, 63, 63, 63, 63, 70, 74, 74, 81, 88, 88, 95]`. Írj metódust a 27.4 feladat mintájára: `FirstAtLeast(numbers, value)` az első olyan elem indexét adja vissza, amely legalább `value`; ha nincs ilyen, a tömb hosszát. Ezzel számold ki ciklus nélkül: hányadik indexen áll az első 63 pontos dolgozat, hányan értek el pontosan 63 pontot, és hányan legalább 70-et?
+4. **Keresés szavak között.** A nevek: `Zoli`, `Anna`, `Luca`, `Dani`, `Panna`, `Bence`, `Hanna`, `Emma`, `Marci`, `Gabi`, `Nelli`, `Lili`. Rendezd a tömböt (`Array.Sort`), és keresd meg benne binárisan a `Luca`, az `Anna` és a `Kata` nevet. Két szöveget a `CompareTo` hasonlít össze (24.1): az eredmény negatív, nulla vagy pozitív. Írd ki a lépésszámot is, a hiányzó névnél pedig azt, hányadik indexre kerülne.
+5. **Névsor beszúrásos rendezéssel.** Rendezd a 27.5 feladat futóit név szerint, beszúrásos rendezéssel (`CompareTo`). Hány összehasonlítás kellett?
+6. **Rekurzió háromszor.** Írd meg rekurzívan, ciklus nélkül: `Reverse(text)` megfordítja a szöveget (a `rekurzió` fordítottja `óizruker`); `IsPalindrome(text)` megmondja, hogy a szöveg visszafelé olvasva ugyanaz-e (`görög`, `kajak`); `ToBinary(n)` a szám kettes számrendszerbeli alakját adja szövegként (13 → `1101`, 100 → `1100100`). Mindháromnál írd le előbb egy mondatban a megállási feltételt és a kisebb feladatot. A szöveg részeihez a 4.2 feladat tartományait használd (`text[1..]`, `text[1..^1]`).
+7. **Legnagyobb közös osztó.** Eukleidész nagyjából 2300 éves algoritmusa az egyik legrégebbi, ma is használt algoritmus: két szám legnagyobb közös osztója ugyanaz, mint a kisebb számé és a maradéké. `Gcd(a, b)`: ha `b` nulla, az eredmény `a`; különben `Gcd(b, a % b)`. Írd meg rekurzívan, úgy, hogy minden hívás kiírja a két paraméterét, és próbáld ki az 1071 és a 462 számmal. Írd meg ciklussal is. Egyszerűsítsd vele a 462/1071 törtet.
+8. **Prímek.** Számold meg a 20 000-nél kisebb prímszámokat kétféle prímteszttel: az egyik 2-től n − 1-ig keres osztót, a másik csak addig, amíg `d * d <= n` (5.6). Mindkettő álljon meg az első osztónál. Számold az elvégzett maradékos osztásokat, és mérd az időt. Hányszoros a különbség?
+9. **Névsor gyorsrendezéssel.** Rendezd a futókat név szerint gyorsrendezéssel is, és számold az összehasonlításokat. (A számláló lehet a `QuickSort` visszatérési értéke: a saját felosztásának és a két rekurzív hívásnak az összege.) Vesd össze az 5. feladat eredményével: melyik módszer végzett kevesebb összehasonlítással ezen a nyolc néven, és mit mond ez arról, miért vált a beépített rendezés rövid szakaszokon beszúrásos rendezésre?
+10. **Keresd meg!** Nézd meg a Microsoft Learn [Array.Sort](https://learn.microsoft.com/dotnet/api/system.array.sort) oldalának megjegyzéseit (*Remarks*). Melyik három rendezés között vált a metódus, és mikor melyiket használja? Mit jelent a leírásban az *unstable sort* kifejezés? Mit ad vissza a [List&lt;T&gt;.BinarySearch](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.binarysearch), ha a keresett elem nincs a listában?
+
+> **Vizsgaszemmel.** A programtanterv ennél a témakörnél név szerint említi a futásidőt és a nagy O jelölést, a memóriaigényt, a bináris keresést, a buborék-, a beszúrásos és a gyorsrendezést, valamint a rekurziót. A vizsga gyakorlati feladataiban jellemzően nem saját rendezést vagy keresést kell írnod: ott a beépített eszköz a jó választás. Amit ebből a fejezetből magaddal viszel, az az ítélőképesség.
+>
+> - **Rendezni a beépített eszközzel rendezz:** `OrderBy`, `Sort`. Saját rendezést csak akkor írj, ha a feladat kifejezetten azt kéri.
+> - **Ha a program érezhetően lassú, keresd a ciklusba ágyazott keresést:** a `Contains`, az `IndexOf`, a `First` vagy az `Any` egy listán maga is ciklus. Sok keresésnél a lista helyett szótár vagy halmaz kell (16. fejezet).
+> - **Legyen egy-egy mondatos válaszod** ezekre: mi a lineáris és a bináris keresés különbsége, mi a bináris keresés feltétele, miért kell a rekurzióba megállási feltétel, és melyik rendezésről mit tudsz.
+> - **A rekurzió gyanús, ha a program `Stack overflow` üzenettel áll le:** nézd meg, eléri-e minden hívás a megállási feltételt.
 
 <!-- pdf-page-break -->
 

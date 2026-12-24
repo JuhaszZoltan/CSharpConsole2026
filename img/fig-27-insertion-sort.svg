@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" width="720" height="286" role="img" aria-label="A beszúrásos rendezés nyolc sorban: a kiinduló sorozat (762, 715, 801, 715, 698, 845, 733, 770), majd a hét beszúrás utáni állapot. A rendezett rész balról jobbra nő, az éppen beszúrt elem kiemelve; az utolsó sor: 698, 715, 715, 733, 762, 770, 801, 845.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .cell { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .cellb { font-size: 12px; font-weight: 700; fill: #1b2330; text-anchor: middle; }
+      .cellw { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .off { font-size: 12px; fill: #a3acb9; text-anchor: middle; }
+      .idx { font-size: 10px; fill: #5d6878; text-anchor: middle; }
+      .lab { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .note { font-size: 11.5px; fill: #5d6878; }
+      .notec { font-size: 11.5px; fill: #5d6878; text-anchor: middle; }
+      .key { font-size: 11.5px; font-weight: 700; fill: #14506b; }
+      .keyc { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .axis { font-size: 11px; fill: #5d6878; }
+      .axisc { font-size: 11px; fill: #5d6878; text-anchor: middle; }
+      .axise { font-size: 11px; fill: #5d6878; text-anchor: end; }
+    </style>
+  </defs>
+  <text class="sans note" x="112" y="16">világos háttér: a már rendezett rész · sárga: az éppen beszúrt elem</text>
+  <text class="sans lab" x="14" y="44">kiindulás</text>
+  <rect x="112" y="28" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="135.0" y="44.0">762</text>
+  <rect x="158" y="28" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="181.0" y="44.0">715</text>
+  <rect x="204" y="28" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="227.0" y="44.0">801</text>
+  <rect x="250" y="28" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="273.0" y="44.0">715</text>
+  <rect x="296" y="28" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="44.0">698</text>
+  <rect x="342" y="28" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="365.0" y="44.0">845</text>
+  <rect x="388" y="28" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="44.0">733</text>
+  <rect x="434" y="28" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="44.0">770</text>
+  <text class="sans lab" x="14" y="76">1. beszúrás</text>
+  <rect x="112" y="60" width="46" height="24" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="135.0" y="76.0">715</text>
+  <rect x="158" y="60" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="181.0" y="76.0">762</text>
+  <rect x="204" y="60" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="227.0" y="76.0">801</text>
+  <rect x="250" y="60" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="273.0" y="76.0">715</text>
+  <rect x="296" y="60" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="76.0">698</text>
+  <rect x="342" y="60" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="365.0" y="76.0">845</text>
+  <rect x="388" y="60" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="76.0">733</text>
+  <rect x="434" y="60" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="76.0">770</text>
+  <text class="sans note" x="496" y="76">715: egy hellyel balra</text>
+  <text class="sans lab" x="14" y="108">2. beszúrás</text>
+  <rect x="112" y="92" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="135.0" y="108.0">715</text>
+  <rect x="158" y="92" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="181.0" y="108.0">762</text>
+  <rect x="204" y="92" width="46" height="24" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="227.0" y="108.0">801</text>
+  <rect x="250" y="92" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="273.0" y="108.0">715</text>
+  <rect x="296" y="92" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="108.0">698</text>
+  <rect x="342" y="92" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="365.0" y="108.0">845</text>
+  <rect x="388" y="92" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="108.0">733</text>
+  <rect x="434" y="92" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="108.0">770</text>
+  <text class="sans note" x="496" y="108">801: a helyén marad</text>
+  <text class="sans lab" x="14" y="140">3. beszúrás</text>
+  <rect x="112" y="124" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="135.0" y="140.0">715</text>
+  <rect x="158" y="124" width="46" height="24" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="181.0" y="140.0">715</text>
+  <rect x="204" y="124" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="227.0" y="140.0">762</text>
+  <rect x="250" y="124" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="273.0" y="140.0">801</text>
+  <rect x="296" y="124" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="140.0">698</text>
+  <rect x="342" y="124" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="365.0" y="140.0">845</text>
+  <rect x="388" y="124" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="140.0">733</text>
+  <rect x="434" y="124" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="140.0">770</text>
+  <text class="sans note" x="496" y="140">715: két hellyel balra</text>
+  <text class="sans lab" x="14" y="172">4. beszúrás</text>
+  <rect x="112" y="156" width="46" height="24" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="135.0" y="172.0">698</text>
+  <rect x="158" y="156" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="181.0" y="172.0">715</text>
+  <rect x="204" y="156" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="227.0" y="172.0">715</text>
+  <rect x="250" y="156" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="273.0" y="172.0">762</text>
+  <rect x="296" y="156" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="172.0">801</text>
+  <rect x="342" y="156" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="365.0" y="172.0">845</text>
+  <rect x="388" y="156" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="172.0">733</text>
+  <rect x="434" y="156" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="172.0">770</text>
+  <text class="sans note" x="496" y="172">698: az elejére</text>
+  <text class="sans lab" x="14" y="204">5. beszúrás</text>
+  <rect x="112" y="188" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="135.0" y="204.0">698</text>
+  <rect x="158" y="188" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="181.0" y="204.0">715</text>
+  <rect x="204" y="188" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="227.0" y="204.0">715</text>
+  <rect x="250" y="188" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="273.0" y="204.0">762</text>
+  <rect x="296" y="188" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="204.0">801</text>
+  <rect x="342" y="188" width="46" height="24" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="365.0" y="204.0">845</text>
+  <rect x="388" y="188" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="204.0">733</text>
+  <rect x="434" y="188" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="204.0">770</text>
+  <text class="sans note" x="496" y="204">845: a helyén marad</text>
+  <text class="sans lab" x="14" y="236">6. beszúrás</text>
+  <rect x="112" y="220" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="135.0" y="236.0">698</text>
+  <rect x="158" y="220" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="181.0" y="236.0">715</text>
+  <rect x="204" y="220" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="227.0" y="236.0">715</text>
+  <rect x="250" y="220" width="46" height="24" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="273.0" y="236.0">733</text>
+  <rect x="296" y="220" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="236.0">762</text>
+  <rect x="342" y="220" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="365.0" y="236.0">801</text>
+  <rect x="388" y="220" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="236.0">845</text>
+  <rect x="434" y="220" width="46" height="24" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="236.0">770</text>
+  <text class="sans note" x="496" y="236">733: három hellyel balra</text>
+  <text class="sans lab" x="14" y="268">7. beszúrás</text>
+  <rect x="112" y="252" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="135.0" y="268.0">698</text>
+  <rect x="158" y="252" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="181.0" y="268.0">715</text>
+  <rect x="204" y="252" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="227.0" y="268.0">715</text>
+  <rect x="250" y="252" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="273.0" y="268.0">733</text>
+  <rect x="296" y="252" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="319.0" y="268.0">762</text>
+  <rect x="342" y="252" width="46" height="24" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="365.0" y="268.0">770</text>
+  <rect x="388" y="252" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="411.0" y="268.0">801</text>
+  <rect x="434" y="252" width="46" height="24" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="457.0" y="268.0">845</text>
+  <text class="sans note" x="496" y="268">770: két hellyel balra</text>
+</svg>
