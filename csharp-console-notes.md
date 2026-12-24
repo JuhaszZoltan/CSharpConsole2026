@@ -3462,9 +3462,15 @@ Az eredmény sárga.
 >
 > A Caesar-kódot bárki feltöri, hiszen csak 34 kulcsot kell végigpróbálni. A második világháborúban a német hadsereg Enigma nevű gépe a betűcsere ötletét a végletekig vitte: minden leütés után másik csereszabályt használt, a lehetséges napi beállításainak száma pedig huszonegy jegyű szám.
 >
-> Az Enigmát először lengyel matematikusok fejtették meg, még a háború előtt. A munka az angliai Bletchley Parkban folytatódott, ahol az egyik vezető kódfejtő Alan Turing (1912–1954) angol matematikus volt. Az ő terve alapján épült meg a „Bombe” nevű gép, amely emberek helyett kereste a napi beállítást. Egy sokat idézett becslés szerint a megfejtett üzenetek legalább két évvel rövidítették meg a háborút.
+> Az Enigmát először lengyel matematikusok fejtették meg, még a háború előtt. A munka az angliai Bletchley Parkban folytatódott, ahol az egyik vezető kódfejtő Alan Turing (1912–1954) angol matematikus volt. Az ő terve alapján, Gordon Welchman javításával épült meg a „Bombe” nevű gép, amely emberek helyett kereste a napi beállítást. Egy sokat idézett becslés szerint a megfejtett üzenetek legalább két évvel rövidítették meg a háborút; más történészek ennél óvatosabban becsülnek.
 >
-> Turing a háború előtt és után is alapvetőt alkotott. 1936-ban leírt egy elképzelt gépet, amely egy szalagon jeleket olvas és ír, néhány egyszerű szabály szerint. Megmutatta, hogy egyetlen ilyen gép a kapott utasításoktól függően bármelyik másik ilyen gép munkáját el tudja végezni: ez a programozható számítógép gondolata, évekkel az első ilyen gépek megépülése előtt. 1950-ben azt kérdezte, tud-e gondolkodni egy gép, és próbát is javasolt rá, amelyet ma Turing-tesztnek hívunk. Az informatika legrangosabb elismerése 1966 óta a Turing-díj, az arcképe pedig 2021 óta az angol 50 fontos bankjegyen látható.
+> Turing a háború előtt és után is alapvetőt alkotott. 1936-ban leírt egy elképzelt gépet, amely egy szalagon jeleket olvas és ír, néhány egyszerű szabály szerint. Megmutatta, hogy egyetlen ilyen gép a kapott utasításoktól függően bármelyik másik ilyen gép munkáját el tudja végezni: ez a programozható számítógép gondolata, évekkel az első ilyen gépek megépülése előtt. 1950-ben azt kérdezte, tud-e gondolkodni egy gép, és próbát is javasolt rá, amelyet ma Turing-tesztnek hívunk.
+>
+> Az élete méltatlanul ért véget. 1952-ben elítélték, mert férfival volt kapcsolata: az akkori brit törvények a homoszexualitást bűncselekménynek tekintették. A börtönt csak úgy kerülhette el, hogy hormonkezelést vállalt, a titkos kormányzati munkát pedig nem folytathatta. 1954-ben, 41 évesen halt meg.
+>
+> Ami vele történt, igazságtalanság volt: senkit sem szabad azért büntetni, hogy kit szeret. Ezt később a brit állam is kimondta. A kormány 2009-ben nyilvánosan bocsánatot kért azért, ahogyan bántak vele, 2013-ban pedig posztumusz (a halála után) kegyelmet kapott. A 2017-es törvényt, amely a hasonló okból elítélt emberek ezreinek adott kegyelmet, az ő nevén emlegetik: „Turing-törvény”.
+>
+> Az informatika legrangosabb elismerése 1966 óta a Turing-díj, Turing arcképe pedig 2021 óta az angol 50 fontos bankjegyen látható.
 
 ---
 
@@ -10199,7 +10205,7 @@ Dél előtt indult: 22
 
 > **Háttér: honnan jön a „lambda” szó?**
 >
-> A lambda (λ) a görög ábécé egyik betűje. Alonzo Church amerikai matematikus az 1930-as években ezzel a betűvel jelölte a név nélküli függvényt abban a rendszerben, amelyet ma lambdakalkulusnak hívnak. Programozható számítógép akkor még nem volt: Church azt vizsgálta, mit lehet egyáltalán kiszámolni. Ugyanerre a kérdésre keresett választ a maga elképzelt gépével a tanítványa, Alan Turing is (4.9 feladat).
+> A lambda (λ) a görög ábécé egyik betűje. Alonzo Church amerikai matematikus az 1930-as években ezzel a betűvel jelölte a név nélküli függvényt abban a rendszerben, amelyet ma lambdakalkulusnak hívnak. Programozható számítógép akkor még nem volt: Church azt vizsgálta, mit lehet egyáltalán kiszámolni. Ugyanerre a kérdésre keresett választ a maga elképzelt gépével a későbbi tanítványa, Alan Turing is (4.9 feladat).
 >
 > A jelölést az 1958-ban tervezett Lisp nyelv vette át (ugyanaz a nyelv, amelyhez a szemétgyűjtést kitalálták, 3.5 feladat), onnan pedig sok más nyelv. A C#-ban a betűből nyíl lett, a név megmaradt: a `=>` jel neve lambdaoperátor.
 >
