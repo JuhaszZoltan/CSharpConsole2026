@@ -12,10 +12,11 @@ p { orphans: 3; widows: 3; }
 p:has(+ pre), p:has(+ div.sourceCode), p:has(+ blockquote) { break-after: avoid; }
 
 /* A fejezetzáró doboz ne kerüljön egyedül új oldalra: a gyakorló feladatok
-   két utolsó eleme vele megy. */
+   utolsó eleme vele megy. (Két elemmel a böngésző nem talál korábbi töréspontot,
+   és az egész listát a következő oldalra viszi.) */
 .keep:has(> ol:last-child):has(+ .keep > blockquote:first-child),
 .keep:has(> ol:last-child):has(+ .keep > blockquote:first-child) > ol,
-.keep:has(> ol:last-child):has(+ .keep > blockquote:first-child) > ol > li:nth-last-child(-n+2) {
+.keep:has(> ol:last-child):has(+ .keep > blockquote:first-child) > ol > li:last-child {
   break-after: avoid;
 }
 
@@ -37,8 +38,8 @@ p:has(+ p.figure) { break-after: avoid; }
 /* magyarázó ábrák a jegyzetben (SVG): keret nélkül, a saját méretükben */
 p.figure.diagram img { border: none; max-width: 100%; }
 
-/* A fejezetvégi összefoglaló és a „Mit ír ki?” kódblokkja két oldalra törhet: így nem
-   marad fél oldal üresen előtte. Legalább öt sor marad együtt a törés két oldalán. */
+/* A fejezetvégi összefoglaló, a „Mit ír ki?” és a kapott program kódblokkja két oldalra törhet:
+   így nem marad fél oldal üresen előtte. Legalább öt sor marad együtt a törés két oldalán. */
 .summary pre, .summary div.sourceCode { break-inside: auto; orphans: 5; widows: 5; }
 
 /* Borító két intézménnyel: a két címer egy magasságban, alattuk a saját nevük */
@@ -88,3 +89,7 @@ table.compare th, table.compare td { width: 50%; }
 table.compare tr:has(> td[colspan]) { break-after: avoid; }
 table.compare td[colspan] { border-bottom: 0; padding-top: 7pt; padding-bottom: 0; }
 table.compare pre, table.compare div.sourceCode { margin: 2pt 0; }
+
+/* A táblázat fejsora nagybetűs, de a benne álló kód maradjon úgy, ahogy írták:
+   a C# megkülönbözteti a kis- és a nagybetűt (const, First, a == b). */
+th code { text-transform: none; letter-spacing: 0; }

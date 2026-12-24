@@ -191,7 +191,7 @@ Ez az első programom.
 >
 > ![A Visual Studio a megnyitott HelloCSharp projekttel. A számok magyarázata a táblázatban áll.](img/shot-04-main-view.jpg)
 >
-> | | Mi ez? | Mire való? |
+> | &nbsp; | Mi ez? | Mire való? |
 > |---|---|---|
 > | **1** | eszköztár, rajta a zöld ▶ gomb a projekt nevével | a ▶ gomb lefordítja és elindítja a programot |
 > | **2** | **szerkesztő** (editor) | itt írod a kódot; a fülön a megnyitott fájl neve áll (`Program.cs`) |
@@ -3771,6 +3771,8 @@ Ugyanez out paraméterekkel (nappali): 15,0 m, 14,00 m²
 
 > **Új elem: több visszatérési érték (tuple és `out`)**
 >
+> <!-- pdf-breakable -->
+>
 > ```csharp
 > static (double Perimeter, double Area) Rectangle(double width, double length)
 > {
@@ -3837,6 +3839,8 @@ Az eredeti szó: INFORMATIKA
 
 > **Új elem: tömb paraméter – a metódus a hívó tömbjét módosítja**
 >
+> <!-- pdf-breakable -->
+>
 > ```csharp
 > static void Shuffle(char[] items)
 > {
@@ -3893,6 +3897,8 @@ Prímek 50-ig: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
 
 > **Új elem: lista visszatérési érték; keresés `bool` eredménnyel**
 >
+> <!-- pdf-breakable -->
+>
 > ```csharp
 > static List<int> Divisors(int n)
 > {
@@ -3906,7 +3912,9 @@ Prímek 50-ig: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
 >     }
 >     return result;
 > }
+> ```
 >
+> ```csharp
 > static bool IsPrime(int n)
 > {
 >     int d = 2;
@@ -4697,6 +4705,8 @@ Nagybetűvel: ALMA KÖRTE SZILVA BARACK MEGGY NARANCSSÁRGA SZŐLŐ
 
 > **Új elem: kiválogatás és másolás**
 >
+> <!-- pdf-breakable -->
+>
 > ```csharp
 > List<string> longWords = [];               // kiválogatás: üres lista
 > foreach (string w in words)
@@ -4782,7 +4792,7 @@ A hibás válasz utáni újrakérdezés piros (a `ReadInt` írja), a leggyakorib
 > - Ha az értékek kis egész számok (jegyek, kockadobás), nem kell minden értéknek külön számláló: egy tömb a számlálók sora, és **az érték maga az index**. Öt `if` helyett egyetlen sor.
 > - A tömb mérete a legnagyobb érték + 1, ezért az index pontosan a jegy (az 1–5. elem); a 0. elem kimarad.
 > - A **leggyakoribb érték** (módusz) a gyakoriságtömb maximumának **indexe**.
-> - Ha az értékek nem kis számok (szavak, nevek, dátumok), a gyakoriságot szótárral (`Dictionary`) számoljuk: ez a következő feladat.
+> - Ha az értékek nem kis számok (szavak, nevek, dátumok), szótár (`Dictionary`) kell: ez a következő feladat.
 
 **Működés:**
 
@@ -8343,6 +8353,8 @@ A program vége.
 
 > **Új elem: kivétel elkapása (`try`, `catch`)**
 >
+> <!-- pdf-breakable -->
+>
 > A kivételt (exception) az 1.6 feladatból ismered: futás közbeni hiba, amelytől a program leáll. A leállás viszont megelőzhető, ha a veszélyes részt `try` blokkba teszed, és egy `catch` blokkban megmondod, mi történjen, ha baj van.
 >
 > ```csharp
@@ -8497,6 +8509,8 @@ A jó sorok összege: 61 500 Ft
 ```
 
 > **Új elem: kivétel dobása (`throw`)**
+>
+> <!-- pdf-breakable -->
 >
 > Kivételt te is **dobhatsz** (throw), ha az osztályod olyasmit kap, amivel nem tud mit kezdeni. A konstruktorban a legfontosabb: ha kivételt dob, az objektum **létre sem jön**, tehát rossz állapotú objektum nincs.
 >
@@ -9196,7 +9210,7 @@ static void MoveStruct(PointStruct point)
 >
 > ![A program változói a 2. kérdés után: a c1 és a c2 változó ugyanarra az objektumra hivatkozik, az s1 és az s2 változó két külön értéket tárol.](img/fig-11-class-struct.svg)
 >
-> | | Osztály (`class`) | Struktúra (`struct`) |
+> | &nbsp; | Osztály (`class`) | Struktúra (`struct`) |
 > |---|---|---|
 > | A változóban | hivatkozás van az objektumra (8.4) | maga az adat van |
 > | Értékadás (`b = a;`) | a hivatkozást másolja: egy objektum, két név | az adatot másolja: két külön példány |
@@ -9433,7 +9447,7 @@ Foglalt helyek: 4
 
 **Továbbfejlesztési lehetőségek:**
 
-- Adj a rekordnak saját szöveges alakot: `record Seat(int Row, int Number) { public override string ToString() => $"{Row}. sor {Number}. szék"; }`.
+- Adj a rekordnak saját szöveges alakot: a `record Seat(int Row, int Number)` sor végén a pontosvessző helyére kapcsos zárójelek közé írd be: `public override string ToString() => $"{Row}. sor {Number}. szék";`.
 - Lehessen foglalást törölni is: a `reserved.Remove(new Seat(row, number))` igazat ad vissza, ha volt mit törölnie.
 - A foglaláshoz név is tartozzon: a lista helyett `Dictionary<Seat, string>` (3.7), amelynek a rekord a kulcsa.
 
@@ -10226,6 +10240,8 @@ Nincs tehervonat a listában.
 ```
 
 > **Új elem: előbb szűrés, utána összesítés (`Where`)**
+>
+> <!-- pdf-breakable -->
 >
 > A `Sum`, az `Average`, a `Max` és a `MaxBy` lambdája azt mondja meg, **mit** kell összesíteni, azt nem, hogy **mely elemeken**. A szűrést a `Where` végzi: feltételt kap (mint a `Count`), és csak azokat az elemeket engedi tovább, amelyekre a feltétel igaz.
 >
@@ -11568,6 +11584,8 @@ Metálkoncertek száma: 0
 
 > **Új elem: összetett feltétel a lambdában**
 >
+> <!-- pdf-breakable -->
+>
 > A lambda feltétele ugyanolyan logikai kifejezés, mint amit az `if` zárójelébe írsz: `&&` (és), `||` (vagy), `!` (nem).
 >
 > ```csharp
@@ -11925,6 +11943,8 @@ Kezdés  Színpad          Előadó                Műfaj         Perc
 ```
 
 > **Új elem: a lekérdezés recept, nem eredmény (késleltetett végrehajtás)**
+>
+> <!-- pdf-breakable -->
 >
 > Amikor leírod, hogy `var program = concerts.Where(…).OrderBy(…);`, még **semmi nem történik**: a `program` változó nem a koncerteket tartalmazza, hanem a lekérdezés leírását. A szűrés és a rendezés akkor fut le, amikor az eredményre szükség van: `foreach` ciklusnál, vagy ha `Count()`, `Sum()`, `First()`, `ToList()` hívás követi. Ezt hívják **késleltetett végrehajtásnak** (deferred execution).
 >
@@ -14168,7 +14188,6 @@ Idopont,Rendszam,Uzemanyag,Liter
 ```text
 Nev;Nyelv;Pont
 Vajda Nóra;Python;80
-Kelemen Rita;C#;91
 ```
 
 **Minta kimenet:**
@@ -14178,7 +14197,6 @@ Kelemen Rita;C#;91
 2. Szótárral:
    Python: 13 fő
    C#: 11 fő
-   C++: 4 fő
    ...
 3. GroupBy használatával:
    Python: 13 fő, átlag 56,2 pont
@@ -15620,6 +15638,8 @@ A 18. fejezetben egy-egy objektum vigyázott a saját adataira. Ebben a fejezetb
 
 A feladatokban továbbra is minden osztály, rekord és felsorolás külön fájlba kerül (8.1), és a fájlok első sora `#nullable disable`.
 
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Konstruktor, példányosítás](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-konstruktor-peldanyositas/), [Alapértelmezett és nevesített paraméterek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-alapertelmezett-es-nevesitett-parameterek-valtozo-parameterszam/), [Tulajdonságok](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/tulajdonsagok/).
+
 ---
 
 ## 19.1 Időpontfoglalás
@@ -15718,7 +15738,7 @@ Foglalások száma: 6
 
 **Továbbfejlesztési lehetőségek:**
 
-- A szalon 8 és 18 óra között van nyitva: foglalás csak ebben a sávban kezdődhet és érhet véget. Hány helyen kell ehhez a programot módosítani?
+- A szalon 8-tól 18 óráig van nyitva: foglalás csak ekkor kezdődhet és érhet véget. Hány helyen kell ehhez módosítanod?
 - Rendezd a foglalásokat kezdés szerint, és írd ki a közöttük maradt szabad időket is (például `09:00–09:30 szabad`).
 
 ---
@@ -16434,12 +16454,14 @@ Eddig minden mező, tulajdonság és metódus egy-egy objektumhoz tartozott: min
 
 Statikus tagot az első órától használsz. A `Console.WriteLine`, az `int.Parse`, a `Math.Round`, a `File.ReadAllLines` és a `string.Join` mind statikus metódus: nem egy objektumon hívod, hanem az osztály nevén át. Az `int.MaxValue` és a `Math.PI` statikus adat. A `Program.cs` végére írt saját metódusaid előtt is ott állt a `static` szó (5. fejezet). Ebben a fejezetben a saját osztályaid kapnak statikus tagokat.
 
-| | Példánytag | Statikus tag |
+| &nbsp; | Példánytag | Statikus tag |
 |---|---|---|
 | Kié? | egy-egy objektumé | az osztályé |
 | Hány van belőle? | objektumonként egy | egyetlen, akárhány objektum van |
 | Hogyan éred el? | objektumon át: `runner.Name` | az osztály nevén át: `Runner.Count` |
 | Mit lát a metódusa? | a példány és az osztály tagjait is | csak a statikus tagokat: nincs `this` |
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Elérés és jelentés módosítók](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/eleres-es-jelentes-modositok/) (a `const`, a `readonly` és a `static`), [Extension methods](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/extension-methods/) (bővítő metódusok).
 
 ---
 
@@ -16610,7 +16632,7 @@ Bevétel: 8 130 Ft, ebből esti: 2 730 Ft
 >
 > A közös, nem változó értéknek kétféle írásmódja van:
 >
-> | | `const` | `static readonly` |
+> | &nbsp; | `const` | `static readonly` |
 > |---|---|---|
 > | Mikor kap értéket? | fordításkor: az érték a kódba van írva | futás közben, egyszer, az osztály első használata előtt |
 > | Milyen típusú lehet? | szám, szöveg, logikai érték, felsorolás | bármilyen: `TimeOnly`, `DateTime`, tömb, saját osztály |
@@ -18234,6 +18256,8 @@ Másold át a 21.4 feladat négy osztályát és a `CreateDevice` metódust, és
 
 **Cél:** egy kártyajátékhoz magyar kártyás pakli kell: 32 lap, megkeverhető, és a tetejéről húzni lehet. A pakli lapok sorozata, kézenfekvőnek látszik hát a `List<string>` leszármazottjaként megírni. A feladat megmutatja, miért rossz ötlet ez, és mi a jobb.
 
+<!-- pdf-code-breakable -->
+
 **Első változat: a pakli egyfajta lista.** A `Deck.cs` fájl:
 
 ```csharp
@@ -18324,7 +18348,7 @@ Még egy húzás: Elfogyott a pakli.
 > }
 > ```
 >
-> | | Öröklés: `class Deck : List<string>` | Tartalmazás: privát `List<string>` mező |
+> | &nbsp; | Öröklés: `class Deck : List<string>` | Tartalmazás: privát `List<string>` mező |
 > |---|---|---|
 > | Mit lát a külvilág? | a lista minden nyilvános tagját és a pakli sajátjait | csak amit a pakli megenged: `Count`, `Shuffle`, `Draw` |
 > | Megvédhető a szabály (32 különböző lap)? | nem | igen |
@@ -19235,7 +19259,7 @@ A fajtától függő részek `switch` kifejezések: ahány ilyen tulajdonság va
 > }
 > ```
 >
-> | | Típuskód (`enum` és `switch`) | Felülírás (fajtánként egy osztály) |
+> | &nbsp; | Típuskód (`enum` és `switch`) | Felülírás (fajtánként egy osztály) |
 > |---|---|---|
 > | Új fajta | a felsorolás és **minden** `switch` bővül; ha egy kimarad, legfeljebb figyelmeztetés jelzi | egy új osztály, a meglévőkhöz nem nyúlsz; ha valami kimarad, fordítási hiba |
 > | Új művelet | egy új metódus, egy `switch` | az ős és a leszármazottak is bővülnek (absztrakt tagnál **mindegyik**) |
@@ -19927,7 +19951,7 @@ Mindkét szakasz:
 
 > **Kapaszkodó: ősosztály vagy interfész?**
 >
-> | | Absztrakt ősosztály | Interfész |
+> | &nbsp; | Absztrakt ősosztály | Interfész |
 > |---|---|---|
 > | Mit fejez ki? | mi ez: „a kacsa **egyfajta** állat” | mit tud: „a kacsa **tud** repülni” |
 > | Lehet benne adat, konstruktor, megírt metódus? | igen | nem, csak a tagok felsorolása |
@@ -21938,7 +21962,7 @@ SQL: az adatbázis számol
 
 > **Jó tudni: mikor melyik?**
 >
-> | | LINQ a betöltött listákon | SQL az adatbázisban |
+> | &nbsp; | LINQ a betöltött listákon | SQL az adatbázisban |
 > |---|---|---|
 > | Hol történik a számolás? | a programban: előbb minden sor átjön a memóriába | az adatbázisban: csak az eredmény jön át |
 > | Sok adatnál | lassú, és a memória is betelhet | erre készült |
@@ -24248,7 +24272,7 @@ A két cím cián, az összegző sor sárga.
 
 - Írd ki, melyik a legteltebb vödör, és hány üres vödör van. Próbáld ki 7, 10, 13 és 16 vödörrel.
 - `Remove(string name)`: törlés a halmazból. Melyik vödörből?
-- Készíts a halmazból szótárt: a vödrökben név–telefonszám párok álljanak (rekord vagy tuple), és legyen `Get(string name)` metódusa.
+- Készíts belőle szótárt: a vödrökben név–telefonszám párok (rekord vagy tuple) álljanak, `Get(string name)` metódussal.
 - Jobb hasítófüggvény: a betűk helye is számítson, hogy az `Anna` és a `Nana` kódja különbözzön (például `sum = sum * 31 + c;`). Tíz vödörrel a 20 összehasonlítás nem változik: minden név ugyanabba a vödörbe kerül, mint eddig. Miért? (Mennyi a 31 tízes maradéka?) Próbáld ki 13 vödörrel: ott 18 helyett 15 összehasonlítás kell. Hosszú névnél a szorzás túlcsordul, és a kód negatív lesz (próbáld ki a `Zsuzsanna` névvel): a vödör sorszáma ezért `Math.Abs(Hash(name) % buckets.Length)` legyen.
 
 > **Háttér: vagdalt adat**

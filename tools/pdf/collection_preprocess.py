@@ -4,6 +4,7 @@
 - <!-- pdf-only ... -->  → a megjegyzés tartalma csak a PDF-ben jelenik meg
 - <!-- pdf-page-break -->  → új oldal a PDF-ben (a .md-ben nem látszik)
 - <!-- pdf-breakable -->  → a blokk (hosszú táblázat vagy doboz) oldalak között törhet; dobozban a cím utáni sorba kerül
+- <!-- pdf-code-breakable -->  → a blokk kódlistája két oldalra törhet (hosszú fájllista a feladat szövegében)
 - a "> **Háttér" kezdetű doboz (elméleti, történeti olvasnivaló) .aside jelölést kap: a PDF-ben eltérő háttérszínű
 - <!-- színek: 1:1-11 cián; 2:32-37 sárga -->  közvetlenül egy ```text blokk előtt → a blokk a PDF-ben színes
   (sor:első-utolsó oszlop, 1-től számozva; a megjegyzést a színrögzítő írja a program tényleges futásából).
@@ -15,7 +16,8 @@
 - a "| **Becsült idő** |" táblázatsort elhagyja: az időbecslés a tanárnak szól, a .md-ben marad, a diák-PDF-be nem kerül
 - táblázatsorban a kódrészletbe írt függőleges vonal (a .md-ben `a \\| b`, a GitHub így kéri) a PDF-ben is
   visszaperjel nélkül jelenik meg
-- az "## Összefoglalás" és a "## Mit ír ki?" blokk .summary jelölést kap: a kódblokkjuk két oldalra törhet
+- az "## Összefoglalás", a "## Mit ír ki?" és a "## Kapott program" rész (a következő címsorig) .summary jelölést kap:
+  a kódblokkjuk két oldalra törhet
 - az első "# " sort (a dokumentum címe) elhagyja, mert a PDF-ben a címblokk váltja ki
 - logikai blokkokra bont, és mindegyiket ::: {.keep} divbe teszi (CSS: break-inside: avoid),
   hogy táblázat, lista vagy összetartozó szöveg ne törjön két oldalra.
@@ -168,18 +170,25 @@ def keep_blocks(text):
         cur.append(line)
     if cur: chunks.append(cur)
     out = []
+    in_summary = False
     for c in chunks:
         body = "\n".join(c).strip("\n")
         if not body: continue
         aside = " .aside" if re.match(r"> \*\*Háttér\b", body) else ""      # háttérdoboz: eltérő háttérszín
+        # az összefoglaló és a kódolvasás a következő címsorig tart: a közbeeső doboz után álló kód is törhet
+        if body.startswith("#") or body.strip() == PAGE_BREAK:
+            in_summary = body.startswith(("## Összefoglalás", "## Mit ír ki?", "## Kapott program"))
         if body.strip() in ("---", PAGE_BREAK) or body.startswith("# ") or body.startswith("::: {.cover}"):
             out.append(body)          # elválasztó, oldaltörés és fejezetcím (új oldal) blokk nélkül
         elif "<!-- pdf-breakable -->" in body:
             # hosszú, táblázatos referencia-blokk: a táblázat sorai között törhet (a fejléc ismétlődik)
             # a jelző dobozban (idézetblokkban) is állhat: ilyenkor a doboz törhet a belső blokkjai között
             out.append("::: {.flow" + aside + "}\n" + re.sub(r"(?m)^(?:> ?)*<!-- pdf-breakable -->\n", "", body) + "\n:::")
-        elif body.startswith(("## Összefoglalás", "## Mit ír ki?")):
-            # fejezetvégi összefoglaló és kódolvasás: a kódblokkjuk törhet (notes.css, .summary)
+        elif "<!-- pdf-code-breakable -->" in body:
+            # hosszú kódlista a feladat szövegében: a blokk kódja két oldalra törhet (notes.css, .summary)
+            out.append("::: {.keep .summary}\n" + re.sub(r"(?m)^<!-- pdf-code-breakable -->\n\n?", "", body) + "\n:::")
+        elif in_summary and not aside:
+            # fejezetvégi összefoglaló, kódolvasás, kapott program: a kódblokkjuk törhet (notes.css, .summary)
             out.append("::: {.keep .summary}\n" + body + "\n:::")
         else:
             out.append("::: {.keep" + aside + "}\n" + body + "\n:::")
