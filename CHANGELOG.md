@@ -2,9 +2,9 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
-## [Kiadatlan]
+## [1.0.0] – 2026-12-24
 
-A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág a 0.17-et tartalmazza.
+A jegyzet teljes átdolgozása: 29 fejezet nyolc részben, az első programtól a szakmai vizsga konzolos feladatáig.
 
 ### Módosítva
 
@@ -75,7 +75,7 @@ A 0.17 utáni átdolgozás a `revision` ágon készül; a kiadásig a `main` ág
 - PDF: háttérdoboz. Az a doboz, amelynek a címe „Háttér:” kezdetű, eltérő háttérszínt kap: ezek leíró, történeti részek, a feladatok megoldásához nem kellenek.
 - „Háttér” dobozok a 01–07. fejezetben (húsz darab), a feladatok végén: a „Hello, World!” eredete, a C# családfája, a bitek és az `int` felső határa, a .NET működése, a szoftverfejlesztés modelljei (01.); George Boole és a logikai típus, a szökőév szabálya, az `i` ciklusváltozó, az első „bug” (02.); a nulláról induló index, a szemétgyűjtés (03.); az ASCII-tól a Unicode-ig, a reguláris kifejezés eredete (04.); az első alprogramok, a DRY elv (05.); a „programozási tétel” szó, Gauss összege (06.); összefuttatás lyukkártyákkal és Neumann János rendezőprogramja, a buborékrendezés neve, a strukturált programozás tétele (07.).
 - Ellenőrzők: `tools/check_refs.py` (a fejezet- és feladathivatkozások létezőre mutatnak-e, melyik mutat előre) és `tools/check_order.py` (egy nyelvi eszköz csak a tanítása után szerepel-e a kódokban).
-- PDF, oldaltörések: a táblázat törésének mindkét oldalán legalább három sor marad (az öt sornál rövidebb táblázat nem törik); a hosszú kódblokk csak logikai határon törhet (egy bekezdés, ciklus, elágazás vagy metódus egy oldalon marad, a típus a tagjai között törhet); a hosszú minta kimenet a csoportjai között törhet; a csak címkéből álló sor nem marad egyedül az oldal alján (`tools/pdf/page_breaks.js`, `notes.css`).
+- PDF, oldaltörések: a táblázat törésének mindkét oldalán legalább három sor marad (a hat sornál rövidebb táblázat nem törik); a hosszú kódblokk csak logikai határon törhet (egy bekezdés, ciklus, elágazás vagy metódus egy oldalon marad, a típus a tagjai között törhet); a hosszú minta kimenet a csoportjai között törhet; a csak címkéből álló sor nem marad egyedül az oldal alján; a kód vagy az ábra előtti bekezdés nem törik ketté, a táblázatot bevezető lista utolsó eleme a táblázatával marad (`tools/pdf/page_breaks.js`, `notes.css`).
 - Kiadás: a letölthető fájlok neve `CSharpConsoleNotes2026ByJZv<verzió>.pdf` és `CSharpConsoleExtras2026ByJZv<verzió>.pdf`; a feladatok fájljai (a `data` és a `given-programs` mappa) külön zipben is letölthetők (`CSharpConsoleFiles2026ByJZv<verzió>.zip`). A három fájlt a `tools/release.sh` állítja elő. A jegyzet eleje megmondja, honnan tölthető le a zip.
 - `.gitattributes`: a kiadások automatikus forráskód-csomagjaiba csak a README, a licenc, a változásnapló, a `data` és a `given-programs` mappa kerül.
 
@@ -146,6 +146,7 @@ Az első kiadott változat: a fájlkezelés, a LINQ négy fejezete és a két ob
 - A 08–12. fejezet végén összefoglalás mintaprogrammal, „Mit ír ki?” kérdések, módosítandó kapott program és tíz gyakorló feladat; a LINQ-fejezetekben „Tétel, LINQ, SQL” táblázat.
 - Adatfájlok a `data` mappában (leírás: `data/README.md`), kapott programok a `given-programs` mappában.
 
+[1.0.0]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.0
 [0.17]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.17
 [0.14]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.14
 [0.3]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.3

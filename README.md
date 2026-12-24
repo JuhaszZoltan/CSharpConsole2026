@@ -2,7 +2,7 @@
 
 Jegyzet és feladatgyűjtemény a C# nyelv alapjaitól a szakmai vizsga konzolos programozási feladatáig. Azoknak szól, akik programoztak már valamilyen nyelven, de C#-ot még nem láttak: az első fejezetek újra elővesznek minden alapot, utána jönnek a programozási tételek, az osztályok és az adatfájlok, a lekérdezések (LINQ), az objektumorientált programozás (egységbe zárás, öröklődés, polimorfizmus), a tesztelhető kód és az adatbázis, az algoritmusok és az adatszerkezetek, végül a vizsgafelkészítés.
 
-**Verzió:** [0.17](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.17) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [1.0.0](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest
 
@@ -12,43 +12,41 @@ A kiadás oldaláról három fájl tölthető le (a név végén a verziószám 
 - `CSharpConsoleExtras2026ByJZv….pdf`: a kiegészítő füzet (konzolgrafika és játékok);
 - `CSharpConsoleFiles2026ByJZv….zip`: a feladatok fájljai, vagyis a `data` és a `given-programs` mappa.
 
-> **Ez a munkaág (`revision`) a következő kiadást készíti elő.** A fejezetek új rendben állnak (29 fejezet), mind elkészült; a kiadás előtti utolsó ellenőrzés tart. A kiadott változat a `main` ágon és a kiadások között található.
-
 ## Jegyzet
 
 [csharp-console-notes.md](csharp-console-notes.md)
 
-| Rész | Fejezet | Téma | Állapot |
-|---|---|---|---|
-| I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
-|  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
-|  | 03 | Tömb, lista, szótár, érték- és referenciatípus | lektorálásra&nbsp;vár |
-|  | 04 | Szövegek | lektorálásra&nbsp;vár |
-|  | 05 | Metódusok | lektorálásra&nbsp;vár |
-| II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat | lektorálásra&nbsp;vár |
-|  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | lektorálásra&nbsp;vár |
-| III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | lektorálásra&nbsp;vár |
-|  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
-|  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
-|  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | lektorálásra&nbsp;vár |
-| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | lektorálásra&nbsp;vár |
-|  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | lektorálásra&nbsp;vár |
-|  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | lektorálásra&nbsp;vár |
-|  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
-|  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
-|  | 17 | Vizsgaszintű feladatsorok | lektorálásra&nbsp;vár |
-| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | lektorálásra&nbsp;vár |
-|  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | lektorálásra&nbsp;vár |
-|  | 20 | Statikus tagok és osztályok | lektorálásra&nbsp;vár |
-|  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
-|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
-|  | 23 | Polimorfizmus: egy lista, sokféle objektum | lektorálásra&nbsp;vár |
-|  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
-| VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
-|  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
-| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | lektorálásra&nbsp;vár |
-|  | 28 | Adatszerkezetek | lektorálásra&nbsp;vár |
-| VIII. Vizsga | 29 | Vizsgafelkészítés | lektorálásra&nbsp;vár |
+| Rész | Fejezet | Téma |
+|---|---|---|
+| I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás |
+|  | 02 | Elágazások és ciklusok; hibakeresés lépésenként |
+|  | 03 | Tömb, lista, szótár, érték- és referenciatípus |
+|  | 04 | Szövegek |
+|  | 05 | Metódusok |
+| II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat |
+|  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások |
+| III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum |
+|  | 09 | Fájlkezelés: adatok beolvasása és mentése |
+|  | 10 | Kivételkezelés |
+|  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás |
+| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték |
+|  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés |
+|  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés |
+|  | 15 | Több sorozatból egy: halmazműveletek |
+|  | 16 | Sorozatból csoportok: csoportosítás és szótár |
+|  | 17 | Vizsgaszintű feladatsorok |
+| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira |
+|  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok |
+|  | 20 | Statikus tagok és osztályok |
+|  | 21 | Öröklődés: ősosztály és leszármazott |
+|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése |
+|  | 23 | Polimorfizmus: egy lista, sokféle objektum |
+|  | 24 | Interfész: polimorfizmus közös ős nélkül |
+| VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt |
+|  | 26 | Adatbázis-kezelés (SQLite) |
+| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió |
+|  | 28 | Adatszerkezetek |
+| VIII. Vizsga | 29 | Vizsgafelkészítés |
 
 **Rövid út a vizsgáig.** A 29. fejezet vizsgaszintű feladatsorai a 01–06., a 08–09., a 12–14. és a 16–17. fejezet törzsfeladataira építenek. Ha kevés az idő, ezekkel kezdd; a többi fejezet ezt mélyíti el, és a szakma többi részére készít fel.
 
@@ -95,7 +93,7 @@ A `<!-- pdf-… -->` megjegyzések csak a PDF-építést vezérlik, a Markdown n
 
 ## A feladatok kipróbálása
 
-Kell hozzá a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) és a Visual Studio (a *.NET desktop development* munkaterheléssel) vagy más C#-szerkesztő. Külön telepítendő csomag (NuGet package) egyik feladathoz sem kell; a 25.3 feladat xUnit-tesztjei a Visual Studio *xUnit Test Project* sablonjával készülnek.
+Kell hozzá a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) és a Visual Studio (a *.NET desktop development* munkaterheléssel) vagy más C#-szerkesztő. Külön telepítendő csomag (NuGet package) csak a 26. fejezethez kell: a `Microsoft.Data.Sqlite`, a telepítését a 26.1 feladat mutatja meg. A 25.3 feladat xUnit-tesztjei a Visual Studio *xUnit Test Project* sablonjával készülnek, ott a csomagokat a sablon adja a projekthez.
 
 Minden feladat új konzolos projekt (*Console App*, .NET 10). Ahol a feladat adatfájlt olvas, a fájlt a `data` mappából a saját projekted `data` mappájába kell másolnod; a 9.1 feladat lépésről lépésre megmutatja, hogyan.
 
@@ -117,7 +115,7 @@ A jegyzet ellenőrzése: `python tools/check_refs.py csharp-console-notes.md` (h
 
 A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét követi (MAJOR.MINOR.PATCH), egy jegyzetre alkalmazva:
 
-- **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a huszonkilenc fejezet elkészült és lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
+- **MAJOR:** az 1.0 az első teljes kiadás, mind a huszonkilenc fejezettel. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
 - **MINOR:** az 1.0 előtt az elkészült fejezetek számát mutatta (a 0.17-ben az akkori 17 fejezet volt kész). Az 1.0 óta akkor nő, ha a jegyzet új fejezettel vagy függelékkel bővül. Új feladat vagy a feladatok számozását megváltoztató átrendezés esetén, új fejezet nélkül, a PATCH nő.
 - **PATCH:** javítás, pontosítás, tördelés, a meglévő feladatok módszerének igazítása, új feladat vagy átszámozás, új fejezet nélkül.
 

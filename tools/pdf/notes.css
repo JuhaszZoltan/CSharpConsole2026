@@ -119,3 +119,9 @@ table.compare pre, table.compare div.sourceCode { margin: 2pt 0; }
 /* A táblázat fejsora nagybetűs, de a benne álló kód maradjon úgy, ahogy írták:
    a C# megkülönbözteti a kis- és a nagybetűt (const, First, a == b). */
 th code { text-transform: none; letter-spacing: 0; }
+
+/* A kód vagy az ábra előtti bekezdés egyben marad: a „break-after: avoid” miatt a böngésző különben
+   végső esetben magát a bekezdést töri ketté, és az utolsó sora kerül át egyedül a kóddal. */
+p:has(+ pre), p:has(+ div.sourceCode), p:has(+ p.figure), p:has(+ figure) { break-inside: avoid; }
+/* A táblázatot bevezető lista utolsó eleme a táblázatával marad. */
+ul:has(+ table), ul:has(+ table) > li:last-child { break-after: avoid; }
