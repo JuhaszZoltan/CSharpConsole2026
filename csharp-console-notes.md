@@ -76,7 +76,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | lektorálásra&nbsp;vár |
 | IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | lektorálásra&nbsp;vár |
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | lektorálásra&nbsp;vár |
-|  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | átdolgozás&nbsp;alatt |
+|  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | lektorálásra&nbsp;vár |
 |  | 15 | Több sorozatból egy: halmazműveletek | készül |
 |  | 16 | Sorozatból csoportok: csoportosítás és szótár | átdolgozás&nbsp;alatt |
 |  | 17 | Vizsgaszintű feladatsorok | átdolgozás&nbsp;alatt |
@@ -11391,7 +11391,7 @@ Az 1–5. feladat a `trains.csv`, a 6–9. a korábbi fejezetek fájljaival dolg
 
 | | |
 |---|---|
-| **Témakör** | kiválogatás (`Where`) mint eredmény; `var`, `ToList`; összetett feltétel a lambdában; leképezés (`Select`), különböző értékek (`Distinct`), `string.Join`; rendezés (`OrderBy`, `OrderByDescending`, `ThenBy`); az első n elem és a lapozás (`Take`, `Skip`); a lánc sorrendje; késleltetett végrehajtás; kitekintés: halmazműveletek |
+| **Témakör** | kiválogatás (`Where`) mint eredmény; `var`, `ToList`; összetett feltétel a lambdában; leképezés (`Select`), különböző értékek (`Distinct`), `string.Join`; rendezés (`OrderBy`, `OrderByDescending`, `ThenBy`); az első n elem és a lapozás (`Take`, `Skip`); a lánc sorrendje; késleltetett végrehajtás |
 | **Előfeltétel** | 13. fejezet: `First`, `FirstOrDefault`, `Any`; 12. fejezet: lambda, `Where` az összesítés előtt; 09. fejezet: fájlba írás; 06. fejezet: kiválogatás ciklussal |
 | **Törzsfeladatok** | 14.1, 14.2, 14.3, 14.4, 14.5, 14.7 |
 | **Becsült idő** | kb. 12 tanóra |
@@ -11442,7 +11442,7 @@ Metálkoncertek száma: 0
 
 > **Új elem: a kiválogatás eredménye sorozat (`Where`, `var`, `ToList`)**
 >
-> A kiválogatás tétele ciklussal: üres lista, és ami megfelel a feltételnek, bekerül.
+> A kiválogatás tétele ciklussal (6.5): üres lista, és ami megfelel a feltételnek, bekerül.
 >
 > ```csharp
 > List<Concert> jazz = [];
@@ -11536,9 +11536,9 @@ Metálkoncertek száma: 0
 > var foreignMain = concerts.Where(c => c.Country != "HU" && c.Stage == "Nagyszínpad");
 > ```
 >
-> Három dologra figyelj:
+> Három dologra figyelj.
 >
-> **1. Az `&&` erősebb, mint a `||`.** Ahogy a szorzás megelőzi az összeadást, az „és” megelőzi a „vagy”-ot. A „rock vagy pop, és szombaton” feltételhez zárójel kell:
+> Az első a **műveletek sorrendje**: az `&&` erősebb, mint a `||`. Ahogy a szorzás megelőzi az összeadást, az „és” megelőzi a „vagy”-ot. A „rock vagy pop, és szombaton” feltételhez zárójel kell:
 >
 > ```csharp
 > c => (c.Genre == "rock" || c.Genre == "pop") && c.Day == saturday      // jó
@@ -11547,9 +11547,9 @@ Metálkoncertek száma: 0
 >
 > A második azt jelenti: „minden rockkoncert, továbbá a szombati popkoncertek”. Hibaüzenetet nem kapsz, csak más számot. Ha `&&` és `||` is van egy feltételben, mindig zárójelezz.
 >
-> **2. Intervallum: két feltétel.** A „60 és 75 között” C#-ban nem írható le egyben: `c.Minutes >= 60 && c.Minutes <= 75`. Döntsd el, hogy a határok beleszámítanak-e (`>=` vagy `>`); ha a feladat szövege nem mondja meg, a „között” többnyire a határokkal együtt értendő, de olvasd el a mintát.
+> A második az **intervallum**: ez mindig két feltétel. A „60 és 75 között” C#-ban nem írható le egyben: `c.Minutes >= 60 && c.Minutes <= 75`. Döntsd el, hogy a határok beleszámítanak-e (`>=` vagy `>`); ha a feladat szövege nem mondja meg, a „között” többnyire a határokkal együtt értendő, de olvasd el a mintát.
 >
-> **3. Tagadás.** A „nem magyar és nem pop” kétféleképpen is leírható, a kettő ugyanazt jelenti:
+> A harmadik a **tagadás**. A „nem magyar és nem pop” kétféleképpen is leírható, a kettő ugyanazt jelenti:
 >
 > ```csharp
 > c => c.Country != "HU" && c.Genre != "pop"
@@ -11577,7 +11577,7 @@ Metálkoncertek száma: 0
 | 4. kérdés | 5; a határok nélkül 2 |
 | 5. kérdés | 6 koncert |
 | 6. kérdés a két írásmóddal | mindkettő 6 |
-| 6. kérdés így: `c.Country != "HU" \|\| c.Genre != "pop"` | 38: ez a „nem magyar **vagy** nem pop”, vagyis minden, ami nem magyar pop |
+| 6. kérdés, az első írásmódban az `&&` helyett „vagy” jellel | 38: ez a „nem magyar **vagy** nem pop”, vagyis minden, ami nem magyar pop |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -11619,13 +11619,13 @@ Metálkoncertek száma: 0
 > var labels = concerts.Select(c => $"{c.Performer} ({c.Country})"); // 45 szöveg, összerakva
 > ```
 >
-> Ez a **másolás** tétele: az eredmény annyi elemű, mint a bemenet, csak minden elem átalakítva.
+> Ez a **másolás** tétele (6.5): az eredmény annyi elemű, mint a bemenet, csak minden elem átalakítva.
 >
 > A `Select` után már nem koncertekkel dolgozol. A `concerts.Select(c => c.Performer)` eredménye szövegek sorozata; ezután `c.Audience` már nincs. Ezért a szűrés (`Where`) a lánc **elejére**, a leképezés a **végére** kerül.
 >
 > Bővebben: [Enumerable.Select](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.select), [leképezés](https://learn.microsoft.com/dotnet/csharp/linq/standard-query-operators/projection-operations)
 
-> **Új elem: különböző értékek (`Distinct`) és összefűzés (`string.Join`)**
+> **Új elem: különböző értékek (`Distinct`)**
 >
 > A `Distinct` minden értékből csak az első előfordulást tartja meg:
 >
@@ -11635,7 +11635,7 @@ Metálkoncertek száma: 0
 >
 > Előtte mindig `Select` áll. A `concerts.Distinct()` nem tenne semmit: két koncert objektum akkor sem „ugyanaz”, ha a műfajuk megegyezik.
 >
-> A `string.Join` egy sorozat elemeit egyetlen szöveggé fűzi, a megadott elválasztóval. Így nem kell ciklust írni, és nem marad fölösleges vessző a végén:
+> A `string.Join` (3.3 feladat) nemcsak listát és tömböt, hanem bármilyen sorozatot egy szöveggé fűz. A lekérdezés eredményét így ciklus nélkül, egy sorban írhatod ki, és nem marad fölösleges vessző a végén:
 >
 > ```csharp
 > Console.WriteLine(string.Join(", ", genres));     // népzene, pop, elektronikus, …
@@ -11673,6 +11673,14 @@ Metálkoncertek száma: 0
 - Hány különböző kezdési időpont van a műsorban?
 - Írd ki a jazzelőadók nevét csupa nagybetűvel, egy sorban, ` | ` jellel elválasztva.
 
+> **Háttér: honnan ismerős a `Select` és a `Where`?**
+>
+> Aki tanult adatbázis-kezelést, annak a LINQ metódusnevei ismerősek: `Select`, `Where`, `Distinct`, `OrderBy`. Nem véletlenül: a LINQ tervezői az SQL szavait vették át.
+>
+> Az SQL története 1970-ben kezdődik. Edgar F. Codd, az IBM kutatója ekkor írta le a **relációs modellt**: az adatok táblákban állnak, és a lekérdezés azt mondja meg, **mit** kérünk, nem azt, hogyan kell megkeresni. Erre a modellre épült az IBM-nél 1974-ben Donald Chamberlin és Raymond Boyce nyelve, a SEQUEL (Structured English Query Language), amelynek a neve később SQL-re rövidült. Szabvány 1986 óta van belőle; ma szinte minden adatbázis-kezelő érti.
+>
+> A LINQ ugyanezt az ötletet hozta át a listákra. Ezért áll a LINQ-fejezetek végén a „Tétel, LINQ, SQL” táblázat: a három oszlop ugyanazt a kérdést háromféleképpen írja le. Az adatbázisokról a 26. fejezet szól.
+
 ---
 
 ## 14.4 Műsorfüzet
@@ -11707,6 +11715,8 @@ Metálkoncertek száma: 0
 
 > **Új elem: rendezés (`OrderBy`, `OrderByDescending`, `ThenBy`)**
 >
+> <!-- pdf-breakable -->
+>
 > A lambda azt mondja meg, **mi szerint** rendezel:
 >
 > ```csharp
@@ -11716,7 +11726,7 @@ Metálkoncertek száma: 0
 >
 > A rendezés **új sorozatot** ad; a `concerts` lista sorrendje nem változik meg.
 >
-> **Több szempont.** Ha az első szempont szerint két elem egyforma (két koncert is 17:30-kor kezdődik), a második szempont dönt. Ezt a `ThenBy` (vagy `ThenByDescending`) adja meg:
+> Gyakran **több szempont** kell: ha az első szempont szerint két elem egyforma (két koncert is 17:30-kor kezdődik), a második szempont dönt. Ezt a `ThenBy` (vagy `ThenByDescending`) adja meg:
 >
 > ```csharp
 > var program = concerts
@@ -11725,9 +11735,9 @@ Metálkoncertek száma: 0
 >     .ThenBy(c => c.Stage);
 > ```
 >
-> **Soha ne írj két `OrderBy` hívást egymás után.** A második `OrderBy` nem „azon belül” rendez, hanem az egészet újrarendezi, és az első szempont elvész. A második szemponttól kezdve mindig `ThenBy` kell.
+> Két `OrderBy` hívást **soha ne írj egymás után**. A második `OrderBy` nem „azon belül” rendez, hanem az egészet újrarendezi, és az első szempont elvész. A második szemponttól kezdve mindig `ThenBy` kell.
 >
-> **Mi rendezhető?** Szám, szöveg, dátum, időpont. A szövegeket a .NET a gép nyelve szerinti ábécérendbe teszi: magyar gépen az `Árnyékbokszoló` az `A` betűsök között áll, az `Öreg Híd` az `O` betűsök után, nem a lista legvégén.
+> Rendezni számot, szöveget, dátumot és időpontot lehet. A szövegeket a .NET a gép nyelve szerinti ábécérendbe teszi: magyar gépen az `Árnyékbokszoló` az `A` betűsök között áll, az `Öreg Híd` az `O` betűsök után, nem a lista legvégén.
 >
 > Egyszerű értékek sorozatánál nincs mit megadni: `names.Order()` és `names.OrderDescending()`.
 >
@@ -11759,6 +11769,14 @@ Metálkoncertek száma: 0
 - Készítsd el a teljes, háromnapos programot nap, azon belül kezdés szerint rendezve; minden nap előtt álljon egy fejlécsor a nap nevével (`{day:dddd}`).
 - Rendezd az előadókat a nevük hossza szerint, azonos hossznál ábécérendben.
 - Írd ki a külföldi előadók koncertjeit ország, azon belül nézőszám szerint csökkenő sorrendben.
+
+> **Háttér: kinek az ábécéje?**
+>
+> A gép a betűket számként tárolja (4.1 feladat, Unicode). Ha a rendezés egyszerűen ezeket a számokat hasonlítaná össze, furcsa névsort kapnál: minden nagybetű megelőzné a kisbetűket, az ékezetes betűk pedig a lista végére kerülnének (`Zebra`, `alma`, `zebra`, `Ádám`).
+>
+> A .NET ezért a szövegeket alapértelmezés szerint a gép nyelvének szabályai szerint rendezi. Magyar beállításnál az `Ádám` az a betűs szavak közé kerül, az `Ödön` az o betűsök után áll, és a kettős betűk külön betűnek számítanak: a `cukor` megelőzi a `csoda` szót, mert a magyar ábécében a c után jön a cs. Más nyelv, más sorrend: az angol szabályok szerint a `csoda` áll elöl, a svéd ábécében pedig az ö az utolsó betű, a z után következik.
+>
+> „Az” ábécérend tehát nem létezik, csak egy adott nyelvé. Egy dologra viszont minden nyelven figyelni kell: a szövegként tárolt számok is betűrendbe kerülnek, ezért a `"10"` megelőzi a `"9"` szöveget. A számokat rendezés előtt számmá kell alakítani.
 
 ---
 
@@ -11792,6 +11810,8 @@ Metálkoncertek száma: 0
 
 > **Új elem: az első n elem (`Take`) és a kihagyás (`Skip`)**
 >
+> <!-- pdf-breakable -->
+>
 > ```csharp
 > var top3 = concerts.OrderByDescending(c => c.Audience).Take(3);    // az első három
 > var page2 = program.Skip(10).Take(10);                             // a 11–20. elem
@@ -11808,7 +11828,7 @@ Metálkoncertek száma: 0
 > concerts.Take(3).OrderByDescending(c => c.Audience)    // a fájl első három sora, rendezve
 > ```
 >
-> **Holtverseny.** A `Take(3)` pontosan három elemet ad, akkor is, ha a negyedik ugyanannyi, mint a harmadik. Ha a holtversenyben állók mind kellenek: állapítsd meg a harmadik értékét, és válogasd ki mindazt, ami legalább ennyi.
+> Mi van **holtversenynél**? A `Take(3)` pontosan három elemet ad, akkor is, ha a negyedik ugyanannyi, mint a harmadik. Ha a holtversenyben állók mind kellenek: állapítsd meg a harmadik értékét, és válogasd ki mindazt, ami legalább ennyi.
 >
 > A csökkenő rendezés utáni `First()` ugyanazt az elemet adja, mint a `MaxBy` (12.3 feladat). Ha csak a legnagyobb kell, a `MaxBy` a rövidebb és a gyorsabb; a rendezés akkor éri meg, ha a második, harmadik helyezett is kell.
 >
@@ -11870,11 +11890,11 @@ Kezdés  Színpad          Előadó                Műfaj         Perc
 >
 > Amikor leírod, hogy `var program = concerts.Where(…).OrderBy(…);`, még **semmi nem történik**: a `program` változó nem a koncerteket tartalmazza, hanem a lekérdezés leírását. A szűrés és a rendezés akkor fut le, amikor az eredményre szükség van: `foreach` ciklusnál, vagy ha `Count()`, `Sum()`, `First()`, `ToList()` hívás követi. Ezt hívják **késleltetett végrehajtásnak** (deferred execution).
 >
-> Ennek két következménye van:
+> Ennek két következménye van.
 >
-> **1. A lekérdezés minden használatkor újra lefut.** Ha a `program` sorozatot bejárod, utána megszámolod, majd összegzed, a szűrés és a rendezés háromszor történik meg. 45 koncertnél ez nem számít; nagy adatnál vagy fájlműveletnél igen.
+> Az egyik: a lekérdezés **minden használatkor újra lefut**. Ha a `program` sorozatot bejárod, utána megszámolod, majd összegzed, a szűrés és a rendezés háromszor történik meg. 45 koncertnél ez nem számít; nagy adatnál vagy fájlműveletnél igen.
 >
-> **2. A lekérdezés a lista pillanatnyi állapotát látja**, nem azt, ami a leírásakor volt:
+> A másik: a lekérdezés a lista **pillanatnyi állapotát** látja, nem azt, ami a leírásakor volt:
 >
 > ```csharp
 > List<int> numbers = [3, 8, 5];
@@ -11891,7 +11911,7 @@ Kezdés  Színpad          Előadó                Műfaj         Perc
 **Működés:**
 
 1. Új projekt, a szokásos kezdéssel. A mappa útvonala külön konstans (9.6 feladat).
-2. Kérd be a nap számát. Ha nem szám, vagy nem 17, 18 vagy 19, írd ki: `Ilyen napja nincs a fesztiválnak.`, és a program érjen véget.
+2. Kérd be a nap számát. Ha nem szám, vagy nem 17, 18 vagy 19, írd ki: `Ilyen napja nincs a fesztiválnak.`; a többi lépés az `else` ágba kerül.
 3. Válogasd ki az aznapi koncerteket, rendezd kezdés, azon belül színpad szerint, és tedd listába.
 4. A fájl neve tartalmazza a dátumot: `$"program-{day:yyyy-MM-dd}.txt"`.
 5. Írd a fájlba a címsort (a dátum hosszú alakban: `{day:yyyy. MMMM d., dddd}`), a fejlécet, a koncerteket oszlopokba igazítva, végül az összesítő sort a koncertek számával és az összes perccel.
@@ -11913,6 +11933,14 @@ Kezdés  Színpad          Előadó                Műfaj         Perc
 - A program egy futással készítse el mind a három nap fájlját (ciklus a három napon).
 - A fájlban minden koncert sorában álljon a befejezés időpontja is (`c.Start.AddMinutes(c.Minutes)`).
 - Készíts színpadonkénti műsorfájlt is; a fájlnévben a színpad neve szóközök nélkül, kisbetűvel szerepeljen.
+
+> **Háttér: a lusta kiértékelés**
+>
+> A késleltetett végrehajtás tágabb neve **lusta kiértékelés** (lazy evaluation): a program semmit nem számol ki addig, amíg az eredményre nincs szükség. Az ötlet az 1970-es években született a programozási nyelvek kutatásában; az 1990-ben megjelent Haskell nyelv minden kifejezést így kezel. A C#-ba 2005-ben került be az a nyelvi elem (az iterátor), amelyre két évvel később a LINQ épült.
+>
+> A lustaság itt erény. Az étterem sem főzi meg reggel az étlap minden ételét, csak azt, amit megrendelnek. A `concerts.Where(…).First()` sem válogatja végig mind a 45 koncertet: megáll az első találatnál, a többit meg sem nézi. Nagy fájlnál vagy adatbázisnál ez sok időt takarít meg.
+>
+> Az ára az, amit a fenti doboz leír: a „recept” minden használatkor újra elkészül, mindig a lista pillanatnyi állapotából.
 
 ---
 
@@ -11994,7 +12022,7 @@ Az üzemanyag `benzin`, `dízel` vagy `hibrid`; a telephely `Debrecen`, `Győr`,
 
 - A vevő a márkát és a legnagyobb futásteljesítményt is megadhatja; üres válasz azt jelenti, hogy az a szempont nem számít.
 - Írd ki telephelyenként a legdrágább autót (négy lekérdezés).
-- Mely márkákból van dízel is és benzines is a készletben? (15.1 feladat)
+- Írd ki márkánként, hány autó van a készletben (ciklus a márkák névsorán, benne egy `Count`; a 16. fejezetben egy lekérdezés lesz).
 
 ---
 
@@ -12005,11 +12033,10 @@ Az üzemanyag `benzin`, `dízel` vagy `hibrid`; a telephely `Debrecen`, `Győr`,
 | Melyek azok, amelyek…? | kiválogatás: üres lista, feltétel esetén `Add` | `concerts.Where(c => …)` | `SELECT * FROM concerts WHERE …` |
 | Minden elemnek csak egy adata | másolás | `concerts.Select(c => c.Performer)` | `SELECT performer FROM concerts` |
 | Milyen különböző értékek vannak? | különböző értékek: `Add`, ha még nincs benne | `….Select(c => c.Genre).Distinct()` | `SELECT DISTINCT genre FROM concerts` |
-| Milyen sorrendben? | rendezés (lásd a *Nevezetes algoritmusok* jegyzetet) | `….OrderBy(c => c.Day).ThenBy(c => c.Start)` | `… ORDER BY day, start` |
+| Milyen sorrendben? | rendezés: `Sort` (6.8) vagy saját ciklus (7.4) | `….OrderBy(c => c.Day).ThenBy(c => c.Start)` | `… ORDER BY day, start` |
 | Csökkenő sorrendben | rendezés | `….OrderByDescending(c => c.Audience)` | `… ORDER BY audience DESC` |
 | Az első n | ciklus számlálóval | `….Take(3)` | `… LIMIT 3` |
 | Lapozás | ciklus két határ között | `….Skip(10).Take(10)` | `… LIMIT 10 OFFSET 10` |
-| Közös elemek, különbség | két egymásba ágyazott ciklus | `a.Intersect(b)`, `a.Except(b)` | `INTERSECT`, `EXCEPT` |
 
 Egy teljes lánc és SQL megfelelője. A LINQ-ban abban a sorrendben írod a lépéseket, ahogy végrehajtódnak; az SQL-ben a `SELECT` áll elöl, pedig utoljára hajtódik végre.
 
@@ -12103,6 +12130,8 @@ B csoport legjobbjai: Dudás Bence (55), Bodó Máté (38)
 
 Előbb gondold végig papíron, utána futtasd le.
 
+**1.** Egyszerű tömbökön:
+
 ```csharp
 int[] numbers = [4, 9, 2, 9, 5];
 string[] words = ["alma", "szilva", "dió", "barack", "meggy"];
@@ -12115,6 +12144,39 @@ Console.WriteLine($"E: {string.Join(" ", words.Where(w => w.Length > 4).Select(w
 Console.WriteLine($"F: {string.Join(" ", numbers.OrderBy(n => n).Skip(1).Take(3))}");
 Console.WriteLine($"G: {words.OrderByDescending(w => w.Length).First()} {words.Select(w => w[0]).Distinct().Count()}");
 Console.WriteLine($"H: {numbers.Select(n => n * 2).Where(n => n > 9).Count()}");
+```
+
+**2.** Objektumok listáján. A H sor előtt a lista egy elemmel bővül: számít ez a két korábban leírt lekérdezésnek?
+
+```csharp
+List<Dish> menu =
+[
+    new() { Name = "gulyás", Kind = "leves", Price = 1900 },
+    new() { Name = "rántott sajt", Kind = "főétel", Price = 3200 },
+    new() { Name = "húsleves", Kind = "leves", Price = 1500 },
+    new() { Name = "palacsinta", Kind = "desszert", Price = 1200 },
+    new() { Name = "pörkölt", Kind = "főétel", Price = 3600 },
+    new() { Name = "somlói", Kind = "desszert", Price = 1500 },
+];
+
+var cheap = menu.Where(d => d.Price < 2000);
+var byPrice = menu.OrderBy(d => d.Price).ThenBy(d => d.Name);
+Console.WriteLine($"A: {string.Join(", ", cheap.Select(d => d.Name))}");
+Console.WriteLine($"B: {string.Join(", ", menu.Select(d => d.Kind).Distinct())}");
+Console.WriteLine($"C: {string.Join(", ", byPrice.Take(3).Select(d => d.Name))}");
+Console.WriteLine($"D: {menu.OrderByDescending(d => d.Price).Skip(1).First().Name}");
+Console.WriteLine($"E: {string.Join(" ", menu.Where(d => d.Kind == "leves").Select(d => d.Price / 1000))}");
+Console.WriteLine($"F: {menu.Take(2).Count(d => d.Kind == "leves")}");
+Console.WriteLine($"G: {menu.Where(d => d.Kind == "leves").Take(2).Count()}");
+menu.Add(new() { Name = "tea", Kind = "ital", Price = 600 });
+Console.WriteLine($"H: {cheap.Count()} {byPrice.First().Name}");
+
+class Dish
+{
+    public string Name { get; set; }
+    public string Kind { get; set; }
+    public int Price { get; set; }
+}
 ```
 
 ## Kapott program: a Nagyszínpad toplistája
@@ -12133,7 +12195,11 @@ foreach (string line in top)
 {
     Console.WriteLine($"  {line}");
 }
+```
 
+**A második és a harmadik lekérdezés:**
+
+```csharp
 var firstFive = concerts
     .Take(5)
     .Where(c => c.Stage == "Nagyszínpad")
@@ -12162,7 +12228,7 @@ Console.WriteLine($"A Nagyszínpad előadói ({performers.Count()}): {string.Joi
 
 **Módosítsd:**
 
-1. A színpad nevét a felhasználó adja meg. A színpad koncertjeit egyszer válogasd ki listába (`ToList`), és a többi lekérdezés ebből a listából dolgozzon. Ha ilyen színpad nincs, a program írja ki, és érjen véget.
+1. A színpad nevét a felhasználó adja meg. A színpad koncertjeit egyszer válogasd ki listába (`ToList`), és a többi lekérdezés ebből a listából dolgozzon. Ha ilyen színpad nincs, a program írja ki; a többi rész az `else` ágba kerül.
 2. A toplista soraiban a nap is szerepeljen (`07. 17.`); azonos nézőszámnál az előadó neve szerinti sorrend döntsön.
 3. A `firstFive` lekérdezés helyett írd ki a színpad három **legkevésbé** nézett koncertjét egy sorban, vesszővel elválasztva.
 4. Írd ki a színpad külföldi előadóit névsorban, vagy azt, hogy külföldi előadó nem volt.
@@ -12184,7 +12250,7 @@ Console.WriteLine($"A Nagyszínpad előadói ({performers.Count()}): {string.Joi
 
 ## Gyakorló feladatok
 
-Az 1–6. feladat a `concerts.csv`, a többi a korábbi fejezetek fájljaival dolgozik.
+Az 1–6. feladat a `concerts.csv`, a 7–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). A hosszabb láncokat tördeld több sorba, soronként egy metódussal.
 
 1. **Esti program.** Listázd a 21:00-kor vagy később kezdődő koncerteket nap, azon belül kezdés szerint.
 2. **Legrövidebbek.** Írd ki az öt legrövidebb koncertet; azonos hossznál a kisebb közönségű álljon elöl.
@@ -12194,8 +12260,8 @@ Az 1–6. feladat a `concerts.csv`, a többi a korábbi fejezetek fájljaival do
 6. **Műsorfüzet-oldal.** A felhasználó megadja az oldalméretet és az oldalszámot; a program a nap és kezdés szerint rendezett teljes program megfelelő oldalát írja ki, vagy jelzi, hogy nincs ilyen oldal.
 7. **Vonatok.** A `trains.csv` alapján: az öt legtöbbet késő járat; a célállomások névsora; a délutáni InterCity járatok jegyár szerint csökkenő sorrendben.
 8. **Mérkőzések.** A `matches.csv` alapján: a csapatok névsora; a három legnézettebb mérkőzés; egy bekért csapat összes mérkőzése időrendben, az eredménnyel.
-9. **Színház.** A `theatre.csv` alapján: a műfajok listája; a Nagyterem előadásai kihasználtság szerint csökkenő sorrendben; a telt házas előadások címe egy sorban.
-10. **Kölcsönző.** A `rentals.csv` alapján: az eszközfajták névsora; a három leghosszabb kölcsönzés; a novemberi kölcsönzések mentése a `november.csv` fájlba díj szerint csökkenő sorrendben.
+9. **Kölcsönző.** A `rentals.csv` alapján: az eszközfajták névsora; a három leghosszabb kölcsönzés; a novemberi kölcsönzések mentése a `november.csv` fájlba díj szerint csökkenő sorrendben.
+10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `TakeLast` és a `SkipLast` metódust: mit adnak? Miben más a `TakeLast(3)`, mint a csökkenő rendezés utáni `Take(3)`? Nézd meg a `Chunk` metódust is: hogyan írnád meg vele a 14.5 feladat lapozását? Mindkettőt próbáld ki a `concerts` listán.
 
 > **Vizsgaszemmel.** A listázós részfeladatoknál három dolog szokott elcsúszni.
 >
