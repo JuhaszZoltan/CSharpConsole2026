@@ -15651,7 +15651,7 @@ Foglalások száma: 6
 >
 > - A `: this(…)` **a saját osztály egy másik konstruktorát hívja**, még mielőtt a saját törzse lefutna. A rövidebb konstruktor csak a hiányzó adatot pótolja, minden más a leghosszabbra marad. A hívások láncot is alkothatnak: a harmadik konstruktor a másodikat hívja, az pedig az elsőt.
 > - **Az ellenőrzés egyetlen helyen áll,** a leghosszabb konstruktorban, mégis mindhárom változatot védi. Ha mindegyik konstruktor maga állítaná be a tulajdonságokat, az ellenőrzést háromszor kellene leírni, és előbb-utóbb az egyikből kimaradna.
-> - Ha a konstruktor kivételt dob, **az objektum nem jön létre**. Hibás adatú foglalás így a programban nem létezhet.
+> - Ha a konstruktor kivételt dob, **az objektum nem jön létre**. Üres nevű vagy ötperces foglalás így a programban nem létezhet.
 > - Két konstruktor nem térhet el pusztán a paraméterek nevében: az `(string guest, int hour)` mellé nem írható `(string guest, int minutes)` változat (`CS0111`), mert a hívásból nem derülne ki, melyiket kéred.
 >
 > Bővebben: [konstruktorok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/constructors), [Konstruktor, példányosítás](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-konstruktor-peldanyositas/)
@@ -15674,7 +15674,7 @@ Foglalások száma: 6
 | Az 5 perces foglalás | `ArgumentOutOfRangeException`, a hibás adat: `minutes`; a lista 6 elemű marad |
 | `new Appointment("", 14)` | `ArgumentException`, a hibás adat: `guest`. Az ellenőrzés két konstruktorral arrébb áll, mégis elkapja. |
 | `new Appointment("Gál Hanna", 25)` | kivétel már a `TimeOnly` létrehozásakor: 25 óra nincs |
-| Mindhárom konstruktor törzsének elejére kiírást teszel, és a legrövidebbel hozol létre foglalást | a leghosszabb konstruktor sora jelenik meg először, a legrövidebbé utoljára |
+| Egy 23:00-kor kezdődő, 150 perces foglalás | létrejön, de a vége `01:30`: a `TimeOnly` éjfélkor körbefordul, és az ütközésvizsgálat ilyenkor téved. Az első továbbfejlesztés ezt is megoldja. |
 
 > **Jó tudni: alapértelmezett paraméterérték**
 >
@@ -15960,7 +15960,7 @@ tej          399 Ft  (raktáron: 5 db)
 
 > **Háttér: csak a barátaiddal beszélj**
 >
-> A fejezet boltja egy 1987-es tanácsot követ. A bostoni Northeastern Egyetemen akkor a Demeter nevű kutatási projekten dolgoztak (a nevét a földművelés görög istennőjéről kapta), és Ian Holland ott fogalmazta meg a szabályt, amelyet azóta **Demeter törvényének** hívnak: csak a közvetlen barátaiddal beszélj. Vagyis egy metódus a saját objektumától, a paramétereitől és az általa létrehozott objektumoktól kérjen, de ne nyúljon át rajtuk egy harmadik objektum belsejébe.
+> A fejezet boltja egy 1987-es tanácsot követ. A bostoni Northeastern Egyetemen akkor a Demeter nevű kutatási projekten dolgoztak (a nevét a földművelés görög istennőjéről kapta), és Ian Holland ott fogalmazta meg a szabályt, amelyet azóta **Demeter törvényének** hívnak: csak a közvetlen barátaiddal beszélj. Vagyis egy metódus a saját objektumától és annak részeitől, a paramétereitől és az általa létrehozott objektumoktól kérjen, de ne nyúljon át rajtuk egy harmadik objektum belsejébe.
 >
 > A `shop.Sell("alma", 3)` betartja a szabályt: a főprogram a boltot kéri, a bolt pedig a terméket. A `shop.Products[0].Stock -= 3` megszegné: a főprogram a bolton átnyúlva a termék készletét írná át. Ha a bolt holnaptól lista helyett szótárban tárolja a termékeit, az első sor változatlanul működik, a második nem.
 
