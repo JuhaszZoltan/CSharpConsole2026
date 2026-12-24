@@ -20430,7 +20430,7 @@ class Heater
 6. **Csak olvasható lista.** A 19.2 feladat rádióműsora a számok listájáról másolatot adott ki. Add ki helyette `IReadOnlyList<T>` típusú tulajdonságként magát a listát. Mi fordul le rajta kívülről (`Count`, indexelés, `foreach`, `Add`)? Mi szól a másolat mellett?
 7. **Cinkelt kocka, másodszor.** A 22. fejezet gyakorló feladatában a cinkelt kocka a `Random` leszármazottja volt. Írd meg `IDice` megvalósításként is. Melyik megoldás függ kevésbé attól, hogyan működik belül a `Random`?
 8. **Ősosztály vagy interfész?** Döntsd el, és indokold egy mondatban: a menhely kutyái, macskái és nyulai; nyomtatható dolgok (számla, névjegy, fénykép); fizetési módok; fájlba menthető dolgok (játékállás, beállítások, ranglista); a négyzet és a téglalap.
-9. **Visszafelé.** A 22.5 feladat dolgozói legyenek rendezhetők a havi bérük szerint csökkenően. Melyik osztálynak kell vállalnia a szerződést, hogy mind a négy beosztásra érvényes legyen?
+9. **Visszafelé.** A 22.5 feladat dolgozói legyenek rendezhetők az alapbérük szerint csökkenően, azonos alapbérnél név szerint. Melyik osztálynak kell vállalnia a szerződést, hogy mind a négy beosztásra érvényes legyen? Miért nem lehet a sorrend alapja a havi bér?
 10. **Keresd meg!** Nyisd meg a Microsoft Learn oldalán a [`String`](https://learn.microsoft.com/dotnet/api/system.string) osztály leírását, és keresd meg, mely interfészeket valósítja meg (*Implements*). Melyik miatt működik a `foreach (char c in text)`, és melyik miatt rendezhető egy `List<string>` lista?
 
 > **Vizsgaszemmel.** A konzolos vizsgafeladat jellemzően nem kér saját interfészt; a beépítettekkel viszont minden feladatban dolgozol.
