@@ -12,7 +12,7 @@ A kiadás oldaláról három fájl tölthető le (a név végén a verziószám 
 - `CSharpConsoleExtras2026ByJZv….pdf`: a kiegészítő füzet (konzolgrafika és játékok);
 - `CSharpConsoleFiles2026ByJZv….zip`: a feladatok fájljai, vagyis a `data` és a `given-programs` mappa.
 
-> **Ez a munkaág (`revision`) a következő kiadást készíti elő.** A fejezetek új rendben állnak (29 fejezet), több fejezet átdolgozás alatt van vagy még készül. A kiadott változat a `main` ágon és a kiadások között található.
+> **Ez a munkaág (`revision`) a következő kiadást készíti elő.** A fejezetek új rendben állnak (29 fejezet), mind elkészült; a kiadás előtti utolsó ellenőrzés tart. A kiadott változat a `main` ágon és a kiadások között található.
 
 ## Jegyzet
 
@@ -118,7 +118,7 @@ A jegyzet ellenőrzése: `python tools/check_refs.py csharp-console-notes.md` (h
 A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét követi (MAJOR.MINOR.PATCH), egy jegyzetre alkalmazva:
 
 - **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a huszonkilenc fejezet elkészült és lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
-- **MINOR:** az elkészült fejezetek száma (a 0.17-ben az akkori 17 fejezet volt kész). Új feladat vagy a feladatok számozását megváltoztató átrendezés esetén, új fejezet nélkül, a PATCH nő.
+- **MINOR:** az 1.0 előtt az elkészült fejezetek számát mutatta (a 0.17-ben az akkori 17 fejezet volt kész). Az 1.0 óta akkor nő, ha a jegyzet új fejezettel vagy függelékkel bővül. Új feladat vagy a feladatok számozását megváltoztató átrendezés esetén, új fejezet nélkül, a PATCH nő.
 - **PATCH:** javítás, pontosítás, tördelés, a meglévő feladatok módszerének igazítása, új feladat vagy átszámozás, új fejezet nélkül.
 
 A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
