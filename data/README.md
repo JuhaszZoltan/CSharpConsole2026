@@ -24,6 +24,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | Fájl | Feladat | Mit tesztelnek a sorok |
 |---|---|---|
 | `donations.csv` | 10.1–10.3, a 10. fejezet kapott programja | 15 adomány, `;` az elválasztó, **szándékosan hibás sorokkal**: szöveg az összeg helyén (6. sor), hiányzó mező (9.), nem létező dátum, november 31. (12.), negatív összeg (14.) |
+| `camp-registrations.csv` | 10.5 Tábori jelentkezések | 20 jelentkezés három turnusra, **szándékosan hibás sorokkal**: szöveg az összeg helyén (6. sor), hiányzó mező (9.), nem létező dátum, február 30. (11.), nem létező turnus (13.), üres név (16.), a díjnál nagyobb befizetés (17.); befizetés a határokon (0 és 48 000 Ft) |
 
 ## 19–20. fejezet: egységbe zárás, statikus tagok
 

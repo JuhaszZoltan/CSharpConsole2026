@@ -23,7 +23,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | lektorálásra&nbsp;vár |
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | lektorálásra&nbsp;vár |
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
-|  | 10 | Kivételkezelés | átdolgozás&nbsp;alatt |
+|  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | készül |
 | IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |

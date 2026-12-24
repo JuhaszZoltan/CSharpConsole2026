@@ -72,7 +72,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | lektorálásra&nbsp;vár |
 | III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | lektorálásra&nbsp;vár |
 |  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
-|  | 10 | Kivételkezelés | átdolgozás&nbsp;alatt |
+|  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
 |  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | készül |
 | IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | átdolgozás&nbsp;alatt |
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | átdolgozás&nbsp;alatt |
@@ -8276,10 +8276,10 @@ Console.WriteLine($"Túrák száma: {count}");
 
 | | |
 |---|---|
-| **Témakör** | kivétel elkapása (`try`, `catch`, `finally`), több `catch` ág; hibás sorok kezelése beolvasáskor; saját szabály kivétellel (`throw`, `ArgumentException`); a kivétel útja a hívások között |
-| **Előfeltétel** | 1.6 feladat: mi a kivétel, `TryParse`; 08. fejezet: osztály, konstruktor; 09. fejezet: fájlkezelés |
+| **Témakör** | kivétel elkapása (`try`, `catch`, `finally`), több `catch` ág; hibás sorok kezelése beolvasáskor; saját szabály kivétellel (`throw`, `ArgumentException`); a kivétel útja a hívások között, a veremnyom olvasása; hol érdemes a kivételt elkapni |
+| **Előfeltétel** | 1.6 feladat: mi a kivétel, `TryParse`; 05. fejezet: metódusok, `ReadInt`, `WriteLineColored`; 08. fejezet: osztály, konstruktor, csak olvasható tulajdonság; 09. fejezet: fájlkezelés |
 | **Törzsfeladatok** | 10.1, 10.2, 10.3, 10.5 |
-| **Becsült idő** | kb. 7 tanóra |
+| **Becsült idő** | kb. 8 tanóra |
 
 Eddig ha valami nem stimmelt, a program leállt: hiányzott a fájl, betű volt a szám helyén, elfogyott a lista. Az „Ellenőrizd” táblázatokban sokszor direkt kerested is ezeket a leállásokat. Ebben a fejezetben a program **megmarad**, és értelmesen kezeli a hibát.
 
@@ -8301,6 +8301,7 @@ Csorba Huba;2026-11-02;2500
 
 **Minta kimenet:**
 
+<!-- színek: 2:3-48 piros; 5:1-83 piros -->
 ```text
 Fájl neve: «donation.csv»
   Nincs ilyen fájl a data mappában: donation.csv
@@ -8342,7 +8343,7 @@ A program vége.
 > | `KeyNotFoundException` | a szótárban nincs ilyen kulcs |
 > | `NullReferenceException` | a változóban nincs objektum (`null`) |
 >
-> **`try` vagy `TryParse`?** Ha a rossz bemenet **várható** (a felhasználó gépel), a `TryParse` egyszerűbb. A `try`–`catch` arra való, amit nem tudsz előre megkérdezni, vagy ahol egy egész műveletsor bárhol elromolhat.
+> Mikor `try`, és mikor `TryParse`? Ha a rossz bemenet **várható** (a felhasználó gépel), a `TryParse` egyszerűbb. A `try`–`catch` arra való, amit nem tudsz előre megkérdezni, vagy ahol egy egész műveletsor bárhol elromolhat.
 >
 > Bővebben: [try-catch](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements)
 
@@ -8354,6 +8355,7 @@ A program vége.
 2. Írd ki, hány sorból áll a fájl.
 3. Egy másik `try` blokkban add össze az összegeket. Hibás szám esetén írd ki a kivétel szövegét, hiányos sor esetén a saját üzenetedet.
 4. A program végén írd ki: `A program vége.` Ennek hiba esetén is meg kell jelennie.
+5. A hibaüzenetek pirosak (`WriteLineColored`, 5.1).
 
 **Ellenőrizd:**
 
@@ -8378,6 +8380,7 @@ A program vége.
 
 **Minta kimenet:**
 
+<!-- színek: 2:3-64 piros; 3:3-49 piros; 4:3-70 piros -->
 ```text
 Feldolgozva: 12 sor, hibás: 3 sor
   6. sor: The input string 'ötezer' was not in a correct format.
@@ -8415,15 +8418,15 @@ A jó sorok összege: 59 500 Ft
 > }
 > ```
 >
-> **A jó hibaüzenet megmondja, hol a baj.** A „hibás adat” semmit nem ér; a „12. sor: 2026-11-31” alapján egy perc alatt megvan a javítás.
+> A jó hibaüzenet **megmondja, hol a baj**. A „hibás adat” semmit nem ér; a „12. sor: 2026-11-31” alapján egy perc alatt megvan a javítás.
 >
-> **Üres `catch` nincs.** Ha a hibát elkapod, de nem csinálsz vele semmit, a program csendben rossz eredményt ad, és senki nem tudja meg. A fejezet végi kapott program erről szól.
+> Üres `catch` **nincs**. Ha a hibát elkapod, de nem csinálsz vele semmit, a program csendben rossz eredményt ad, és senki nem tudja meg. A fejezet végi kapott program erről szól.
 
 **Működés:**
 
 1. Készíts `Donation` osztályt (`Name`, `Date`, `Amount`), és egy listát a hibaüzeneteknek.
 2. Olvasd be a fájlt soronként. A darabolás és az átalakítás legyen a cikluson **belüli** `try` blokkban; a hibás sor üzenete kerüljön a listába.
-3. Írd ki a jó és a hibás sorok számát, a hibákat, végül a jó sorok összegét.
+3. Írd ki a jó és a hibás sorok számát, a hibákat pirossal (`WriteLineColored`, 5.1), végül a jó sorok összegét (összegzés ciklussal).
 
 **Ellenőrizd:**
 
@@ -8439,6 +8442,12 @@ A jó sorok összege: 59 500 Ft
 - A hibás sorok kerüljenek a `donation-errors.txt` fájlba, sorszámmal.
 - Ha a sorok több mint fele hibás, a program ne összegezzen, hanem írja ki: `Biztosan jó fájlt adtál meg?`
 
+> **Háttér: a legdrágább kezeletlen kivétel**
+>
+> Az európai Ariane 5 rakéta 1996. június 4-én, az első útján, alig negyven másodperccel az indítás után letért a pályájáról, és megsemmisült. A vizsgálat szerint a hibát egyetlen számátalakítás okozta: a vezérlőprogram egy 64 bites valós számot próbált 16 bites egész számmá alakítani, az érték nem fért bele, és kivétel keletkezett. Ezt a kivételt semmi nem kezelte: a navigációs számítógép leállt, és a tartaléka is, mert azon ugyanaz a program futott.
+>
+> A programrészt az Ariane 4-ből vették át, ahol évekig hibátlanul működött: az a rakéta lassabban gyorsult, ott ez az érték sosem lett ilyen nagy. A rakéta négy kutatóműholdat vitt, a kárt több százmillió dollárra becsülték. A tanulság nem az, hogy mindent `try` blokkba kell tenni, hanem az, hogy végig kell gondolni: mi történik, ha egy adat nem olyan, amilyenre számítottál.
+
 ---
 
 ## 10.3 Saját szabály
@@ -8447,9 +8456,10 @@ A jó sorok összege: 59 500 Ft
 
 **Minta kimenet:**
 
+<!-- színek: 2:3-65 piros; 3:3-48 piros; 4:3-62 piros; 5:3-67 piros -->
 ```text
 Feldolgozva: 11 sor, hibás: 4 sor
-  6. sor, hibás szám vagy dátum: Galambos Zita;2026-11-05;ötezer
+  6. sor, hibás szám vagy dátum: Galambos Petra;2026-11-05;ötezer
   9. sor, hiányzó mező: Kelemen Dénes;2026-11-08
   12. sor, hibás szám vagy dátum: Nyerges Alíz;2026-11-31;3500
   14. sor, szabálytalan adat (amount): Pálfi Tünde;2026-11-13;-2000
@@ -8485,9 +8495,9 @@ A jó sorok összege: 61 500 Ft
 > | `FormatException` | nem értelmezhető szöveg |
 >
 > - A `nameof(amount)` a paraméter nevét adja szövegként; átnevezéskor együtt változik vele.
-> - Az `ArgumentException` ág az `ArgumentOutOfRangeException` hibát is elkapja, mert annak az ősosztálya (21. fejezet). Ezért a szűkebb típus ága kerül előre.
+> - Az `ArgumentException` ág az `ArgumentOutOfRangeException` hibát is elkapja, mert az utóbbi az előbbinek egy fajtája (hogy ez mit jelent pontosan, arról a 21. fejezet szól). Ezért a szűkebb típus ága kerül előre.
 >
-> **`bool` vagy kivétel?** A 18.2 feladat `TopUp` metódusa `false` értékkel jelezte, ha nem sikerült; a 18.1 feladatban az `AgeIn` `-1` értékkel, ha a sportoló még meg sem született. A `-1` a veszélyesebb: aki elfelejti megvizsgálni, tovább számol vele, mintha életkor volna. A kivételt nem lehet nem észrevenni. Szabály: amire a hívó **számít** (rossz PIN), arra `bool`; ami **hiba** (negatív összeg, születés előtti év), arra kivétel.
+> Mikor elég a `bool`, és mikor kell kivétel? A 8.6 feladat `Borrow` metódusa `false` értékkel jelezte, ha a könyv már kint volt; a lista `IndexOf` metódusa −1 értékkel, ha a keresett elem nincs a listában (3.2). A −1 a veszélyesebb: aki elfelejti megvizsgálni, indexként használja tovább, és a program máshol, nehezen érthető helyen áll le. A kivételt nem lehet nem észrevenni. Szabály: amire a hívó **számít** (a könyv éppen kint van, a név nincs a listán), arra `bool`; ami **hiba** (negatív összeg, üres név), arra kivétel.
 >
 > Bővebben: [kivételek létrehozása és dobása](https://learn.microsoft.com/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions)
 
@@ -8509,21 +8519,241 @@ A jó sorok összege: 61 500 Ft
 **Továbbfejlesztési lehetőségek:**
 
 - Új szabály: jövőbeli dátumú adomány nincs. Hány helyen kell a programot módosítani?
-- Írd át a 18.1 feladat `AgeIn` metódusát úgy, hogy születés előtti évre kivételt dobjon. Mit kell emiatt a főprogramban átírni?
+- A 9.4 feladat `MarketItem` konstruktora dobjon `FormatException` kivételt érthető üzenettel, ha a sorban nem négy mező van: `throw new FormatException($"Hibás sor: {line}");`. Mit kell emiatt a főprogramban átírni?
 
 ---
 
 ## 10.4 A kivétel útja
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** a kivétel ritkán ott keletkezik, ahol kezelni tudod: egy metódus hív egy másikat, az egy harmadikat, és a hiba a legbelsőben történik. Egy büfé rendeléseit feldolgozó kis programon megnézed, merre megy ilyenkor a kivétel, mely sorok maradnak ki, hogyan olvasd el a leállás üzenetét, és hol érdemes a hibát elkapni.
+
+A program három szintből áll: a főprogram meghívja a `LoadOrders` metódust, az minden sorból létrehoz egy `Order` objektumot, a konstruktor pedig az `int.Parse` metódust hívja. Minden szint kiírja, hol tart; a behúzás mutatja, milyen mélyen jár a program. A harmadik rendelésben szám helyett a `sok` szó áll.
+
+**Az `Order.cs` fájl:**
+
+```csharp
+#nullable disable
+class Order
+{
+    public string Item { get; }
+    public int Quantity { get; }
+    public int UnitPrice { get; }
+
+    public int Total => Quantity * UnitPrice;
+
+    public Order(string line)
+    {
+        Console.WriteLine($"    Order: {line}");
+        string[] parts = line.Split(';');
+        Item = parts[0];
+        Quantity = int.Parse(parts[1]);
+        UnitPrice = int.Parse(parts[2]);
+    }
+}
+```
+
+**A `Program.cs` fájl:**
+
+```csharp
+#nullable disable
+string[] lines = ["limonádé;2;450", "szendvics;3;890", "pogácsa;sok;250", "tea;1;390"];
+
+Console.WriteLine("Főprogram: indul");
+List<Order> orders = LoadOrders(lines);
+int total = 0;
+foreach (Order order in orders)
+{
+    total += order.Total;
+}
+Console.WriteLine($"Főprogram: {orders.Count} rendelés, {total:N0} Ft");
+Console.WriteLine("Főprogram: vége");
+
+static List<Order> LoadOrders(string[] lines)
+{
+    Console.WriteLine("  LoadOrders: indul");
+    List<Order> orders = [];
+    foreach (string line in lines)
+    {
+        orders.Add(new Order(line));
+    }
+    Console.WriteLine("  LoadOrders: vége");
+    return orders;
+}
+```
+
+**Minta kimenet (a 4. lépés után):**
+
+<!-- színek: 6:3-49 piros -->
+```text
+Főprogram: indul
+  LoadOrders: indul
+    Order: limonádé;2;450
+    Order: szendvics;3;890
+    Order: pogácsa;sok;250
+  LoadOrders: hibás sor kihagyva: pogácsa;sok;250
+    Order: tea;1;390
+  LoadOrders: vége
+Főprogram: 3 rendelés, 3 960 Ft
+Főprogram: vége
+```
+
+> **Új elem: a kivétel útja és a veremnyom**
+>
+> <!-- pdf-breakable -->
+>
+> Ha egy metódusban kivétel keletkezik, és ott nincs `try`, a metódus **azonnal** véget ér, a kivétel pedig a hívójához kerül. Ha ott sincs `try`, annak a hívójához, és így tovább, egészen a főprogramig. Ha a főprogram sem kapja el, a program leáll, és kiírja az utat, amelyet a kivétel bejárt. Ez a **veremnyom** (stack trace); az 1.6 feladatban már láttál ilyet:
+>
+> ```text
+> Unhandled exception. System.FormatException: The input string 'sok' was not in a correct format.
+>    at System.Number.ThrowFormatException[TChar](ReadOnlySpan`1 value)
+>    at System.Int32.Parse(String s)
+>    at Order..ctor(String line) in C:\…\Order.cs:line 15
+>    at Program.<<Main>$>g__LoadOrders|0_0(String[] lines) in C:\…\Program.cs:line 20
+>    at Program.<Main>$(String[] args) in C:\…\Program.cs:line 5
+> ```
+>
+> Az első sor a kivétel típusa és üzenete. Alatta minden `at` kezdetű sor egy metódus: **legfelül** az áll, amelyikben a hiba keletkezett, alatta az, amelyik őt hívta, legalul a főprogram.
+>
+> | A nyom sora | Mit jelent? |
+> |---|---|
+> | `System.Number…`, `System.Int32.Parse` | a .NET saját metódusai: a hiba az `int.Parse` belsejében keletkezett |
+> | `Order..ctor` … `Order.cs:line 15` | az `Order` konstruktora (a nyomban a neve `.ctor`), az `Order.cs` 15. sora |
+> | `…g__LoadOrders…` … `Program.cs:line 20` | a `Program.cs` végére írt `LoadOrders` metódus (a nevét a fordító kiegészíti), a 20. sor |
+> | `Program.<Main>$` … `Program.cs:line 5` | a főprogram, vagyis a legfelső szintű utasítások (1.1), az 5. sor |
+>
+> Így olvasd: felülről indulva keresd meg az első sort, amelyik a **saját** fájlodra mutat. A hibát ott keresd; a sor számát a nyom megadja. A lejjebb álló sorokból az derül ki, honnan jutott oda a program.
+>
+> Visual Studióból F5-tel indítva a program megáll azon a soron, ahol a kivétel keletkezett. Ugyanezt az utat ilyenkor a *Call Stack* ablak mutatja (*Debug → Windows → Call Stack*).
+>
+> Bővebben: [Exception.StackTrace](https://learn.microsoft.com/dotnet/api/system.exception.stacktrace)
+
+> **Új elem: hol kapd el?**
+>
+> A kivételt ott érdemes elkapni, ahol **tudsz vele mit kezdeni**.
+>
+> | Hol? | Mit tud ott a program? |
+> |---|---|
+> | az `Order` konstruktorában | semmit: szám nélkül nem tud rendelést készíteni. Ha itt kapná el, félkész objektum jönne létre, ezért itt a kivételt **nem** kell elkapni |
+> | a `LoadOrders` ciklusában | azt, hogy melyik sor hibás, és hogy a többi sor ettől még jó: a hibásat kihagyhatja és jelezheti |
+> | a főprogramban | csak annyit, hogy a betöltés nem sikerült; az addig beolvasott rendelések is elvesznek |
+>
+> A `finally` blokk (10.1) akkor is lefut, ha a kivétel csak **áthalad** a metóduson: útközben minden érintett `finally` blokk végrehajtódik, és a kivétel csak utána megy tovább a hívóhoz.
+
+**Működés:**
+
+1. Készítsd el a programot a fenti két fájllal, és futtasd Ctrl+F5-tel (hibakeresés nélkül, 1.1). Olvasd el a veremnyomot. Melyik sor jelent meg utoljára a leállás előtt, és a program mely kiírásai maradtak el?
+2. A főprogramban tedd `try` blokkba a `LoadOrders` hívását, és kapd el a `FormatException` kivételt: piros sor jelezze, hogy a betöltés nem sikerült, utána a kivétel üzenete álljon (`WriteLineColored`, 5.1). A lista a `try` előtt jöjjön létre üresen: `List<Order> orders = [];`.
+3. A `LoadOrders` metódusban tedd a ciklust `try` blokkba, `catch` nélkül, `finally` ággal. A „vége” sor kerüljön a `finally` blokkba, és írja ki azt is, hány rendelés van addig a listában.
+4. Végül kapd el a kivételt ott, ahol a legtöbbet tudsz róla: a `LoadOrders` ciklusán **belül**. A hibás sort piros üzenet jelezze, a többi rendelés maradjon meg. A 2. és a 3. lépés `try` blokkjaira már nincs szükség, vedd ki őket.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 1. lépés | a nyom előtt az utolsó sor: `Order: pogácsa;sok;250`. Nem jelenik meg a `LoadOrders: vége`, a rendelések összesítése és a `Főprogram: vége` sem |
+| 1. lépés, a veremnyom | az első saját sor az `Order.cs` 15. sorára mutat: ez a `Quantity` értékadása |
+| 2. lépés | a program nem áll le, de `0 rendelés, 0 Ft`: a két jó rendelés a `LoadOrders` saját listájában volt, és a metódussal együtt elveszett. A `LoadOrders: vége` sor most sem jelenik meg |
+| 3. lépés | a piros sor **előtt** megjelenik: `LoadOrders: vége, 2 rendelés`. A `finally` lefutott, a kivétel utána ment tovább a főprogramhoz |
+| 4. lépés | a fenti minta: 3 rendelés, 3 960 Ft; a `tea` sora is feldolgozva |
+| A 4. lépés programjában a `tea;1;390` sort `tea;1`-re rövidíted | a program leáll: `IndexOutOfRangeException`. A `catch (FormatException)` ág ezt a típust nem kapja el; a nyom most az `Order.cs` 16. sorára mutat |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Vegyél fel a ciklusba egy második `catch` ágat a hiányos sorra (`IndexOutOfRangeException`).
+- A `catch` ágban írd ki az `ex.StackTrace` értékét is: ugyanazt a nyomot kapod, mint az 1. lépésben, de a program fut tovább.
+- Az `Order` konstruktora dobjon `ArgumentOutOfRangeException` kivételt, ha a darabszám nem pozitív (10.3), és próbáld ki a `kifli;0;120` sorral.
+
+> **Háttér: a verem és a Stack Overflow**
+>
+> A hívások útját a program egy **veremben** (stack) tartja nyilván: minden metódushíváskor a tetejére kerül egy bejegyzés arról, hová kell majd visszatérni, visszatéréskor pedig lekerül onnan (a veremről a 3.5 feladatnál olvastál). A veremnyom ennek a veremnek a pillanatnyi tartalma: ezért olvasható le róla, ki kit hívott.
+>
+> A verem mérete véges. Ha egy metódus vég nélkül hívja önmagát, a verem betelik: ez a **veremtúlcsordulás** (stack overflow). A `StackOverflowException` különleges kivétel: nem lehet elkapni, a program utána mindenképp leáll. A programozók legismertebb kérdezz-felelek oldala, a 2008-ban indult Stack Overflow erről a hibáról kapta a nevét.
 
 ---
 
-## 10.5 Záró feladat
+## 10.5 Tábori jelentkezések
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** záró feladat. A nyári tábor jelentkezéseit egy űrlapról mentették a `camp-registrations.csv` fájlba, ellenőrzés nélkül: van benne elgépelt összeg, nem létező dátum, hiányos sor és szabálytalan adat is. A program a jó sorokból kimutatást készít, a hibás sorokat pedig a sor számával együtt külön fájlba gyűjti, hogy a szervezők kijavíthassák őket.
+
+A tábor három turnusban indul (1, 2, 3), egy turnus díja 48 000 Ft. A befizetett összeg 0 és a teljes díj közé esik, a határokat is beleértve.
+
+A fájl eleje:
+
+```text
+Nev,Szuletett,Turnus,Befizetve_Ft
+Ács Bálint,2012-03-14,1,48000
+Bakos Lilla,2011-11-02,2,24000
+```
+
+**Minta kimenet:**
+
+<!-- színek: 2:3-44 piros; 9:1-32 piros; 10:1-32 piros; 14:1-59 zöld -->
+```text
+Fájl neve (Enter: camp-registrations.csv): «camp.csv»
+  Nincs ilyen fájl a data mappában: camp.csv
+Fájl neve (Enter: camp-registrations.csv): «»
+1. Érvényes jelentkezés: 14, hibás sor: 6
+2. Létszám turnusonként: 1. turnus: 6, 2. turnus: 3, 3. turnus: 5
+3. Befizetve: 480 000 Ft, hátralék: 192 000 Ft
+4. A legfiatalabb jelentkező: Rigó Kata (2014. 01. 20.)
+5. Melyik turnus névsora kell (1–3)? «négy»
+1 és 3 közötti egész számot írj: «4»
+1 és 3 közötti egész számot írj: «2»
+   Bakos Lilla (hátralék: 24 000 Ft)
+   Mohos Ádám
+   Sipos Dávid
+6. A hibás sorok listája elkészült: registration-errors.txt
+```
+
+**A létrejövő `registration-errors.txt` fájl:**
+
+```text
+6. sor, hibás szám vagy dátum: Egri Soma,2011-02-17,2,negyvenezer
+9. sor, hiányzó mező: Halász Noel,2011-12-24,2
+11. sor, hibás szám vagy dátum: Jakab Dorina,2012-02-30,2,36000
+13. sor, szabálytalan adat (session): Lakatos Emma,2012-05-27,4,48000
+16. sor, szabálytalan adat (name): ,2011-06-06,1,48000
+17. sor, szabálytalan adat (paid): Orosz Gréta,2013-03-08,2,60000
+```
+
+Ez a fejezet záró feladata: fájl megnyitása újrakérdezéssel (10.1), soronkénti `try` több `catch` ággal (10.2), szabályok a konstruktorban (10.3), fájlba írás (9.6) és programozási tételek az objektumlistán (06. fejezet).
+
+> **Kapaszkodó: melyik eszköz mire való?**
+>
+> | Helyzet | Eszköz |
+> |---|---|
+> | a felhasználó gépel, és elgépelheti (a turnus száma) | `TryParse`, újrakérdezés: a `ReadInt` metódus (5.1) |
+> | a fájl vagy egy sora nem olyan, amilyennek lennie kellene | `try`–`catch`, a sor kihagyása, pontos hibaüzenet |
+> | az adat értelmes alakú, de tilos (4. turnus, túlfizetés) | `throw` az osztály konstruktorában |
+> | előre megkérdezhető (üres-e a lista?) | egyszerű `if`, kivétel nélkül |
+
+**Működés:**
+
+1. Készíts `Registration` osztályt csak olvasható tulajdonságokkal: `Name`, `Born` (`DateTime`), `Session` (a turnus száma), `Paid`. A turnusdíj és a turnusok száma konstans az osztályban (`public const int Fee = 48000;`, 8.5). A `Remaining` számított tulajdonság a hátralék.
+2. A konstruktor négy paramétert kap, és kivételt dob, ha a név üres, ha a turnus nem 1 és 3 közötti, vagy ha a befizetés negatív, illetve nagyobb a díjnál. A kivétel nevezze meg a hibás paramétert (`nameof`).
+3. A program kérje be a fájl nevét. Üres válasz az alapértelmezett fájlt jelenti; nem létező fájl esetén piros üzenet után kérdezzen újra.
+4. A beolvasásnál a `try` egyetlen sort védjen. Három `catch` ág kell: hibás szám vagy dátum, hiányzó mező, szabálytalan adat. A hibaüzenet a sor számával kezdődik, és tartalmazza magát a sort is; az üzenetek egy listába kerülnek.
+5. Válaszolj az 1–4. kérdésre. A 2–4. kérdéshez egyetlen ciklus kell: megszámlálás turnusonként (számlálók tömbje, 6.6), összegzés, szélsőérték. Ha egyetlen érvényes jelentkezés sincs, a program ezt írja ki, és a 2–5. kérdést hagyja ki.
+6. Az 5. kérdésnél a turnus számát a `ReadInt` kéri be. A névsorban a hátralék csak annál szerepel, akinek van.
+7. A hibalistát írd a `registration-errors.txt` fájlba; a sikert zöld sor jelezze. Ha nem volt hibás sor, fájl nem készül: `6. Hibás sor nem volt.`
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti bemenetek | a fenti kimenet; 14 + 6 = 20, a fájl sorai a fejléc nélkül |
+| Az `Orosz Gréta` sora (60 000 Ft) | hibás: többet fizetett be, mint a díj. A gép szerint jó szám, a szabály szerint nem |
+| A 16. sor | a név üres: a sor vesszővel kezdődik |
+| 5. kérdés: `1` | hat név; hátralék Fóris Zsombornál (36 000 Ft), Pintér Áronnál (48 000 Ft) és Tordai Jázminnál (12 000 Ft) |
+| A konstruktorból kiveszed a befizetés vizsgálatát | 15 érvényes jelentkezés, a hátralék 180 000 Ft: a túlfizetés csökkentette |
+| A három `catch` ág helyett egyetlen `catch (Exception)` | a program ugyanúgy fut, de a hibalistából nem derül ki, **mi** a baj a sorral |
+| A fájl egy másolatában csak a fejléc marad | `1. Érvényes jelentkezés: 0, hibás sor: 0`, utána `A fájlban nincs érvényes jelentkezés.`, végül `6. Hibás sor nem volt.` A program nem áll le |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Új szabály: a táborba a 2011 és 2014 között születettek jelentkezhetnek. Hány helyen kell a programot módosítani?
+- A program a javított sorokat is fogadja: a hibás sorokat egyenként kiírja, a felhasználó begépeli a helyes változatot, és az is átmegy ugyanazon az ellenőrzésen.
+- Írd ki turnusonként a befizetett összeget és a hátralékot is.
 
 ---
 
@@ -8535,13 +8765,81 @@ A jó sorok összege: 61 500 Ft
 - Várható rossz bemenetre `TryParse`; váratlan hibára `try`–`catch`.
 - `throw new ArgumentException(…)`: az osztály visszautasítja a rossz adatot. Ha a konstruktor dob, nem jön létre objektum.
 - A jó hibaüzenet megmondja, **hol** a baj: melyik fájl, hányadik sor, melyik adat.
+- Amit egy metódus nem kap el, az a hívójához megy tovább, végül a főprogramhoz. A leállás üzenete, a veremnyom ezt az utat mutatja: legfelül a hiba helye, alatta a hívók.
+- Ott kapd el a kivételt, ahol tudsz vele mit kezdeni. A `finally` akkor is lefut, ha a kivétel csak áthalad a metóduson.
 
-<!-- revízió: készül -->
-*A fejezet mintaprogramja a revízió során készül el.*
+A fejezet mintái egy programban:
+
+```csharp
+#nullable disable
+string[] lines = ["Kék Bolygó;45", "Kavicsok;", "Zsebrádió", "Mira Holm;-5", "Borostyán;60"];
+
+List<Show> shows = [];
+int totalMinutes = 0;
+for (int i = 0; i < lines.Length; i++)
+{
+    try                                                         // a try egyetlen sort véd
+    {
+        string[] parts = lines[i].Split(';');
+        Show show = new(parts[0], int.Parse(parts[1]));         // itt háromféle kivétel keletkezhet
+        shows.Add(show);                                        // hiba esetén ez a két sor kimarad
+        totalMinutes += show.Minutes;
+    }
+    catch (FormatException ex)                                  // nem szám
+    {
+        Console.WriteLine($"{i + 1}. sor: {ex.Message}");
+    }
+    catch (IndexOutOfRangeException)                            // hiányzó mező
+    {
+        Console.WriteLine($"{i + 1}. sor: hiányzó mező");
+    }
+    catch (ArgumentException ex)                                // az osztály szabálya
+    {
+        Console.WriteLine($"{i + 1}. sor: szabálytalan adat ({ex.ParamName})");
+    }
+    finally                                                     // mindig lefut
+    {
+        Console.WriteLine($"   feldolgozva: {lines[i]}");
+    }
+}
+Console.WriteLine($"{shows.Count} jó sor, összesen {totalMinutes} perc");
+
+class Show             // a rövidség kedvéért itt egy fájlban; a saját projektedben külön fájlba kerül
+{
+    public string Performer { get; }
+    public int Minutes { get; }
+
+    public Show(string performer, int minutes)
+    {
+        if (minutes <= 0)                                       // a szabály az osztályban van
+        {
+            throw new ArgumentOutOfRangeException(nameof(minutes), minutes, "A műsoridő csak pozitív lehet.");
+        }
+        Performer = performer;
+        Minutes = minutes;
+    }
+}
+```
+
+A program kimenete:
+
+```text
+   feldolgozva: Kék Bolygó;45
+2. sor: The input string '' was not in a correct format.
+   feldolgozva: Kavicsok;
+3. sor: hiányzó mező
+   feldolgozva: Zsebrádió
+4. sor: szabálytalan adat (minutes)
+   feldolgozva: Mira Holm;-5
+   feldolgozva: Borostyán;60
+2 jó sor, összesen 105 perc
+```
 
 ## Mit ír ki?
 
-Előbb gondold végig papíron, mind a négy bemenetre külön: hol tart a program, amikor a hiba történik, és hová ugrik onnan?
+Előbb gondold végig papíron, utána futtasd le.
+
+**1.** Mind a négy bemenetre külön: hol tart a program, amikor a hiba történik, és hová ugrik onnan?
 
 ```csharp
 #nullable disable
@@ -8582,6 +8880,91 @@ static void Check(int number)
         throw new ArgumentException("negatív");
     }
     Console.Write("G ");
+}
+```
+
+**2.** Kövesd a kivétel útját:
+
+```csharp
+try
+{
+    Console.Write("1 ");
+    Outer();
+    Console.Write("2 ");
+}
+catch (InvalidOperationException)
+{
+    Console.Write("3 ");
+}
+Console.WriteLine("4");
+
+static void Outer()
+{
+    try
+    {
+        Console.Write("5 ");
+        Inner(0);
+        Console.Write("6 ");
+    }
+    finally
+    {
+        Console.Write("7 ");
+    }
+    Console.Write("8 ");
+}
+
+static void Inner(int divisor)
+{
+    Console.Write("9 ");
+    if (divisor == 0)
+    {
+        throw new InvalidOperationException("nulla");
+    }
+    Console.Write("10 ");
+}
+```
+
+**3.** A `Visitor` osztály külön fájlban van:
+
+```csharp
+List<Visitor> visitors = [];
+int[] ages = [15, -2, 70, 200];
+foreach (int age in ages)
+{
+    try
+    {
+        visitors.Add(new Visitor(age));
+        Console.Write("A ");
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+        Console.Write("B ");
+    }
+    catch (ArgumentException)
+    {
+        Console.Write("C ");
+    }
+}
+Console.WriteLine(visitors.Count);
+```
+
+```csharp
+class Visitor
+{
+    public int Age { get; }
+
+    public Visitor(int age)
+    {
+        if (age < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(age));
+        }
+        if (age > 120)
+        {
+            throw new ArgumentException("túl sok", nameof(age));
+        }
+        Age = age;
+    }
 }
 ```
 
@@ -8629,10 +9012,10 @@ Console.WriteLine($"A legnagyobb: {largestName}, {largest:N0} Ft");
 
 **Módosítsd:**
 
-1. Szedd szét: a beolvasás egy `ReadDonations` metódusba kerüljön, amely `List<Donation>` listát ad vissza (10.3 feladat osztálya), a hibás sorokat pedig egy másik listába gyűjti.
+1. Szedd szét: a beolvasás egy `ReadDonations` metódusba kerüljön a `Program.cs` végén. A metódus `List<Donation>` listát ad vissza (a 10.3 feladat osztályával), a hibás sorok üzenetét pedig egy paraméterként kapott listába gyűjti: `ReadDonations(string path, List<string> errors)`. A metódus a hivatkozás másolatát kapja (8.4), ezért amit a listához ad, azt a főprogram is látja.
 2. A `try` csak egyetlen sort védjen, és a `catch` ágak nevezzék meg, milyen hibára számítanak.
-3. A számolást LINQ végezze a listán; a kiírás maradjon a főprogramban, a hibás sorok felsorolásával együtt.
-4. Írj egy `Summary` statikus osztályt `Average(List<Donation> donations)` metódussal. Mit adjon vissza üres listára? Döntsd el, és indokold.
+3. A számolás (darabszám, összeg, legnagyobb adomány) ciklussal menjen végig a listán; a kiírás maradjon a főprogramban, a hibás sorok felsorolásával együtt.
+4. Írj `Average(List<Donation> donations)` metódust, amely az adományok átlagát adja vissza. Mit tegyen üres listával? Döntsd el, és indokold.
 
 **Ellenőrizd:**
 
@@ -8641,20 +9024,35 @@ Console.WriteLine($"A legnagyobb: {largestName}, {largest:N0} Ft");
 | Az eredeti program | 4 adomány, 20 500 Ft; a legnagyobb: Derzsi Flóra, 10 000 Ft |
 | A javított program | 11 adomány, 61 500 Ft; a legnagyobb: Lengyel Rita, 12 000 Ft; négy hibás sor: 6., 9., 12., 14. |
 | Átlag | 5591 Ft (egészre kerekítve) |
-| Átlag üres listára, külön vizsgálat nélkül | `InvalidOperationException: Sequence contains no elements` |
+| Átlag üres listára, külön vizsgálat nélkül | egész osztással a program leáll (`DivideByZeroException`); valós osztással nincs hiba, az eredmény `NaN` („nem szám”). A második a veszélyesebb: a program értelmetlen eredménnyel fut tovább |
 
 ## Gyakorló feladatok
 
-1. **Biztonságos bekérés.** Írj `ReadInt(string prompt, int min, int max)` metódust, amely addig kérdez, amíg a határok közé eső egész számot nem kap. Cseréld le vele egy korábbi programod bekéréseit.
-2. **Osztás.** Kérj be két számot, és írd ki a hányadosukat. Kezeld külön a nem szám bemenetet és a nullával osztást (`DivideByZeroException`).
-3. **Társasjátékok, szabályokkal.** A 9.3 feladat játékosztálya ne engedjen meg nullánál kisebb árat, és azt sem, hogy a legkisebb létszám nagyobb legyen a legnagyobbnál.
-4. **Vonatok.** A `trains.csv` másolatában ronts el öt sort öt különböző módon. A program olvassa be a jó sorokat, és sorolja fel a hibákat.
+1. **Osztás.** Kérj be két egész számot, és írd ki a hányadosukat. Kezeld külön a nem szám bemenetet (`FormatException`) és a nullával osztást (`DivideByZeroException`). Utána írd át a programot úgy, hogy egyetlen `try` se legyen benne (`TryParse`, `if`). Melyik változat olvashatóbb?
+2. **Hányadik elem?** A program egy tízelemű tömbből kiírja a bekért sorszámú elemet. Oldd meg kétféleképpen: az `IndexOutOfRangeException` elkapásával, majd a sorszám előzetes ellenőrzésével. Melyiket választanád, és miért?
+3. **Fővárosok.** Készíts szótárat öt ország fővárosával (3.7). Ismeretlen országra a program ne álljon le: először a `KeyNotFoundException` elkapásával, utána a `ContainsKey` vizsgálatával oldd meg.
+4. **Hőmérsékletek hibákkal.** Másold le a `pool-temperatures.txt` fájlt, és ronts el benne három mérést háromféleképpen: az egyik helyére írj szót, a másikat töröld ki (üres sor), a harmadikban a tizedespontot cseréld vesszőre. A program a jó sorokból számoljon átlagot, a hibásakat sorolja fel a sor számával. Az egyik hibát a program nem veszi észre: melyiket, és mi lett belőle? Hogyan szűrnéd ki?
+5. **Társasjátékok, szabályokkal.** A 9.3 feladat `Game` osztálya kapjon konstruktort, amely nem enged meg negatív árat, 1-nél kisebb létszámot, és azt sem, hogy a legkisebb létszám nagyobb legyen a legnagyobbnál. Próbáld ki mindhárom szabályt egy-egy kézzel létrehozott játékkal.
+6. **Piaci árak, hibás sorral.** A `market-prices.csv` másolatából törölj ki egy pontosvesszőt. A 9.4 programja ettől leáll; érd el, hogy a hibás sort a sor számával jelezze, a többit pedig feldolgozza.
+7. **Kölcsönzések szabályai.** A 9.5 feladat `Rental` osztálya kapjon konstruktort, és dobjon kivételt, ha a visszahozás napja korábbi, mint a kiadásé, vagy ha a napidíj nem pozitív. Melyik kivételtípust választod a két esetben, és miért?
+8. **A nyom olvasása.** Egy program ezzel az üzenettel állt le. Milyen kivétel keletkezett? Melyik fájl hányadik sorában? Melyik metódus hívta azt a metódust, amelyikben a hiba történt, és a főprogram hányadik sorából indult az egész? Mi lehetett a baj a beolvasott fájllal?
+
+   ```text
+   Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+      at Student..ctor(String line) in C:\…\Student.cs:line 12
+      at Program.<<Main>$>g__LoadStudents|0_0(String path) in C:\…\Program.cs:line 23
+      at Program.<Main>$(String[] args) in C:\…\Program.cs:line 4
+   ```
+
+9. **Hibanapló.** A 10.3 programja a hibás sorokat a futás időpontjával együtt fűzze az `errors.log` fájl végéhez (9.6). Futtasd háromszor: hány sor van a fájlban?
+10. **Keresd meg!** A Microsoft Learn minden metódus leírásában felsorolja, milyen kivételeket dobhat (*Exceptions* szakasz). Keresd meg az `int.Parse(string)` leírását: melyik három kivétel szerepel ott? Kettőt már ismersz; írj programot, amely a harmadikat idézi elő. Utána nézd meg a `File.ReadAllLines` listáját: melyik kivételt kapod, ha fájl helyett egy mappa útvonalát adod meg? Próbáld is ki.
 
 > **Vizsgaszemmel.** A kivételkezelés a konzolos feladatban ritkán külön kérdés, de sokat segít, hogy ne veszíts pontot.
 >
 > - **Olvasd el a feladat szövegét:** ha azt írja, hogy a bemenetet nem kell ellenőrizni, ne tölts rá időt.
 > - **Ne csomagold be az egész programot egyetlen `try` blokkba.** Az első hiba után az összes többi kérdés kimarad.
 > - **Fejlesztés közben ne nyeld el a hibát.** A leállás és a hibaüzenet megmutatja a sort, ahol a baj van.
+> - **Olvasd el a veremnyomot.** Ha a program leáll, az első sor megmondja a kivétel típusát, az első saját fájlodra mutató sor pedig azt, hol keresd a hibát.
 
 <!-- pdf-page-break -->
 

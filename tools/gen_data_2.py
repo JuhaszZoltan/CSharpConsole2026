@@ -164,9 +164,17 @@ write('ringing.csv', ['Gyuruszam,Faj,Datum,Helyszin,Szarny_mm,Tomeg_g'] + [f'{a}
 
 # ---------- 10.1–10.3 donations.csv (szándékosan hibás sorokkal) ----------
 write('donations.csv', ['Nev;Datum;Osszeg_Ft', 'Bárdos Kinga;2026-11-02;5000', 'Csorba Huba;2026-11-02;2500', 'Derzsi Flóra;2026-11-03;10000',
-    'Fazekas Márk;2026-11-04;3000', 'Galambos Zita;2026-11-05;ötezer', 'Hajnal Ákos;2026-11-06;7500', 'Jánosik Nóra;2026-11-07;2000',
+    'Fazekas Márk;2026-11-04;3000', 'Galambos Petra;2026-11-05;ötezer', 'Hajnal Ákos;2026-11-06;7500', 'Jánosik Nóra;2026-11-07;2000',
     'Kelemen Dénes;2026-11-08', 'Lengyel Rita;2026-11-09;12000', 'Major Csaba;2026-11-10;4000', 'Nyerges Alíz;2026-11-31;3500',
     'Ormos Keve;2026-11-12;1500', 'Pálfi Tünde;2026-11-13;-2000', 'Regős Vilmos;2026-11-14;6000', 'Somlai Janka;2026-11-15;8000'])
+
+# ---------- 10.5 camp-registrations.csv (szándékosan hibás sorokkal) ----------
+write('camp-registrations.csv', ['Nev,Szuletett,Turnus,Befizetve_Ft', 'Ács Bálint,2012-03-14,1,48000', 'Bakos Lilla,2011-11-02,2,24000',
+    'Czakó Máté,2013-06-21,1,48000', 'Dékány Hanna,2012-09-09,3,0', 'Egri Soma,2011-02-17,2,negyvenezer', 'Fóris Zsombor,2013-01-30,1,12000',
+    'Gergely Luca,2012-07-05,3,48000', 'Halász Noel,2011-12-24,2', 'Illés Boglárka,2013-04-11,1,48000', 'Jakab Dorina,2012-02-30,2,36000',
+    'Kardos Milán,2011-08-19,3,48000', 'Lakatos Emma,2012-05-27,4,48000', 'Mohos Ádám,2013-10-03,2,48000', 'Nyári Zoé,2012-12-12,3,24000',
+    ',2011-06-06,1,48000', 'Orosz Gréta,2013-03-08,2,60000', 'Pintér Áron,2011-09-15,1,0', 'Rigó Kata,2014-01-20,3,48000',
+    'Sipos Dávid,2012-04-01,2,48000', 'Tordai Jázmin,2013-08-08,1,36000'])
 
 # ---------- 25.1 albums.csv, albums-old.txt (ugyanaz az adat két alakban; a másodikban egy hibás sor) ----------
 write('albums.csv', ['Cim;Eloado;Ev;Perc', 'Hazafelé;Borostyán;2019;41', 'Papírhajó;Kavicsok;2021;38', 'Üres peron;Réz Angéla;2017;45',
