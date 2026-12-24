@@ -41,7 +41,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
 |  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
 | VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | lektorálásra&nbsp;vár |
-|  | 28 | Adatszerkezetek | készül |
+|  | 28 | Adatszerkezetek | lektorálásra&nbsp;vár |
 | VIII. Vizsga | 29 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
 
 **Rövid út a vizsgáig.** A 29. fejezet vizsgaszintű feladatsorai a 01–06., a 08–09., a 12–14. és a 16–17. fejezet törzsfeladataira építenek. Ha kevés az idő, ezekkel kezdd; a többi fejezet ezt mélyíti el, és a szakma többi részére készít fel.

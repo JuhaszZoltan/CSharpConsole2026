@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="Bináris keresőfa és keresés benne">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .cell { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .cellb { font-size: 12px; font-weight: 700; fill: #1b2330; text-anchor: middle; }
+      .cellw { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .off { font-size: 12px; fill: #a3acb9; text-anchor: middle; }
+      .idx { font-size: 10px; fill: #5d6878; text-anchor: middle; }
+      .lab { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .labc { font-size: 12.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .note { font-size: 11.5px; fill: #5d6878; }
+      .notec { font-size: 11.5px; fill: #5d6878; text-anchor: middle; }
+      .notee { font-size: 11.5px; fill: #5d6878; text-anchor: end; }
+      .key { font-size: 11.5px; font-weight: 700; fill: #14506b; }
+      .keyc { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .keye { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: end; }
+    </style>
+  </defs>
+  <path d="M 270 36 L 140 100" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 270 36 L 400 100" stroke="#14506b" stroke-width="2.4"/>
+  <path d="M 140 100 L 75 164" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 140 100 L 205 164" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 400 100 L 335 164" stroke="#14506b" stroke-width="2.4"/>
+  <path d="M 400 100 L 465 164" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 205 164 L 172 228" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 205 164 L 238 228" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 335 164 L 368 228" stroke="#14506b" stroke-width="2.4"/>
+  <circle cx="270" cy="36" r="17" fill="#ead9ae" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cellb" x="270" y="40">50</text>
+  <circle cx="140" cy="100" r="17" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="140" y="104">30</text>
+  <circle cx="400" cy="100" r="17" fill="#ead9ae" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cellb" x="400" y="104">70</text>
+  <circle cx="75" cy="164" r="17" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="75" y="168">20</text>
+  <circle cx="205" cy="164" r="17" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="205" y="168">40</text>
+  <circle cx="335" cy="164" r="17" fill="#ead9ae" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cellb" x="335" y="168">60</text>
+  <circle cx="465" cy="164" r="17" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="465" y="168">80</text>
+  <circle cx="172" cy="228" r="17" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="172" y="232">35</text>
+  <circle cx="238" cy="228" r="17" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="238" y="232">45</text>
+  <circle cx="368" cy="228" r="17" fill="#14506b" stroke="#14506b" stroke-width="1.2"/>
+  <text class="mono cellw" x="368" y="232">65</text>
+  <text class="sans notee" x="198" y="62">kisebb: balra</text>
+  <text class="sans note" x="342" y="62">nagyobb: jobbra</text>
+  <text class="sans key" x="426" y="104">65 &lt; 70: balra</text>
+  <text class="sans key" x="359" y="154">65 &gt; 60: jobbra</text>
+  <text class="sans key" x="394" y="232">megvan, 4 lépés</text>
+  <text class="sans note" x="20" y="286">A 65 keresése: minden csomópontnál egy összehasonlítás dönti el, merre tovább.</text>
+  <path d="M 548 16 L 548 266" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="sans labc" x="634" y="22">növekvő sorrendben</text>
+  <text class="sans labc" x="634" y="38">beszúrva: lánc</text>
+  <path d="M 578 70 L 606 114" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 606 114 L 634 158" stroke="#5d6878" stroke-width="1.2"/>
+  <path d="M 634 158 L 662 202" stroke="#5d6878" stroke-width="1.2"/>
+  <circle cx="578" cy="70" r="15" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="578" y="74">20</text>
+  <circle cx="606" cy="114" r="15" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="606" y="118">30</text>
+  <circle cx="634" cy="158" r="15" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="634" y="162">35</text>
+  <circle cx="662" cy="202" r="15" fill="#ffffff" stroke="#5d6878" stroke-width="1.2"/>
+  <text class="mono cell" x="662" y="206">40</text>
+  <path d="M 662 217 L 676 239" stroke="#5d6878" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text class="sans note" x="682" y="246">… 80</text>
+</svg>

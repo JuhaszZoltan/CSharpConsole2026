@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="Verem és sor">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .cell { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .cellb { font-size: 12px; font-weight: 700; fill: #1b2330; text-anchor: middle; }
+      .cellw { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .off { font-size: 12px; fill: #a3acb9; text-anchor: middle; }
+      .idx { font-size: 10px; fill: #5d6878; text-anchor: middle; }
+      .lab { font-size: 12px; font-weight: 700; fill: #14506b; }
+      .labc { font-size: 12.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .note { font-size: 11.5px; fill: #5d6878; }
+      .notec { font-size: 11.5px; fill: #5d6878; text-anchor: middle; }
+      .notee { font-size: 11.5px; fill: #5d6878; text-anchor: end; }
+      .key { font-size: 11.5px; font-weight: 700; fill: #14506b; }
+      .keyc { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .keye { font-size: 11.5px; font-weight: 700; fill: #14506b; text-anchor: end; }
+    </style>
+  </defs>
+  <text class="sans labc" x="180" y="22">Verem (Stack)</text>
+  <rect x="110" y="78" width="140" height="30" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cellb" x="180.0" y="97.0">kép beszúrása</text>
+  <rect x="110" y="112" width="140" height="30" rx="3" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="180.0" y="131.0">félkövér betű</text>
+  <rect x="110" y="146" width="140" height="30" rx="3" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="sans cell" x="180.0" y="165.0">cím beírása</text>
+  <path d="M 102 70 L 102 182 L 258 182 L 258 70" stroke="#5d6878" stroke-width="1.5" fill="none"/>
+  <path d="M 150.0 38.0 L 150.0 72.0" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 150.0 72.0 L 146.2 63.8 L 153.8 63.8 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <path d="M 210.0 72.0 L 210.0 38.0" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 210.0 38.0 L 213.8 46.2 L 206.2 46.2 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <text class="mono keye" x="140" y="52">Push</text>
+  <text class="mono key" x="220" y="52">Pop</text>
+  <text class="sans note" x="268" y="97.0">a teteje (Peek)</text>
+  <text class="sans notec" x="180" y="208">csak a tetejéhez férsz hozzá:</text>
+  <text class="sans keyc" x="180" y="226">ami utoljára került be, az jön ki először</text>
+  <path d="M 360 16 L 360 234" stroke="#c5ccd6" stroke-width="1"/>
+  <text class="sans labc" x="540" y="22">Sor (Queue)</text>
+  <rect x="430" y="96" width="52" height="34" rx="3" fill="#ead9ae" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cellb" x="456.0" y="117.0">102</text>
+  <rect x="486" y="96" width="52" height="34" rx="3" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="512.0" y="117.0">103</text>
+  <rect x="542" y="96" width="52" height="34" rx="3" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="568.0" y="117.0">104</text>
+  <rect x="598" y="96" width="52" height="34" rx="3" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono cell" x="624.0" y="117.0">105</text>
+  <path d="M 424 88 L 656 88" stroke="#5d6878" stroke-width="1.5" fill="none"/>
+  <path d="M 424 138 L 656 138" stroke="#5d6878" stroke-width="1.5" fill="none"/>
+  <path d="M 422.0 113.0 L 386.0 113.0" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 386.0 113.0 L 394.2 109.2 L 394.2 116.8 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <path d="M 694.0 113.0 L 658.0 113.0" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 658.0 113.0 L 666.2 109.2 L 666.2 116.8 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <text class="mono keyc" x="402" y="80">Dequeue</text>
+  <text class="mono keyc" x="680" y="80">Enqueue</text>
+  <text class="sans notec" x="456.0" y="156">az eleje (Peek)</text>
+  <text class="sans notec" x="624.0" y="156">a vége</text>
+  <text class="sans notec" x="540" y="208">a végére áll, az elejéről megy:</text>
+  <text class="sans keyc" x="540" y="226">aki előbb érkezett, az kerül sorra előbb</text>
+</svg>

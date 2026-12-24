@@ -90,7 +90,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
 |  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
 | VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | lektorálásra&nbsp;vár |
-|  | 28 | Adatszerkezetek | készül |
+|  | 28 | Adatszerkezetek | lektorálásra&nbsp;vár |
 | VIII. Vizsga | 29 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
 
 **Rövid út a vizsgáig.** A 29. fejezet vizsgaszintű feladatsorai a 01–06., a 08–09., a 12–14. és a 16–17. fejezet törzsfeladataira építenek. Ha kevés az idő, ezekkel kezdd; a többi fejezet ezt mélyíti el, és a szakma többi részére készít fel.
@@ -23696,8 +23696,1176 @@ static int[] MakeCards(Random random, int count)
 
 # 28 – Adatszerkezetek
 
-<!-- revízió: készül -->
-*Új fejezet, a revízió során készül el.*
+| | |
+|---|---|
+| **Témakör** | verem (`Stack<T>`) és sor (`Queue<T>`); láncolt lista: saját csomópont, egy- és kétirányú lista, `LinkedList<T>`; hasítótábla: a szótár és a halmaz belseje, a `GetHashCode` szerepe; bináris keresőfa: beszúrás, keresés, bejárás, `SortedSet<T>`; fa a fájlrendszerben; az adatszerkezetek műveleteinek ideje és memóriaigénye |
+| **Előfeltétel** | 3.2 és 3.7 feladat: lista, szótár; 8. fejezet: saját osztály; 11.1 feladat: referenciatípus, `null`; 15.2 feladat: halmaz; 22.3 feladat: `Equals` és `GetHashCode`; 27.1 feladat: nagy O jelölés; 27.6 feladat: rekurzió |
+| **Törzsfeladatok** | 28.1, 28.3, 28.4, 28.5 |
+| **Becsült idő** | kb. 14 tanóra |
+
+Az adataidat eddig négyféle gyűjteményben tartottad: tömbben, listában, szótárban és halmazban. Mindegyik ugyanarra való: sok elemet tárol. A különbség az, hogy **melyik művelet gyors bennük**. A listában a sorszám szerinti elérés azonnali, a keresés viszont végigjárja az elemeket; a halmazban éppen fordítva.
+
+Ez a fejezet három új gyűjteményt mutat (verem, sor, láncolt lista), és kettőnek, amelyet régóta használsz, benéz a fedele alá: a szótár és a halmaz hasítótáblára épül. Ezzel több korábbi ígéretet is beváltunk: miért gyors a halmaz `Contains` metódusa (15.2, 27.3), és mire való a `GetHashCode` (22.3). A fejezet végén a keresőfa következik, ahol a 27.6 feladat rekurziója végre otthon van.
+
+A saját vermet, láncolt listát és fát azért írjuk meg, hogy lásd, mi van a beépített típusok mögött. A mindennapi munkában a kész gyűjteményeket használd; a kérdés csak az, **melyiket mikor**. A záró feladat táblázata erre felel.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [6. Adatstruktúrák](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/), [Sor](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/sor/), [Láncolt lista](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/lancolt-lista/), [Láncolt lista egyedi implementálása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/lancolt-lista-egyedi-implementalasa/), [Halmaz](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/halmaz/).
+
+---
+
+## 28.1 Verem
+
+**Cél:** zárójel-ellenőrző. A program megnézi, hogy egy sorban a háromféle zárójel (`( )`, `[ ]`, `{ }`) helyesen van-e párba állítva, és ha nem, megmondja, hol a hiba. A fordító is ilyen vizsgálat után jelzi, ha lemaradt egy kapcsos zárójel (`CS1513`). A megoldás kulcsa egy új gyűjtemény, a **verem**.
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-35 cián; 9:1-11 cián; 10:27-33 zöld; 11:27-33 zöld; 12:27-69 piros; 13:27-67 piros; 14:27-70 piros -->
+```text
+Lépésenként: { list[0] = (x + 1); }
+  1. karakter: {   a verem felülről lefelé: {
+  7. karakter: [   a verem felülről lefelé: [ {
+  9. karakter: ]   a verem felülről lefelé: {
+ 13. karakter: (   a verem felülről lefelé: ( {
+ 19. karakter: )   a verem felülről lefelé: {
+ 22. karakter: }   a verem felülről lefelé: (üres)
+
+Ellenőrzés:
+(a + b) * [c - d]         rendben
+{ list[0] = (x + 1); }    rendben
+(a + b] * c               7. karakter: ']' áll ott, de '(' van nyitva
+((a + b) * c              1 zárójel nyitva maradt, a legutóbbi: '('
+a + b) * c                6. karakter: a ')' előtt nincs nyitó zárójel
+```
+
+A két cím cián, a „rendben” zöld, a hibaüzenet piros.
+
+> **Új elem: verem (`Stack<T>`)**
+>
+> <!-- pdf-breakable -->
+>
+> A **verem** (stack) olyan gyűjtemény, amelynek csak a **tetejéhez** férsz hozzá. Úgy működik, mint egy halom tányér: az új tányér a halom tetejére kerül, és levenni is csak a legfelsőt lehet. Ami utoljára került be, az jön ki először.
+>
+> ![A verem és a sor. A veremnek csak a teteje érhető el; a sorba hátul lehet beállni, és elöl lehet kilépni belőle (28.2 feladat).](img/fig-28-stack-queue.svg)
+>
+> ```csharp
+> Stack<string> history = new();              // üres verem
+> history.Push("cím beírása");                // Push: a verem tetejére
+> history.Push("félkövér betű");
+> history.Push("kép beszúrása");
+>
+> Console.WriteLine(history.Peek());          // kép beszúrása: a legfelső elem, de bent marad
+> Console.WriteLine(history.Pop());           // kép beszúrása: kiveszi a legfelsőt (visszavonás)
+> Console.WriteLine(history.Pop());           // félkövér betű
+> Console.WriteLine(history.Count);           // 1: már csak a cím beírása van bent
+> ```
+>
+> | Művelet | Mit csinál? | Üres veremnél |
+> |---|---|---|
+> | `Push(x)` | az elemet a verem tetejére teszi | |
+> | `Pop()` | kiveszi és visszaadja a legfelső elemet | `InvalidOperationException` |
+> | `Peek()` | visszaadja a legfelső elemet, de bent hagyja | `InvalidOperationException` |
+> | `Count` | az elemek száma | 0 |
+>
+> - **Létrehozás:** `new()`. A vermet nem lehet a lista `[]` jelölésével létrehozni.
+> - **Üres veremből nem lehet kivenni.** A `Pop` és a `Peek` előtt kérdezz rá: `if (history.Count > 0)`.
+> - **A veremnek nincs indexe:** a `history[0]` fordítási hiba (`CS0021`). A `foreach` bejárja, felülről lefelé, és közben semmit nem vesz ki.
+> - **Mindhárom művelet gyors,** akárhány elem van a veremben: O(1) (27.1). Kivétel az a ritka `Push`, amelynél a verem belső tömbje megtelik, és nagyobbat kell foglalni (a 28.3 feladat megmutatja, hogyan).
+> - **Ismerős?** A hívási verem (10.4, 27.6) is verem: a legutóbb hívott metódus fejeződik be elsőként.
+>
+> Bővebben: [Stack&lt;T&gt;](https://learn.microsoft.com/dotnet/api/system.collections.generic.stack-1)
+
+> **Kapaszkodó: az ellenőrzés három szabálya**
+>
+> 1. **Nyitó zárójel:** a verem tetejére kerül.
+> 2. **Záró zárójel:** a verem tetejéről le kell venni egyet, és annak a zárójelnek a párjának kell lennie. Ha a verem üres, vagy más van a tetején, a sor hibás.
+> 3. **A sor végén** a veremnek üresnek kell lennie. Ami benne maradt, azt nem zárták be.
+>
+> ```csharp
+> if (c == '(' || c == '[' || c == '{')
+> {
+>     open.Push(c);                       // nyitó: a verem tetejére
+> }
+> else if (openerOf.ContainsKey(c))
+> {
+>     if (open.Count == 0)
+>     {
+>         error = $"{i + 1}. karakter: a '{c}' előtt nincs nyitó zárójel";
+>     }
+>     else
+>     {
+>         char last = open.Pop();         // záró: a legutóbb nyitott zárójelet veszi le
+>         if (last != openerOf[c])
+>         {
+>             error = $"{i + 1}. karakter: '{c}' áll ott, de '{last}' van nyitva";
+>         }
+>     }
+> }
+> ```
+
+**Működés:**
+
+1. A `Check(string text, bool trace)` metódus a hibaüzenetet adja vissza; ha nincs hiba, üres szöveget. A `trace` paraméter mondja meg, kell-e lépésenkénti kiírás.
+2. A zárójelpárokat szótár tárolja (3.7): a kulcs a záró zárójel, az érték a nyitó párja. `Dictionary<char, char> openerOf = [];`, majd `openerOf[')'] = '(';` és a másik két pár.
+3. A nyitott zárójelek verme: `Stack<char> open = new();`.
+4. A ciklus zárt formájú (7.7): `while (i < text.Length && error == "")`. Az első hibánál megáll.
+5. Egy karakter feldolgozása a doboz szerint történik. Ami nem zárójel, azzal nincs teendő.
+6. Lépésenkénti kiírásnál minden zárójel után: `string.Join(" ", open)`, üres veremnél `(üres)`.
+7. A ciklus után: ha nincs hiba, de `open.Count > 0`, a hibaüzenet a nyitva maradt zárójelek száma és a legutóbbi (`open.Peek()`).
+8. A főprogram előbb egy sort lépésenként mutat meg, utána az öt sort ellenőrzi.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet |
+| Új sor: `{ [ ( ) ] }` | `rendben`; a verem közben három elem magas |
+| Új sor: `)(` | `1. karakter: a ')' előtt nincs nyitó zárójel` |
+| Új sor: `if (a[i] > max) { max = a[i];` | `1 zárójel nyitva maradt, a legutóbbi: '{'` |
+| Kiveszed az `open.Count == 0` vizsgálatot | az `a + b) * c` sornál a program leáll: `InvalidOperationException: Stack empty.` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A program olvassa be egy `.cs` fájl sorait (9.1), és az egész fájlt **egy** veremmel ellenőrizze. Hibánál a sor számát is írja ki.
+- A szövegben álló zárójel ne számítson: az idézőjelek közti részt a program ugorja át (például a `Console.WriteLine(":-)");` sor helyes).
+- Visszavonás: a program szavakat olvas be, és egy listába gyűjti őket; a `vissza` szó az utoljára beírt szót törli. Mi kerül a verembe?
+
+> **Háttér: a pince elve**
+>
+> Az 1950-es évek közepén két német kutató, Friedrich L. Bauer és Klaus Samelson azt kereste, hogyan értékelhet ki egy gép zárójeles képletet, például ezt: `(a + b) * (c - d)`. A gépnek menet közben meg kell jegyeznie a félbehagyott részeket, és mindig a legutóbbit kell elsőként folytatnia. A megoldásuk 1955-ben az lett, amit ma veremnek hívunk. Ők pincének nevezték (németül *Keller*): ami utoljára került le, azt lehet elsőként felhozni. A fordítóprogramok azóta is veremmel dolgozzák fel a kifejezéseket és a metódushívásokat; a feladat zárójel-ellenőrzője ennek a legegyszerűbb változata. Bauer 1988-ban megkapta a számítástechnika úttörőinek járó díjat (IEEE Computer Pioneer Award).
+
+---
+
+## 28.2 Sor
+
+**Cél:** egy ügyfélszolgálat sorszámhúzója. Percenként történik valami: vagy új ügyfél érkezik és sorszámot kap, vagy az ablak a következőt hívja. Aki előbb érkezett, az kerül sorra előbb. A program minden perc után kiírja, kik várnak, a végén pedig azt, mennyit kellett várni.
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-37 cián; 17:1-47 sárga; 18:1-51 sárga -->
+```text
+Perc  Esemény               Várakozik
+   0  101 érkezett          101
+   1  102 érkezett          101 102
+   2  103 érkezett          101 102 103
+   3  101 következik        102 103
+   4  104 érkezett          102 103 104
+   5  102 következik        103 104
+   6  105 érkezett          103 104 105
+   7  106 érkezett          103 104 105 106
+   8  103 következik        104 105 106
+   9  104 következik        105 106
+  10  105 következik        106
+  11  106 következik
+  12  nincs várakozó
+  13  107 érkezett          107
+  14  107 következik
+Kiszolgálva: 7 ügyfél. A leghosszabb sor: 4 fő.
+Átlagos várakozás: 3,9 perc, a leghosszabb: 6 perc.
+```
+
+A fejléc cián, a két összegző sor sárga.
+
+> **Új elem: sor (`Queue<T>`)**
+>
+> <!-- pdf-breakable -->
+>
+> A **sor** (queue) a verem párja. Az új elem a sor **végére** áll, kivenni a sor **elejéről** lehet: aki előbb érkezett, az megy előbb. A 28.1 feladat ábrájának jobb oldala ezt mutatja.
+>
+> | Művelet | Mit csinál? | Üres sornál |
+> |---|---|---|
+> | `Enqueue(x)` | az elemet a sor végére állítja | |
+> | `Dequeue()` | kiveszi és visszaadja a sor első elemét | `InvalidOperationException` |
+> | `Peek()` | visszaadja az első elemet, de bent hagyja | `InvalidOperationException` |
+> | `Count` | az elemek száma | 0 |
+>
+> - A sort is `new()` hozza létre, indexe nincs, a `foreach` elölről hátrafelé járja be.
+> - **Mindhárom művelet O(1),** ugyanazzal a kivétellel, mint a veremnél.
+> - **Listával is menne?** Igen: `Add` a végére, `RemoveAt(0)` az elejéről. Csakhogy a `RemoveAt(0)` után a lista minden megmaradt eleme eggyel előrébb lép: O(n). A sor erre a feladatra készült.
+> - **Verem vagy sor?** A kettő között egyetlen különbség van: melyik elem jön ki. Veremnél a legújabb, sornál a legrégebbi.
+>
+> *Más nyelvben:* Pythonban nincs külön veremtípus, a lista jól megfelel (`append`, `pop`). Sornak viszont a `collections.deque` való, mert a `lista.pop(0)` ugyanúgy léptet, mint a C# `RemoveAt(0)` metódusa. JavaScriptben a tömb `push` és `pop` metódusa veremként, a `push` és a `shift` sorként használható.
+>
+> Bővebben: [Queue&lt;T&gt;](https://learn.microsoft.com/dotnet/api/system.collections.generic.queue-1)
+
+**Működés:**
+
+1. Egy várakozó két adata a sorszám és az érkezés perce: `record Customer(int Number, int ArrivedAt);` (11.3), külön fájlban.
+2. Az események tömbje: `"+"` az érkezés, `"hív"` a hívás. A ciklusváltozó a perc: `for (int minute = 0; minute < events.Length; minute++)`.
+3. Érkezés: `waiting.Enqueue(new Customer(nextNumber, minute));`, utána a következő sorszám eggyel nő.
+4. Hívás: ha van várakozó (`waiting.Count > 0`), a `Dequeue()` adja a következőt. A várakozási ideje `minute - next.ArrivedAt`; ebből lesz az összeg és a leghosszabb várakozás. Ha nincs várakozó, a kiírás `nincs várakozó`.
+5. A várakozók sorszámai: `string.Join(" ", waiting.Select(c => c.Number))`.
+6. A leghosszabb sor: minden perc végén `Math.Max(longestQueue, waiting.Count)`.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet: 7 ügyfél, az átlag 3,9 perc, a leghosszabb várakozás 6 perc |
+| A sort veremre cseréled (`Stack<Customer>`, `Push`, `Pop`) | a 3. percben a 103-as következik, a 101-es csak a 11. percben. Az átlag ugyanúgy 3,9 perc, a leghosszabb várakozás viszont 11 perc: a verem igazságtalan sor |
+| A hívásnál kiveszed a `waiting.Count > 0` vizsgálatot | a 12. percnél a program leáll: `InvalidOperationException: Queue empty.` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Két ablak: egy `hív` eseménynél két ügyfél kerül sorra (ha van annyi).
+- A program a végén írja ki, ki várt a legtöbbet (sorszám és perc).
+- Sürgős ügy: a `!` esemény olyan ügyfelet jelent, aki a sor **elejére** áll. Meg lehet ezt oldani a `Queue<T>` típussal? (A 28.3 feladat után térj vissza rá.)
+
+---
+
+## 28.3 Láncolt lista
+
+**Cél:** lejátszási lista. A dalok nem tömbben állnak, hanem **láncban**: minden dal tudja, melyik következik utána. A program dalokat fűz a lista végére, az elejére és a közepére, töröl belőle, és minden lépés után kiírja a listát. A végén megméri, miben gyorsabb a láncolt lista, mint a `List<T>`.
+
+**Minta kimenet** (a két idő gépenként és futásonként más):
+
+<!-- színek: 1:1-19 cián; 3:1-15 cián; 5:1-23 cián; 7:1-24 cián; 9:1-29 cián; 13:1-48 cián -->
+```text
+Három dal a végére:
+  Hajnali vonat -> Kék bicikli -> Nyári zápor  (3 dal)
+Egy az elejére:
+  Utolsó busz -> Hajnali vonat -> Kék bicikli -> Nyári zápor  (4 dal)
+Egy a Kék bicikli után:
+  Utolsó busz -> Hajnali vonat -> Kék bicikli -> Tízórai -> Nyári zápor  (5 dal)
+A Hajnali vonat törölve:
+  Utolsó busz -> Kék bicikli -> Tízórai -> Nyári zápor  (4 dal)
+Az első és az utolsó törölve:
+  Kék bicikli -> Tízórai  (2 dal)
+Nincs ilyen dal, a törlés eredménye: False
+
+200 000 szám beszúrása mindig a sorozat elejére:
+  lista (Insert(0, ...)):          1451,1 ms
+  láncolt lista (AddFirst(...)):      6,8 ms
+```
+
+> **Új elem: láncolt lista (linked list)**
+>
+> <!-- pdf-breakable -->
+>
+> A `List<T>` belül egy tömb: az elemek egymás mellett állnak. Ezért érhető el bármelyik azonnal a sorszámával (`list[5]`), és ezért drága az elejére beszúrni: előtte minden elemnek eggyel hátrébb kell lépnie.
+>
+> A **láncolt lista** **csomópontokból** (node) áll. Egy csomópont két dolgot tárol: az adatot, és egy hivatkozást a következő csomópontra. Az utolsó csomópont hivatkozása `null` (11.1).
+>
+> ![Beszúrás a láncolt listába: a Tízórai a Kék bicikli után kerül a listába. Két hivatkozás változik, a többi csomóponthoz nem kell hozzányúlni.](img/fig-28-linked-list.svg)
+>
+> ```csharp
+> class SongNode
+> {
+>     public string Title { get; }
+>     public SongNode Next { get; set; }      // a következő csomópont; az utolsónál null
+>
+>     public SongNode(string title)
+>     {
+>         Title = title;
+>     }
+> }
+> ```
+>
+> - **Az osztály a saját típusára hivatkozik:** a `Next` típusa `SongNode`. A csomópont nem tartalmazza a következőt, csak tudja, hol van; ezért lehet a hivatkozás `null` is.
+> - **Bejárás:** az első csomóponttól indulsz, és addig lépsz a következőre, amíg van. Ez a láncolt lista `for` ciklusa:
+>
+> ```csharp
+> SongNode current = first;
+> while (current != null)
+> {
+>     text += current.Title;
+>     if (current.Next != null)
+>     {
+>         text += " -> ";
+>     }
+>     current = current.Next;
+> }
+> ```
+>
+> - **Beszúrás:** két hivatkozást kell átállítani (az ábrán 1. és 2.), akármilyen hosszú a lista: O(1). **A sorrend számít:** előbb az új csomópont kapja meg a régi szomszédot, csak utána mutathat rá a megtalált csomópont.
+> - **Törlés:** az előző csomópont átugorja a töröltet. Ehhez az előzőt is ismerni kell, ezért a kereső ciklus két változóval lépked (`previous`, `current`).
+> - **Keresés és sorszám szerinti elérés:** csak az elejéről indulva, csomópontról csomópontra: O(n). Láncolt listában nincs `list[5]`.
+
+> **Jó tudni: a beépített láncolt lista (`LinkedList<T>`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> LinkedList<string> songs = new();
+> songs.AddLast("Hajnali vonat");
+> songs.AddLast("Nyári zápor");
+> songs.AddFirst("Utolsó busz");
+>
+> LinkedListNode<string> node = songs.Find("Hajnali vonat");      // a csomópont; ha nincs ilyen, null
+> songs.AddAfter(node, "Kék bicikli");                            // beszúrás a csomópont után
+> songs.Remove("Utolsó busz");
+>
+> Console.WriteLine(string.Join(" -> ", songs));      // Hajnali vonat -> Kék bicikli -> Nyári zápor
+> Console.WriteLine(songs.First.Value);               // Hajnali vonat: az első csomópont adata
+> Console.WriteLine(node.Next.Value);                 // Kék bicikli: a következő csomópont adata
+> Console.WriteLine(songs.Last.Previous.Value);       // Kék bicikli: visszafelé is lehet lépni
+> Console.WriteLine(songs.Count);                     // 3
+> ```
+>
+> - **A beépített lista kétirányú** (doubly linked): minden csomópontja az előzőt is ismeri (`Previous`). Ezért visszafelé is bejárható, és a törléshez nem kell az előző csomópontot megkeresni. A feladat saját listája egyirányú (singly linked).
+> - **Egy csomópont típusa `LinkedListNode<T>`,** az adata a `Value`. A beszúrás helyét csomóponttal adod meg (`AddAfter`, `AddBefore`), a csomópontot a `Find` keresi meg, az elejétől lépkedve.
+> - **Memória:** a lánc kényelme nincs ingyen. Egymillió `int` tömbben 4 MB, `List<int>` listában nagyjából ugyanennyi, `LinkedList<int>` listában viszont körülbelül 48 MB: minden szám mellé külön csomópont-objektum és két hivatkozás jár.
+> - **Hogyan nő a `List<T>`?** Amikor a belső tömbje megtelik, kétszer akkorát foglal, és átmásolja az elemeket (`Capacity`: 4, 8, 16, 32, …). Ezért az `Add` szinte mindig O(1), ritkán O(n). A verem és a sor ugyanígy nő.
+> - **Mikor melyik?** Ha sokat szúrsz be vagy törölsz az elején vagy a közepén, és nem kell sorszám szerint elérni az elemeket: láncolt lista. Minden más esetben a `List<T>` a jobb választás, és a gyakorlatban ez a gyakoribb.
+>
+> Bővebben: [LinkedList&lt;T&gt;](https://learn.microsoft.com/dotnet/api/system.collections.generic.linkedlist-1)
+
+**Működés:**
+
+1. A `SongNode` osztály a doboz szerint, külön fájlban.
+2. A `Playlist` osztály két privát mezője az első és az utolsó csomópont (`first`, `last`); a `Count` tulajdonságot csak az osztály írhatja (`private set`, 18.2).
+3. `AddLast(string title)`: ha a lista üres (`first == null`), az új csomópont lesz az első; különben az eddigi utolsó `Next` hivatkozása mutat rá. Mindkét esetben ő az új utolsó.
+4. `AddFirst(string title)`: az új csomópont `Next` hivatkozása az eddigi első, és ő lesz az első. Üres listánál az utolsó is.
+5. `AddAfter(string existing, string title)`: megkeresi a megadott című csomópontot, és mögé fűzi az újat (lásd a dobozt). Az eredménye `bool`: megvolt-e a keresett dal.
+6. `Remove(string title)`: keresés két változóval. Ha az elsőt törli, a `first` lép tovább; különben az előző csomópont ugorja át a töröltet. Ha az utolsót törli, a `last` az előző lesz.
+7. `ToString()`: bejárás a doboz szerint, a végén a dalok száma.
+8. A mérés: `Stopwatch` (27.1). A lista az elejére a `list.Insert(0, i)`, a láncolt lista a `linked.AddFirst(i)` hívással szúr be.
+
+> **Kapaszkodó: beszúrás és törlés**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> public bool AddAfter(string existing, string title)
+> {
+>     SongNode current = first;
+>     while (current != null && current.Title != existing)
+>     {
+>         current = current.Next;
+>     }
+>     bool found = current != null;
+>     if (found)
+>     {
+>         SongNode node = new(title);
+>         node.Next = current.Next;   // 1. az új a régi szomszédra mutat
+>         current.Next = node;        // 2. a megtalált csomópont az újra mutat
+>         if (current == last)
+>         {
+>             last = node;
+>         }
+>         Count++;
+>     }
+>     return found;
+> }
+> ```
+>
+> ```csharp
+> public bool Remove(string title)
+> {
+>     SongNode previous = null;
+>     SongNode current = first;
+>     while (current != null && current.Title != title)
+>     {
+>         previous = current;
+>         current = current.Next;
+>     }
+>     bool found = current != null;
+>     if (found)
+>     {
+>         if (previous == null)
+>         {
+>             first = current.Next;           // az elsőt töröljük
+>         }
+>         else
+>         {
+>             previous.Next = current.Next;   // az előző átugorja a töröltet
+>         }
+>         if (current == last)
+>         {
+>             last = previous;
+>         }
+>         Count--;
+>     }
+>     return found;
+> }
+> ```
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet; a lista ideje a láncolt listáénak a sokszorosa (a mintában körülbelül kétszázszorosa) |
+| Az `AddAfter` két értékadását felcseréled | a program az „Egy a Kék bicikli után:” sor után megáll: az új csomópont önmagára mutat, a bejárás végtelen ciklus (Ctrl+C) |
+| Egyelemű listából törlöd az egyetlen dalt, utána `AddLast` | működik: a törlés után a `first` és a `last` is `null`, a lista újra üresként viselkedik |
+| `Count` értéke 400 000 | a lista ideje nagyjából négyszeres (O(n²)), a láncolt listáé nagyjából kétszeres (O(n)) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Tedd kétirányúvá a listát: a csomópont kapjon `Previous` hivatkozást is, és a `Playlist` osztály tudja visszafelé is kiírni a dalokat. Melyik metódusokat kell kiegészíteni?
+- Ismétlés: a lejátszó a lista végére érve elölről kezdi. Írj `NextAfter(string title)` metódust, amely a megadott dal utáni dal címét adja vissza, az utolsó dal után az elsőét.
+- Térj vissza a 28.2 feladat sürgős ügyéhez. A `LinkedList<Customer>` végére és elejére is lehet beszúrni (`AddLast`, `AddFirst`), az elejéről pedig ki lehet venni (`First.Value`, `RemoveFirst()`). Írd át vele az ügyfélhívót úgy, hogy a `!` esemény ügyfele a sor elejére álljon.
+
+---
+
+## 28.4 Szótár és halmaz belülről
+
+**Cél:** saját halmaz nevekből, amely úgy keres, ahogy a `HashSet<T>` és a `Dictionary<TKey, TValue>`: nem lépked végig az elemeken, hanem a keresett névből **kiszámolja**, hol kell lennie. A program tizenkét nevet tesz tíz „vödörbe”, kiírja a vödröket, és megszámolja, hány összehasonlításba kerül egy keresés.
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-19 cián; 13:1-8 cián; 18:1-66 sárga -->
+```text
+12 név 10 vödörben:
+  0. vödör: Csilla, Dani, Feri, Levi
+  1. vödör: Gabi
+  2. vödör: Anna, Judit
+  3. vödör:
+  4. vödör: Emma
+  5. vödör: Kata
+  6. vödör: Hanna
+  7. vödör: Bence, Imre
+  8. vödör:
+  9. vödör:
+
+Keresés:
+  Kata  hasítókód: 385, vödör: 5, összehasonlítás: 1, benne van
+  Levi  hasítókód: 400, vödör: 0, összehasonlítás: 4, benne van
+  Zoli  hasítókód: 414, vödör: 4, összehasonlítás: 1, nincs benne
+  Nana  hasítókód: 382, vödör: 2, összehasonlítás: 2, nincs benne
+Mind a 12 név megkeresése: 20 összehasonlítás (listában 78 volna).
+Anna újra: az Add eredménye False, a halmaz mérete 12.
+```
+
+A két cím cián, az összegző sor sárga.
+
+> **Új elem: hasítótábla (hash table)**
+>
+> <!-- pdf-breakable -->
+>
+> A ruhatárban nem kell minden kabátot végignézni: a kabát a 47-es fogason lóg, a bilétán a 47-es szám áll. A **hasítótábla** ugyanezt teszi, csak a számot nem biléta őrzi, hanem magából az adatból **számolja ki**.
+>
+> ![Keresés a hasítótáblában: a névből szám lesz, a számból a vödör sorszáma. A keresés csak azt az egy vödröt nézi át.](img/fig-28-hash-buckets.svg)
+>
+> - **Hasítófüggvény** (hash function): az adatból egész számot készít, ez a **hasítókód** (hash code). A feladatban a név betűinek kódját adja össze (a `char` számként is használható: `'K'` kódja 75).
+> - **Vödör** (bucket): a tábla egy rekesze. Hogy egy elem melyik vödörbe kerül, azt a hasítókód és a vödrök számának maradéka adja: `385 % 10` = 5.
+> - **Keresés:** ugyanez a számolás megmondja, melyik vödörben **kell lennie** az elemnek, ha benne van. A többi vödröt meg sem kell nézni.
+> - **Ütközés** (collision): két különböző elem ugyanabba a vödörbe kerül. Ez nem hiba, csak lassít: a vödrön belül a keresés sorban halad. A `Nana` hasítókódja ugyanaz, mint az `Anna` névé (ugyanazok a betűk), a halmaz mégsem téveszti össze őket, mert a vödörben már magukat a neveket hasonlítja össze.
+> - **Mitől gyors?** Ha sok a vödör, és a hasítófüggvény egyenletesen szórja szét az elemeket, egy vödörben csak egy-két elem van: a keresés jellemzően O(1), akármekkora a halmaz. A beépített típusok maguk gondoskodnak arról, hogy elég vödrük legyen: ha megtelnek, nagyobb táblát foglalnak.
+> - **Az ára:** memória (egymillió `int` halmazban körülbelül 22 MB, lásd a 27.1 feladatot), és az, hogy az elemeknek **nincs sorrendje**.
+>
+> ```csharp
+> public int Hash(string name)                // hasítófüggvény: a névből számot készít
+> {
+>     int sum = 0;
+>     foreach (char c in name)
+>     {
+>         sum += c;                           // a betűk kódjának összege
+>     }
+>     return sum;
+> }
+>
+> public bool Contains(string name)
+> {
+>     List<string> bucket = buckets[BucketIndex(name)];      // csak ebben az egy vödörben keres
+>     int i = 0;
+>     while (i < bucket.Count && bucket[i] != name)
+>     {
+>         i++;
+>     }
+>     Comparisons = Math.Min(i + 1, bucket.Count);
+>     return i < bucket.Count;
+> }
+> ```
+
+**Működés:**
+
+1. A `NameSet` osztály egyetlen mezője a vödrök tömbje: `private List<string>[] buckets;`. Ez listák tömbje: minden eleme egy `List<string>`.
+2. A konstruktor megkapja a vödrök számát, létrehozza a tömböt (`new List<string>[bucketCount]`), és minden helyére üres listát tesz. E nélkül a tömb elemei `null` értékűek volnának (11.1).
+3. `Hash(string name)`: a doboz szerint. `BucketIndex(string name)`: `Hash(name) % buckets.Length`.
+4. `Contains(string name)`: kiválasztja a vödröt, és csak abban keres, zárt formájú ciklussal (6.3). A `Comparisons` tulajdonságba az összehasonlítások száma kerül, ahogy a 27.2 feladatban.
+5. `Add(string name)`: ha a név még nincs benne, a vödre végére teszi. Az eredménye megmondja, bekerült-e, ahogy a `HashSet<T>` `Add` metódusa (15.2).
+6. `Print()`: vödrönként egy sor, `string.Join` adja a neveket.
+7. A főprogram feltölti a halmazt, kiírja, négy nevet megkeres, végül mind a tizenkét név megkeresésének összehasonlításait összeadja.
+
+> **Jó tudni: ezért kell a `GetHashCode` az `Equals` mellé**
+>
+> <!-- pdf-breakable -->
+>
+> A 22.3 feladat szabálya az volt: aki felülírja az `Equals` metódust, írja felül a `GetHashCode` metódust is. Most már látszik, miért. A halmaz és a szótár **előbb a hasítókódból vödröt választ, és csak abban a vödörben hívja az `Equals` metódust.**
+>
+> ```csharp
+> HashSet<Seat> taken = [];
+> taken.Add(new Seat(3, 7));
+>
+> Seat wanted = new(3, 7);                                    // ugyanaz a hely, de másik objektum
+> Console.WriteLine(wanted.Equals(new Seat(3, 7)));           // az Equals szerint egyenlők
+> Console.WriteLine(taken.Contains(wanted));                  // megtalálja a halmaz?
+> Console.WriteLine(taken.Add(wanted));                       // felveszi még egyszer?
+> Console.WriteLine(taken.Count);
+> ```
+>
+> | A `Seat` osztályban | `Equals` | `Contains` | `Add` | `Count` |
+> |---|---|---|---|---|
+> | megvan az `Equals` és a `GetHashCode` is | `True` | `True` | `False` | 1 |
+> | csak az `Equals` van meg (`CS0659` figyelmeztetés) | `True` | `False` | `True` | 2 |
+>
+> - **A második sorban** a két `Seat` objektum az `Equals` szerint egyenlő, a hasítókódjuk mégis különbözik: az örökölt `GetHashCode` nem az adatokból számol. A halmaz ezért másik vödörben keresi a helyet, nem találja, és másodszor is felveszi.
+> - **A szabály:** ami egyenlő, annak a hasítókódja is legyen egyenlő. Fordítva nem kell: különböző elemeknek lehet azonos a kódjuk (ütközés).
+> - **A rekord és a tuple** (11.3, 5.4) hasítókódja magától az adatokból készül, ezért halmaz elemének és szótár kulcsának is jó.
+> - **A hasítókód nem azonosító.** Az `int` hasítókódja maga a szám (`382.GetHashCode()` értéke 382), a szövegé viszont **futásonként más**: az `"Anna".GetHashCode()` minden indításkor mást ad. Fájlba menteni, két futás között összehasonlítani nem szabad.
+> - **A kulcs ne változzon,** amíg a szótárban vagy a halmazban van: ha megváltozik a hasítókódja, rossz vödörben marad, és többé nem lehet megtalálni.
+>
+> *Más nyelvben:* a Python `dict` és `set` típusa is hasítótábla. A `hash("Anna")` ott is futásonként más szám, a `hash(382)` pedig 382.
+>
+> Bővebben: [Object.GetHashCode](https://learn.microsoft.com/dotnet/api/system.object.gethashcode)
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet: a tizenkét név megkeresése 20 összehasonlítás |
+| `BucketCount` értéke 1 | minden név egy vödörben van; a tizenkét keresés 78 összehasonlítás: ez már közönséges lista |
+| `BucketCount` értéke 100 | 13 összehasonlítás; a `Zoli` keresése 0, mert a 14. vödör üres |
+| A `Hash` a név hosszát adja vissza (`sum = name.Length;`) | a nyolc négybetűs név egy vödörbe kerül; 43 összehasonlítás, a `Nana` keresése 8. Rossz hasítófüggvénnyel a tábla alig jobb a listánál |
+| A 22.3 feladat `Device` osztályából kiveszed a `GetHashCode` metódust | ugyanaz történik, mint a doboz táblázatának második sorában |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki, melyik a legteltebb vödör, és hány üres vödör van. Próbáld ki 7, 10, 13 és 16 vödörrel.
+- `Remove(string name)`: törlés a halmazból. Melyik vödörből?
+- Készíts a halmazból szótárt: a vödrökben név–telefonszám párok álljanak (rekord vagy tuple), és legyen `Get(string name)` metódusa.
+- Jobb hasítófüggvény: a betűk helye is számítson, hogy az `Anna` és a `Nana` kódja különbözzön (például `sum = sum * 31 + c;`). Hogyan változik a 20 összehasonlítás?
+
+> **Háttér: vagdalt adat**
+>
+> A hasítás ötletét 1953 elején írta le Hans Peter Luhn, az IBM mérnöke, egy belső feljegyzésben. Azt javasolta, hogy az adatokat sorszámozott „vödrökbe” osszák, és a vödör sorszámát magából az adatból számolják ki: egy telefonszámnál például a számjegyeiből. Luhn 1896-ban született Németországban, a textiliparból érkezett, és csak negyvenes éveiben, 1941-ben került az IBM-hez. Az angol *hash* szó a konyhából jön: vagdalékot jelent, olyan ételt, amelyhez a hozzávalókat felaprítják és összekeverik. A hasítófüggvény is ezt teszi az adattal. Luhn nevét ma egy másik ötlete őrzi: a Luhn-algoritmus egy ellenőrző számjeggyel szűri ki az elgépelt számsorokat.
+
+---
+
+## 28.5 Bináris keresőfa
+
+**Cél:** számok tárolása **fában**. Minden csomópontnak legfeljebb két gyereke van: balra a nála kisebb, jobbra a nála nagyobb számok kerülnek. A program felépít egy fát tíz számból, kirajzolja, rendezve kiírja az elemeit, és megmutatja, milyen úton talál meg egy számot. A végén kiderül, mikor jó egy ilyen fa, és mikor romlik el.
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-56 cián; 12:1-45 cián; 14:1-8 cián; 21:1-47 cián; 24:1-24 cián -->
+```text
+A fa elfordítva (balra a gyökér): 10 elem, a magassága 4
+          80
+     70
+               65
+          60
+50
+               45
+          40
+               35
+     30
+          20
+Bejárás (bal részfa, csomópont, jobb részfa):
+20 30 35 40 45 50 60 65 70 80
+Keresés:
+  65: 50 -> 70 -> 60 -> 65  (megvan)
+  20: 50 -> 30 -> 20  (megvan)
+  50: 50  (megvan)
+  55: 50 -> 70 -> 60 -> nincs tovább  (nincs benne)
+  A 40 újra: az Add eredménye False, a fa mérete 10.
+
+Ugyanaz a tíz szám növekvő sorrendben beszúrva:
+  a magassága 10, a 80 útja: 20 -> 30 -> 35 -> 40 -> 45 -> 50 -> 60 -> 65 -> 70 -> 80
+
+Egymillió véletlen szám:
+  999 781 különböző elem, a fa magassága 57
+```
+
+> **Új elem: bináris keresőfa (binary search tree)**
+>
+> <!-- pdf-breakable -->
+>
+> A láncolt lista csomópontjának egy szomszédja volt. A **fa** (tree) csomópontjának több is lehet: ezek a **gyerekei**. A legfelső csomópont a **gyökér** (root), a gyerek nélküli csomópont a **levél** (leaf). A **bináris fában** minden csomópontnak legfeljebb két gyereke van: egy bal és egy jobb.
+>
+> A **keresőfa** szabálya: egy csomóponttól **balra csak nála kisebb, jobbra csak nála nagyobb** értékek állnak. Ez minden csomópontra igaz, ezért minden csomópont alatt egy-egy kisebb keresőfa lóg: a bal és a jobb **részfa**.
+>
+> ![Bináris keresőfa a feladat tíz számából, és a 65 megkeresése. Jobbra: ugyanez a tárolás növekvő sorrendű beszúrás után.](img/fig-28-search-tree.svg)
+>
+> ```csharp
+> class TreeNode
+> {
+>     public int Value { get; }
+>     public TreeNode Left { get; set; }      // a kisebb értékek részfája
+>     public TreeNode Right { get; set; }     // a nagyobb értékek részfája
+>
+>     public TreeNode(int value)
+>     {
+>         Value = value;
+>     }
+> }
+> ```
+>
+> - **Keresés:** a gyökértől indulsz. Ha a keresett érték kisebb, mint a csomópontban álló, balra lépsz, ha nagyobb, jobbra. Ha odaértél, megvan; ha nincs tovább út (`null`), nincs a fában. Ez a 27.2 feladat bináris keresése, csak a „felező elemet” nem index adja, hanem maga a fa.
+> - **Beszúrás:** ugyanez a séta. Ahol elfogy az út, oda kerül az új csomópont. A fa mindig a leveleinél nő.
+> - **Lépésszám:** egy keresés annyi csomópontot néz meg, ahány **szinten** áthalad. A fa **magassága** (a szintek száma) a legrosszabb eset. Ha a fa „bokros”, a magassága a log n-nel arányos: egymillió véletlen számnál a programban 57. Egy keresés tehát legfeljebb 57 csomópontot néz meg az egymillióból.
+> - **A fa alakja a beszúrás sorrendjétől függ.** Ha a számok növekvő sorrendben érkeznek, minden új elem jobbra kerül: a fából lánc lesz (az ábra jobb oldala), a keresés O(n). Ez ugyanaz a baj, mint a gyorsrendezés rossz támpontja (27.8).
+> - **Bejárás:** a „bal részfa, csomópont, jobb részfa” sorrend az elemeket **növekvő sorrendben** adja. Ezt rekurzióval a legegyszerűbb leírni: a részfa ugyanolyan fa, csak kisebb (27.6).
+>
+> ```csharp
+> private void WriteInOrderFrom(TreeNode node)
+> {
+>     if (node != null)
+>     {
+>         WriteInOrderFrom(node.Left);            // előbb minden kisebb
+>         Console.Write($"{node.Value} ");        // utána maga a csomópont
+>         WriteInOrderFrom(node.Right);           // végül minden nagyobb
+>     }
+> }
+> ```
+>
+> A metódus privát, a paramétere egy részfa gyökere. Kívülről a nyilvános `WriteInOrder()` indítja el a fa gyökerével.
+
+> **Jó tudni: a beépített rendezett halmaz (`SortedSet<T>`)**
+>
+> ```csharp
+> SortedSet<int> sorted = [50, 30, 70, 20, 40];
+> sorted.Add(35);
+>
+> Console.WriteLine(string.Join(" ", sorted));    // 20 30 35 40 50 70: a bejárás mindig rendezett
+> Console.WriteLine(sorted.Min);                  // 20
+> Console.WriteLine(sorted.Max);                  // 70
+> Console.WriteLine(sorted.Contains(40));         // True
+> Console.WriteLine(sorted.Add(40));              // False: halmaz, minden érték egyszer szerepel
+> ```
+>
+> - A `SortedSet<T>` olyan halmaz, amely az elemeit **rendezve** tartja: a bejárása mindig növekvő, a legkisebb és a legnagyobb eleme azonnal megvan (`Min`, `Max`).
+> - Belül **önkiegyensúlyozó** keresőfa: beszúráskor átrendezi magát, hogy ne nyúlhasson lánccá. Ezért a keresés, a beszúrás és a törlés akkor is O(log n), ha az elemek rendezve érkeznek.
+> - A párja a `SortedDictionary<TKey, TValue>`: szótár, amelynek a bejárása kulcs szerint rendezett.
+> - **Halmaz vagy rendezett halmaz?** A `HashSet<T>` gyorsabb (O(1)), de nincs sorrendje. A `SortedSet<T>` valamivel lassabb (O(log n)), cserébe mindig rendezett.
+
+**Működés:**
+
+1. A `TreeNode` osztály a doboz szerint. A `SearchTree` osztály mezője a gyökér (`private TreeNode root;`), tulajdonsága a `Count`.
+2. `Add(int value)`: séta a gyökértől két változóval (`parent`, `current`), ahogy a láncolt lista törlésénél (28.3). A ciklus addig megy, amíg van csomópont, és az nem a keresett érték. Ha a `current` végül `null`, az érték új: a `parent` bal vagy jobb gyereke lesz, üres fánál a gyökér. Az eredménye megmondja, bekerült-e.
+3. `Contains(int value)`: ugyanez a séta beszúrás nélkül; a `Path` tulajdonságba az érintett csomópontok kerülnek.
+4. `HeightOf(TreeNode node)`: rekurzív. Az üres fa magassága 0; egyébként 1 és a két részfa közül a magasabbik magassága.
+5. `WriteInOrderFrom(TreeNode node)`: a doboz szerint. `WriteSidewaysFrom(TreeNode node, int depth)`: ugyanez fordított sorrendben (jobb részfa, csomópont, bal részfa), a mélységgel arányos behúzással: így lesz a kimenet a fa elfordított képe.
+6. A három rekurzív metódus privát. A nyilvános `Height()`, `WriteInOrder()` és `WriteSideways()` csak elindítja a párját a gyökérrel.
+7. A főprogram a tíz számmal felépíti a fát, kiírja, keres benne; utána ugyanazt a tíz számot rendezve szúrja be egy másik fába (`numbers.Order()`); végül egymillió véletlen számmal mér (`new Random(28)`).
+
+> **Kapaszkodó: magasság és beszúrás**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> private int HeightOf(TreeNode node)
+> {
+>     int result = 0;                             // megállási feltétel: az üres fa magassága 0
+>     if (node != null)
+>     {
+>         result = 1 + Math.Max(HeightOf(node.Left), HeightOf(node.Right));
+>     }
+>     return result;
+> }
+> ```
+>
+> ```csharp
+> public bool Add(int value)
+> {
+>     TreeNode parent = null;
+>     TreeNode current = root;
+>     while (current != null && current.Value != value)
+>     {
+>         parent = current;
+>         current = value < current.Value ? current.Left : current.Right;
+>     }
+>     bool isNew = current == null;               // leértünk egy üres helyre: ide kerül
+>     if (isNew)
+>     {
+>         TreeNode node = new(value);
+>         if (parent == null)
+>         {
+>             root = node;                        // az első elem a gyökér
+>         }
+>         else if (value < parent.Value)
+>         {
+>             parent.Left = node;
+>         }
+>         else
+>         {
+>             parent.Right = node;
+>         }
+>         Count++;
+>     }
+>     return isNew;
+> }
+> ```
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet: a tízelemű fa magassága 4, rendezett beszúrással 10 |
+| A `WriteInOrderFrom` metódusban felcseréled a két rekurzív hívást | a bejárás csökkenő sorrendet ad: `80 70 65 60 50 45 40 35 30 20` |
+| Az `Add` mindkét `<` jelét `>` jelre cseréled, a `Contains` marad | a fa tükörképe épül fel; a `Contains` csak a gyökeret (50) találja meg, mert rossz irányba indul |
+| A második fába 20 000 számot szúrsz be növekvő sorrendben (1, 2, 3, …) | a magasság 20 000, a felépítés körülbelül egy másodperc; a `SortedSet<int>` ugyanezt néhány ezredmásodperc alatt végzi el |
+| Ugyanez 100 000 számmal | a felépítés fél percnél tovább tart, a magasság kiszámítása pedig leállítja a programot: `Stack overflow` (27.6). A lánccá nyúlt fában a rekurzió is túl mélyre megy |
+
+**Továbbfejlesztési lehetőségek:**
+
+- `Min()` és `Max()`: a legkisebb elem a „mindig balra”, a legnagyobb a „mindig jobbra” út végén van. Ciklussal vagy rekurzióval?
+- `CountLeaves()`: hány levele van a fának? (Rekurzívan: az üres fának 0, a gyerek nélküli csomópontnak 1.)
+- Tárolj a fában szavakat (`string`, összehasonlítás: `CompareTo`, 24.1). A bejárás ábécérendet ad.
+- Mérd meg az egymillió elemű fán, átlagosan hány csomópontot érint egy keresés (a `Path` helyett számláló kell).
+
+---
+
+## 28.6 Mappa mérete
+
+**Cél:** a fájlrendszer is fa: a mappában fájlok és újabb mappák vannak, azokban megint fájlok és mappák. A program létrehoz egy kis mintamappát, kiírja a fáját, és megmondja minden mappa méretét a benne lévő almappákkal együtt. Egy mappa mérete a saját fájljainak és az almappái **méretének** összege: a feladat önmagára hivatkozik, ezért rekurzió kell hozzá.
+
+**Minta kimenet:**
+
+<!-- színek: 1:1-13 cián; 13:1-29 sárga -->
+```text
+A mappa fája:
+[sample]  21 518 bájt
+    todo.txt  240 bájt
+    [music]  310 bájt
+        playlist.txt  310 bájt
+    [school]  20 968 bájt
+        timetable.txt  1 300 bájt
+        [history]  5 120 bájt
+            outline.txt  5 120 bájt
+        [programming]  14 548 bájt
+            notes.txt  12 500 bájt
+            Program.cs  2 048 bájt
+Összesen 6 fájl, 21 518 bájt.
+```
+
+> **Új elem: mappák kezelése (`Directory`, `Path`, `FileInfo`)**
+>
+> | Kifejezés | Mit ad? |
+> |---|---|
+> | `Directory.GetFiles(path)` | a mappa fájljainak elérési útja, tömbben |
+> | `Directory.GetDirectories(path)` | a mappa almappáinak elérési útja, tömbben |
+> | `new FileInfo(file).Length` | a fájl mérete bájtban (`long`) |
+> | `Path.GetFileName(path)` | az elérési út utolsó része: a fájl vagy a mappa neve |
+> | `Path.Combine("sample", "music")` | elérési út a részekből, a rendszer elválasztó jelével |
+> | `Directory.CreateDirectory(path)` | létrehozza a mappát (a hiányzó szülőmappákkal együtt) |
+>
+> - Mindegyik a `System.IO` névtérben van, ahogy a `File` (9.1); külön `using` nem kell hozzá.
+> - A két lista sorrendjét a rendszer adja; ha számít a sorrend, rendezd: `Directory.GetFiles(path).Order()`.
+> - Ha a mappa nem létezik, `DirectoryNotFoundException`, ha nincs jogod olvasni, `UnauthorizedAccessException` a hiba (10. fejezet).
+
+> **Kapaszkodó: a rekurzív összegzés és a mintamappa**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> static long FolderSize(string path)
+> {
+>     long size = 0;
+>     foreach (string file in Directory.GetFiles(path))
+>     {
+>         size += new FileInfo(file).Length;          // a mappa saját fájljai
+>     }
+>     foreach (string folder in Directory.GetDirectories(path))
+>     {
+>         size += FolderSize(folder);                 // az almappák mérete: ugyanez a feladat kicsiben
+>     }
+>     return size;
+> }
+> ```
+>
+> - **Megállási feltétel:** nincs külön `if`. Az a mappa, amelyben nincs almappa, nem indít újabb hívást: a második ciklus egyszer sem fut le.
+>
+> ```csharp
+> static void CreateSample(string root)
+> {
+>     Directory.CreateDirectory(Path.Combine(root, "school", "programming"));
+>     Directory.CreateDirectory(Path.Combine(root, "school", "history"));
+>     Directory.CreateDirectory(Path.Combine(root, "music"));
+>     File.WriteAllText(Path.Combine(root, "todo.txt"), new string('x', 240));
+>     File.WriteAllText(Path.Combine(root, "school", "timetable.txt"), new string('x', 1_300));
+>     File.WriteAllText(Path.Combine(root, "school", "programming", "notes.txt"), new string('x', 12_500));
+>     File.WriteAllText(Path.Combine(root, "school", "programming", "Program.cs"), new string('x', 2_048));
+>     File.WriteAllText(Path.Combine(root, "school", "history", "outline.txt"), new string('x', 5_120));
+>     File.WriteAllText(Path.Combine(root, "music", "playlist.txt"), new string('x', 310));
+> }
+> ```
+
+**Működés:**
+
+1. A mintamappát a `CreateSample` hozza létre a program mellett (a `bin` mappa mélyén). A fájlok tartalma `x` betűk sora, így a méretük pontosan annyi bájt, ahány betű.
+2. `FolderSize(string path)`: a doboz szerint.
+3. `CountFiles(string path)`: ugyanez a minta darabszámmal: a mappa fájljainak száma és az almappák `CountFiles` értékei.
+4. `WriteTree(string path, int depth)`: kiírja a mappa nevét és méretét, alá a fájljait, utána minden almappára meghívja önmagát eggyel nagyobb mélységgel. A behúzás `new string(' ', 4 * depth)`, ahogy a 27.6 feladat nyomkövetésében.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a fenti kimenet: 6 fájl, 21 518 bájt |
+| Kézzel egy új fájlt teszel a `sample/music` mappába | a `music`, a `sample` és az összesítő sor mérete nő, a `school` ágé nem |
+| `Root` értéke egy nem létező mappa neve, és a `CreateSample` hívását megjegyzésbe teszed | `DirectoryNotFoundException` |
+| Megszámolod, hányszor fut le a `FolderSize` a fa kiírása közben | az öt mappára 11 hívás jut: a `WriteTree` minden mappánál újraszámolja az alatta lévőket is (ez a 27.7 feladat tanulsága) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Futtasd a programot egy saját mappádon (például a jegyzet `data` mappáján vagy egy projektmappán). Ha jogosultsági hibát kapsz, kapd el (`try`–`catch`), és a mappát hagyd ki.
+- A legnagyobb fájl: rekurzív metódus, amely a mappa fájának legnagyobb fájlját adja vissza (név és méret, tuple).
+- A `WriteTree` ne számoljon kétszer: a metódus adja vissza a méretet, és a mappa sorát az almappák után írja ki. Miben változik a kimenet sorrendje?
+
+---
+
+## 28.7 Melyiket mikor?
+
+**Cél:** záró feladat. Négy gyűjtemény (lista, láncolt lista, halmaz, rendezett halmaz) ugyanazt az öt műveletet végzi el ugyanazon a százezer számon, a program pedig megméri, melyiknek mennyi idő kell hozzá. A kész táblázatból kiolvasható, amit a fejezet állít: nincs „legjobb” adatszerkezet, csak a feladathoz illő.
+
+**Minta kimenet** (az idők gépenként és futásonként mások; a nagyságrendek a fontosak):
+
+<!-- színek: 1:1-55 cián; 2:1-75 cián -->
+```text
+100 000 elem, 2 000 ismétlés; az idők ezredmásodpercben
+Művelet                                List  LinkedList  HashSet  SortedSet
+Feltöltés (a végére)                    0,7         4,2     14,8       86,9
+Feltöltés (mindig az elejére)         373,4         4,5        –          –
+Keresés (2 000 szám)                   36,8       412,1      1,9        3,2
+Elérés sorszám szerint (2 000)          0,1       310,8        –          –
+A legkisebb kivétele (2 000)           80,6      1107,5   1907,6        4,0
+Ellenőrzés: találatok: 198, 198, 198, 198; az összegek egyeznek: True; a legkisebb megmaradt elem: 20 000.
+```
+
+> **Jó tudni: mit mutat a táblázat?**
+>
+> <!-- pdf-breakable -->
+>
+> - **Feltöltés a végére:** mind a négy gyors. A rendezett halmaz a leglassabb, mert minden elemnek megkeresi a helyét a fában (elemenként O(log n)).
+> - **Feltöltés az elejére:** a lista minden beszúrásnál hátrébb lépteti az összes elemét (összesen O(n²)), a láncolt lista két hivatkozást állít át. A két halmaznak nincs „eleje”: ilyen műveletük nincs.
+> - **Keresés:** a lista és a láncolt lista végiglépked az elemeken (O(n)), a halmaz kiszámolja a helyet (O(1)), a rendezett halmaz a fában ereszkedik le (O(log n)). A láncolt lista a listánál is jóval lassabb: a csomópontjai szétszórva állnak a memóriában, a lista elemei egymás mellett.
+> - **Elérés sorszám szerint:** a listában ez egyetlen lépés. A láncolt listában az `ElementAt` az elejéről lépked a kért helyig.
+> - **A legkisebb kivétele:** a rendezett halmazban a legkisebb elem mindig kéznél van. A másik háromban minden alkalommal az egész gyűjteményt át kell nézni.
+>
+> | Ha ez a leggyakoribb kérdés… | …ezt válaszd | Miért? |
+> |---|---|---|
+> | „Add ide az 5. elemet!”, bejárás sorban | `List<T>` (fix méretnél tömb) | sorszám szerinti elérés: O(1) |
+> | „Benne van-e?”, „Volt már ilyen?” | `HashSet<T>` | keresés: jellemzően O(1) |
+> | „Mi tartozik ehhez a kulcshoz?” | `Dictionary<TKey, TValue>` | kulcs szerinti elérés: jellemzően O(1) |
+> | „Melyik a következő?” (érkezési sorrendben) | `Queue<T>` | be a végén, ki az elején: O(1) |
+> | „Mi volt az utolsó?” (visszavonás, visszalépés) | `Stack<T>` | be és ki a tetején: O(1) |
+> | „Melyik a legkisebb?”, bejárás mindig rendezve | `SortedSet<T>`, `SortedDictionary<TKey, TValue>` | keresés, beszúrás, törlés: O(log n) |
+> | sok beszúrás és törlés a sorozat elején, közepén | `LinkedList<T>` | beszúrás, törlés ismert csomópontnál: O(1) |
+
+**Működés:**
+
+1. Két konstans: `Count` (100 000 elem) és `Repeat` (2 000 ismétlés). A számok a 0, 10, 20, … sorozat összekeverve (`random.Shuffle`, 27.1), a keresett értékek véletlen számok 0 és `Count * 10` között: nagyjából minden tizedik szerepel a sorozatban.
+2. Egy mérés mindig ugyanaz a három lépés: `watch.Restart();`, a művelet ciklusban, utána az idő kiolvasása: `watch.Elapsed.TotalMilliseconds` (27.1). A sorszám szerinti elérés `Step` lépésközzel halad végig a sorozaton (`Count / Repeat`).
+3. Egy táblázatsor négy mérés eredménye. A sort a `WriteRow` metódus írja ki; ha egy szerkezetnek nincs ilyen művelete, a helyére negatív szám kerül, ebből a `Cell` metódus gondolatjelet készít.
+4. A keresésnél mind a négy szerkezet megszámolja a találatait; a négy számnak egyeznie kell, ezt az utolsó sor mutatja meg.
+5. A legkisebb elem kivétele a listánál, a láncolt listánál és a halmaznál `Remove(x.Min())`, a rendezett halmaznál `sorted.Remove(sorted.Min)`: ott a `Min` tulajdonság, nem LINQ-metódus.
+
+> **Kapaszkodó: egy táblázatsor és a kiírása**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> // 2. beszúrás az elejére
+> watch.Restart();
+> List<int> frontList = [];
+> foreach (int number in numbers) { frontList.Insert(0, number); }
+> listTime = watch.Elapsed.TotalMilliseconds;
+>
+> watch.Restart();
+> LinkedList<int> frontLinked = new();
+> foreach (int number in numbers) { frontLinked.AddFirst(number); }
+> linkedTime = watch.Elapsed.TotalMilliseconds;
+> WriteRow("Feltöltés (mindig az elejére)", listTime, linkedTime, -1, -1);
+> ```
+>
+> ```csharp
+> static void WriteRow(string operation, double list, double linked, double set, double sorted)
+> {
+>     Console.WriteLine($"{operation,-34}{Cell(list),9}{Cell(linked),12}{Cell(set),9}{Cell(sorted),11}");
+> }
+>
+> static string Cell(double time)
+> {
+>     return time < 0 ? "–" : $"{time:F1}";       // negatív érték: a szerkezetnek nincs ilyen művelete
+> }
+> ```
+>
+> A mérő ciklusok itt kivételesen egy sorban állnak, hogy a tizenhárom mérés áttekinthető maradjon.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A fenti program | a minta nagyságrendjei; az utolsó sorban négy egyforma találatszám (198) és `True` |
+| `Count` értéke 200 000 | az elejére beszúró lista ideje nagyjából négyszeres, a láncolt listáé kétszeres; a halmaz keresési ideje alig változik; a találatok száma 230 |
+| `Repeat` értéke 4 000 | a két feltöltés ideje nem változik, a másik három sor ideje nagyjából megduplázódik; a találatok száma 387 |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Ötödik oszlop: `Queue<int>`. Melyik sorokba kerül gondolatjel?
+- Hatodik művelet: törlés érték szerint (`Remove(x)`) kétezer véletlen értékkel. Melyik szerkezet nyer, és miért?
+- Mérd meg a memóriát is, ahogy a 27.1 feladat továbbfejlesztésében. Egymillió `int` a tömbben 4 MB; mennyi a láncolt listában, a halmazban és a rendezett halmazban?
+
+## Összefoglalás
+
+- **Verem (`Stack<T>`):** csak a teteje érhető el; `Push`, `Pop`, `Peek`. Ami utoljára került be, az jön ki először. Jellemző feladata a visszavonás, a visszalépés és a párba állítás (zárójelek).
+- **Sor (`Queue<T>`):** a végére áll az új elem, az elejéről megy ki; `Enqueue`, `Dequeue`, `Peek`. Aki előbb érkezett, az megy előbb.
+- **Láncolt lista:** csomópontokból áll, mindegyik tárolja az adatot és egy hivatkozást a következőre. A beszúrás és a törlés két hivatkozás átállítása (O(1)), a keresés és a sorszám szerinti elérés lépkedés (O(n)). A beépített `LinkedList<T>` kétirányú.
+- **Hasítótábla:** a hasítófüggvény az adatból számot készít, a szám megadja a vödröt, a keresés csak abban az egy vödörben folyik: jellemzően O(1). Erre épül a `Dictionary<TKey, TValue>` és a `HashSet<T>`. Ami egyenlő, annak a hasítókódja is egyenlő: ezért jár együtt az `Equals` és a `GetHashCode`.
+- **Bináris keresőfa:** balra a kisebb, jobbra a nagyobb értékek. A keresés és a beszúrás lépésszáma a fa magasságával arányos: kiegyensúlyozott fában O(log n), lánccá nyúlt fában O(n). A „bal, csomópont, jobb” bejárás rendezett sorrendet ad. A beépített `SortedSet<T>` kiegyensúlyozza magát.
+- **Fa a fájlrendszerben:** a mappa mérete a saját fájljainak és az almappái méretének összege; rekurzióval néhány sor.
+- **Memória:** a tömb és a lista szinte csak az adatot tárolja. A láncolt lista, a halmaz és a fa elemenként többletet is: egymillió `int` tömbben 4 MB, halmazban körülbelül 22 MB, rendezett halmazban körülbelül 40 MB, láncolt listában körülbelül 48 MB.
+
+| Adatszerkezet | Elérés sorszám szerint | Keresés | Beszúrás, törlés | Sorrend |
+|---|---|---|---|---|
+| tömb (`T[]`) | O(1) | O(n); rendezve O(log n) | nincs: a mérete rögzített | a beírás sorrendje |
+| lista (`List<T>`) | O(1) | O(n); rendezve O(log n) | a végén jellemzően O(1), máshol O(n) | a beírás sorrendje |
+| láncolt lista (`LinkedList<T>`) | O(n) | O(n) | ismert csomópontnál O(1) | a beírás sorrendje |
+| verem (`Stack<T>`) | nincs | O(n) | csak a tetején: O(1) | a legújabb elöl |
+| sor (`Queue<T>`) | nincs | O(n) | be a végén, ki az elején: O(1) | a legrégebbi elöl |
+| halmaz, szótár (`HashSet<T>`, `Dictionary<TKey, TValue>`) | nincs | jellemzően O(1) | jellemzően O(1) | nincs |
+| rendezett halmaz (`SortedSet<T>`) | nincs | O(log n) | O(log n) | mindig rendezett |
+
+A fejezet öt beépített gyűjteménye egy programban:
+
+```csharp
+#nullable disable
+int[] numbers = [42, 7, 19, 7, 73, 42, 5];
+
+Stack<int> stack = new();
+Queue<int> queue = new();
+LinkedList<int> linked = new();
+HashSet<int> set = [];
+SortedSet<int> sorted = [];
+foreach (int number in numbers)
+{
+    stack.Push(number);             // a tetejére
+    queue.Enqueue(number);          // a végére
+    linked.AddFirst(number);        // az elejére
+    set.Add(number);                // ha még nincs benne
+    sorted.Add(number);             // ha még nincs benne, a helyére
+}
+
+Console.WriteLine($"Verem (felülről):  {string.Join(" ", stack)}");
+Console.WriteLine($"Sor (elölről):     {string.Join(" ", queue)}");
+Console.WriteLine($"Láncolt lista:     {string.Join(" ", linked)}");
+Console.WriteLine($"Halmaz:            {set.Count} különböző elem; a 19 benne van: {set.Contains(19)}");
+Console.WriteLine($"Rendezett halmaz:  {string.Join(" ", sorted)}");
+Console.WriteLine($"Pop: {stack.Pop()}, Dequeue: {queue.Dequeue()}, Min: {sorted.Min}, Last: {linked.Last.Value}");
+```
+
+A kimenete:
+
+```text
+Verem (felülről):  5 42 73 7 19 7 42
+Sor (elölről):     42 7 19 7 73 42 5
+Láncolt lista:     5 42 73 7 19 7 42
+Halmaz:            5 különböző elem; a 19 benne van: True
+Rendezett halmaz:  5 7 19 42 73
+Pop: 5, Dequeue: 42, Min: 5, Last: 42
+```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd!
+
+**1.** Verem és sor: ugyanazt a négy számot kapják.
+
+```csharp
+Stack<int> stack = new();
+Queue<int> queue = new();
+for (int i = 1; i <= 4; i++)
+{
+    stack.Push(i * 10);
+    queue.Enqueue(i * 10);
+}
+
+Console.WriteLine($"A: {stack.Pop()} {queue.Dequeue()}");
+Console.WriteLine($"B: {stack.Peek()} {queue.Peek()}");
+stack.Push(queue.Dequeue());
+queue.Enqueue(stack.Pop());
+Console.WriteLine($"C: {string.Join(" ", stack)}");
+Console.WriteLine($"D: {string.Join(" ", queue)}");
+Console.WriteLine($"E: {stack.Count + queue.Count}");
+
+Stack<char> letters = new();
+foreach (char c in "verem")
+{
+    letters.Push(c);
+}
+string word = "";
+while (letters.Count > 0)
+{
+    word += letters.Pop();
+}
+Console.WriteLine($"F: {word}");
+```
+
+**2.** Három csomópont, öt lánc. A `Chain` metódus a megadott csomóponttól a lánc végéig írja ki az értékeket. Rajzold le a csomópontokat és a hivatkozásokat!
+
+```csharp
+Node a = new(1);
+Node b = new(2);
+Node c = new(3);
+a.Next = b;
+b.Next = c;
+Console.WriteLine($"A: {Chain(a)}");
+
+a.Next = c;
+Console.WriteLine($"B: {Chain(a)}");
+
+b.Next = a;
+Console.WriteLine($"C: {Chain(b)}");
+
+c.Next = new Node(4);
+Console.WriteLine($"D: {Chain(a)}");
+Console.WriteLine($"E: {Chain(b)}");
+
+static string Chain(Node first)
+{
+    string text = "";
+    Node current = first;
+    while (current != null)
+    {
+        text += $"{current.Value} ";
+        current = current.Next;
+    }
+    return text;
+}
+
+class Node
+{
+    public int Value { get; }
+    public Node Next { get; set; }
+
+    public Node(int value)
+    {
+        Value = value;
+    }
+}
+```
+
+**3.** Vödrök és halmazok. Az első öt sor a vödrök tartalma. A kiírás után válaszolj: melyik vödörben keresné a program a 47-et, és hány összehasonlítással derülne ki, hogy nincs benne?
+
+```csharp
+int[] keys = [12, 25, 37, 40, 52, 65];
+List<int>[] buckets = new List<int>[5];
+for (int i = 0; i < buckets.Length; i++)
+{
+    buckets[i] = [];
+}
+foreach (int key in keys)
+{
+    buckets[key % 5].Add(key);
+}
+for (int i = 0; i < buckets.Length; i++)
+{
+    Console.WriteLine($"{i}: {string.Join(" ", buckets[i])}");
+}
+
+HashSet<string> seen = [];
+string[] words = ["alma", "Alma", "alma", "körte", "alma "];
+int added = 0;
+foreach (string word in words)
+{
+    if (seen.Add(word))
+    {
+        added++;
+    }
+}
+Console.WriteLine($"A: {added}");
+
+SortedSet<int> sorted = [5, 3, 9, 3, 1];
+sorted.Remove(sorted.Min);
+sorted.Add(4);
+Console.WriteLine($"B: {string.Join(" ", sorted)}");
+Console.WriteLine($"C: {sorted.Count} {sorted.Max}");
+```
+
+**4.** A 28.5 feladat `SearchTree` osztályával. Előbb rajzold le a fát!
+
+```csharp
+int[] numbers = [40, 20, 60, 10, 30, 50, 70, 25];
+SearchTree tree = new();
+foreach (int number in numbers)
+{
+    tree.Add(number);
+}
+
+Console.WriteLine($"A: {tree.Height()}");
+tree.Contains(25);
+Console.WriteLine($"B: {tree.Path}");
+tree.Contains(55);
+Console.WriteLine($"C: {tree.Path}");
+Console.Write("D: ");
+tree.WriteInOrder();
+Console.WriteLine($"E: {tree.Add(30)} {tree.Add(35)} {tree.Count} {tree.Height()}");
+```
+
+## Kapott program: előzmények
+
+A `ch28-screen-history.cs` fájl a jegyzet `given-programs` mappájában van. A program egy alkalmazás képernyői között lépked: a műveletek tömbjében egy név az adott képernyő megnyitását jelenti, a `vissza` a visszalépés gombját. Jól működik, de az előzményeket listában tartja, pedig van erre való gyűjtemény.
+
+```csharp
+#nullable disable
+// egy alkalmazás képernyői: a szöveg egy képernyő megnyitása, a "vissza" a visszalépés gombja
+string[] actions =
+[
+    "Hírek", "Sport", "Tabella", "vissza", "Időjárás", "vissza", "vissza",
+    "Menetrend", "Hírek", "vissza", "vissza", "vissza", "vissza",
+];
+
+List<string> history = [];                  // a korábbi képernyők
+string current = "Kezdőlap";
+Console.WriteLine($"{"Művelet",-10} {"Képernyő",-10} Előzmények");
+foreach (string action in actions)
+{
+    if (action != "vissza")
+    {
+        history.Add(current);               // ahonnan elindulunk, az előzmény lesz
+        current = action;
+    }
+    else if (history.Count > 0)
+    {
+        current = history[history.Count - 1];
+        history.RemoveAt(history.Count - 1);
+    }
+    Console.WriteLine($"{action,-10} {current,-10} {string.Join(" | ", history)}");
+}
+Console.WriteLine($"A végén: {current}, az előzmények száma: {history.Count}.");
+```
+
+**Előbb értsd meg:**
+
+1. Miért a `current` kerül az előzmények közé, és nem az új képernyő neve?
+2. Mi történik, ha a `vissza` akkor érkezik, amikor már nincs előzmény? Melyik sor gondoskodik erről?
+3. A lista melyik végén dolgozik a program? Melyik gyűjtemény viselkedik pontosan így?
+
+**Módosítsd:**
+
+1. Cseréld a listát veremre (`Stack<string>`). A kiírásban az előzmények sorrendje maradjon a régi (a verem bejárása felülről indul; a `Reverse()` megfordítja).
+2. Legyen `előre` művelet is: ami után visszaléptél, oda előre lehessen lépni. Ehhez egy második verem kell. Új képernyő megnyitása után az „előre” verem kiürül (`Clear()`).
+3. A program a végén írja ki, hányféle képernyőt nyitottak meg (halmaz).
+4. Írja ki azt is, melyik képernyőt nyitották meg a legtöbbször (szótár, 6.7).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | az utolsó sor: `A végén: Kezdőlap, az előzmények száma: 0.`; az utolsó két `vissza` már nem változtat semmin |
+| Az 1. módosítás | a kimenet betűre ugyanaz, mint az eredetié |
+| A 2. módosítás, a műveletek elején: `Hírek`, `Sport`, `Tabella`, `vissza`, `előre` | az ötödik művelet után újra a `Tabella` látszik, az „előre” verem üres |
+| A 3. és a 4. módosítás az eredeti műveletsorral | 5 féle képernyő; a legtöbbször megnyitott a `Hírek` (2 alkalom) |
+
+## Gyakorló feladatok
+
+1. **Melyik gyűjtemény?** Papíron oldd meg. Melyik gyűjteményt választanád, és miért? (a) A nyomtatóra küldött dokumentumok várakoznak. (b) A rajzprogram „visszavonás” gombja. (c) Egy parkolóház rendszámai: bent van-e most ez az autó? (d) Telefonkönyv: névhez telefonszám. (e) Egy verseny élő ranglistája, mindig pontszám szerint rendezve. (f) Egy osztály névsora, amelyet sorszám szerint is el kell érni. (g) Lejátszási lista, amelynek a közepére gyakran szúrnak be dalt.
+2. **Számolás zárójelek nélkül.** A `3 4 + 2 *` írásmódban a műveleti jel a két szám **után** áll (a jelentése: (3 + 4) · 2). Kiértékelés veremmel: a szám a verembe kerül; műveleti jelnél a két felső számot kiveszed, elvégzed a műveletet, az eredményt visszateszed. Írd meg az `Evaluate(string line)` metódust (a részeket szóköz választja el, a négy alapművelet kell, egész számokkal). Próbáld ki: `5 1 2 + 4 * + 3 -` (az eredmény 14). Mi a jele annak, hogy a sor hibás?
+3. **Palindrom veremmel és sorral.** A szöveg betűit tedd egy verembe és egy sorba is (a szóközt és az írásjeleket hagyd ki, a betűket kisbetűsítsd). Vedd ki őket párosával: ha minden pár egyezik, a szöveg visszafelé is ugyanaz. Próbáld ki: `Géza, kék az ég`. Miért működik?
+4. **Kiszámoló.** Hét gyerek áll körben: Anna, Bence, Csilla, Dani, Emma, Feri, Gabi. Minden harmadik kiesik, a számolás a következőnél folytatódik. Ki marad a végén? Sorral: aki nem esik ki, azt kiveszed az elejéről, és a végére állítod. Írd ki körönként, ki esik ki.
+5. **A láncolt lista három új metódusa.** A 28.3 feladat `Playlist` osztályába írd meg: `IndexOf(string title)` (ha nincs ilyen dal, −1), `GetAt(int index)` (rossz sorszámnál kivétel, 10.3), és `Reverse()`, amely új csomópontok létrehozása nélkül megfordítja a listát. Ellenőrizd, hogy a megfordítás után az `AddLast` jó helyre szúr be.
+6. **Anagrammák.** Két szó anagramma, ha ugyanazokból a betűkből áll (`alma`, `lama`). Csoportosítsd egy szólista szavait úgy, hogy az anagrammák egy csoportba kerüljenek. A kulcs a szó betűi sorba rakva (`ToCharArray`, `Array.Sort`, `new string(letters)`), az érték a szavak listája. Miért jó itt a szótár?
+7. **Rekurzió a fán.** A 28.5 feladat fájához írj három rekurzív metódust: az elemek összege; hány csomópontnak van pontosan egy gyereke; hány elem kisebb egy megadott számnál. A feladat tíz számával az összeg 495, egy gyereke egyetlen csomópontnak van (a 60-nak), és öt elem kisebb 50-nél. A harmadik metódusnak mikor nem kell bejárnia a jobb részfát?
+8. **Fájltípusok.** A 28.6 feladat mintájára járd be rekurzívan a mintamappát, és számold meg kiterjesztésenként (`Path.GetExtension`), hány fájl van, és mennyi a méretük összesen. Az eredmény két szótárba kerül, amelyeket a rekurzív metódus paraméterként kap meg.
+9. **Sor listával?** Mérd meg: 200 000 számot teszel egy listába, majd egyenként kiveszed őket az elejéről (`RemoveAt(0)`). Ugyanez sorral (`Enqueue`, `Dequeue`). Hányszoros a különbség, és melyik nagy O írja le a két megoldást?
+10. **Keresd meg!** Nézd meg a Microsoft Learn [PriorityQueue](https://learn.microsoft.com/dotnet/api/system.collections.generic.priorityqueue-2) oldalát. Mit ad meg az `Enqueue` két paramétere? Melyik elem jön ki először a `Dequeue` hívásra? Miben más, mint a 28.2 feladat sora, és melyik továbbfejlesztéséhez volna jó?
+
+> **Vizsgaszemmel.** A programtanterv ennél a témakörnél név szerint említi a tömböt, a láncolt listát, a vermet, a fát és a hasítótáblát (hash map), a memóriaigényükkel és a műveleteik idejével együtt. A vizsga gyakorlati feladataiban jellemzően listával, szótárral és halmazzal dolgozol; a többi szerkezetnek a lényegét kell tudnod.
+>
+> - **„Volt már ilyen?” halmaz, „mi tartozik hozzá?” szótár.** Ha egy ciklus belsejében egy lista `Contains` vagy `IndexOf` metódusát hívod, gondold végig, nem halmaz vagy szótár kell-e (27.3).
+> - **Tudd egy-egy mondatban:** miben más a verem és a sor; miért gyors a szótár kulcs szerinti keresése; mit ad a keresőfa bejárása; mi a láncolt lista előnye és hátránya a listához képest.
+> - **Saját osztály halmazban vagy szótár kulcsaként:** `Equals` és `GetHashCode` együtt, vagy rekord.
+> - **A szótár és a halmaz bejárásának sorrendjére ne építs.** Ha sorrend kell, rendezd az eredményt (`OrderBy`), vagy használj rendezett gyűjteményt.
 
 <!-- pdf-page-break -->
 

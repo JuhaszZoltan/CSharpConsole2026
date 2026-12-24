@@ -31,6 +31,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch25-taxi-meter.cs` | 25 – taxióra (az eredménye a pontos időtől is függ) | – | – |
 | `ch26-high-scores.cs` | 26 – pontszámtábla (a projektbe a `Microsoft.Data.Sqlite` NuGet-csomag kell; a `scores.db` adatbázist a program hozza létre) | – | – |
 | `ch27-common-customers.cs` | 27 – közös törzsvásárlók (két húszezer elemű tömb közös elemei; a futása néhány tized másodperc) | – | – |
+| `ch28-screen-history.cs` | 28 – előzmények (egy alkalmazás képernyői között lépked; az előzményeket listában tartja) | – | – |
 | `ch29-unfinished.cs` | 29 – félbemaradt megoldás (szándékosan nem fordul le) | `used-cars.csv` | `UsedCar` (a fájl végén) |
 | `chA-bouncing-ball.cs` | Kiegészítő A – pattogó labda | – | – |
 
