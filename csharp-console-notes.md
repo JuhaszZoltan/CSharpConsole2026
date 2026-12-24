@@ -18097,7 +18097,7 @@ A lovag sem gyógyítható sebzéssel: amount
 > ```
 >
 > - **Lecserélni vagy kiegészíteni.** A felülíró metódus vagy teljesen lecseréli az ősét (a 22.1 teherautója: a díja nem az alapdíjra épül), vagy a `base.TakeDamage(…)` hívással lefuttatja az ős változatát, és előtte vagy utána hozzáteszi a sajátját.
-> - **Az ős szabályai megmaradnak.** A `Health` értékét a leszármazott nem írhatja (`private set`, 21.2), az életerő csak az ős `TakeDamage` metódusán át csökkenhet. Ezért a lovagot sem lehet negatív sebzéssel gyógyítani, és az elesett troll sem gyógyul vissza.
+> - **Az ős szabályai megmaradnak.** A `Health` értékét a leszármazott nem írhatja (`private set`, 21.2), az életerő csak az ős `TakeDamage` metódusán át csökkenhet. Ezért a lovagot sem lehet negatív sebzéssel gyógyítani, és az elesett troll sem gyógyul vissza. A lovagnál ez azért igaz, mert a felezés nem változtat az előjelen. Ha a leszármazott átalakítva adja tovább a paramétert (például díjat ad hozzá), az eredeti értéket neki kell ellenőriznie: így tesz az összefoglaló program díjas számlája.
 > - **Mit kellett az ősben átírni?** Egyetlen szót: a `Character` osztály `TakeDamage` metódusa `virtual` lett. A `Warrior` és a `Mage` nem változott.
 > - **A `base.` a legközelebbi őstől indul.** A `Knight` őse a `Warrior`; az nem írta felül a `TakeDamage` metódust, ezért a hívás a `Character` változatáig jut.
 > - **A harcos kódja sem változott,** mégis másképp hat: a `Warrior.Attack` a célpont `TakeDamage` metódusát hívja, és a célponttól függ, melyik változat fut le.
@@ -18168,7 +18168,7 @@ A lovag sem gyógyítható sebzéssel: amount
 > - **A paraméter típusa `object`,** mert az eredetié is az; más paraméterrel nem felülírás volna (`CS0115`). Az `obj is Device other` egy lépésben vizsgál és alakít át (21.4). Ha a másik objektum nem eszköz, vagy `null`, az eredmény `false`.
 > - **Egyszer írod meg, minden leszármazott megkapja:** a számítógép, a laptop és a projektor is leltári szám szerint egyenlő.
 > - **Kik hívják?** A lista `Contains`, `IndexOf` és `Remove` metódusa (11.2), a `Distinct`, az `Except`, az `Intersect` és a `Union` (15. fejezet), a szótár és a halmaz.
-> - **A `GetHashCode` az `Equals` párja: a kettőt mindig együtt írd felül.** Egy számot ad az objektumról, és a szabálya ennyi: ami egyenlő, annak a száma is egyenlő. A `Distinct`, az `Except`, a szótár és a halmaz előbb ezt a számot nézi, és csak egyezésnél hívja az `Equals` metódust. Ha a pár hiányzik, a fordító figyelmeztet (`CS0659`), és ezek a műveletek hibás eredményt adnak. A recept: annak az adatnak a `GetHashCode` értékét add vissza, amely szerint az `Equals` hasonlít; több adatnál `HashCode.Combine(X, Y)`. (Hogy mire jó ez a szám, arról a 28. fejezet szól.)
+> - **A `GetHashCode` az `Equals` párja: a kettőt mindig együtt írd felül.** Egy számot ad az objektumról, és a szabálya ennyi: ami egyenlő, annak a száma is egyenlő. A `Distinct`, az `Except`, a szótár és a halmaz előbb ezt a számot nézi, és csak egyezésnél hívja az `Equals` metódust. Ha a pár hiányzik, a fordító figyelmeztet (`CS0659`), és ezek a műveletek hibás eredményt adnak. A recept: annak az adatnak a `GetHashCode` értékét add vissza, amely szerint az `Equals` hasonlít; több adatnál `HashCode.Combine(X, Y)`. Csak olyan adatból számolj, amely a létrehozás után nem változik (a leltári szám csak olvasható): ha a szám megváltozna, a halmaz többé nem találná meg az objektumot. (Hogy mire jó ez a szám, arról a 28. fejezet szól.)
 > - **A `==` nem változott:** osztálynál továbbra is azt kérdezi, ugyanaz az objektum-e.
 > - **Rekord vagy saját `Equals`?** A rekord (11.3) minden adata szerint hasonlít, és mindkét metódust megírja helyetted. Saját `Equals` akkor kell, ha a szabály más: itt egyetlen adat azonosít, a többi változhat.
 > - *Más nyelvben:* a Pythonban ugyanez a pár az `__eq__` és a `__hash__`; ha csak az elsőt írod meg, az objektum halmazba sem tehető (`TypeError`). A JavaScriptben az objektumok egyenlősége nem írható felül: a `===`, az `includes` és a `Set` mindig azt nézi, ugyanaz az objektum-e, ezért ott azonosító szerint keresnek (`find`, `some`).
@@ -18497,7 +18497,7 @@ class FeeAccount : Account                                // díjas számla: min
     {
     }
 
-    public override bool Withdraw(int amount) => base.Withdraw(amount + Fee);     // kiegészíti az ősét
+    public override bool Withdraw(int amount) => amount > 0 && base.Withdraw(amount + Fee);     // kiegészíti
 
     public override string ToString() => $"{base.ToString()} (díjas)";
 }
