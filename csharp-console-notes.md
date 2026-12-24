@@ -5861,7 +5861,7 @@ Van 15 éves, helyezése: 38.
 
 Az egyező sorok zöldek (ha a két változat eltérne, a sor piros lenne). A hibás bemenet utáni újrakérdezés piros; az utolsó sor zöld, ha van találat, és piros, ha nincs.
 
-> **Háttér: a strukturált programozás tétele**
+> **Jó tudni: három építőelem és a zárt forma**
 >
 > <!-- pdf-breakable -->
 > Minden program, amelyet eddig írtál, háromféle építőelemből állt:
@@ -5872,7 +5872,7 @@ Az egyező sorok zöldek (ha a két változat eltérne, a sor piros lenne). A hi
 >
 > ![A három építőelem folyamatábrán, és mellettük egy ciklus break utasítással. Az első háromnak egy bejárata és egy kijárata van; a negyediknek két kijárata.](img/fig-07-structures.svg)
 >
-> 1966-ban két olasz matematikus, Corrado Böhm és Giuseppe Jacopini bebizonyította, hogy ez a három elem **elég**: bármilyen algoritmus megírható csak velük (ha kell, néhány segédváltozóval, amilyen a 7.4 `swapped` változója). Ez a **strukturált programozás tétele**, más néven Böhm–Jacopini-tétel. Két évvel később Edsger W. Dijkstra híressé vált levele („Go To Statement Considered Harmful”, 1968) azt mondta ki, ami ebből a gyakorlatban következik: a programban ide-oda ugráló `goto` utasításra nincs szükség, és nélküle a kód követhetőbb.
+> Ez a három elem **elég**: bármilyen algoritmus megírható csak velük (ha kell, néhány segédváltozóval, amilyen a 7.4 `swapped` változója). Ez a **strukturált programozás tétele**, más néven Böhm–Jacopini-tétel.
 >
 > A három elem közös tulajdonsága, hogy mindegyiknek **egy bejárata és egy kijárata** van. Ezért lehet őket építőkockaként egymás után fűzni és egymásba rakni, és ezért lehet egy programrészről a többi ismerete nélkül gondolkodni. Ha ismered egy ciklus feltételét, tudod, mi igaz utána: a megálló ciklus (6.3) után vagy találat van, vagy elfogytak az elemek, és az index megmondja, melyik.
 >
@@ -6121,6 +6121,10 @@ A jegyzet **mostantól** ott használ ugróutasítást, ahol a kód ettől rövi
 - Írd át az 5.2 `MonthNumber` metódusát korai `return` utasítással, és vedd fel a párost az ellenőrző sorok közé.
 - Írd meg mindkét formában a 6.9 „első ismétlődés” keresését (az első hely, ahol két egymás utáni elem egyforma).
 - Írd meg a `HasChildJump` metódust `break` nélkül, két `return` utasítással. Melyik változatot olvasod a legkönnyebben a háromból?
+
+> **Háttér: a strukturált programozás tétele**
+>
+> A tételt 1966-ban két olasz matematikus, Corrado Böhm és Giuseppe Jacopini bizonyította be. Két évvel később Edsger W. Dijkstra híressé vált levele („Go To Statement Considered Harmful”, 1968) azt mondta ki, ami ebből a gyakorlatban következik: a programban ide-oda ugráló `goto` utasításra nincs szükség, és nélküle a kód követhetőbb. A levél nagy vitát kavart; a mai nyelvekben a `goto` helyét jórészt az a néhány kötöttebb ugróutasítás vette át, amelyet ebben a feladatban megismertél.
 
 ---
 
@@ -9206,7 +9210,7 @@ static void MoveStruct(PointStruct point)
 >
 > Egy 1920 × 1080 képpontos kép több mint kétmillió képpontból áll. Ha a képpont osztály, a tömb kétmillió hivatkozást tárol, a halomban pedig kétmillió külön objektum van, amelyeket a szemétgyűjtőnek (3.5) mind számon kell tartania. Ha a képpont struktúra, a tömb egyetlen összefüggő memóriadarab, benne sorban az adatok: kevesebb hely kell, és gyorsabb a bejárás.
 >
-> A C# tervezői ezért a kezdetektől (2002) megengedték, hogy a programozó saját értéktípust készítsen. A Javában ez sokáig nem volt lehetséges: ott csak a beépített számtípusok értéktípusok, és a nyelv fejlesztői 2014 óta dolgoznak a pótlásán.
+> A C# tervezői ezért a kezdetektől (2002) megengedték, hogy a programozó saját értéktípust készítsen. A Javában ez sokáig nem volt lehetséges: ott csak a beépített egyszerű típusok (a számok, a logikai érték, a karakter) értéktípusok, és a nyelv fejlesztői 2014 óta dolgoznak a pótlásán.
 >
 > Az ár a másolás: a struktúra minden értékadáskor és metódushíváskor teljes egészében lemásolódik. Ezért szól úgy az ajánlás, hogy a struktúra legyen kicsi.
 
@@ -9364,6 +9368,7 @@ Foglalt helyek: 4
 > - A zárójelben álló nevekből tulajdonság lesz, ezért nagybetűvel kezdődnek (PascalCase).
 > - A rekord adatai létrehozás után **nem módosíthatók**: a `seat.Number = 5;` fordítási hiba. Ha más adat kell, új rekord készül, legkönnyebben a `with` kifejezéssel; az eredeti változatlan marad.
 > - A rekord is osztály, tehát referenciatípus. Mivel azonban nem módosítható, nem okoz meglepetést, ha két változó ugyanarra a rekordra hivatkozik.
+> - Az egyenlőség és a módosíthatatlanság **egy szint mélyre** ér. Ha a rekord egyik adata lista, a rekord csak a hivatkozását tárolja (8.4): a lista elemei továbbra is módosíthatók, és két rekord nem lesz egyenlő attól, hogy a két listájuk tartalma egyforma, csak attól, ha ugyanarra a listára hivatkoznak. Rekordba ezért egyszerű adatot tegyél: számot, szöveget, dátumot, másik rekordot.
 > - A rekordnak is lehet törzse: a sor végi pontosvessző helyén, kapcsos zárójelek között számított tulajdonság vagy metódus állhat, például saját `ToString`.
 > - A rekord saját fájlba kerül, mint az osztály (`Seat.cs`).
 >
@@ -9481,7 +9486,7 @@ Melyik rendelés lép tovább (0: vége)? «0»
 > | az összes érték tömbje | `Enum.GetValues<OrderStatus>()` |
 >
 > - A felsorolás értéktípus: a háttérben egész szám. Az alapértéke a 0 sorszámú, vagyis az első érték.
-> - A `switch` kifejezés (2.1) jól illik hozzá: értékenként egy ág. Ha kihagysz egy értéket, és nincs `_` ág, a fordító figyelmeztet (`CS8509`). Így ha később új állapotot veszel fel, megtudod, hol kell még kiegészítened a programot.
+> - A `switch` kifejezés (2.1) jól illik hozzá: értékenként egy ág. Ha kihagysz egy értéket, és nincs `_` ág, a fordító figyelmeztet, és megnevezi a hiányzó értéket (`CS8509`): így ha később új állapotot veszel fel, megtudod, hol kell még kiegészítened a programot. Ha minden értéknek van ága, de `_` ág nincs, egy másik figyelmeztetést kapsz (`CS8524`): a változóba átalakítással név nélküli szám is kerülhet, például `(OrderStatus)9`, és arra nincs ág. A `_` ág mindkét figyelmeztetést megszünteti, de utána az új állapot hiányáról sem szól a fordító.
 > - A `TryParse` megkülönbözteti a kis- és a nagybetűt (a `"ready"` nem jó), és van egy csapdája: a számot is elfogadja (`"7"`), akkor is, ha ilyen sorszámú érték nincs.
 >
 > Bővebben: [Felsorolások](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/enum), [Enum.TryParse](https://learn.microsoft.com/dotnet/api/system.enum.tryparse)
@@ -10030,7 +10035,7 @@ Dél előtt indult: 22
 >
 > A lambda (λ) a görög ábécé egyik betűje. Alonzo Church amerikai matematikus az 1930-as években ezzel a betűvel jelölte a név nélküli függvényt abban a rendszerben, amelyet ma lambdakalkulusnak hívnak. Programozható számítógép akkor még nem volt: Church azt vizsgálta, mit lehet egyáltalán kiszámolni.
 >
-> A jelölést az 1958-ban tervezett Lisp nyelv vette át (ugyanaz a nyelv, amelyhez a szemétgyűjtést kitalálták, 3.5 feladat), onnan pedig sok más nyelv. A Pythonban ki is kell írni a szót: `lambda t: t.delay > 0`. A C#-ban a betűből nyíl lett, a név megmaradt: a `=>` jel neve lambdaoperátor.
+> A jelölést az 1958-ban tervezett Lisp nyelv vette át (ugyanaz a nyelv, amelyhez a szemétgyűjtést kitalálták, 3.5 feladat), onnan pedig sok más nyelv. A C#-ban a betűből nyíl lett, a név megmaradt: a `=>` jel neve lambdaoperátor.
 
 ---
 
@@ -10214,7 +10219,7 @@ Nincs tehervonat a listában.
 > }
 > ```
 >
-> A `Count` az egyetlen, amely a feltételt maga is fogadja: a `trains.Count(t => t.Delay > 5)` és a `trains.Where(t => t.Delay > 5).Count()` ugyanazt adja. A rövidebbet használd.
+> Az eddig tanult metódusok közül a `Count` az egyetlen, amely a feltételt maga is fogadja: a `trains.Count(t => t.Delay > 5)` és a `trains.Where(t => t.Delay > 5).Count()` ugyanazt adja. A rövidebbet használd.
 >
 > Bővebben: [Enumerable.Where](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.where), [szűrés](https://learn.microsoft.com/dotnet/csharp/linq/standard-query-operators/filtering-data)
 
@@ -10312,7 +10317,7 @@ Egy kocsira jutó utasok átlaga: 48,52
 > double perCar = trains.Average(t => (double)t.Passengers / t.Cars);
 > ```
 >
-> A **nagy összegekre** is figyelj: az `int` legfeljebb kb. 2,1 milliárdig tud számolni (1.3 feladat). A `Sum` nem ad csendben hibás eredményt, ha az összeg ebbe nem fér bele, hanem leáll (`OverflowException`). Ilyenkor a lambdában `long` típusra kell váltani: `t => (long)t.Passengers * t.Price`.
+> A **nagy összegekre** is figyelj: az `int` legfeljebb kb. 2,1 milliárdig tud számolni (1.3 feladat). Ha az **összeg** ebbe nem fér bele, a `Sum` nem ad csendben hibás eredményt, hanem leáll (`OverflowException`). A lambdán belüli **szorzásra** ez nem igaz: ha a szorzat nem fér el az `int` típusban, csendben hibás, akár negatív szám lesz belőle. Ezért a lambdában az **első tényezőt** kell `long` típusra váltani: `t => (long)t.Passengers * t.Price`. Így a szorzás és az összegzés is `long` típussal történik; a `(long)(t.Passengers * t.Price)` már késő, ott a szorzás még `int`.
 >
 > Ha ugyanaz a képlet több helyen is kell (itt a kihasználtság), tedd az osztályba **számított tulajdonságként** (08. fejezet), és a lambdában már csak a nevét írd: `t => t.Load`.
 
@@ -11633,7 +11638,7 @@ Metálkoncertek száma: 0
 > var genres = concerts.Select(c => c.Genre).Distinct();    // 6 szöveg a 45 helyett
 > ```
 >
-> Előtte mindig `Select` áll. A `concerts.Distinct()` nem tenne semmit: két koncert objektum akkor sem „ugyanaz”, ha a műfajuk megegyezik.
+> Előtte mindig `Select` áll. A `concerts.Distinct()` nem tenne semmit: két koncert objektum akkor sem „ugyanaz”, ha a műfajuk megegyezik (az objektumok egyenlőségéről a 11.2, a kulcs szerinti `DistinctBy` metódusról a 15.3 feladat szól).
 >
 > A `string.Join` (3.3 feladat) nemcsak listát és tömböt, hanem bármilyen sorozatot egy szöveggé fűz. A lekérdezés eredményét így ciklus nélkül, egy sorban írhatod ki, és nem marad fölösleges vessző a végén:
 >
@@ -12499,7 +12504,7 @@ Rekorddal: mindkét napon 7, a két napon összesen 23 előadó
 >
 > <!-- pdf-breakable -->
 >
-> A `concerts.Distinct()` mind a 45 koncertet visszaadja: két `Concert` objektum csak akkor egyenlő, ha ugyanaz az objektum (11.2), ilyen pedig a listában nincs. Ugyanezért adna a pénteki és a szombati koncertek metszete üres sorozatot. Meg kell mondanod, **mi szerint** számít két koncert azonosnak: ez a kulcs.
+> A `concerts.Distinct()` mind a 45 koncertet visszaadja: két `Concert` objektum csak akkor egyenlő, ha ugyanaz az objektum (11.2), ilyen pedig a listában nincs. Ugyanezért üres a pénteki és a szombati koncertek metszete: egy koncert csak az egyik napon van. Meg kell mondanod, **mi szerint** számít két koncert azonosnak: ez a kulcs.
 >
 > ```csharp
 > var acts = concerts.DistinctBy(c => c.Performer);        // előadónként egy koncert: az első
@@ -12518,6 +12523,7 @@ Rekorddal: mindkét napon 7, a két napon összesen 23 előadó
 >
 > - Az eredmény **teljes objektumok** sorozata: a `newcomers` elemeinek megvan a kezdése, a színpada, a műfaja. Ez a nyereség a 15.1 feladat névsoraihoz képest.
 > - Az `ExceptBy` és az `IntersectBy` második sorozata nem koncertekből, hanem **kulcsokból** áll (itt nevekből): ezért kell előbb a `fridayNames`. Az `UnionBy` kivétel, ott mindkét sorozat objektumokból áll.
+> - A sima `Intersect` és `Except` objektumokon akkor működik, ha a két sorozat **ugyanazokból az objektumokból** válogat: a pénteki és a nagyszínpadi koncertek metszete öt koncert, mert mindkét szűrés ugyanabból a listából dolgozik. Két külön beolvasott lista vagy két `new` hívás objektumai viszont sosem azonosak.
 > - Ezek is halmazműveletek: **kulcsonként egy** elem marad. Ha egy előadónak a sorozatban több koncertje van, csak az elsőt kapod vissza. Ha mindegyik kell, szűrj: `Where(c => !fridayNames.Contains(c.Performer))`.
 >
 > Bővebben: [Enumerable.DistinctBy](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.distinctby), [Enumerable.ExceptBy](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.exceptby)
@@ -12562,7 +12568,8 @@ Rekorddal: mindkét napon 7, a két napon összesen 23 előadó
 | Szombaton és pénteken is | 7 koncert; 8 + 7 = 15, ennyi koncert van szombaton |
 | Rekorddal | mindkét napon 7, a két napon összesen 23 előadó: ugyanaz, mint a 15.1 feladatban |
 | Az `Act` rekord helyett ugyanilyen tulajdonságú osztályt használsz | a metszet 0, az unió 30 elemű: az osztály példányai nem adat szerint egyenlők |
-| A közös előadókat `Order()` hívással rendezed | futási hiba (`ArgumentException`): a rekordnak nincs sorrendje, `OrderBy(a => a.Name)` kell |
+| A közös előadókat `Order()` hívással rendezed | futási hiba: a rekordnak nincs sorrendje, `OrderBy(a => a.Name)` kell |
+| A pénteki és a nagyszínpadi koncertek metszete sima `Intersect` hívással | 5 koncert: itt működik, mert mindkét sorozat ugyanannak a listának az objektumaiból áll |
 | A teljes `concerts` listán: `ExceptBy(fridayNames, c => c.Performer)`, illetve `Where(c => !fridayNames.Contains(c.Performer))` | 11, illetve 16 koncert: az `ExceptBy` előadónként csak egyet ad vissza |
 
 **Továbbfejlesztési lehetőségek:**
@@ -12791,7 +12798,7 @@ INTERSECT
 SELECT performer FROM concerts WHERE day = '2026-07-18';
 ```
 
-A kulcs szerinti változatoknak (`DistinctBy`, `ExceptBy`) és a `Zip` metódusnak nincs ilyen egyszerű SQL megfelelője.
+Az SQLite mind a négy szót ismeri; a MySQL az `INTERSECT` és az `EXCEPT` szót csak a 8.0.31-es változattól. A kulcs szerinti változatoknak (`DistinctBy`, `ExceptBy`) és a `Zip` metódusnak nincs ilyen egyszerű SQL megfelelője.
 
 ## Összefoglalás
 
@@ -12799,7 +12806,7 @@ A kulcs szerinti változatoknak (`DistinctBy`, `ExceptBy`) és a `Zip` metódusn
 - Szimmetrikus különbség (ami pontosan az egyikben van): `a.Except(b).Union(b.Except(a))` vagy `a.Union(b).Except(a.Intersect(b))`.
 - Ellenőrzés elemszámmal: az unió a két elemszám összege mínusz a metszet. Csak ismétlődés nélküli sorozatokra igaz.
 - `HashSet<T>`: a halmaz mint típus. Minden érték egyszer szerepel, sorszámozás nincs; az `Add` megmondja, bekerült-e az elem. A saját halmazműveletei (`UnionWith`, `SymmetricExceptWith`) magát a halmazt módosítják.
-- Objektumokon a sima halmazműveletek azt nézik, ugyanaz az objektum-e. Két megoldás van: kulcs szerinti változat (`DistinctBy`, `ExceptBy`, `IntersectBy`, `UnionBy`), vagy rekord, amely adat szerint egyenlő.
+- Objektumokon a sima halmazműveletek azt nézik, ugyanaz az objektum-e: egy lista két szűrésén ezért működnek, két külön beolvasott listán nem. Erre két megoldás van: kulcs szerinti változat (`DistinctBy`, `ExceptBy`, `IntersectBy`, `UnionBy`), vagy rekord, amely adat szerint egyenlő.
 - `Concat`: egymás után fűz, ismétlődésekkel együtt. A `Concat` és utána a `Distinct` ugyanaz, mint az `Union`.
 - `Zip`: az azonos sorszámú elemek párosítása; a rövidebb sorozat dönt. A szomszédos elemek párjai: `x.Zip(x.Skip(1))`.
 - Mielőtt kódot írsz, rajzold le a köröket.
@@ -12977,7 +12984,7 @@ Az 1–5. feladat a `concerts.csv`, a 6–9. a korábbi fejezetek fájljaival do
 
 > **Vizsgaszemmel.** A vizsgafeladatok a halmazműveleteket jellemzően nem nevezik meg, a kérdés mögött viszont ott lehetnek: „mely … szerepel mindkét listában?”, „melyik … hiányzik?”, „van-e olyan …, amely ilyen is, olyan is?”.
 >
-> - **Előbb a kulcs:** döntsd el, mi szerint azonos két elem (név, azonosító, rendszám), és `Select` hívással ezt emeld ki. Teljes objektumokon a sima `Intersect` üres, az `Except` teljes sorozatot ad, hibaüzenet nélkül.
+> - **Előbb a kulcs:** döntsd el, mi szerint azonos két elem (név, azonosító, rendszám), és `Select` hívással ezt emeld ki. Ha a két sorozat külön objektumokból áll (két fájlból, két beolvasásból), teljes objektumokon a sima `Intersect` üres, az `Except` teljes sorozatot ad, hibaüzenet nélkül.
 > - **Az irány:** „az elsőben igen, a másodikban nem” nem ugyanaz, mint fordítva. A kész sort olvasd össze a feladat szövegével.
 > - **Az ellenőrzés:** számold össze a darabszámokat (a két rész és a közös rész), ahogy a 15.1 feladat ellenőrző sora teszi. Ha nem jön ki, valamelyik névsorban ismétlődés van, vagy rossz irányba vontál ki.
 >
