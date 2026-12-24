@@ -35,7 +35,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | lektorálásra&nbsp;vár |
 |  | 20 | Statikus tagok és osztályok | lektorálásra&nbsp;vár |
 |  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
-|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | átdolgozás&nbsp;alatt |
+|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | átdolgozás&nbsp;alatt |
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | átdolgozás&nbsp;alatt |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |

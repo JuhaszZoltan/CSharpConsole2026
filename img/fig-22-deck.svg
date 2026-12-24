@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="Két rajz egymás mellett. Balra az öröklés: a Deck a List leszármazottja, ezért a lista minden tagja kívülről is hívható. Jobbra a tartalmazás: a Deck privát mezője a lista, kívülről csak a Count, a Shuffle és a Draw látszik.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .name { font-size: 13px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .member { font-size: 11.5px; fill: #1b2330; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .role { font-size: 11px; font-weight: 700; fill: #5d6878; }
+    </style>
+  </defs>
+  <text class="sans role" x="60" y="16">Öröklés: a pakli egyfajta lista</text>
+  <rect x="60" y="28" width="230" height="68" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="60" y="28" width="230" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="175.0" y="45">List&lt;string&gt;</text>
+  <text class="mono member" x="70" y="69">Add(), Insert(), Clear()</text>
+  <text class="mono member" x="70" y="86">RemoveAt(), [index], Count</text>
+  <rect x="60" y="140" width="230" height="51" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="60" y="140" width="230" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="175.0" y="157">Deck</text>
+  <text class="mono member" x="70" y="181">Draw()</text>
+  <path d="M 175.0 140 L 175.0 108" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 175.0 96 l -7 12 l 14 0 z" fill="#ffffff" stroke="#14506b" stroke-width="1.5"/>
+  <text class="sans note" x="60" y="209">Kívülről a lista minden tagja hívható:</text>
+  <text class="mono member" x="60" y="226">deck.Add("piros ász");  deck.Clear();</text>
+  <path d="M 360 6 L 360 232" stroke="#c9d2dc" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+  <text class="sans role" x="385" y="16">Tartalmazás: a paklinak van egy listája</text>
+  <rect x="385" y="28" width="170" height="102" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="385" y="28" width="170" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="470.0" y="45">Deck</text>
+  <text class="mono member" x="395" y="69">Count</text>
+  <text class="mono member" x="395" y="86">Shuffle(random)</text>
+  <text class="mono member" x="395" y="103">Draw()</text>
+  <text class="mono member" x="395" y="120">cards   (privát)</text>
+  <rect x="600" y="103" width="112" height="26" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="600" y="103" width="112" height="26" fill="#eeeeee" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="656.0" y="120">List&lt;string&gt;</text>
+  <path d="M 571 116 L 600 116" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 555 116 l 8 -5 l 8 5 l -8 5 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <text class="sans note" x="385" y="209">Kívülről csak a pakli három tagja látszik:</text>
+  <text class="mono member" x="385" y="226">deck.Shuffle(random);  deck.Draw();</text>
+</svg>

@@ -84,7 +84,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | lektorálásra&nbsp;vár |
 |  | 20 | Statikus tagok és osztályok | lektorálásra&nbsp;vár |
 |  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
-|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | átdolgozás&nbsp;alatt |
+|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | átdolgozás&nbsp;alatt |
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | átdolgozás&nbsp;alatt |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |
@@ -17942,130 +17942,860 @@ class Dvd
 
 | | |
 |---|---|
-| **Témakör** | felülírható metódus (`virtual`) és felülírása (`override`); az ős metódusának kiegészítése (`base.Metódus()`); kiírás és egyenlőség a leszármazottakban; öröklés vagy tartalmazás; lezárt osztály (`sealed`) |
-| **Előfeltétel** | 21. fejezet: ősosztály, leszármazott, `base(…)`; 11. fejezet: egyenlőség |
+| **Témakör** | felülírható metódus és tulajdonság (`virtual`), a felülírás (`override`); az ős metódusának kiegészítése (`base.Metódus()`); egyenlőség saját szabály szerint (`Equals`, `GetHashCode`); öröklés vagy tartalmazás; lezárt osztály (`sealed`) |
+| **Előfeltétel** | 21. fejezet: ősosztály, leszármazott, `base(…)`, a tényleges típus; 11. fejezet: egyenlőség, rekord; 15. fejezet: halmazműveletek (a 22.3 feladathoz) |
+| **Törzsfeladatok** | 22.1, 22.2, 22.3, 22.4, 22.5 |
+| **Becsült idő** | kb. 9 tanóra |
 
-A 21. fejezetben a leszármazott új adatokat és új metódusokat adott az őshöz. Itt azt is megteheti, hogy az őstől örökölt metódust **a maga módján** valósítja meg.
+A 21. fejezetben a leszármazott új adatokat és új metódusokat tett az őséhez; amit az őstől kapott, azon (a `ToString` kivételével) nem változtatott. Ennek ára volt: a 21.4 feladat `TypeName` metódusa `if` ágak sorával kérdezte végig, milyen típusú az eszköz, és minden új típusnál újabb ágat kellett volna beleírni.
 
-<!-- revízió: készül -->
-*A fejezet a revízió során készül el: az új feladatai és a zárása még hiányzik.*
+Ebben a fejezetben a leszármazott az őstől örökölt metódust **a maga módján** is megvalósíthatja: ez a **felülírás** (override). A program ezután nem kérdezi az objektum típusát, hanem megkéri az objektumot, és az a saját változatával válaszol. A 21. fejezet három családfája folytatódik: a járművek díjat fizetnek (22.1), a karakterek közé lovag és troll érkezik (22.2), a leltár eszközei megtanulják, mikor egyenlő kettő közülük (22.3). A 22.4 feladat arról szól, mikor **nem** öröklés kell.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Metódusok és a polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-es-a-polimorfizmus/), [Az object osztály három felüldefiniálható metódusa](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/az-object-osztaly-harom-feluldefinialhato-metodusa/).
 
 ---
 
 ## 22.1 Flottadíj
 
-**Cél:** a cég minden járműre éves flottadíjat fizet (a díjszabás a feladat kedvéért kitalált). A díjat minden járműtípus másképp számolja, a program mégis egyetlen ciklussal, típustól függetlenül írja ki.
+**Cél:** a 21.1 feladat cége minden járműve után éves flottadíjat fizet (a díjszabás kitalált). A díjat minden járműtípus másképp számolja, a program mégis egyetlen ciklussal írja ki, és a ciklusban nincs elágazás a típusra.
 
 **A díjszabás:**
 
 - Alapdíj: 60 000 Ft.
-- Személyautó: az alapdíj, plusz az 5 fölötti ülésenként 5 000 Ft.
-- Teherautó: legfeljebb 3500 kg teherbírásig 120 000 Ft, fölötte 250 000 Ft.
-- Motor: legfeljebb 125 cm³-ig 25 000 Ft, fölötte 45 000 Ft.
-- A **8 évnél idősebb** járműveknél a díj 10%-kal kevesebb (bármelyik típus).
+- Személyautó: az alapdíj, és az 5 fölötti ülésenként további 5 000 Ft.
+- Teherautó: 3500 kg teherbírásig 120 000 Ft, fölötte 250 000 Ft.
+- Motor: 125 cm³-ig 25 000 Ft, fölötte 45 000 Ft.
+- A **8 évnél idősebb** jármű díja 10%-kal kevesebb, bármelyik típus.
 
-**Adatfájl:** ugyanaz a `vehicles.csv`, mint a 21.1-ben.
+**Adatfájl:** a 21.1 feladat `vehicles.csv` fájlja.
 
 **Minta kimenet:**
 
 ```text
 Éves flottadíjak 2026-ban:
-  AC BB-928  motor        2022   25 000 Ft  ->  25 000 Ft
-  AV VF-556  személyautó  2016   80 000 Ft  ->  72 000 Ft
-  AI BS-594  motor        2018   45 000 Ft  ->  45 000 Ft
-  AI WD-154  teherautó    2018  120 000 Ft  -> 120 000 Ft
+  AC BB-928  motor        2022   25 000 Ft  ->  25 000 Ft
+  AV VF-556  személyautó  2016   80 000 Ft  ->  72 000 Ft
+  AI BS-594  motor        2018   45 000 Ft  ->  45 000 Ft
+  AI WD-154  teherautó    2018  120 000 Ft  -> 120 000 Ft
   …
-Összesen: 1 268 000 Ft
-  motor: átlag 31 667 Ft
-  személyautó: átlag 65 429 Ft
-  teherautó: átlag 178 750 Ft
-Legdrágább: AK LE-746 (250 000 Ft)
+Összesen: 1 268 000 Ft
+  motor: átlag 31 667 Ft
+  személyautó: átlag 65 429 Ft
+  teherautó: átlag 178 750 Ft
+Legdrágább: AK LE-746 (250 000 Ft)
 Nehéz teherautó: 2 db
 ```
 
-> **Új elem: `virtual` és `override`, polimorfizmus**
+> **Új elem: `virtual` és `override`**
 >
-> Az ősosztály `virtual` kulcsszóval jelzi, hogy egy metódust a leszármazott **felülírhat**. A leszármazott `override`-dal adja meg a saját változatát. Futáskor mindig a **tényleges** objektum változata fut, akkor is, ha a változó típusa `Vehicle`. Ez a **polimorfizmus** (polymorphism, többalakúság).
+> <!-- pdf-breakable -->
+>
+> Az ős a `virtual` szóval jelzi, hogy egy metódusát a leszármazott **felülírhatja**. A leszármazott az `override` szóval adja meg a saját változatát.
 >
 > ```csharp
 > // Vehicle
+> public virtual string TypeName => "jármű";
+>
 > public virtual int BaseFee() => 60_000;
-> public int FinalFee(int currentYear) => currentYear - Year > 8 ? BaseFee() * 9 / 10 : BaseFee();
 >
-> // Car
-> public override int BaseFee() => base.BaseFee() + Math.Max(0, Seats - 5) * 5_000;
+> public int FinalFee(int year) => AgeIn(year) > DiscountAge ? BaseFee() * 9 / 10 : BaseFee();
+> ```
 >
+> ```csharp
 > // Truck
+> public override string TypeName => "teherautó";
+>
 > public override int BaseFee() => PayloadKg <= LightLimitKg ? 120_000 : 250_000;
 > ```
 >
-> - A `FinalFee` **csak az ősben** van megírva, és a `BaseFee`-t hívja. Hogy melyik `BaseFee` fut, az az objektumtól függ. A kedvezmény szabálya így egy helyen van, a díjak típusonként.
-> - Egy tulajdonság is lehet `virtual`: `public virtual string TypeName => "jármű";`, a `Car`-ban `public override string TypeName => "személyautó";`.
-> - Az `is` megvizsgálja a típust, és egyben át is alakít: `v is Truck t && t.PayloadKg > 3500`.
-> - A 20.1 `ToString`-je azért volt `override`, mert minden osztály ősosztálya az `object`, és abban a `ToString` `virtual`.
+> - **Futáskor az objektum tényleges típusa dönt, nem a változó típusa.** A `vehicle.BaseFee()` hívás `Vehicle` típusú változón át is a `Truck` változatát futtatja, ha a változóban teherautó van. Ezért nem kell a ciklusba `if`: a program nem kérdezi a típust, minden objektum a saját változatával válaszol. Ennek a neve **polimorfizmus** (többalakúság); a 23. fejezet erről szól.
+> - **A `FinalFee` csak az ősben van megírva,** és a `BaseFee` metódust hívja. Hogy melyik `BaseFee` fut le, az itt is az objektumtól függ. A kedvezmény szabálya így egy helyen áll, a díjak típusonként.
+> - **Tulajdonság is lehet `virtual`:** ilyen a `TypeName`.
+> - **A két kulcsszó párban jár.** Ha az ősben nincs `virtual`, a metódus nem írható felül (`CS0506`). Ha a leszármazottban marad le az `override`, a program lefordul, a fordító csak figyelmeztet (`CS0114`), a listán át pedig az ős változata fut. Ezt a figyelmeztetést hibának tekintsd.
+> - **Ismerős:** a `ToString` elé azért kellett eddig is `override` (8.2), mert az `object` osztályban `virtual` (21.3).
+> - *Más nyelvben:* a JavaScriptben és a Pythonban nincs sem `virtual`, sem `override`: ha a leszármazott ugyanolyan nevű metódust ír, az szó nélkül felülírja az ősét. Ott egy elgépelt név csendben új metódust hoz létre, és az ős változata fut tovább. A C#-ban ugyanez fordítási hiba (`CS0115`), mert az `override` kimondja a szándékodat.
 >
-> Bővebben: [polimorfizmus](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/polymorphism), [`virtual`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/virtual), [típusminták (`is`)](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns), [Metódusok és a polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-es-a-polimorfizmus/)
+> Bővebben: [`virtual`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/virtual), [`override`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/override), [polimorfizmus](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/polymorphism)
 
 **Működés:**
 
-1. Folytasd a 21.1 osztályait. A `Vehicle` kapjon `virtual` `TypeName` tulajdonságot és `virtual` `BaseFee()` metódust; a leszármazottak írják felül őket.
-2. A `FinalFee(int currentYear)` csak a `Vehicle`-ben legyen, és alkalmazza a kedvezményt.
-3. A 3500 kg-os határ a `Truck` osztály nyilvános konstansa legyen (`LightLimitKg`), mert a főprogram is használja.
-4. Írd ki minden járműre a típust, az alapdíjat és a fizetendő díjat. A ciklusban **ne** legyen `if` vagy `switch` a típusra!
-5. Írd ki az összes díjat, a típusonkénti átlagot és a legdrágább járművet.
-6. Hány nehéz (3500 kg fölötti teherbírású) teherautó van?
+1. Másold át új projektbe a 21.1 négy osztályát és a beolvasást. A `Vehicle` kapjon `virtual` `TypeName` tulajdonságot és `virtual` `BaseFee()` metódust; mindhárom leszármazott írja felül mindkettőt.
+2. A személyautó díja az alapdíjra épül: `base.BaseFee() + Math.Max(0, Seats - 5) * 5_000`. A `Math.Max` miatt a négyüléses autó sem kap levonást. (A `base.` a 21.1 `base.ToString()` hívásából ismerős; a 22.2 feladat erről szól.)
+3. A `FinalFee(int year)` csak a `Vehicle` osztályban legyen. A kort az `AgeIn` adja, a 8 éves határ az osztály privát konstansa.
+4. A 3500 kg-os határ a `Truck` nyilvános konstansa legyen (`LightLimitKg`), mert a főprogram is használja.
+5. Írd ki minden jármű rendszámát, típusát, évjáratát, alapdíját és a fizetendő díjat. A ciklusban **ne** legyen sem `if`, sem `switch`.
+6. Írd ki a fizetendő díjak összegét, a típusonkénti átlagot (16.2) és a legdrágább járművet.
+7. Hány teherautó teherbírása nagyobb a határnál? (`OfType<Truck>()`, 21.4)
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| Összesítés | `1 268 000 Ft`; legdrágább `AK LE-746` |
-| Egy 9 üléses, 2020-as autó (`AK CE-768`) | `80 000 Ft`, nincs kedvezmény |
-| Egy 9 üléses, 2016-os autó (10 éves) | `80 000` → `72 000 Ft` |
+| Összesítés | `1 268 000 Ft`; a legdrágább `AK LE-746` |
+| `AK CE-768` (9 üléses, 2020-as autó) | `80 000 Ft`, kedvezmény nélkül |
+| `AV VF-556` (9 üléses, 2016-os autó) | `80 000 Ft`-ból `72 000 Ft` |
 | Egy 2018-as jármű (pontosan 8 éves) | nincs kedvezmény |
-| A 3500 kg-os és a 3501 kg-os teherautó | `120 000`, illetve `250 000` alapdíj |
-| A 125 cm³-es motor | `25 000 Ft` |
-| Nehéz teherautók | `2 db` |
+| A 3500 kg-os és a 3501 kg-os teherautó | `120 000 Ft`, illetve `250 000 Ft` alapdíj |
+| A `Car` osztályban törlöd az `override` szót a `BaseFee` elől | lefordul, de figyelmeztet (`CS0114`); a kilencüléses autók alapdíja is `60 000 Ft`, az összeg `1 212 000 Ft` |
+| A `Vehicle` osztályban törlöd a `virtual` szót a `BaseFee` elől | mindhárom leszármazott hibás (`CS0506`) |
+| A `Motorcycle` osztályból kihagyod a `TypeName` felülírását | nincs hiba: a motorok típusa `jármű`, mert az ős változata fut |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Új típus: `Bus` (`busz`, az `Adat` a férőhelyek száma; díj: 150 000 Ft + férőhelyenként 1 000 Ft). Mit kellett ehhez a főprogramban átírni? (Jó esetben csak a beolvasást.)
-- Vedd ki a `virtual` szót a `BaseFee` elől, és az `override`-okat cseréld `new`-ra. Mi változik a díjakban, és miért?
+- Új típus: `Bus` (`busz`, az `Adat` a férőhelyek száma; a díja 150 000 Ft és férőhelyenként 1 000 Ft). Mit kellett ehhez a főprogramban átírni? (Jó esetben csak a `CreateVehicle` metódust.)
+- Az alapdíj 60 000 Ft-ról 66 000 Ft-ra nő. Hány helyen kell a programot módosítani, és mely típusok díja változik?
+
+> **Háttér: miért kell kiírni, hogy `virtual`?**
+>
+> A Javában minden metódus felülírható, amíg a szerzője meg nem tiltja. A C#-ban fordítva van: semmi sem írható felül, amíg a szerzője meg nem engedi. A nyelv vezető tervezője, Anders Hejlsberg egy 2003-as interjúban két okot mondott. Az egyik a sebesség: a felülírható metódus hívása valamivel lassabb. A fontosabbik a másik: minden `virtual` metódus ígéret. Aki kiírja, azt vállalja, hogy az osztálya akkor is jól működik, ha azt a metódust valaki a sajátjára cseréli. Ezt végig kell gondolni, ezért nem jár magától. Az `override` is szándékot rögzít: ha az ős egy későbbi változata véletlenül ugyanolyan nevű metódust kap, mint amilyen a te osztályodban régóta van, a C# nem tekinti felülírásnak, hanem szól.
 
 ---
 
-## 22.2 Az ős metódusának kiegészítése
+## 22.2 Lovag és troll
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** a 21.2 feladat játékába két új karakter érkezik. A lovag páncélja a sebzés felét felfogja. A troll minden találat után visszagyógyul valamennyit. Mindkettő másképp sebződik, mint a többiek, az életerő szabályait (nem megy 0 alá, negatív sebzés nincs, aki elesett, nem gyógyul) mégsem írják meg újra: az ős metódusát **kiegészítik**.
+
+**Minta kimenet:**
+
+```text
+1. találat (30): Bátor: 70 életerő | Vasöklű: 85 életerő | Morgó: 74 életerő
+2. találat (30): Bátor: 40 életerő | Vasöklű: 70 életerő | Morgó: 48 életerő
+3. találat (30): Bátor: 10 életerő | Vasöklű: 55 életerő | Morgó: 22 életerő
+4. találat (30): Bátor: 0 életerő | Vasöklű: 40 életerő | Morgó: 0 életerő
+5. találat (30): Bátor: 0 életerő | Vasöklű: 25 életerő | Morgó: 0 életerő
+Állva maradt: Vasöklű
+A lovag sem gyógyítható sebzéssel: amount
+```
+
+> **Új elem: az ős metódusának kiegészítése (`base.Metódus()`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> class Knight : Warrior
+> {
+>     public Knight(string name, int strength) : base(name, strength)
+>     {
+>     }
+>
+>     public override void TakeDamage(int amount)
+>     {
+>         int absorbed = amount / 2;               // a páncél a sebzés felét felfogja
+>         base.TakeDamage(amount - absorbed);      // a többit az ős kezeli, a saját szabályaival
+>     }
+> }
+> ```
+>
+> A troll ugyanezt fordított sorrendben teszi:
+>
+> ```csharp
+> public override void TakeDamage(int amount)
+> {
+>     base.TakeDamage(amount);                 // előbb az ős: ellenőriz, és levonja az életerőt
+>     Heal(Regeneration);                      // utána a kiegészítés: a troll visszagyógyul
+> }
+> ```
+>
+> - **Lecserélni vagy kiegészíteni.** A felülíró metódus vagy teljesen lecseréli az ősét (a 22.1 teherautója: a díja nem az alapdíjra épül), vagy a `base.TakeDamage(…)` hívással lefuttatja az ős változatát, és előtte vagy utána hozzáteszi a sajátját.
+> - **Az ős szabályai megmaradnak.** A `Health` értékét a leszármazott nem írhatja (`private set`, 21.2), az életerő csak az ős `TakeDamage` metódusán át csökkenhet. Ezért a lovagot sem lehet negatív sebzéssel gyógyítani, és az elesett troll sem gyógyul vissza.
+> - **Mit kellett az ősben átírni?** Egyetlen szót: a `Character` osztály `TakeDamage` metódusa `virtual` lett. A `Warrior` és a `Mage` nem változott.
+> - **A `base.` a legközelebbi őstől indul.** A `Knight` őse a `Warrior`; az nem írta felül a `TakeDamage` metódust, ezért a hívás a `Character` változatáig jut.
+> - **A harcos kódja sem változott,** mégis másképp hat: a `Warrior.Attack` a célpont `TakeDamage` metódusát hívja, és a célponttól függ, melyik változat fut le.
+>
+> Bővebben: [`base`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/base)
+
+**Működés:**
+
+1. Másold át a 21.2 osztályait. A `Character` osztályban a `TakeDamage` elé írd be: `virtual`.
+2. `Knight`: a `Warrior` leszármazottja, a fenti felülírással.
+3. `Troll`: szintén a `Warrior` leszármazottja. A visszagyógyulás mértéke (4) privát konstans.
+4. A főprogramban egy `List<Character>` listába kerül egy harcos (`Bátor`, 22-es erő), egy lovag (`Vasöklű`, 20) és egy troll (`Morgó`, 30). Ötször egymás után mindhárom ugyanakkora, 30-as sebzést kap; minden kör után írd ki az állapotukat.
+5. Írd ki, kik maradtak állva.
+6. Próbáld a lovagot negatív sebzéssel „gyógyítani”, és kapd el a kivételt.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az 1. találat után | `70`, `85` és `74` életerő: ugyanaz a hívás, három eredmény |
+| A 4. találat után | a troll elesett, és nem gyógyult vissza: a `Heal` szabálya az ősben van |
+| Az 5. találat után | csak a lovag áll, `25` életerővel |
+| `fighters[1].TakeDamage(-50);` | `ArgumentOutOfRangeException`: az ős ellenőrzése a lovagra is érvényes |
+| A lovagnál `base.TakeDamage(…)` helyett `TakeDamage(…)` áll | lefordul, de a metódus vég nélkül önmagát hívja: a program `Stack overflow.` üzenettel leáll, és ezt `try`–`catch` sem fogja meg |
+| A trollnál `base.TakeDamage(amount);` helyett `Health -= amount;` | fordítási hiba (`CS0272`): az életerőt csak az ős módosíthatja |
+| A lovagnál `TakeDamage(double amount)` a fejléc | fordítási hiba (`CS0115`): ilyen paraméterű metódus nincs az ősben, nincs mit felülírni |
+| A lovagnál `public override` helyett `protected override` áll | fordítási hiba (`CS0507`): felülíráskor a láthatóság nem változhat |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Rendezz párbajt a lovag és a troll között, a lovag kezd. (Ellenőrzés: a 6. körben a lovag győz, 25 életerővel.)
+- `Paladin`, a `Knight` leszármazottja: minden elszenvedett találat után 5 életerőt gyógyul. Melyik `TakeDamage` fut le nála a `base.TakeDamage(amount)` hívásra? Mennyi életereje marad egy 30-as találat után?
 
 ---
 
-## 22.3 Kiírás és egyenlőség a leszármazottakban
+## 22.3 Két leltár
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** az iskola év közben újraszámolta az eszközeit. Mi hiányzik a tavaszi leltárhoz képest, mi új, mi került másik terembe? A 15.5 feladatban ugyanezt rekordokkal oldottad meg. Most az eszközök a 21.4 feladat osztályai, és két külön beolvasott `Device` objektumot a program nem tekint egyenlőnek, hiába azonos a leltári számuk (11.2). Az osztály maga mondja meg, mikor egyenlő két példánya: felülírja az `object` osztálytól örökölt `Equals` metódust.
+
+**Adatfájlok:** a tavaszi leltár a 21.4 feladat `devices.csv` fájlja; az újraszámolt leltár a `devices-recount.csv`, ugyanazokkal az oszlopokkal. A leltári szám azonosítja az eszközt.
+
+**Minta kimenet:**
+
+```text
+1. feladat: az új leltárban 19 sor, 18 különböző eszköz
+2. feladat: hiányzik: INF-0012, INF-0039
+3. feladat: új: INF-0182, INF-0181
+4. feladat: másik terembe került:
+  INF-0090: könyvtár -> B03
+5. feladat: a két leltár első sora: Equals: True, ==: False
+```
+
+> **Új elem: egyenlőség saját szabály szerint (`Equals`, `GetHashCode`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> // Device
+> public override bool Equals(object obj)
+> {
+>     return obj is Device other && InventoryNumber == other.InventoryNumber;
+> }
+>
+> public override int GetHashCode() => InventoryNumber.GetHashCode();
+> ```
+>
+> - Az `Equals` az `object` osztály `virtual` metódusa, ahogy a `ToString` (21.3). Az örökölt változat osztálynál azt vizsgálja, **ugyanaz** az objektum-e a kettő. A felülírt változat azt vizsgálja, amit te írsz bele: itt azt, hogy egyezik-e a leltári szám.
+> - **A paraméter típusa `object`,** mert az eredetié is az; más paraméterrel nem felülírás volna (`CS0115`). Az `obj is Device other` egy lépésben vizsgál és alakít át (21.4). Ha a másik objektum nem eszköz, vagy `null`, az eredmény `false`.
+> - **Egyszer írod meg, minden leszármazott megkapja:** a számítógép, a laptop és a projektor is leltári szám szerint egyenlő.
+> - **Kik hívják?** A lista `Contains`, `IndexOf` és `Remove` metódusa (11.2), a `Distinct`, az `Except`, az `Intersect` és a `Union` (15. fejezet), a szótár és a halmaz.
+> - **A `GetHashCode` az `Equals` párja: a kettőt mindig együtt írd felül.** Egy számot ad az objektumról, és a szabálya ennyi: ami egyenlő, annak a száma is egyenlő. A `Distinct`, az `Except`, a szótár és a halmaz előbb ezt a számot nézi, és csak egyezésnél hívja az `Equals` metódust. Ha a pár hiányzik, a fordító figyelmeztet (`CS0659`), és ezek a műveletek hibás eredményt adnak. A recept: annak az adatnak a `GetHashCode` értékét add vissza, amely szerint az `Equals` hasonlít; több adatnál `HashCode.Combine(X, Y)`. (Hogy mire jó ez a szám, arról a 28. fejezet szól.)
+> - **A `==` nem változott:** osztálynál továbbra is azt kérdezi, ugyanaz az objektum-e.
+> - **Rekord vagy saját `Equals`?** A rekord (11.3) minden adata szerint hasonlít, és mindkét metódust megírja helyetted. Saját `Equals` akkor kell, ha a szabály más: itt egyetlen adat azonosít, a többi változhat.
+> - *Más nyelvben:* a Pythonban ugyanez a pár az `__eq__` és a `__hash__`; ha csak az elsőt írod meg, az objektum halmazba sem tehető (`TypeError`). A JavaScriptben az objektumok egyenlősége nem írható felül: a `===`, az `includes` és a `Set` mindig azt nézi, ugyanaz az objektum-e, ezért ott azonosító szerint keresnek (`find`, `some`).
+>
+> Bővebben: [`Object.Equals`](https://learn.microsoft.com/dotnet/api/system.object.equals), [`Object.GetHashCode`](https://learn.microsoft.com/dotnet/api/system.object.gethashcode)
+
+**Működés:**
+
+Másold át a 21.4 feladat négy osztályát és a `CreateDevice` metódust, és írd be a `Device` osztályba a fenti két metódust. A beolvasás kerüljön `static List<Device> Load(string path)` metódusba, mert kétszer kell.
+
+1. Az új leltárba egy eszközt kétszer vettek fel. Hány sora van a fájlnak, és hány **különböző** eszköz van benne? (`Distinct`) A további kérdésekhez a szűrt listát használd.
+2. Mely eszközök hiányoznak: a tavaszi leltárban megvoltak, az újban nincsenek? (`Except`)
+3. Mely eszközök újak?
+4. Mely eszközök kerültek másik terembe? Az új leltár minden eszközét keresd meg a tavasziban (`IndexOf`). A megtalált elem a **tavaszi** objektum: a leltári száma ugyanaz, a terme lehet más.
+5. A két fájl első adatsora ugyanarról a gépről szól. Mit ad a két objektumra az `Equals`, és mit a `==`?
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 1. feladat | `19 sor, 18 különböző eszköz` (az `INF-0101` kétszer szerepel) |
+| 2. és 3. feladat | hiányzik az `INF-0012` és az `INF-0039`; új az `INF-0182` és az `INF-0181` |
+| 4. feladat | `INF-0090: könyvtár -> B03` |
+| 5. feladat | `Equals: True, ==: False` |
+| Megjegyzésbe teszed a `GetHashCode` metódust | figyelmeztetés (`CS0659`). Az 1. feladat 19 különböző eszközt talál, a 2. és a 3. minden eszközt felsorol. A 4. feladat jó marad, mert az `IndexOf` csak az `Equals` metódust hívja |
+| Megjegyzésbe teszed mindkét metódust | a 4. feladat sem talál semmit, az 5. feladat: `Equals: False` |
+| `new Laptop("X-1", "A12", 2024, 8, 1500).Equals(new Projector("X-1", "B03", 2020, 3000))` | `True`: a szabály az ősben van, a típus nem számít benne |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Mely számítógépek memóriája változott a két leltár között? (Ellenőrzés: az `INF-0044` gépé 4 GB-ról 8 GB-ra.)
+- Tedd mindkét leltár eszközeit egy `HashSet<Device>` halmazba (15.2). Hány eleme lesz, és miért éppen annyi?
 
 ---
 
-## 22.4 Öröklés vagy tartalmazás?
+## 22.4 Kártyapakli
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy kártyajátékhoz magyar kártyás pakli kell: 32 lap, megkeverhető, és a tetejéről húzni lehet. A pakli lapok sorozata, kézenfekvőnek látszik hát a `List<string>` leszármazottjaként megírni. A feladat megmutatja, miért rossz ötlet ez, és mi a jobb.
+
+**Első változat: a pakli egyfajta lista.** A `Deck.cs` fájl:
+
+```csharp
+#nullable disable
+class Deck : List<string>                        // első változat: a pakli „egyfajta lista”
+{
+    private static readonly string[] Suits = ["piros", "tök", "zöld", "makk"];
+    private static readonly string[] Ranks = ["VII", "VIII", "IX", "X", "alsó", "felső", "király", "ász"];
+
+    public Deck()
+    {
+        foreach (string suit in Suits)
+        {
+            foreach (string rank in Ranks)
+            {
+                Add($"{suit} {rank}");           // az örökölt Add
+            }
+        }
+    }
+
+    public string Draw()
+    {
+        string top = this[Count - 1];
+        RemoveAt(Count - 1);
+        return top;
+    }
+}
+```
+
+Rövid és működik. Csakhogy a `Deck` a lista **minden** nyilvános tagját megörökölte, és azok kívülről is hívhatók:
+
+```csharp
+Deck deck = new();
+Console.WriteLine($"Új pakli: {deck.Count} lap, a felső: {deck.Draw()}");
+
+deck.Add("piros ász");                           // a lista minden művelete kívülről is hívható
+deck.Insert(0, "piros ász");
+deck[1] = "piros ász";
+Console.WriteLine($"Csalás után: {deck.Count} lap, ebből {deck.Count(card => card == "piros ász")} piros ász");
+
+deck.Clear();
+Console.WriteLine($"Egy Clear után: {deck.Count} lap");
+```
+
+```text
+Új pakli: 32 lap, a felső: makk ász
+Csalás után: 33 lap, ebből 4 piros ász
+Egy Clear után: 0 lap
+```
+
+A pakliba négy piros ász került, és egyetlen sor kiürítette. Megtiltani egyiket sem lehet: a lista metódusai nem `virtual` metódusok, tehát nem írhatók felül, és ami az ősben nyilvános, azt a leszármazott nem tudja elrejteni. Az „egyfajta” próbát is érdemes szigorúan venni: a leszármazottnak **mindenhol** meg kell állnia a helyét, ahol az őse állhat. Egy listába bármit, bármikor be lehet tenni; egy kártyapakliba nem. A pakli tehát nem egyfajta lista: a paklinak **van** egy listája.
+
+![Két rajz egymás mellett. Balra az öröklés: a Deck a List leszármazottja, ezért a lista minden tagja kívülről is hívható. Jobbra a tartalmazás: a Deck privát mezője a lista, kívülről csak a Count, a Shuffle és a Draw látszik.](img/fig-22-deck.svg)
+
+**Második változat: a paklinak van egy listája.** A lista privát mező lesz, mint a 19.2 feladat rádióműsorában; kívülről csak az látszik, amit a pakli megenged.
+
+**Minta kimenet:**
+
+```text
+Új pakli: 32 lap
+Anna    piros felső, tök VII, makk X, makk alsó, makk VIII
+Bence   piros IX, zöld VIII, zöld felső, tök ász, makk király
+Csilla  zöld X, piros alsó, zöld király, tök VIII, makk IX
+Dani    makk ász, makk VII, piros VIII, piros ász, tök IX
+A pakliban maradt: 12 lap
+A maradékban 1 ász volt.
+Még egy húzás: Elfogyott a pakli.
+```
+
+> **Kapaszkodó: öröklés vagy tartalmazás?**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> private readonly List<string> cards = [];
+>
+> public int Count => cards.Count;
+>
+> public string Draw()
+> {
+>     if (cards.Count == 0)
+>     {
+>         throw new InvalidOperationException("Elfogyott a pakli.");
+>     }
+>     string top = cards[cards.Count - 1];
+>     cards.RemoveAt(cards.Count - 1);
+>     return top;
+> }
+> ```
+>
+> | | Öröklés: `class Deck : List<string>` | Tartalmazás: privát `List<string>` mező |
+> |---|---|---|
+> | Mit lát a külvilág? | a lista minden nyilvános tagját és a pakli sajátjait | csak amit a pakli megenged: `Count`, `Shuffle`, `Draw` |
+> | Megvédhető a szabály (32 különböző lap)? | nem | igen |
+> | Lecserélhető később a lista másra? | nem, mert a hívók a lista tagjait használják | igen, kívülről nem látszik |
+>
+> - **Öröklés akkor való,** ha a leszármazott mindenre képes, amire az ős, és mindenhol állhat az ős helyén: a lovag harcos, a laptop számítógép.
+> - **Tartalmazás akkor való,** ha az osztály csak **felhasználja** a másikat: a paklinak van listája, a boltnak vannak termékei (19.4), az autónak van motorja.
+> - Ha bizonytalan vagy, a tartalmazást válaszd: abból később könnyű engedni, az öröklésből nehéz visszalépni.
+
+**Működés:**
+
+1. Írd meg és próbáld ki az első változatot a csaló programmal.
+2. A második változat `Deck` osztálya nem leszármazott. A lapok privát, `readonly` listában vannak; a konstruktor a két statikus tömbből (20.3) tölti fel.
+3. `Count`: csak olvasható tulajdonság. `Draw()`: a legfelső (az utolsó) lapot kiveszi a listából, és visszaadja; üres paklinál kivételt dob.
+4. `Shuffle(Random random)`: az 5.5 feladat keverése a listán, cserével. A véletlenszám-előállítót a hívó adja át, így ő dönt a kezdőértékről.
+5. Főprogram: új pakli, keverés a `new Random(2026)` előállítóval, majd négy játékos öt-öt lapot kap. Írd ki a lapjaikat és a pakliban maradt lapok számát.
+6. Húzd ki a maradék lapokat, és számold meg, hány ász volt köztük. Utána húzz még egyet, és kapd el a kivételt.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az első változat a csaló programmal | `33 lap, ebből 4 piros ász`, majd `0 lap` |
+| A második változat, 2026-os kezdőértékkel | a minta kimenet; az osztás után `12 lap` marad |
+| Keverés nélkül osztasz | Anna lapjai: `makk ász, makk király, makk felső, makk alsó, makk X` |
+| `deck.Add("piros ász");` a második változattal | fordítási hiba (`CS1061`): a paklinak nincs `Add` metódusa |
+| `deck.cards.Clear();` | fordítási hiba (`CS0122`): a lista privát |
+| Az első változatban `public override void Add(string card)` | fordítási hiba (`CS0506`): a lista `Add` metódusa nem `virtual` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- `List<string> Deal(int count)` metódus a `Deck` osztályba: egyszerre több lapot ad vissza. Írd át vele az osztást.
+- A lap legyen rekord: `record Card(string Suit, string Rank)`. Mit kellett a `Deck` osztályon kívül átírni?
+
+> **Jó tudni: lezárt osztály (`sealed`)**
+>
+> A `sealed class` osztályból nem lehet örökölni. Ilyen a `string`: a `class Password : string` fordítási hiba (`CS0509`). A szerző ezzel azt mondja: ezt az osztályt nem arra terveztem, hogy bárki a leszármazottjával helyettesítse. A `List<T>` nem lezárt, de a metódusai nem `virtual` metódusok: örökölni lehet belőle, a működésén változtatni nem. Saját osztályt is lezárhatsz: `sealed class Deck`. Az üzenet mindkét esetben ugyanaz: használd, ne örökölj belőle.
+
+> **Háttér: a „négyek bandája” tanácsa**
+>
+> 1994-ben négy szerző, Erich Gamma, Richard Helm, Ralph Johnson és John Vlissides könyvet adott ki *Design Patterns* címmel. Jól bevált megoldásokat gyűjtöttek össze, amelyek az objektumorientált programokban újra meg újra előkerülnek. A könyv a szakma egyik alapműve lett, a szerzőit azóta is a „négyek bandájaként” (Gang of Four) emlegetik. A bevezetőjében két tanács áll. Az egyik: az objektumok összeépítését részesítsd előnyben az osztályok öröklésével szemben. Az indoklásuk szerint az öröklés túl szorosan köti össze a két osztályt, mert a leszármazott az ős belső részleteitől is függ; a tartalmazott objektumnak viszont csak a nyilvános tagjait használod. (A másik tanács a 24. fejezet témája.)
 
 ---
 
-## 22.5 Záró feladat
+## 22.5 Bérlista
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** záró feladat. Egy áruház havi bérlistáját készíti el a program. Négyféle beosztás van, a bér mindegyiknél másképp áll össze, és a fájlba egy dolgozót tévedésből kétszer vettek fel. **Az osztályokat te tervezed meg.**
+
+**A bérszabályok** (kitaláltak):
+
+- Alkalmazott: az alapbér és a hűségpótlék. A hűségpótlék a belépés évétől a folyó évig minden év után 3 000 Ft.
+- Értékesítő: az alkalmazott bére, és jutalékként a havi forgalma 4%-a.
+- Műszakvezető: az alkalmazott bére, és beosztottanként 12 000 Ft vezetői pótlék.
+- Gyakornok: az alapbér 60%-a. Hűségpótlék nem jár.
+
+**Adatfájl:** `staff.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Torzsszam`, `Beosztas` (`alkalmazott`, `értékesítő`, `műszakvezető` vagy `gyakornok`), `Nev`, `Belepes_ev`, `Alapber_Ft`, `Adat`. Az `Adat` értékesítőnél a havi forgalom forintban, műszakvezetőnél a beosztottak száma, a többieknél üres. A törzsszám azonosítja a dolgozót. A nevek kitaláltak.
+
+```text
+Torzsszam,Beosztas,Nev,Belepes_ev,Alapber_Ft,Adat
+D-101,műszakvezető,Varga Emese,2012,520000,5
+D-102,alkalmazott,Kis Ádám,2019,410000,
+D-103,értékesítő,Pintér Lilla,2021,360000,2450000
+…
+```
+
+**Minta kimenet:**
+
+```text
+1. feladat: 15 sor, 14 dolgozó
+2. feladat: bérlista, 2026:
+  D-107  Balogh Tibor  műszakvezető    575 000 Ft
+  D-104  Bodnár Géza   alkalmazott     509 000 Ft
+  D-112  Dudás Kitti   értékesítő      506 600 Ft
+  D-106  Fodor Nóra    értékesítő      534 800 Ft
+  …
+  D-101  Varga Emese   műszakvezető    622 000 Ft
+  D-109  Vincze Dávid  értékesítő      423 200 Ft
+3. feladat: havi bérköltség: 5 910 600 Ft
+4. feladat: átlagbér beosztásonként:
+  alkalmazott   5 fő, átlag 446 000 Ft
+  értékesítő    4 fő, átlag 484 400 Ft
+  gyakornok     3 fő, átlag 182 000 Ft
+  műszakvezető  2 fő, átlag 598 500 Ft
+5. feladat: a legtöbbet keresi: Varga Emese (műszakvezető), 622 000 Ft
+6. feladat: jutalék összesen: 405 600 Ft
+7. feladat: törzsszám: «d-106»
+Fodor Nóra, értékesítő: alapbér 380 000 Ft + hűségpótlék 30 000 Ft + jutalék 124 800 Ft = 534 800 Ft
+```
+
+> **Kapaszkodó: tervezés felülírással**
+>
+> Új eszköz nem kell hozzá. Néhány kérdés, mielőtt kódot írsz:
+>
+> - Mi közös minden dolgozóban? Az ős itt maga az alkalmazott (`Employee`), a másik három beosztás a leszármazottja.
+> - A havi bér `virtual` metódus: `MonthlyPay(int year)`. Melyik leszármazott **egészíti ki** az ősét a `base.MonthlyPay(year)` hívással, és melyik **cseréli le**?
+> - A beosztás neve `virtual` tulajdonság (`Title`), ahogy a 22.1 feladat `TypeName` tulajdonsága.
+> - Két dolgozó akkor egyenlő, ha a törzsszámuk egyezik (22.3). Így szűrhető ki a kétszer felvett sor.
+> - Egész forintokkal számolj: a jutalék `Turnover / 100 * 4`, a gyakornok bére `BaseSalary / 100 * 60`.
+> - A 7. feladat a bér összetevőit szövegként írja ki. Legyen ez is `virtual` metódus (`PaySlip(int year)`), amelyet a leszármazott ugyanúgy kiegészít, mint a bért: `$"{base.PaySlip(year)} + jutalék {Commission:N0} Ft"`.
+
+**Működés:**
+
+1. Olvasd be a fájlt. Hány adatsora van, és hány különböző dolgozó szerepel benne? A továbbiakban mindenki csak egyszer számítson.
+2. Írd ki a 2026-os bérlistát névsorban: törzsszám, név, beosztás, havi bér. Az évszám konstans legyen.
+3. Mennyi a havi bérköltség összesen?
+4. Beosztásonként (névsorban) hány fő dolgozik, és mennyi az átlagbérük?
+5. Ki keresi a legtöbbet?
+6. Mennyi jutalékot fizet ki a cég összesen?
+7. Kérj be egy törzsszámot (kisbetűvel írva is működjön), és írd ki a dolgozó bérének összetevőit. Ha nincs ilyen dolgozó: `Nincs ilyen törzsszám.`
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 1. feladat | `15 sor, 14 dolgozó` (a `D-103` kétszer szerepel) |
+| 3. feladat | `5 910 600 Ft` |
+| 4. feladat | alkalmazott 5 fő, `446 000 Ft`; értékesítő 4 fő, `484 400 Ft`; gyakornok 3 fő, `182 000 Ft`; műszakvezető 2 fő, `598 500 Ft` |
+| 5. és 6. feladat | `Varga Emese`, `622 000 Ft`; `405 600 Ft` |
+| 7. feladat, `D-101` | `alapbér 520 000 Ft + hűségpótlék 42 000 Ft + vezetői pótlék 60 000 Ft = 622 000 Ft` |
+| 7. feladat, `D-114` | `az alapbér (310 000 Ft) 60%-a = 186 000 Ft`: a gyakornok 2025-ben lépett be, hűségpótlékot mégsem kap |
+| 7. feladat, `X-1` | `Nincs ilyen törzsszám.` |
+| Az 1. feladat szűrését kihagyod | 15 dolgozó; a bérköltség `6 383 600 Ft` |
+| A hűségpótlék évi 4 000 Ft-ra nő | egyetlen helyen kell átírni; a bérköltség `6 002 600 Ft` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Új beosztás: részmunkaidős (`PartTimer`), az `Adat` a heti óraszáma. A bére az alkalmazott bérének annyi negyvenede, ahány órát dolgozik hetente. Kiegészítés ez, vagy csere?
+- Írd ki a bérlistát a `payroll.csv` fájlba is (9.6): törzsszám, név, beosztás, havi bér.
 
 ---
 
 ## Összefoglalás
 
-<!-- revízió: készül -->
-*A fejezet zárása (összefoglalás, „Mit ír ki?”, kapott program, gyakorló feladatok) a revízió során készül el.*
+- **`virtual` és `override`:** az ős megengedi, a leszármazott felülírja. Futáskor az objektum tényleges típusának változata fut le, akármilyen típusú a változó.
+- **Lecserélni vagy kiegészíteni:** a `base.Metódus()` hívás az ős változatát futtatja; a leszármazott előtte vagy utána teszi hozzá a sajátját. Az ős szabályai így megmaradnak.
+- **Az ős metódusa is hívhat felülírható metódust** (`FinalFee` és `BaseFee`): a közös szabály egy helyen áll, a részletek típusonként.
+- **Egyenlőség saját szabály szerint:** az `Equals(object)` és a `GetHashCode()` mindig együtt. A leszármazottak öröklik; a `==` osztálynál nem változik.
+- **Öröklés vagy tartalmazás:** öröklés csak akkor, ha a leszármazott mindenhol állhat az ős helyén. Egyébként a másik objektum privát mező.
+- **Lezárt osztály:** a `sealed class` osztályból nem lehet örökölni.
+- **Két figyelmeztetés, amely hibát jelez:** `CS0114` (lemaradt az `override`) és `CS0659` (az `Equals` mellől hiányzik a `GetHashCode`).
+
+A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
+
+```csharp
+#nullable disable
+List<Account> accounts =
+[
+    new Account("HU-1001", 50_000),
+    new FeeAccount("HU-1002", 50_000),
+    new LockedAccount("HU-1003", 50_000),
+];
+
+Bank bank = new();
+foreach (Account account in accounts)
+{
+    bool success = account.Withdraw(20_000);             // a tényleges típus Withdraw metódusa fut le
+    Console.WriteLine($"{account} | kivét sikerült: {success}");
+    bank.Open(account);
+}
+bool opened = bank.Open(new Account("HU-1002", 0));      // másik objektum, de ugyanaz a számlaszám
+Console.WriteLine($"Ugyanazzal a számmal: {opened} | számlák: {bank.Count} | összesen: {bank.Total:N0} Ft");
+
+class Account
+{
+    public string Number { get; }
+    public int Balance { get; private set; }
+
+    public Account(string number, int balance)
+    {
+        Number = number;
+        Balance = balance;
+    }
+
+    public virtual bool Withdraw(int amount)              // virtual: a leszármazott felülírhatja
+    {
+        bool enough = amount > 0 && amount <= Balance;
+        if (enough)
+        {
+            Balance -= amount;
+        }
+        return enough;
+    }
+
+    public override bool Equals(object obj) => obj is Account other && Number == other.Number;
+
+    public override int GetHashCode() => Number.GetHashCode();     // az Equals párja, mindig együtt
+
+    public override string ToString() => $"{Number}: {Balance,7:N0} Ft";
+}
+
+class FeeAccount : Account                                // díjas számla: minden kivétnek díja van
+{
+    private const int Fee = 500;
+
+    public FeeAccount(string number, int balance) : base(number, balance)
+    {
+    }
+
+    public override bool Withdraw(int amount) => base.Withdraw(amount + Fee);     // kiegészíti az ősét
+
+    public override string ToString() => $"{base.ToString()} (díjas)";
+}
+
+class LockedAccount : Account                             // zárolt számla: nem lehet róla pénzt kivenni
+{
+    public LockedAccount(string number, int balance) : base(number, balance)
+    {
+    }
+
+    public override bool Withdraw(int amount) => false;   // teljesen lecseréli az ősét
+}
+
+class Bank                                                // a banknak VANNAK számlái (tartalmazás)
+{
+    private readonly List<Account> accounts = [];
+
+    public int Count => accounts.Count;
+    public int Total => accounts.Sum(a => a.Balance);
+
+    public bool Open(Account account)
+    {
+        bool isNew = !accounts.Contains(account);         // a Contains az Equals metódust hívja
+        if (isNew)
+        {
+            accounts.Add(account);
+        }
+        return isNew;
+    }
+}
+```
+
+A kimenete:
+
+```text
+HU-1001:  30 000 Ft | kivét sikerült: True
+HU-1002:  29 500 Ft (díjas) | kivét sikerült: True
+HU-1003:  50 000 Ft | kivét sikerült: False
+Ugyanazzal a számmal: False | számlák: 3 | összesen: 109 500 Ft
+```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd!
+
+**1.** Italok:
+
+```csharp
+List<Drink> drinks =
+[
+    new Drink("tea"),
+    new Coffee("kávé"),
+    new Latte("tejeskávé"),
+    new Decaf("esti kávé"),
+];
+foreach (Drink drink in drinks)
+{
+    Console.WriteLine(drink);
+}
+
+class Drink
+{
+    public string Name { get; }
+
+    public Drink(string name)
+    {
+        Name = name;
+    }
+
+    public virtual int Price() => 400;
+    public virtual string Size() => "3 dl";
+    public override string ToString() => $"{Name}: {Size()}, {Price()} Ft";
+}
+
+class Coffee : Drink
+{
+    public Coffee(string name) : base(name)
+    {
+    }
+
+    public override int Price() => 600;
+    public override string Size() => "1 dl";
+}
+
+class Latte : Coffee
+{
+    public Latte(string name) : base(name)
+    {
+    }
+
+    public override int Price() => base.Price() + 250;
+    public override string Size() => "2 dl";
+}
+
+class Decaf : Coffee
+{
+    public Decaf(string name) : base(name)
+    {
+    }
+
+    public override string ToString() => $"{base.ToString()} (koffeinmentes)";
+}
+```
+
+**2.** Könyvek és tollak:
+
+```csharp
+Book first = new("978-1", "Egri csillagok");
+Book second = new("978-1", "Egri csillagok, új kiadás");
+Book third = first;
+Console.WriteLine($"A: {first.Equals(second)} {first == second} {first == third}");
+
+Pen bluePen = new("kék");
+Pen otherPen = new("kék");
+Console.WriteLine($"B: {bluePen.Equals(otherPen)} {bluePen == otherPen}");
+
+List<Book> shelf = [first, second, new Book("978-2", "Tüskevár")];
+Book probe = new("978-2", "?");
+Console.WriteLine($"C: {shelf.Distinct().Count()} {shelf.IndexOf(second)} {shelf.Contains(probe)}");
+
+List<Pen> pens = [bluePen, otherPen, bluePen];
+Console.WriteLine($"D: {pens.Distinct().Count()} {pens.IndexOf(otherPen)} {pens.Contains(new Pen("kék"))}");
+
+EBook ebook = new("978-1", "Egri csillagok");
+Console.WriteLine($"E: {first.Equals(ebook)} {ebook.Equals(first)} {first.Equals("978-1")}");
+
+class Book
+{
+    public string Isbn { get; }
+    public string Title { get; }
+
+    public Book(string isbn, string title)
+    {
+        Isbn = isbn;
+        Title = title;
+    }
+
+    public override bool Equals(object obj) => obj is Book other && Isbn == other.Isbn;
+    public override int GetHashCode() => Isbn.GetHashCode();
+}
+
+class EBook : Book
+{
+    public EBook(string isbn, string title) : base(isbn, title)
+    {
+    }
+}
+
+class Pen
+{
+    public string Color { get; }
+
+    public Pen(string color)
+    {
+        Color = color;
+    }
+}
+```
+
+**3.** Robotok: az `A`–`F` sorok közül melyik nem fordul le, és miért? Melyik fordul le figyelmeztetéssel? Mit ír ki a program, ha a hibás sorokat törlöd?
+
+```csharp
+Robot robot = new RescueRobot();
+Console.WriteLine(robot.Hello());
+Console.WriteLine(robot.Model());
+Console.WriteLine(robot.Speed());
+
+class Robot
+{
+    public virtual string Hello() => "Bip.";
+    public string Model() => "R1";
+    public virtual int Speed() => 3;
+    protected virtual string Code() => "0000";
+}
+
+class RescueRobot : Robot
+{
+    public override string Hello() => "Segítek!";                     // A
+    public override string Model() => "R2";                           // B
+    public int Speed() => 9;                                          // C
+    public override string Code() => "1234";                          // D
+    public override string Hello(string name) => $"Szia, {name}!";    // E
+}
+
+sealed class Drone : Robot
+{
+}
+
+class MiniDrone : Drone                                               // F
+{
+}
+```
+
+## Kapott program: szállásdíj
+
+A `ch22-room-rates.cs` fájl a jegyzet `given-programs` mappájában van. Egy panzió háromféle szobájának árát számolja ki. Lefordul és lefut, de a fordító figyelmeztetést ad rá, az egyik ár hibás, és az egyik szabály két helyen szerepel benne.
+
+```csharp
+#nullable disable
+const int Nights = 3;
+
+List<Room> rooms =
+[
+    new Room("101", 2),
+    new Suite("201", 2, true),
+    new Suite("202", 4, false),
+    new Dorm("005", 6),
+];
+
+foreach (Room room in rooms)
+{
+    Console.WriteLine($"{room}: {room.Price(Nights),8:N0} Ft");
+}
+Console.WriteLine($"Összesen {Nights} éjszakára: {rooms.Sum(r => r.Price(Nights)):N0} Ft");
+
+class Room
+{
+    public string Number { get; }
+    public int Beds { get; }
+
+    public Room(string number, int beds)
+    {
+        Number = number;
+        Beds = beds;
+    }
+
+    public virtual int NightlyRate() => 9_000 * Beds;
+
+    public int Price(int nights) => nights >= 3 ? NightlyRate() * nights * 9 / 10 : NightlyRate() * nights;
+
+    public override string ToString() => $"{Number}. szoba, {Beds} ágy";
+}
+
+class Suite : Room
+{
+    public bool HasBalcony { get; }
+
+    public Suite(string number, int beds, bool hasBalcony) : base(number, beds)
+    {
+        HasBalcony = hasBalcony;
+    }
+
+    public override int NightlyRate() => 9_000 * Beds + 5_000 + (HasBalcony ? 3_000 : 0);
+}
+
+class Dorm : Room
+{
+    public Dorm(string number, int beds) : base(number, beds)
+    {
+    }
+
+    public int NightlyRate() => 4_000 * Beds;
+}
+```
+
+**Előbb értsd meg:**
+
+1. Fordítsd le a programot, és olvasd el a figyelmeztetést az *Error List* ablakban. Melyik sorra mutat?
+2. A hálóteremben (`Dorm`) egy ágy 4 000 Ft éjszakánként. Számold ki kézzel a 005-ös szoba árát három éjszakára. Mit ír ki helyette a program, és miért?
+3. Hány helyen szerepel a programban a szoba ágyankénti alapára? Mi történik, ha csak az egyik helyen írod át?
+4. A `Price` metódus nem `virtual`, a lakosztály ára mégis más, mint a szobáé. Hogyan lehet ez?
+
+**Módosítsd:**
+
+1. Javítsd ki a hálóterem árát. Egyetlen szó hiányzik.
+2. A lakosztály ára épüljön az őse árára (`base.NightlyRate()`). Utána emeld a szoba alapárát ágyanként 10 000 Ft-ra.
+3. A lakosztály és a hálóterem kiírása egészítse ki az ősét: `201. szoba, 2 ágy (lakosztály)`, illetve `005. szoba, 6 ágy (hálóterem)`.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | négy sor, a hálóteremé `145 800 Ft`; `Összesen 3 éjszakára: 375 300 Ft`; a fordító figyelmeztet (`CS0114`) |
+| Az 1. lépés után | a hálóterem `64 800 Ft`, az összeg `294 300 Ft`; a figyelmeztetés eltűnt |
+| A 2. lépésben csak az alapárat emeled, a lakosztályt nem írod át | `299 700 Ft`: a két lakosztály ára nem változott |
+| A 2. lépés után | `315 900 Ft` |
+| A 3. lépés után | `201. szoba, 2 ágy (lakosztály):   75 600 Ft` |
+| `Nights = 2` a kész programban | nincs kedvezmény: `Összesen 2 éjszakára: 234 000 Ft` |
+
+## Gyakorló feladatok
+
+1. **Hangszerek hanggal.** A 21. fejezet 1. gyakorló feladatának `Instrument` osztálya kapjon `virtual string Sound()` metódust, amely `"..."` szöveget ad. A húros hangszer válasza `"peng"`, a fúvósé `"tüü"`. Írd ki a lista minden hangszerének nevét és hangját egy ciklussal, elágazás nélkül.
+2. **Előfizetések.** `Subscription` névvel és `virtual int MonthlyFee()` metódussal (3 000 Ft). A `StudentSubscription` díja az ős díjának fele; a `FamilySubscription` díja az ős díja, és a második családtagtól személyenként 1 000 Ft. Mindkettő a `base.MonthlyFee()` hívásra épüljön. Mennyit fizet egy négytagú család?
+3. **Paladin.** Készítsd el a 22.2 feladat második továbbfejlesztési pontját, és rendezz párbajt a paladin és a troll között.
+4. **Naplózó számla.** Az összefoglaló programhoz: `LoggedAccount`, az `Account` leszármazottja. Minden kivételi kísérletet feljegyez egy privát listába (összeg, sikerült-e), és a `PrintLog()` metódusa kiírja a naplót. A pénzt továbbra is az ős kezelje.
+5. **Pont a síkon.** `Point` osztály `X` és `Y` egész koordinátával. Két pont akkor egyenlő, ha mindkét koordinátájuk egyezik (`Equals`, `GetHashCode`). Hány különböző pont van ebben a listában: (1; 2), (1; 2), (2; 1), (1; 2)? Oldd meg ugyanezt rekorddal is (11.3): melyik rövidebb?
+6. **Majdnem jó `Equals`.** Valaki így írta meg: `public bool Equals(Tool other) => Code == other.Code;`. A `tools.Contains(new Tool("K-1"))` mégis `False`, pedig a listában van `K-1` kódú szerszám. Mi a hiba? Mit mond a fordító, ha a metódus elé odaírod az `override` szót?
+7. **Várólista.** `WaitingList` osztály privát névlistával: a `Join(string name)` a sor végére állít valakit, de ugyanaz a név kétszer nem állhat sorba; a `Next()` a sor elejéről veszi ki a következőt; a `Count` a várakozók száma. Miért nem jó megoldás a `class WaitingList : List<string>`?
+8. **Cinkelt kocka.** A `Random` osztály `Next(int minValue, int maxValue)` metódusa `virtual`. Írj `LoadedRandom` leszármazottat, amelynél ez a metódus mindig a legnagyobb megengedett számot adja (`maxValue - 1`), és dobj vele háromszor: `Next(1, 7)`. Mire lehet jó egy ilyen osztály, ha egy kockajátékot kell kipróbálnod?
+9. **Egyfajta, vagy van neki? (2.)** Melyiket írnád örökléssel, melyiket privát mezővel, és miért: lejátszási lista és dalok listája; műszakvezető és alkalmazott; bevásárlókosár és terméklista; e-könyv és könyv; csapat és játékosok listája.
+10. **Keresd meg!** A Microsoft Learn oldalán minden metódus leírása a deklarációjával kezdődik. Nézd meg a [`Random.Next`](https://learn.microsoft.com/dotnet/api/system.random.next) és a [`List<T>.Add`](https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.add) oldalát: melyik deklarációban áll ott a `virtual` szó? Hogyan függ ez össze a 8. gyakorló feladattal és a 22.4 feladattal?
+
+> **Vizsgaszemmel.** A konzolos vizsgafeladat jellemzően felülírás nélkül is megoldható; `virtual` metódust akkor írj, ha a feladat kéri.
+>
+> - **A leggyakoribb felülírás a `ToString`:** ha az osztályod tudja kiírni magát, a főprogram kiírásai egysorosak lesznek.
+> - **A figyelmeztetést is olvasd el.** A lemaradt `override` (`CS0114`) nem állítja meg a fordítást, a program mégis rosszul számol.
+> - **Azonosító szerinti kereséshez** nem kell `Equals`: a `FirstOrDefault(d => d.Id == id)` és az `Any` elég.
+> - **A keretrendszerek ugyanígy működnek.** Az adatbázis-környezet `OnModelCreating` metódusa előtt álló `protected override` azt jelenti: a keretrendszer ősosztályának egy `virtual` metódusát írod felül, és a keretrendszer hívja meg, amikor szüksége van rá.
 
 <!-- pdf-page-break -->
 
