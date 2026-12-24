@@ -21299,7 +21299,7 @@ A 11.4 feladat pizzériájában a rendelés állapotát a program léptette, de 
 
 Az **adatbázis** erre a két gondra felel. Az adat a lemezen él, a program csak azt a néhány sort kéri el vagy írja át, amelyre éppen szüksége van, és ugyanazt az adatbázist több program is használhatja. Az adatbázis nyelvét, az SQL-t az adatbázis-kezelés tantárgy tanítja részletesen. Ez a fejezet arról szól, hogyan **beszél a programod** az adatbázissal: hogyan küld neki SQL-utasítást, hogyan adja át az értékeket, és hogyan lesz a válasz soraiból objektum.
 
-A fejezet az SQLite adatbázis-kezelőt használja: nem kell hozzá semmit telepíteni és elindítani, az egész adatbázis egyetlen fájl. Más adatbázis-kezelővel (MySQL, SQL Server) ugyanez a négy lépés ismétlődik más osztálynevekkel: kapcsolat, parancs, paraméter, olvasó.
+A fejezet az SQLite adatbázis-kezelőt használja: nem kell hozzá külön kiszolgálót telepíteni és elindítani, az egész adatbázis egyetlen fájl. Más adatbázis-kezelővel (MySQL, SQL Server) ugyanez a négy lépés ismétlődik más osztálynevekkel: kapcsolat, parancs, paraméter, olvasó.
 
 **Olvasnivaló a fejezethez:** [Microsoft.Data.Sqlite overview](https://learn.microsoft.com/dotnet/standard/data/sqlite/) (Microsoft Learn).
 
@@ -21379,7 +21379,7 @@ Az étlap betöltve: 12 pizza.
 
 1. Új konzolos projekt, a neve `Pizzeria.Setup`. A megoldás neve (*Solution name*) legyen `Pizzeria`, és a *Place solution and project in the same directory* négyzet ne legyen bejelölve: a megoldásba több projekt kerül.
 2. Új osztálykönyvtár a megoldásba `Pizzeria.Core` néven (25.4); a `Class1.cs` fájlt töröld. A `Pizzeria.Setup` hivatkozzon a `Pizzeria.Core` projektre.
-3. Telepítsd a csomagot a **könyvtárba**: jobb klikk a `Pizzeria.Core` projekten → *Manage NuGet Packages…* → *Browse* fül → keresd meg: `Microsoft.Data.Sqlite` → *Install*. A programok a könyvtáron keresztül kapják meg, nekik nem kell külön telepíteni.
+3. Telepítsd a csomagot a **könyvtárba**: jobb klikk a `Pizzeria.Core` projekten → *Manage NuGet Packages…* → *Browse* fül → keresd meg: `Microsoft.Data.Sqlite` → *Install*. A programok a könyvtáron keresztül kapják meg, nekik nem kell külön telepíteni. A legfrissebb stabil változat kell (a jegyzet írásakor 11.0.1): a csomag száma nem a .NET változatát követi, .NET 10-es projektbe is ez való. Ha a fordító `NU1903` figyelmeztetést ír, a telepített változatban ismert biztonsági hiba van: frissítsd a csomagot.
 4. A megoldás mappájában (ahol a `Pizzeria.slnx` fájl van) hozz létre egy `data` mappát, és másold bele a `pizza-menu.csv` fájlt. Az adatbázis is ide kerül: így a megoldás minden programja ugyanazt a fájlt éri el.
 5. A könyvtárban készítsd el a `PizzeriaDb` osztályt az alábbi doboz szerint. Az `AddPizza(string name, int price, bool isVegetarian)` metódust te írod meg a négy lépés mintájára.
 6. A `Program.cs` létrehozza a `PizzeriaDb` objektumot és a táblát, soronként beolvassa a fájlt (9.1), minden sorra meghívja az `AddPizza` metódust, a végén kiírja a pizzák számát.
@@ -21757,7 +21757,7 @@ Kikerüljenek az adatbázisból a törölt rendelések (i/n)? «n»
 > );
 > ```
 >
-> - **Idegen kulcs (`REFERENCES pizzas(id)`):** a rendelés nem a pizza nevét tárolja, hanem az azonosítóját. A név és az ár így egyetlen helyen van, a `pizzas` táblában: ha az ár változik, egy sort kell átírni. Az adatbázis vigyáz a kapcsolatra: nem létező pizzára nem vehető fel rendelés, és amíg rendelés hivatkozik rá, a pizza nem törölhető.
+> - **Idegen kulcs (`REFERENCES pizzas(id)`):** a rendelés nem a pizza nevét tárolja, hanem az azonosítóját. A név és az ár így egyetlen helyen van, a `pizzas` táblában: ha az ár változik, egy sort kell átírni. Az adatbázis vigyáz a kapcsolatra: nem létező pizzára nem vehető fel rendelés, és amíg rendelés hivatkozik rá, a pizza nem törölhető. (Az SQLite-ban ezt az ellenőrzést kapcsolatonként be kell kapcsolni. A `Microsoft.Data.Sqlite` megteszi helyetted; a Python `sqlite3` modulja alaphelyzetben nem.)
 > - **Az állapot szövegként kerül az adatbázisba** (`order.Status.ToString()`), visszaolvasáskor pedig az `Enum.Parse<OrderStatus>` alakítja felsorolássá (11.4).
 >
 > | Utasítás | Mit csinál? |
