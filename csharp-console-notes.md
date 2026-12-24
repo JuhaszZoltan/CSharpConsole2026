@@ -82,7 +82,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 17 | Vizsgaszintű feladatsorok | lektorálásra&nbsp;vár |
 | V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | lektorálásra&nbsp;vár |
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | lektorálásra&nbsp;vár |
-|  | 20 | Statikus tagok és osztályok | átdolgozás&nbsp;alatt |
+|  | 20 | Statikus tagok és osztályok | lektorálásra&nbsp;vár |
 |  | 21 | Öröklődés: ősosztály és leszármazott | átdolgozás&nbsp;alatt |
 |  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | átdolgozás&nbsp;alatt |
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | átdolgozás&nbsp;alatt |
@@ -16398,27 +16398,109 @@ Mindegyikben külön fájlba kerüljön az osztály; a főprogram csak bekér, m
 
 | | |
 |---|---|
-| **Témakör** | statikus mező és metódus: ami az egész osztályhoz tartozik; statikus osztály (`static class`); konstans és `static readonly`; bővítő metódus |
-| **Előfeltétel** | 18–19. fejezet: egységbe zárás, konstruktor-túlterhelés; 05. fejezet: `static` metódus a `Program.cs` fájlban; a 20.5 feladathoz 12–16. fejezet: LINQ |
+| **Témakör** | statikus mező, tulajdonság és metódus: ami az egész osztályé; gyártó metódus (`Parse`); statikus osztály; közös állandók: `const` és `static readonly`; bővítő metódus |
+| **Előfeltétel** | 18–19. fejezet: egységbe zárás, több konstruktor; 05. fejezet: `static` metódus a `Program.cs` fájlban; 12.1 feladat: `TimeOnly`; a 20.5 feladathoz 12–16. fejezet: LINQ |
+| **Törzsfeladatok** | 20.1, 20.2, 20.3, 20.4, 20.5 |
+| **Becsült idő** | kb. 8 tanóra |
 | **Forrás** | a 20.2 és a 20.5 feladat Molnár Judit Zita feladatai és gyűjtései alapján készült |
 
-Eddig minden mező és metódus egy-egy objektumhoz tartozott. Ebben a fejezetben olyan tagokat látsz, amelyek nem egy objektumhoz, hanem **az egész osztályhoz** tartoznak (`static`), és olyan osztályt, amelyből nem is készül objektum.
+Eddig minden mező, tulajdonság és metódus egy-egy objektumhoz tartozott: minden SIM-kártyának saját egyenlege, minden hordónak saját vízszintje volt. Van azonban, ami nem egy objektumé, hanem **az egész osztályé**: hány futó nevezett eddig, mennyibe kerül a felnőtt jegy, hogyan kell a kilométert mérföldre váltani. Ezeket jelöli a `static` kulcsszó.
 
-<!-- revízió: készül -->
-*A fejezet a revízió során készül el: az új feladatai még hiányoznak, a zárása pedig egyelőre a 18–20. fejezet közös zárása (a régi helyéről került ide), később válik szét.*
+Statikus tagot az első órától használsz. A `Console.WriteLine`, az `int.Parse`, a `Math.Round`, a `File.ReadAllLines` és a `string.Join` mind statikus metódus: nem egy objektumon hívod, hanem az osztály nevén át. Az `int.MaxValue` és a `Math.PI` statikus adat. A `Program.cs` végére írt saját metódusaid előtt is ott állt a `static` szó (5. fejezet). Ebben a fejezetben a saját osztályaid kapnak statikus tagokat.
+
+| | Példánytag | Statikus tag |
+|---|---|---|
+| Kié? | egy-egy objektumé | az osztályé |
+| Hány van belőle? | objektumonként egy | egyetlen, akárhány objektum van |
+| Hogyan éred el? | objektumon át: `runner.Name` | az osztály nevén át: `Runner.Count` |
+| Mit lát a metódusa? | a példány és az osztály tagjait is | csak a statikus tagokat: nincs `this` |
 
 ---
 
-## 20.1 Ami az osztályé
+## 20.1 Rajtszámok
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy futóverseny nevezéseit rögzíti a program. Minden futó a nevezés sorrendjében kap rajtszámot. Azt, hogy hol tart a számozás, nem egy-egy futó tudja, hanem a `Runner` osztály. A nevezések szövegként érkeznek (`név;születési év`), és ezekből is az osztály készít futót.
+
+**Minta kimenet:**
+
+```text
+Nevezők száma a nevezés előtt: 0
+  1. Fehér Zalán (2009)
+  2. Cseh Anna (2011)
+     Hibás nevezés (;2010): a név nem lehet üres.
+  3. Barta Olivér (2008)
+     Hibás nevezés (Dudás Bence;kétezer): a születési év nem szám.
+  4. Erdős Dóra (2010)
+Nevezők száma: 4
+A legfiatalabb: Cseh Anna, a rajtszáma 2.
+```
+
+> **Új elem: statikus mező, tulajdonság és metódus**
+>
+> <!-- pdf-breakable -->
+>
+> A `static` szóval jelölt tag nem a példányoké, hanem az osztályé.
+>
+> ```csharp
+> private static int count;                    // az osztályé: egyetlen van belőle
+>
+> public static int Count => count;
+> ```
+>
+> - **Statikus mező:** egyetlen van belőle, akárhány futó jön létre, és akkor is létezik, amikor még egy sincs. A konstruktor minden új futónál növeli, és az új értéket adja a futónak rajtszámként: `count++;`, majd `Number = count;`.
+> - **Statikus tulajdonság:** az osztály nevén át éred el: `Runner.Count`. Objektumon át nem megy: a `runner.Count` fordítási hiba (`CS0176`).
+> - **Statikus metódus:** akkor is hívható, amikor még egyetlen futó sincs, hiszen éppen ő készíti el. Az ilyen metódust **gyártó metódusnak** (factory method) hívják; így működik az `int.Parse` és a `TimeOnly.Parse` is.
+>
+> ```csharp
+> public static Runner Parse(string text)
+> {
+>     string[] parts = text.Split(';');
+>     return new Runner(parts[0], int.Parse(parts[1]));
+> }
+> ```
+>
+> - **A statikus metódusnak nincs `this` objektuma.** Nem tartozik példányhoz, ezért a példány tagjait (`Name`, `Number`) nem látja (`CS0120`). Fordítva nincs akadály: a konstruktor és a példány metódusai elérik a statikus tagokat.
+> - A 19.3 feladat kérdésére is ez a válasz: a sorból építő konstruktor helyett írható `Car.Parse(line)` gyártó metódus, amely előbb darabol, utána hívja az ellenőrző konstruktort.
+> - *Más nyelvben:* a JavaScript osztályaiban ugyanez a szó jelöli (`static count = 0;`), de ott a `runner.count` nem hiba, hanem `undefined`. A Pythonban az osztály törzsébe írt változó közös. A `Runner.count += 1` ezt módosítja; a `self.count += 1` viszont a példánynak készít saját változót, és a közös érték nem változik.
+>
+> Bővebben: [statikus osztályok és tagok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members)
+
+**Működés:**
+
+1. `Runner` osztály: `Number`, `Name`, `BirthYear` (csak olvasható). A konstruktor nevet és születési évet kap; üres névre `ArgumentException` jár.
+2. Privát statikus mező számolja az eddig létrehozott futókat; kívülről a statikus `Count` tulajdonságon át olvasható. A konstruktor az ellenőrzés **után** növeli a számlálót, és az értékét adja rajtszámnak.
+3. `static Runner Parse(string text)`: a `név;születési év` alakú szövegből futót készít.
+4. A `ToString` alakja: `  1. Fehér Zalán (2009)`; a rajtszám 3 karakter széles.
+5. A főprogram kiírja a nevezők számát (még a nevezések előtt), majd sorban feldolgozza a hat nevezést: `Fehér Zalán;2009`, `Cseh Anna;2011`, `;2010`, `Barta Olivér;2008`, `Dudás Bence;kétezer`, `Erdős Dóra;2010`. A hibás nevezést `try`–`catch` kezeli: az üres névre és a nem szám évre más-más üzenet jár (10.2).
+6. A végén írd ki a nevezők számát, majd a legfiatalabb futó nevét és rajtszámát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A hat nevezés | négy futó; a rajtszámok 1-től 4-ig, hézag nélkül |
+| A harmadik nevezés (`;2010`) | hibás, és **nem kap rajtszámot**: a 3-ast Barta Olivér kapja |
+| `Runner.Count` a nevezések előtt | `0`: a statikus tag objektum nélkül is létezik |
+| `runners[0].Count` | fordítási hiba (`CS0176`) |
+| `Console.WriteLine(Name);` a `Parse` metódusban | fordítási hiba (`CS0120`) |
+| A `count` mező és a `Count` tulajdonság elől törlöd a `static` szót (a főprogram `Runner.Count` sorait is kiveszed) | minden futó rajtszáma 1: mindegyiknek saját, nulláról induló számlálója van |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A rajtszámok 101-től induljanak. Hány helyen kell a programot módosítani?
+- Írd meg a 19.3 feladat `Car` osztályához a `Car.Parse(line)` gyártó metódust és az ellenőrző konstruktort (rendszám, év, teljesítmény).
+
+> **Háttér: miért éppen „static”?**
+>
+> A szó a C nyelvből származik (1970-es évek). Ott azokat a változókat jelöli, amelyeknek a program teljes futása alatt megvan a helyük a memóriában: nem jönnek létre és nem szűnnek meg minden függvényhívással, mint a helyi változók, hanem „egy helyben állnak”. A C++ ezt a szót vette át az osztályok közös tagjaira, tőle pedig a Java és a C#.
+>
+> A név tehát nem azt jelenti, hogy az érték nem változhat: a `count` nagyon is változik. Azt jelenti, hogy a tag nem az objektumokkal együtt születik és szűnik meg, hanem egyetlen példányban él, amíg a program fut.
 
 ---
 
 ## 20.2 Átváltó segédosztály
 
-**Cél:** egy segédosztály, amely mértékegységeket vált át. Nincs „saját adata”, ezért nem kell belőle objektumot létrehozni, mint ahogy a `Math`-ból vagy a `Console`-ból sem.
+**Cél:** egy segédosztály, amely mértékegységeket vált át. Nincs saját adata, ezért nem kell belőle objektumot létrehozni, ahogy a `Math` vagy a `Console` osztályból sem.
 
 **Minta kimenet:**
 
@@ -16429,41 +16511,37 @@ Távolság (km): «100»
 100 km = 62,14 mérföld
 Idő (perc): «135»
 135 perc = 2 óra 15 perc
-Eddig 3 átváltás történt.
 ```
 
 > **Új elem: statikus osztály (`static class`)**
 >
-> Ha egy osztálynak csak statikus tagjai vannak (nincs mit példányonként tárolni), legyen maga az osztály is `static`. Ekkor `new`-val nem is lehet példányt létrehozni belőle; a tagjait az osztály nevén át hívod: `UnitConverter.KmToMiles(100)`.
+> Ha egy osztálynak nincs mit példányonként tárolnia, és csak statikus tagjai vannak, legyen maga az osztály is `static`. Példány ilyenkor nem is készíthető belőle (`CS0712`); a tagjait az osztály nevén át hívod: `UnitConverter.KmToMiles(100)`.
 >
 > ```csharp
 > static class UnitConverter
 > {
 >     private const double KmPerMile = 1.609344;
->     public static int ConversionCount { get; private set; }
 >
 >     public static double KmToMiles(double km)
 >     {
->         ConversionCount++;
 >         return km / KmPerMile;
 >     }
+>
+>     // … a többi átváltó metódus
 > }
 > ```
 >
-> **Mikor legyen statikus?** Ha a művelet eredménye csak a paraméterektől függ (`Math.Sqrt(2)`), vagy ha az adat az egész programra közös. Ha minden objektumnak saját adata van (két SIM-kártya, két termék), akkor példány kell.
->
-> A beolvasott szám **magyar beállítású gépen tizedesvesszővel** íródik be (`36,6`): a `double.Parse` a gép területi beállítását használja.
->
-> Bővebben: [statikus osztályok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members)
+> - **Mikor legyen egy metódus statikus?** Ha az eredménye csak a paramétereitől függ: ugyanarra a bemenetre mindig ugyanazt adja, és két hívás között nem őriz meg semmit (`Math.Sqrt(2)`, `UnitConverter.KmToMiles(100)`). Ha minden objektumnak saját adata van (két SIM-kártya, két hordó), példány kell.
+> - A `Math`, a `Console`, a `File` és a `Convert` is statikus osztály.
+> - A beolvasott számot magyar beállítású gépen tizedesvesszővel kell beírni (`36,6`): a `double.Parse` a gép területi beállítását használja.
 
 **Működés:**
 
-1. `UnitConverter` statikus osztály, benne a `KmPerMile` konstans (1 mérföld = 1,609344 km) és egy statikus `ConversionCount` számláló.
+1. `UnitConverter` statikus osztály; a váltószám privát konstans (1 mérföld = 1,609344 km).
 2. `CelsiusToFahrenheit(double celsius)`: F = C · 1,8 + 32.
 3. `KmToMiles(double km)`.
 4. `FormatMinutes(int minutes)`: például `135` → `2 óra 15 perc`.
-5. Minden átváltó metódus növeli a számlálót.
-6. A főprogram bekér egy-egy értéket, kiírja az átváltást (Fahrenheit 1, mérföld 2 tizedesjeggyel), a végén a számlálót.
+5. A főprogram bekér egy-egy értéket, és kiírja az átváltást (a Fahrenheit-fokot 1, a mérföldet 2 tizedesjeggyel).
 
 **Ellenőrizd:**
 
@@ -16471,10 +16549,10 @@ Eddig 3 átváltás történt.
 |---|---|
 | `36,6` °C | `97,9 °F` |
 | `-40` °C | `-40,0 °F` |
-| `100` km | `62,14 mérföld` |
-| `135` perc, majd `59` perc | `2 óra 15 perc`, illetve `0 óra 59 perc` |
-| Három átváltás után | `Eddig 3 átváltás történt.` |
-| `new UnitConverter()` a főprogramban | fordítási hiba |
+| `100` km, illetve `42,195` km | `62,14 mérföld`, illetve `26,22 mérföld` |
+| `135` perc, illetve `59` perc | `2 óra 15 perc`, illetve `0 óra 59 perc` |
+| `new UnitConverter();` a főprogramban | fordítási hiba (`CS0712`) |
+| Van-e az osztálynak olyan mezője, amely két hívás között megőriz valamit? | nincs: az eredmény csak a paraméterektől függ |
 
 **Továbbfejlesztési lehetőségek:**
 
@@ -16483,17 +16561,153 @@ Eddig 3 átváltás történt.
 
 ---
 
-## 20.3 Közös számláló, közös állandó
+## 20.3 Uszodabelépő
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** az uszoda pénztára belépőket ad el. Az árak és a nyitvatartás minden jegyre ugyanazok, ezért az osztály közös állandói lesznek. Este olcsóbb a belépő.
+
+**Minta kimenet:**
+
+```text
+Felnőtt: 2 400 Ft, diák: 1 500 Ft
+18:00-tól 30% kedvezmény, zárás: 21:00
+
+09:15  felnőtt  2 400 Ft        még 705 perc
+14:40  diák     1 500 Ft        még 380 perc
+17:59  diák     1 500 Ft        még 181 perc
+18:00  felnőtt  1 680 Ft  esti  még 180 perc
+19:30  diák     1 050 Ft  esti  még 90 perc
+Bevétel: 8 130 Ft, ebből esti: 2 730 Ft
+21:00: zárás után nincs belépés.
+```
+
+> **Új elem: `const` és `static readonly`**
+>
+> A közös, nem változó értéknek kétféle írásmódja van:
+>
+> | | `const` | `static readonly` |
+> |---|---|---|
+> | Mikor kap értéket? | fordításkor: az érték a kódba van írva | futás közben, egyszer, az osztály első használata előtt |
+> | Milyen típusú lehet? | szám, szöveg, logikai érték, felsorolás | bármilyen: `TimeOnly`, `DateTime`, tömb, saját osztály |
+> | Hogyan éred el? | az osztály nevén át | az osztály nevén át |
+>
+> ```csharp
+> public const int AdultPrice = 2400;
+> public const int StudentPrice = 1500;
+> public const int EveningDiscountPercent = 30;
+>
+> public static readonly TimeOnly EveningFrom = new(18, 0);
+> public static readonly TimeOnly ClosesAt = new(21, 0);
+> ```
+>
+> - A `const` magától az osztályé: a `static` szót nem kell, és nem is lehet elé írni (`CS0504`).
+> - A `TimeOnly` értéke `new` hívással készül, ezt a fordító nem tudja előre kiszámolni: `const` nem lehet belőle (`CS0283`), `static readonly` igen. Ez a 19.2 feladat `readonly` mezőjének statikus párja: egyszer kap értéket, utána nem írható (`CS0198`).
+> - A példány tagjai szabadon használják a közös állandókat: a `Price` az árakból, az `IsEvening` az `EveningFrom` értékéből számol.
+>
+> Bővebben: [`const`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/const), [`readonly`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/readonly)
+
+**Működés:**
+
+1. `TicketKind` felsorolás: `Adult`, `Student`.
+2. `PoolTicket` osztály. A közös állandói: a felnőtt jegy 2400 Ft, a diákjegy 1500 Ft, az esti kedvezmény 30 százalék (`const`); az esti jegy 18:00-tól jár, az uszoda 21:00-kor zár (`static readonly TimeOnly`).
+3. `Kind` és `EnteredAt` (csak olvasható). Aki záráskor vagy utána érkezik, annak a konstruktor nem ad jegyet (kivétel).
+4. `IsEvening`, `Price` és `MinutesLeft` (a zárásig hátralévő percek) számított tulajdonság. Két `TimeOnly` különbsége `TimeSpan`: `(ClosesAt - EnteredAt).TotalMinutes`.
+5. A főprogram először az árlistát írja ki **az állandókból**, nem beírt számokból. Utána létrehozza az öt jegyet (felnőtt 9:15, diák 14:40, diák 17:59, felnőtt 18:00, diák 19:30), és soronként kiírja az adataikat.
+6. Írd ki a bevételt, és ebből az esti jegyek bevételét. Végül próbálj jegyet kérni 21:00-ra.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az öt jegy | bevétel: 8 130 Ft, ebből esti: 2 730 Ft |
+| A 17:59-es és a 18:00-s jegy | az első még teljes árú, a második esti |
+| Esti diákjegy | 1 050 Ft (1500 Ft mínusz 30%) |
+| Jegy 21:00-ra | kivétel; a program üzenetet ír, és nem áll le |
+| `PoolTicket.AdultPrice = 100;` | fordítási hiba (`CS0131`) |
+| `PoolTicket.EveningFrom = new TimeOnly(12, 0);` | fordítási hiba (`CS0198`) |
+| `public const TimeOnly EveningFrom = new(18, 0);` | fordítási hiba (`CS0283`) |
+
+> **Jó tudni: a közös, írható adat veszélye**
+>
+> Próbáld ki: az `AdultPrice` sorát írd át erre: `public static int AdultPrice = 2400;`, és a főprogramban az első két jegy létrehozása után írd le: `PoolTicket.AdultPrice = 1;`. A két jegy együtt már nem 3 900, hanem 1 501 forintot ér: a **korábban eladott** felnőtt jegy ára is megváltozott.
+>
+> A statikus, írható adat az egész programban közös, ezért nehéz követni, ki és mikor írta át; az automatikus tesztek is zavarják egymást rajta (25. fejezet). A közös adat ezért legyen állandó (`const`, `static readonly`), vagy maradjon az osztályon belül, mint a 20.1 feladat privát számlálója. A bevételt sem statikus mező gyűjti: a főprogram a jegyek listájából számolja ki, a 19.4 feladatban pedig a bolt objektum őrizte.
+
+**Továbbfejlesztési lehetőségek:**
+
+- Legyen nyugdíjasjegy is (`Senior`, 1200 Ft). Hány helyen kell a programot módosítani?
+- Az esti kedvezmény 18:00 helyett 17:30-tól járjon. Melyik jegy ára változik meg a mintában?
 
 ---
 
-## 20.4 Bővítő metódus
+## 20.4 Eredménylista
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy 5 km-es futás eredménylistáját írja ki a program. A kiíráshoz néhány apró művelet kell: másodpercből `perc:másodperc`, névből monogram, hosszú név rövidítése. Ezeket **bővítő metódusként** írod meg: úgy hívhatók, mintha az `int`, a `string` és a lista saját metódusai volnának.
+
+**Minta kimenet:**
+
+```text
+5 km, eredmények:
+  1. FZ  Fehér Zalán       18:45
+  2. CA  Cseh Anna         19:02
+  3. SB  Szentgyörgyvári…  20:03
+  4. BO  Barta Olivér      21:57
+  5. ED  Erdős Dóra        25:58
+Az első és az utolsó között: 7:13
+Átlagos idő: 21:09
+True
+True
+```
+
+> **Új elem: bővítő metódus (`this` a paraméter előtt)**
+>
+> ```csharp
+> static class FormatExtensions
+> {
+>     public static string ToClock(this int seconds)
+>     {
+>         return $"{seconds / 60}:{seconds % 60:D2}";
+>     }
+>
+>     // … a többi bővítő metódus
+> }
+> ```
+>
+> - A bővítő metódus (extension method) **statikus osztály statikus metódusa**, amelynek első paramétere előtt a `this` szó áll. Ettől úgy hívható, mintha a paraméter típusának saját metódusa volna: `1125.ToClock()`.
+> - Ez csak írásmód: a fordító a `1125.ToClock()` hívásból `FormatExtensions.ToClock(1125)` hívást készít. Az `int` típus nem változik meg, és a bővítő metódus a típus privát tagjait nem látja.
+> - További paraméterei is lehetnek: a `name.Shorten(16)` hívásban a `this` paraméter a pont előtt áll, a többi a zárójelben.
+> - **Így készült a LINQ:** a `Where`, a `Select`, az `OrderBy`, a `Sum` és a `Max` a .NET `Enumerable` nevű statikus osztályának bővítő metódusai. A `times.Max()` ugyanaz, mint az `Enumerable.Max(times)`. A bővítő metódust a C# 2007-ben éppen a LINQ kedvéért kapta meg (1.2).
+> - *Más nyelvben:* a JavaScriptben egy meglévő típusnak utólag is adható metódus (`String.prototype.initials = …`), de ez magát a típust változtatja meg, az egész programban. A Python a beépített `str` típus ilyen bővítését nem engedi (`TypeError`).
+>
+> Bővebben: [bővítő metódusok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/extension-methods)
+
+**Működés:**
+
+1. `Result` rekord: `Name`, `Seconds`.
+2. `FormatExtensions` statikus osztály, benne négy bővítő metódus:
+   - `ToClock` (`int`): `1125` → `18:45`;
+   - `Initials` (`string`): a név szavainak kezdőbetűi: `Fehér Zalán` → `FZ`;
+   - `Shorten` (`string`, plusz a megengedett hossz): a hosszabb szöveg végére `…` kerül úgy, hogy az eredmény éppen a megengedett hosszú legyen;
+   - `Spread` (`List<int>`): a legnagyobb és a legkisebb elem különbsége.
+3. Az öt eredmény: Fehér Zalán 1125, Cseh Anna 1142, Szentgyörgyvári Boglárka 1203, Barta Olivér 1317, Erdős Dóra 1558 másodperc. A főprogram idő szerint növekvő sorrendben írja ki őket: helyezés, monogram, a név legfeljebb 16 karakteren, idő.
+4. Írd ki az első és az utolsó idő különbségét, majd az átlagos időt, mindkettőt `perc:másodperc` alakban.
+5. Az utolsó két sor azt mutatja meg, hogy a kétféle írásmód ugyanaz: hasonlítsd össze a `1125.ToClock()` és a `FormatExtensions.ToClock(1125)`, illetve a `times.Max()` és az `Enumerable.Max(times)` eredményét.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az öt eredmény | a fenti lista; a különbség 7:13, az átlag 21:09 |
+| `Szentgyörgyvári Boglárka` 16 karakteren | `Szentgyörgyvári…`: 15 betű és a `…` karakter |
+| `"Cseh Anna".Shorten(16)` | változatlan |
+| `65.ToClock()`, illetve `600.ToClock()` | `1:05`, illetve `10:00` |
+| A két utolsó sor | `True`, `True` |
+| Törlöd a `this` szót a `ToClock` paramétere elől | a `1125.ToClock()` nem fordul le (`CS1061`), a `FormatExtensions.ToClock(1125)` igen |
+| Törlöd a `static` szót a `FormatExtensions` elől | fordítási hiba (`CS1106`): bővítő metódus csak statikus osztályban állhat |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A `ToClock` egy óra fölött `1:02:05` alakban írja ki az időt.
+- Írj `IsBetween(this int value, int min, int max)` bővítő metódust, és használd a 18.3 feladat termosztátjában.
 
 ---
 
@@ -16501,7 +16715,7 @@ Eddig 3 átváltás történt.
 
 **Cél:** záró feladat. Egy háromnapos konferencia előadásainak adatai összekeveredve érkeztek. A program összeállítja és fájlba írja a napi időrendet, és válaszol a szervezők kérdéseire.
 
-**A szabályok:** minden nap 8:00-kor kezdődnek az előadások, egymás után. Minden előadást 20 perces vita követ. A 12:00-kor vagy utána véget érő vitát egyórás ebédszünet követi (naponta egyszer).
+**A szabályok:** az előadások minden nap 8:00-kor kezdődnek, és egymás után következnek. Minden előadást 20 perces vita követ. Azt a vitát, amely 12:00-kor vagy utána ér véget, egyórás ebédszünet követi (naponta egyszer).
 
 **Adatfájl:** `talks.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Nap`, `Sorszam` (a napon belül), `Hossz_perc` (az előadás hossza), `Eloado`. A sorok nincsenek időrendben.
 
@@ -16539,7 +16753,8 @@ Nap,Sorszam,Hossz_perc,Eloado
   Erdős Kristóf 3
   Rácz Zsolt 2
   Nyári Dániel 2
-8. feladat: Nap (1-3): «1»  Időpont (óra perc): «9 0»
+8. feladat: Nap (1-3): «1»
+  Időpont (óra perc): «9 0»
   Előadás
 9. feladat: schedule.txt kész
 ```
@@ -16561,31 +16776,22 @@ A `schedule.txt` eleje:
 …
 ```
 
-> **Új elem: statikus osztály a szabályoknak; percek hozzáadása (`AddMinutes`)**
+> **Kapaszkodó: a szabályok egy helyen**
 >
-> - A konferencia szabályai (kezdés, vita hossza, ebéd) mindenkire közösek: egy statikus `Schedule` osztályba kerülnek konstansként, és ide kerül az időrendet kiszámoló metódus is. Így a szabály egy helyen van, és a `Talk` osztály is eléri: `Schedule.DiscussionMinutes`.
-> - A `TimeOnly` típust a 12.1 feladatból ismered: egy napon belüli időpont, dátum nélkül. Itt perceket is adsz hozzá (`AddMinutes`):
->
-> ```csharp
-> TimeOnly start = new(8, 0);
-> TimeOnly end = start.AddMinutes(33);      // 08:33
-> bool afterNoon = end >= new TimeOnly(12, 0);
-> Console.WriteLine($"{end:HH:mm}");        // 08:33
-> ```
->
+> - A konferencia szabályai (a kezdés, a vita hossza, az ebéd) minden előadásra közösek: egy statikus `Schedule` osztályba kerülnek. A percek `const`, az időpontok `static readonly TimeOnly` állandók (20.3).
+> - Ide kerül az a statikus metódus is, amely egy nap időrendjét kiszámolja: `Schedule.Arrange(dayTalks)` sorban beállítja a nap előadásainak kezdését, és visszaadja, mikor kezdődik aznap az ebédszünet.
+> - A `Talk` osztály innen veszi a vita hosszát: `Schedule.DiscussionMinutes`.
 > - Az előadás kezdete nincs a fájlban, a program számolja ki. Ezért a `Start` tulajdonság írható (`{ get; set; }`), a vége viszont számított: `public TimeOnly End => Start.AddMinutes(Minutes);`
->
-> Bővebben: [`TimeOnly`](https://learn.microsoft.com/dotnet/api/system.timeonly), [Dátumok kezelése, formázása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/3-alkalmazaskeszites-alapjai/datumok-kezelese-formazasa/)
 
 **Működés:**
 
-1. Olvasd be az adatokat egy `List<Talk>`-ba. Írd ki, hány előadás van.
+1. Olvasd be az adatokat egy `List<Talk>` listába (a `Talk` konstruktora a fájl egy sorát kapja), és számold ki az időrendet. Írd ki, hány előadás van.
 2. Írd ki az előadók nevét naponként, az előadások sorrendjében.
 3. Naponként mennyi volt az előadások (vita nélküli) összes ideje? `óra:perc` alakban írd ki.
 4. Mennyi ideig tartott a leghosszabb előadás, és ki tartotta? Holtverseny esetén mindenkit írj ki.
 5. Naponként mikor ért véget az utolsó vita?
 6. Mikor kezdődött az ebédszünet az első napon? Egész mondatban válaszolj.
-7. Volt-e olyan előadó, aki többször is előadott? Írd ki a nevét és az előadásai számát; ha nincs ilyen, `Nem találtam`.
+7. Volt-e olyan előadó, aki többször is előadott? Írd ki a nevét és az előadásai számát, a legtöbbet előadóval kezdve; ha nincs ilyen, `Nem találtam`.
 8. Kérj be egy napot (1–3) és egy időpontot (óra, perc). Írd ki, mi történt akkor: `Előadás`, `Vita`, `Ebédszünet`, `Véget ért már` vagy `Még nem kezdődött el`.
 9. Írd ki a `schedule.txt` fájlba a teljes időrendet a fenti formában.
 
@@ -16596,7 +16802,7 @@ A `schedule.txt` eleje:
 | 1–7. feladat | a minta kimenet értékei |
 | 1. nap 8:00 | `Előadás` |
 | 1. nap 7:59 | `Még nem kezdődött el` |
-| 1. nap 8:33 | `Vita` (az első előadás pont véget ért) |
+| 1. nap 8:33 | `Vita` (az első előadás éppen véget ért) |
 | 1. nap 12:11, illetve 13:10 | `Ebédszünet` |
 | 1. nap 13:11 | `Előadás` |
 | 1. nap 16:31, illetve 16:32 | `Vita`, illetve `Véget ért már` |
@@ -16612,138 +16818,156 @@ A `schedule.txt` eleje:
 
 ## Összefoglalás
 
-- **Egységbe zárás:** a belső adat `private`, vagy `{ get; private set; }`. Változtatni csak metóduson át lehet, és az ellenőriz.
-- Szabálytalan kérésre az objektum ne változzon; az eredményt (`bool` vagy üzenet) add vissza, a kiírás a főprogram dolga.
-- Ami a többi adatból kiszámolható, azt ne tárold: számított tulajdonság, vagy metódus, ha külső adat is kell hozzá (`AgeIn(int year)`).
-- Egy metódus megkaphat egy másik, ugyanolyan típusú objektumot: `first.HasMoreThan(second)`.
-- **Konstruktor-túlterhelés:** több konstruktor, eltérő paraméterekkel; a rövidebb a `this(…)` hívással a hosszabbra épít.
-- **`static` tag:** az osztályé, egyetlen van belőle, az osztály nevén éred el. **`static class`:** csak statikus tagjai vannak, `new` nem kell hozzá.
-- `const`: fordításkor rögzített érték. Szabályt, határértéket, díjat mindig névvel ellátott állandóba tegyél.
-- `ToString` felülírása: egy helyen adod meg, hogyan íródik ki az objektum.
+- **Statikus tag:** az osztályé, egyetlen van belőle, és az osztály nevén át éred el (`Runner.Count`, `Math.PI`). Objektum nélkül is létezik.
+- **Statikus metódus:** nincs `this` objektuma, ezért a példány tagjait nem látja; a példány metódusai viszont elérik a statikus tagokat. Gyártó metódus: `Runner.Parse(text)`.
+- **Statikus osztály:** csak statikus tagjai vannak, példány nem készíthető belőle. Olyan műveleteknek való, amelyek eredménye csak a paraméterektől függ.
+- **Közös állandó:** `const` (fordításkor ismert szám, szöveg, logikai érték) vagy `static readonly` (bármilyen típus; egyszer kap értéket).
+- **A közös, írható adat veszélyes:** a program bármely pontjáról átírható. Statikus mező legyen privát, és csak az osztály írja.
+- **Bővítő metódus:** statikus osztály statikus metódusa, az első paramétere előtt `this` áll; úgy hívható, mint a típus saját metódusa. Így készült a LINQ.
 
 A fejezet mintái egy programban:
 
 ```csharp
 #nullable disable
-LoyaltyCard first = new("Fehér Zalán");                  // a rövidebb konstruktor: 0 pontról indul
-LoyaltyCard second = new("Cseh Anna", 120);
-
-Console.WriteLine(first.Collect(4_990) ? "Pont jóváírva." : "Hibás összeg.");
-Console.WriteLine(first.Collect(-500) ? "Pont jóváírva." : "Hibás összeg.");
-Console.WriteLine(second.Redeem(200) ? "Beváltva." : "Nincs elég pont.");
-Console.WriteLine(second.Redeem(100) ? "Beváltva." : "Nincs elég pont.");
-
-Console.WriteLine(first);                                // a felülírt ToString
-Console.WriteLine(second);
-Console.WriteLine($"Több pontja van: {(first.HasMoreThan(second) ? first.Owner : second.Owner)}");
-Console.WriteLine($"Kiadott kártyák: {LoyaltyCard.IssuedCount}");
-Console.WriteLine($"10 000 Ft után járó pont: {PointRules.PointsFor(10_000)}");
-
-static class PointRules                                  // statikus osztály: szabály, saját adat nélkül
+string[] lines = ["Fehér Zalán;2,4", "Cseh Anna;0,3", "Barta Olivér;12"];
+List<Parcel> parcels = [];
+foreach (string line in lines)
 {
-    private const int ForintPerPoint = 100;
-    public static int PointsFor(int amount) => amount / ForintPerPoint;
+    parcels.Add(Parcel.Parse(line));                     // statikus metódus: az osztály nevén át hívod
 }
 
-class LoyaltyCard          // a rövidség kedvéért itt egy fájlban
+foreach (Parcel parcel in parcels)
 {
-    public static int IssuedCount { get; private set; }  // az osztályé: egyetlen számláló
-    public string Owner { get; }
-    public int Points { get; private set; }              // kívülről csak olvasható
+    Console.WriteLine($"{parcel.Code}  {parcel.Recipient,-13}{parcel.WeightKg,5:F1} kg {parcel.Fee.ToForint(),9}");
+}
+try
+{
+    parcels.Add(Parcel.Parse("Dudás Bence;25"));         // túl nehéz: nem jön létre, sorszámot sem kap
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("A 25 kg-os csomag nem adható fel.");
+}
+Console.WriteLine($"Feladott csomagok: {Parcel.Count}");                 // statikus tulajdonság
+Console.WriteLine($"Összesen: {parcels.Sum(p => p.Fee).ToForint()}");    // bővítő metódus
+Console.WriteLine($"Legfeljebb {Shipping.MaxWeightKg} kg adható fel, {Shipping.LastPickup:HH:mm}-ig aznap indul.");
 
-    public LoyaltyCard(string owner, int points)
-    {
-        Owner = owner;
-        Points = points;
-        IssuedCount++;
-    }
+static class MoneyExtensions                             // a rövidség kedvéért itt egy fájlban
+{
+    public static string ToForint(this int amount) => $"{amount:N0} Ft";
+}
 
-    public LoyaltyCard(string owner) : this(owner, 0)
-    {
-    }
+static class Shipping                                    // statikus osztály: szabályok, saját adat nélkül
+{
+    public const int BaseFee = 990;
+    public const int FeePerKg = 150;
+    public const int MaxWeightKg = 20;
+    public static readonly TimeOnly LastPickup = new(16, 30);            // TimeOnly nem lehet const
 
-    public bool Collect(int amount)
+    public static int FeeFor(double weightKg) => BaseFee + (int)Math.Ceiling(weightKg) * FeePerKg;
+}
+
+class Parcel
+{
+    private static int count;                            // az osztályé: egyetlen számláló
+
+    public static int Count => count;
+
+    public string Code { get; }                          // a példányé: minden csomagnak sajátja van
+    public string Recipient { get; }
+    public double WeightKg { get; }
+
+    public int Fee => Shipping.FeeFor(WeightKg);
+
+    public Parcel(string recipient, double weightKg)
     {
-        if (amount <= 0)
+        if (weightKg <= 0 || weightKg > Shipping.MaxWeightKg)
         {
-            return false;                                // rossz kérés: az objektum nem változik
+            throw new ArgumentOutOfRangeException(nameof(weightKg), weightKg, "A csomag tömege nem megengedett.");
         }
-        Points += PointRules.PointsFor(amount);
-        return true;
+        Recipient = recipient;
+        WeightKg = weightKg;
+        count++;
+        Code = $"CS-{count:D4}";
     }
 
-    public bool Redeem(int points)
+    public static Parcel Parse(string line)              // gyártó metódus: szövegből objektum
     {
-        if (points <= 0 || points > Points)
-        {
-            return false;
-        }
-        Points -= points;
-        return true;
+        string[] parts = line.Split(';');
+        return new Parcel(parts[0], double.Parse(parts[1]));
     }
-
-    public bool HasMoreThan(LoyaltyCard other) => Points > other.Points;
-
-    public override string ToString() => $"{Owner}: {Points} pont";
 }
 ```
 
 A kimenete:
 
 ```text
-Pont jóváírva.
-Hibás összeg.
-Nincs elég pont.
-Beváltva.
-Fehér Zalán: 49 pont
-Cseh Anna: 20 pont
-Több pontja van: Fehér Zalán
-Kiadott kártyák: 2
-10 000 Ft után járó pont: 100
+CS-0001  Fehér Zalán    2,4 kg  1 440 Ft
+CS-0002  Cseh Anna      0,3 kg  1 140 Ft
+CS-0003  Barta Olivér  12,0 kg  2 790 Ft
+A 25 kg-os csomag nem adható fel.
+Feladott csomagok: 3
+Összesen: 5 370 Ft
+Legfeljebb 20 kg adható fel, 16:30-ig aznap indul.
 ```
 
 ## Mit ír ki?
 
 Először gondold végig, csak utána futtasd!
 
-**1.**
+**1.** Számlálók:
 
 ```csharp
 Counter a = new();
 Counter b = new();
-a.Add(); a.Add(); b.Add();
-Console.WriteLine($"{a.Mine} {b.Mine} {Counter.All}");
+a.Add();
+a.Add();
+b.Add();
+Console.WriteLine($"A: {a.Mine} {b.Mine} {Counter.All}");
+
+Counter c = new();
+c.Add();
+Console.WriteLine($"B: {c.Mine} {Counter.All}");
+
+b = a;
+b.Add();
+Console.WriteLine($"C: {a.Mine} {b.Mine} {Counter.All}");
 
 class Counter
 {
-    public static int All { get; private set; }
+    private static int all;
+
+    public static int All => all;
     public int Mine { get; private set; }
-    public void Add() { Mine++; All++; }
+
+    public void Add()
+    {
+        Mine++;
+        all++;
+    }
 }
 ```
 
-**2.** Melyik sor nem fordul le, és miért?
-
-```csharp
-SimCard sim = new();
-Console.WriteLine(sim.Balance);   // A
-sim.TopUp(500);                   // B
-sim.Balance = 500;                // C
-Console.WriteLine(sim.IsLocked);  // D
-```
-
-**3.**
+**2.** Jegyek:
 
 ```csharp
 Ticket first = new("Anna");
 Ticket second = new("Bence", 2);
 Ticket third = new("Csaba");
-Console.WriteLine($"{first} | {second} | {third}");
-Console.WriteLine($"{Ticket.Sold} {second.IsLargerThan(first)} {first.IsLargerThan(third)}");
+Console.WriteLine($"A: {first} | {second} | {third}");
+Console.WriteLine($"B: {Ticket.Sold} {second.IsLargerThan(first)} {first.IsLargerThan(third)}");
+Console.WriteLine($"C: {second.Seats.Stars()} {Ticket.Sold.Stars()}");
+Console.WriteLine($"D: {TicketExtensions.Stars(3)}");
+
+static class TicketExtensions
+{
+    public static string Stars(this int count) => new string('*', count);
+}
 
 class Ticket
 {
     public static int Sold { get; private set; }
+
     public string Owner { get; }
     public int Seats { get; }
 
@@ -16764,32 +16988,108 @@ class Ticket
 }
 ```
 
-<!-- revízió: készül -->
-*A 20. fejezet kapott programja a revízió során készül el.*
+**3.** Az 1. blokk `Counter` osztályával és a 2. blokk `Stars` metódusával: melyik sorok nem fordulnak le, és miért? Mit ír ki a program, ha a hibás sorokat törlöd?
+
+```csharp
+Counter counter = new();
+counter.Add();                              // A
+Console.WriteLine(counter.Mine);            // B
+Console.WriteLine(counter.All);             // C
+Console.WriteLine(Counter.All);             // D
+Console.WriteLine(Counter.Mine);            // E
+Counter.All = 10;                           // F
+Math math = new();                          // G
+Console.WriteLine(Math.Max(3, 7));          // H
+Console.WriteLine(5.Stars());               // I
+Console.WriteLine(Math.PI);                 // J
+Math.PI = 3;                                // K
+```
+
+## Kapott program: kvízverseny
+
+A `ch20-quiz-game.cs` fájl a jegyzet `given-programs` mappájában van. Két játékos pontjait számolja egy kvízversenyen. Lefut, de **a kimenete hibás**: nézd végig, mielőtt a kódhoz nyúlsz.
+
+```csharp
+#nullable disable
+Player first = new("Antal Lili");
+Player second = new("Bodó Máté");
+
+first.Answer(true);
+first.Answer(true);
+second.Answer(false);
+second.Answer(true);
+
+Console.WriteLine($"{first.Name}: {first.Points} pont");
+Console.WriteLine($"{second.Name}: {second.Points} pont");
+Console.WriteLine($"Játékosok száma: {second.PlayerCount}");
+
+class Player
+{
+    private static string name;
+    private static int points;
+    private int playerCount;
+    private int pointsPerAnswer = 10;
+
+    public string Name => name;
+    public int Points => points;
+    public int PlayerCount => playerCount;
+
+    public Player(string playerName)
+    {
+        name = playerName;
+        playerCount++;
+    }
+
+    public void Answer(bool correct)
+    {
+        if (correct)
+        {
+            points += pointsPerAnswer;
+        }
+    }
+}
+```
+
+**Előbb értsd meg:**
+
+1. Mit kellene kiírnia a programnak, és mit ír ki helyette?
+2. A `Player` osztály négy mezője közül melyik a játékosé, és melyik az egész osztályé? Hol áll rossz helyen a `static` szó, és hol hiányzik?
+3. Miért éppen a második játékos neve jelenik meg kétszer?
+
+**Módosítsd:**
+
+1. Tedd a `Player` osztályt külön fájlba. A név és a pontszám a játékosé legyen: tulajdonság, kívülről csak olvasható.
+2. A játékosok száma az osztályé: privát statikus mező, kívülről a statikus `Count` tulajdonságon át olvasható. A főprogram az osztály nevén át kérdezze le.
+3. A helyes válaszért járó pont legyen névvel ellátott, nyilvános konstans.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | kétszer `Bodó Máté: 30 pont`, majd `Játékosok száma: 1` |
+| A javított program | `Antal Lili: 20 pont`, `Bodó Máté: 10 pont`, `Játékosok száma: 2` |
+| `first.Count` a főprogramban | fordítási hiba (`CS0176`) |
+| `Player.PointsPerAnswer = 50;` | fordítási hiba (`CS0131`) |
 
 ## Gyakorló feladatok
 
-Mindegyikben külön fájlba kerüljön az osztály; a főprogram csak bekér, meghív és kiír.
+1. **Sorszámkiadó.** Minden új `QueueTicket` a következő sorszámot kapja (`A001`, `A002`, …); a számláló az osztály privát statikus mezője. Mi történik a számozással, ha a programot újraindítod?
+2. **Üvegbetét.** Statikus `BottleDeposit` osztály, benne a betétdíj konstansként (50 Ft). `Refund(int bottles)`: mennyi jár vissza; `BottlesNeeded(int amount)`: hány üveget kell visszavinni egy adott összegért?
+3. **Jelszószabályok.** Statikus `PasswordRules` osztály: az `IsValid(string password)` akkor igaz, ha a jelszó legalább 8 karakter, és van benne számjegy és nagybetű; a `Missing(string password)` felsorolja, mi hiányzik. A legkisebb hossz konstans.
+4. **Gépjárműadó.** A 19.3 feladat `Car` osztálya kapjon ellenőrző konstruktort (rendszám, év, teljesítmény) és `static Car Parse(string line)` gyártó metódust; a sorból építő konstruktor szűnjön meg. A díjsávok számai kerüljenek névvel ellátott állandókba.
+5. **Két kocka.** A `Die` osztály konstruktora az oldalak számát kapja; a `Roll()` dob. Először minden kockának legyen saját generátora: `private readonly Random random = new(2026);`. Dobj négyszer két hatoldalú kockával: mit veszel észre? Javítsd ki úgy, hogy a generátor közös legyen (`private static readonly`).
+6. **Bővítő metódusok szövegre.** `IsPalindrome` (elölről és hátulról ugyanaz, 4. fejezet), `WordCount` (a szavak száma), `Repeat(int times)` (a szöveg egymás után többször).
+7. **Bővítő metódusok számra és listára.** `IsEven` (`int`), `IsBetween(int min, int max)` (`int`), `SecondLargest` (`List<int>`: a második legnagyobb érték).
+8. **Kölcsönzés.** A 19. fejezet 7. gyakorló feladatában a díjszabás állandói és a díj kiszámítása kerüljön egy statikus `RentalRules` osztályba. Mi marad a `Rental` osztályban?
+9. **Statikus vagy nem?** Döntsd el, és indokold meg, melyik legyen statikus: a tanuló neve; az iskola neve egy olyan programban, amely egyetlen iskola tanulóit kezeli; az érettségi ponthatárai; egy metódus, amely egy számlista átlagát adja; a kosár végösszege; a következő kiadható számlaszám.
+10. **Keresd meg!** A C# 14-ben a bővítő tagoknak új írásmódja is van: az `extension` blokk. Keresd meg a Microsoft Learn oldalán ([`extension`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/extension))! Írd át vele a 20.4 feladat `FormatExtensions` osztályát. Mit tud az új írásmód, amit a régi nem? Próbáld ki egy `IsBlank` bővítő **tulajdonsággal**.
 
-1. **Lámpa.** `Lamp` osztály: be van-e kapcsolva, és hány százalékos a fényereje. `Toggle()`, `Brighter()`, `Dimmer()`: tízesével lép, 10 és 100 között marad; kikapcsolt lámpán nem változtat.
-2. **Lépésszámláló.** Napi cél (alapértelmezés: 8000 lépés, két konstruktorral), `Add(int steps)`, `RemainingSteps`, `IsGoalReached`. A hátralévő lépés sosem negatív.
-3. **Persely.** Csak a forintérméket fogadja el (5, 10, 20, 50, 100, 200). A tartalma kívülről nem látszik, csak az, hogy hány érme van benne. A `Break()` visszaadja az összeget, és onnantól a persely nem használható.
-4. **Üvegbetét.** Statikus osztály `const` betétdíjjal (50 Ft), `Refund(int bottles)` és `BottlesNeeded(int amount)` metódussal: hány üveget kell visszavinni egy adott összegért?
-5. **Jelszóellenőrző.** Statikus `PasswordRules` osztály: legalább 8 karakter, van benne számjegy és nagybetű. Külön metódus sorolja fel, **mi hiányzik**.
-6. **Két idő.** `Lap` osztály perccel és másodperccel; `IsFasterThan(Lap other)`, `DifferenceSeconds(Lap other)`, `ToString` (`3:07` alakban).
-7. **Sorszámkiadó.** Minden új `QueueTicket` a következő sorszámot kapja; a számlálót az osztály tárolja. Mi történik, ha a programot újraindítod?
-8. **Drágább autó.** A `used-cars.csv` (14.7 feladat) alapján: `UsedCar` osztály `KmPerYear(int currentYear)` és `IsCheaperThan(UsedCar other)` metódussal. Melyik autót használták a legkevesebbet évente?
-9. **Kölcsönzés.** A `rentals.csv` (9.5 feladat) alapján: a `Rental` osztály maga számolja a napokat és a díjat; a díjszabás állandói egy statikus osztályba kerüljenek. A főprogramban ne maradjon számolás.
-10. **Refaktorálás.** Vedd elő a 8. fejezet bevásárlókosarát. Melyik tulajdonságát lehet kívülről elrontani? Zárd egységbe úgy, hogy a program kimenete ne változzon.
-11. **SIM-kártya.** A 18.2 feladat `TopUp` metódusa nem pozitív összegre dobjon kivételt; a `CheckPin` maradjon `bool`. Indokold meg, miért így.
-
-> **Vizsgaszemmel.** A konzolos feladat jellemzően kér saját osztályt, benne egy-két számoló metódussal vagy tulajdonsággal.
+> **Vizsgaszemmel.** A `static` szóval minden konzolos programban találkozol: a `Program.cs` végére írt saját metódusok ilyenek.
 >
-> - **A nevet a feladatlapról másold,** betűre pontosan: osztály, metódus, tulajdonság, paraméterek sorrendje.
-> - **Nézd meg, mit kér: metódust vagy tulajdonságot.** Ha paramétere van, biztosan metódus. A `car.Age` és a `car.Age()` nem ugyanaz.
-> - **A számoló metódus ne írjon a konzolra,** hanem adja vissza az eredményt. A kiírás a főprogram dolga.
-> - **Kezdd a legegyszerűbbel:** `{ get; set; }` tulajdonságokkal is minden kérdésre válaszolhatsz. A `private set` akkor kerüljön bele, ha a feladat kéri, vagy ha marad időd.
-> - **Statikus** akkor legyen, ha a feladat ezt a szót használja, vagy ha a metódusnak nincs szüksége az objektum adataira.
+> - **Statikus akkor legyen egy tag,** ha a feladat ezt a szót használja, vagy ha a metódusnak nincs szüksége az objektum adataira.
+> - **Az osztályba írt metódus alapból nem statikus:** a `Program.cs` végén kiírod a `static` szót (5. fejezet), az osztályban csak akkor, ha a tag az egész osztályé.
+> - **Ha a fordító `CS0120` hibát ad,** statikus metódusból próbálsz példánytagot elérni. Vagy a metódus ne legyen statikus, vagy kapja meg paraméterként az objektumot.
+> - **A feladatban szereplő számokat** (ár, határ, százalék) tedd névvel ellátott konstansba: könnyebb ellenőrizni és javítani.
 
 <!-- pdf-page-break -->
 
