@@ -7,6 +7,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 - 18–19. fejezet (`barrel-events.txt`, `clubs.csv`, `club-signups.csv`): kézzel írt fájlok, generátor nélkül.
 - 21. fejezet (`devices.csv`, `real-estate.csv`): kézzel írt fájlok, generátor nélkül.
 - 22. fejezet (`devices-recount.csv`, `staff.csv`): kézzel írt fájlok, generátor nélkül.
+- 24. fejezet (`cart.csv`): kézzel írt fájl, generátor nélkül.
 - 19–23. fejezet (`cars.csv`, `talks.csv`, `vehicles.csv`, `shapes.txt`, `animals.csv`): korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában).
 
 ## 09. fejezet: fájlkezelés
@@ -70,7 +71,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | `run-results.csv` | 17.5 Városi futóverseny | 64 induló három távon, a célba érkezéstől független sorrendben; van, aki feladta (`feladta` az idő helyén); klub nélküli indulók (`-`); két legfiatalabb (2012) és egy legidősebb (1951) |
 | `parcels.csv` | 17.6 Csomagautomata | 80 csomag, `;` az elválasztó; pontosan 72 óra (határidőn belül) és 72 óra 1 perc; pontosan 24 óra késés; át nem vett csomagok (üres mező); utánvét nélküli csomagok (0) |
 
-## 21–23. fejezet: öröklődés és polimorfizmus
+## 21–24. fejezet: öröklődés, polimorfizmus, interfész
 
 | Fájl | Feladat | Mit tesztelnek a sorok |
 |---|---|---|
@@ -81,6 +82,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | `staff.csv` | 22.5 Bérlista | 15 sor, 14 dolgozó (a `D-103` kétszer szerepel): 5 alkalmazott, 4 értékesítő, 2 műszakvezető, 3 gyakornok; az utolsó oszlop értékesítőnél a havi forgalom, műszakvezetőnél a beosztottak száma, a többieknél üres; egy gyakornok 2025-ben lépett be |
 | `shapes.txt` | 23.2 Alakzatok | 3 kör, 3 téglalap, 3 négyzet; tizedespontos méretek (`2.5`, `0.5`, `3.5`) |
 | `animals.csv` | 23.5 Állatmenhely | 8 kutya, 6 macska, 3 nyúl; holtverseny a legidősebbnél (Bodri, Mirr: 2012); Csoki pontosan 365 napja, Répa 366, Bodri 363 napja érkezett; Pamacs ma (2026-12-01) |
+| `cart.csv` | 24.5 Kosár és szállítás | 11 tétel: 6 termék (darabonkénti tömeggel), 3 e-könyv (mérettel), 2 szolgáltatás (`-`); két azonos összegű tétel (2 990 Ft); a termékek össztömege 9,90 kg, a 0,4 kg-os dobozzal 10,30 kg: éppen túl a csomagautomata 10 kg-os határán |
 
 ## 25. fejezet: tesztelhető kód
 

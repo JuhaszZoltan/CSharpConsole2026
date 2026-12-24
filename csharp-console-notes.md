@@ -86,7 +86,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
 |  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | lektorálásra&nbsp;vár |
-|  | 24 | Interfész: polimorfizmus közös ős nélkül | átdolgozás&nbsp;alatt |
+|  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |
 |  | 26 | Adatbázis-kezelés (SQLite) | készül |
 | VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | készül |
@@ -19656,20 +19656,22 @@ class Ticket
 
 | | |
 |---|---|
-| **Témakör** | beépített interfész (`IComparable<T>`); saját interfész; ősosztály vagy interfész; cserélhető rész a programban |
-| **Előfeltétel** | 21–23. fejezet: ősosztály, `override`, polimorfizmus; 18. fejezet: egységbe zárás; 12–16. fejezet: LINQ |
-| **Törzsfeladatok** | 24.1, 24.2, 24.3 |
-| **Becsült idő** | kb. 8 tanóra |
+| **Témakör** | interfész: szerződés megvalósítás nélkül; beépített interfész (`IComparable<T>`), saját sorrend a `Sort()` metódushoz; saját interfész, interfész típusú lista és paraméter; egy ős, több interfész; ősosztály vagy interfész; cserélhető rész: interfész típusú mező, a megvalósítást a konstruktor kapja |
+| **Előfeltétel** | 21–23. fejezet: ősosztály, `override`, absztrakt osztály, polimorfizmus; 18–19. fejezet: egységbe zárás; 12–16. fejezet: LINQ |
+| **Törzsfeladatok** | 24.1, 24.2, 24.3, 24.4, 24.5 |
+| **Becsült idő** | kb. 9 tanóra |
 
-Az ősosztály azt mondja meg, **mi** valami: a teherautó jármű. Az **interfész** azt, hogy **mit tud**: rendezhető, szállítható, szüneteltethető. Ebben a fejezetben egymáshoz nem tartozó osztályok kapnak közös képességet, és a program e képesség alapján kezeli őket együtt.
+A 23. fejezetben egy listába sokféle objektum került, de mindnek közös őse volt. Közös ős azonban nincs mindig. Egy sas és egy drón egyaránt repül, mégsem egyfajta dolog. Egy termék és egy versenyző egyaránt sorba rendezhető, de semmi más közük egymáshoz. Ráadásul egy osztálynak csak egy őse lehet (21.1), és az sokszor már foglalt.
 
-**Olvasnivaló a fejezethez** (csharptutorial.hu): [Interfészek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/interfeszek/).
+Az ősosztály azt mondja meg, **mi** valami: a teherautó jármű. Az **interfész** (interface) azt, hogy **mit tud**: rendezhető, szállít, repül. Az interfész szerződés: felsorolja, milyen tagjai vannak annak, aki vállalja, de egyiket sem írja meg. Aki vállalja, annak mindet meg kell írnia; cserébe minden olyan kód elfogadja, amely ezt a szerződést várja.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Interfészek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/interfeszek/).
 
 ---
 
 ## 24.1 Rendezhető termékek
 
-**Cél:** a termékeket a `List` saját `Sort()` metódusa rendezze, ár szerint, azonos árnál név szerint. Ehhez a terméknek „tudnia kell”, hogyan hasonlít össze magát egy másikkal.
+**Cél:** a lista `Sort()` metódusa eddig számokat és szövegeket rendezett (3. fejezet). Most termékeket rendez: ár szerint, azonos árnál név szerint. Ehhez a terméknek tudnia kell, hogyan hasonlítsa össze magát egy másik termékkel.
 
 **Minta kimenet:**
 
@@ -19680,76 +19682,82 @@ alma       420 Ft
 kenyér     890 Ft
 sajt       890 Ft
 vaj        899 Ft
+Legolcsóbb: kifli, legdrágább: vaj
+Név szerint visszafelé: vaj, tej, sajt, kifli, kenyér, alma
+A lista első eleme most is: kifli
 ```
 
-> **Új elem: beépített interfész, `IComparable<T>`**
+> **Új elem: interfész, `IComparable<T>`**
 >
-> Az **interfész** (interface) egy szerződés: felsorolja, milyen tagokat kell egy osztálynak megvalósítania, de nem írja meg őket. Ha egy osztály megvalósítja (`class Product : IComparable<Product>`), akkor minden olyan kód tud vele dolgozni, amely ezt a szerződést várja.
+> <!-- pdf-breakable -->
 >
-> A `List<T>.Sort()` az `IComparable<T>` szerződést várja: egyetlen metódust, a `CompareTo`-t. Ez negatív számot ad, ha az objektum a másik **elé** kerül, pozitívat, ha **mögé**, és 0-t, ha egyformák.
+> A szerződést az osztály fejében kell vállalni: `class Product : IComparable<Product>`. Az `IComparable<T>` egyetlen tagot ír elő, a `CompareTo` metódust:
 >
 > ```csharp
-> class Product : IComparable<Product>
+> public int CompareTo(Product other)                  // negatív: előbb állok; pozitív: később
 > {
->     public int CompareTo(Product other)
+>     int result = UnitPrice.CompareTo(other.UnitPrice);
+>     if (result == 0)
 >     {
->         if (other is null)
->         {
->             return 1;
->         }
->         int byPrice = UnitPrice.CompareTo(other.UnitPrice);
->         return byPrice != 0 ? byPrice : string.Compare(Name, other.Name, StringComparison.CurrentCulture);
+>         result = Name.CompareTo(other.Name);         // azonos árnál a név dönt
 >     }
+>     return result;
 > }
 > ```
 >
-> A `string.Compare` a magyar ábécé szerint hasonlít (a `kenyér` a `sajt` előtt van).
->
-> A fájl elején itt is `#nullable disable` áll (9.1 feladat). Nélküle a fordító figyelmeztet, és `Product? other` alakot vár: a kérdőjel azt jelzi, hogy a paraméter `null` is lehet.
+> - **Az interfész szerződés:** azt mondja meg, milyen tagjai vannak annak, aki vállalja. A megírásuk az osztály dolga.
+> - **A `CompareTo` eredménye** negatív szám, ha az objektum a másik elé kerül; pozitív, ha mögé; 0, ha a sorrendben egyformák.
+> - **A `Sort()` ezt a szerződést várja.** Nem kell tudnia, mi az a termék: csak annyit kérdez két elemtől, melyikük áll előbb.
+> - **A beépített típusok is vállalják:** az `int`, a `string` és a `DateOnly` is `IComparable`. A fenti kód az ő `CompareTo` metódusukat hívja (két szöveg összehasonlítása a 4. fejezetből ismerős).
+> - **Amit a szerződés ad:** a `products.Sort()` mellett a `products.Min()` és a `products.Max()` is működik, lambda nélkül.
+> - **Fordított sorrendhez** cseréld meg a két oldalt: `other.UnitPrice.CompareTo(UnitPrice)`.
+> - **`Sort()` vagy `OrderBy`?** A `Sort()` magát a listát rendezi át. Az `OrderBy` új sorozatot ad, a lista nem változik (14.1). Ha egy osztálynak van természetes sorrendje, megéri a szerződést vállalni; egyszeri rendezéshez elég az `OrderBy`.
 >
 > Bővebben: [`IComparable<T>`](https://learn.microsoft.com/dotnet/api/system.icomparable-1), [interfészek](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces)
 
 **Működés:**
 
 1. `Product` osztály: `Name`, `UnitPrice` (`int`), konstruktor, `ToString`.
-2. Valósítsd meg az `IComparable<Product>` interfészt a fenti szabály szerint.
-3. Hozd létre a listát: kenyér 890, tej 399, alma 420, vaj 899, kifli 79, sajt 890. Rendezd a `Sort()`-tal, és írd ki.
-4. Rendezd újra, most név szerint csökkenően, egy lambdával: `products.Sort((a, b) => b.Name.CompareTo(a.Name));`. Ekkor erre az egy rendezésre a lambda dönt a sorrendről, nem a `CompareTo`.
+2. Vállald az `IComparable<Product>` szerződést, és írd meg a `CompareTo` metódust: ár szerint növekvő sorrend, azonos árnál név szerint.
+3. A lista: kenyér 890, tej 399, alma 420, vaj 899, kifli 79, sajt 890. Rendezd a `Sort()` metódussal, és írd ki.
+4. Írd ki a legolcsóbb és a legdrágább termék nevét a `Min()` és a `Max()` metódussal.
+5. Írd ki a neveket ábécérendben visszafelé, LINQ-kel. Ellenőrizd, hogy a lista sorrendje közben nem változott.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| `Sort()` | a minta sorrendje; a 890 Ft-os kenyér a sajt előtt |
-| Név szerint csökkenően | `vaj, tej, sajt, kifli, kenyér, alma` |
-| `new Product("x", 100).CompareTo(new Product("y", 100))` | negatív szám |
-| Kitörlöd a `: IComparable<Product>` részt, és meghívod a `Sort()`-ot | a fordítás sikerül, de futáskor `InvalidOperationException` |
+| `Sort()` után | a minta sorrendje; a 890 Ft-os kenyér a sajt előtt áll |
+| `new Product("x", 100).CompareTo(new Product("y", 100))` | negatív szám (`-1`) |
+| Az osztály fejéből törlöd a `: IComparable<Product>` részt | lefordul; futáskor `InvalidOperationException` a `Sort()` sorában: a lista nem tudja, hogyan hasonlítsa össze az elemeit |
+| A fejet meghagyod, a `CompareTo` metódust törlöd | fordítási hiba (`CS0535`): a vállalt tag hiányzik |
+| Az árnál megcseréled a két oldalt | a legdrágább kerül előre; a `Min()` ekkor a vajat adja: a „legkisebb” az, aki a sorrendben elöl áll |
 
 **Továbbfejlesztési lehetőségek:**
 
-- A 23.2 alakzatai is legyenek rendezhetők terület szerint (`IComparable<Shape>` az absztrakt ősben).
-- Mi a különbség a `products.Sort()` és a `products.OrderBy(p => p.UnitPrice)` között? (Melyik módosítja a listát?)
+- A 23.2 feladat alakzatai legyenek rendezhetők terület szerint. A szerződést elég az ősnek vállalnia: `abstract class Shape : IComparable<Shape>`.
+- Rendezz egy `List<DateOnly>` listát a `Sort()` metódussal. Miért működik?
 
 ---
 
 ## 24.2 Szállítási módok
 
-**Cél:** egy webáruház háromféle szállítást kínál. Mindegyik másképp számol, és más a súlyhatára. A program bekéri a csomag tömegét, felsorolja, mely szállítási módok jöhetnek szóba és mennyibe kerülnek, majd megmondja a legolcsóbbat. (Az árak kitaláltak.)
+**Cél:** egy webáruház háromféle szállítást kínál. Mindegyik másképp számol, és más a súlyhatára. A program bekéri a csomag tömegét, felsorolja, mely szállítási módok jöhetnek szóba és mennyibe kerülnek, majd megmondja a legolcsóbbat. A három szállítási módnak nincs közös adata, csak ugyanazt **tudják**: ezért nem ősosztályt kapnak, hanem saját interfészt. (Az árak kitaláltak.)
 
 **A szállítási módok:**
 
 | Név | Legfeljebb | Ár |
 |---|---|---|
-| futár | 30 kg | 2490 Ft + minden megkezdett kg után 150 Ft |
-| posta | 20 kg | 2 kg-ig 1890 Ft, 10 kg-ig 2690 Ft, fölötte 3490 Ft |
-| csomagautomata | 10 kg | 1290 Ft |
+| futár | 30 kg | 2 490 Ft, és minden megkezdett kilogramm után 150 Ft |
+| posta | 20 kg | 2 kg-ig 1 890 Ft, 10 kg-ig 2 690 Ft, fölötte 3 490 Ft |
+| csomagautomata | 10 kg | 1 290 Ft |
 
 **Minta kimenet:**
 
 ```text
 A csomag tömege (kg, üres sor: kilépés): «10,5»
-  futár           4 140 Ft
-  posta           3 490 Ft
+  futár           4 140 Ft
+  posta           3 490 Ft
   Legolcsóbb: posta
 A csomag tömege (kg, üres sor: kilépés): «31»
 Ilyen nehéz csomagot egyik szolgáltató sem visz.
@@ -19758,7 +19766,7 @@ A csomag tömege (kg, üres sor: kilépés): «»
 
 > **Új elem: saját interfész**
 >
-> Az interfészt te is megírhatod. Ha a három szállítási módnak nincs közös adata, csak közös **képessége**, akkor ősosztály helyett interfész kell. Az interfész nevét `I`-vel kezdjük.
+> <!-- pdf-breakable -->
 >
 > ```csharp
 > interface IShippingMethod
@@ -19767,162 +19775,477 @@ A csomag tömege (kg, üres sor: kilépés): «»
 >     bool CanShip(double weightKg);
 >     int Price(double weightKg);
 > }
+> ```
 >
+> ```csharp
 > class ParcelLocker : IShippingMethod
 > {
+>     private const double MaxWeightKg = 10;
+>     private const int FixedPrice = 1_290;
+>
 >     public string Name => "csomagautomata";
->     public bool CanShip(double weightKg) => weightKg <= 10;
->     public int Price(double weightKg) => 1290;
+>     public bool CanShip(double weightKg) => weightKg <= MaxWeightKg;
+>     public int Price(double weightKg) => FixedPrice;
 > }
 > ```
 >
-> A lista típusa lehet maga az interfész: `List<IShippingMethod> methods = [new Courier(), new PostOffice(), new ParcelLocker()];`. A főprogram nem tudja (és nem is kell tudnia), melyik osztály van a lista egyes helyein.
+> - **Az interfészben nincs megvalósítás, nincs mező és nincs konstruktor.** A tagjai elé nem írsz `public` szót: mind nyilvános. Külön fájlba kerül, mint az osztály.
+> - **A megvalósító osztályban** minden vállalt tag `public`, és nem kell elé `override`. Ha egy tag kimarad, a fordító megnevezi (`CS0535`).
+> - **Interfészből nem készül objektum** (`new IShippingMethod()`: `CS0144`), **típusnak viszont jó:** `List<IShippingMethod>`, `IShippingMethod cheapest`, `PrintOffers(List<IShippingMethod> methods, …)`. A főprogram nem tudja, és nem is kell tudnia, melyik osztály áll a lista egyes helyein.
+> - **A neve `I` betűvel kezdődik.** Ez megállapodás, a fordító nem kéri számon.
+> - *Más nyelvben:* a Pythonban és a JavaScriptben nincs interfész. Ott elég, ha az objektumnak van ilyen nevű metódusa; ezt hívják *duck typing* néven („ha úgy hápog, mint egy kacsa, akkor kacsa”). Ha nincs, az csak futás közben derül ki, a hívás pillanatában. A C#-ban a szerződést ki kell mondani, és a fordító számon kéri.
 >
-> **Ősosztály vagy interfész?** Ősosztály, ha a leszármazottak egy fajtából valók és közös adatuk van („a személyautó **egy** jármű”). Interfész, ha csak ugyanazt **tudják** („ez is tud szállítani”). Egy osztálynak csak egy őse lehet, de több interfészt is megvalósíthat.
->
-> Bővebben: [interfészek](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces), [Interfészek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/interfeszek/)
+> Bővebben: [interfészek](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces), [az `interface` kulcsszó](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/interface)
 
 **Működés:**
 
-1. Írd meg az `IShippingMethod` interfészt és a három osztályt (`Courier`, `PostOffice`, `ParcelLocker`).
-2. A főprogram ismétlődően bekéri a tömeget; üres sorra kilép, nem pozitív számra vagy szövegre figyelmeztet, és újra kérdez.
-3. Írd ki azokat a szállítási módokat, amelyek elviszik a csomagot, az árukkal együtt.
-4. Írd ki a legolcsóbbat (`MinBy`). Ha egyik sem viszi el, ezt írd ki.
+1. Írd meg az `IShippingMethod` interfészt és a három osztályt (`Courier`, `PostOffice`, `ParcelLocker`). A súlyhatárok és az árak privát konstansok legyenek.
+2. A főprogram ismétlődően bekéri a tömeget. Üres sorra kilép; szövegre vagy nem pozitív számra figyelmeztet, és újra kérdez.
+3. Írd ki azokat a szállítási módokat, amelyek elviszik a csomagot, az árukkal együtt. A kiírás külön metódus legyen, amely a módok listáját és a tömeget kapja.
+4. Írd ki a legolcsóbbat (`MinBy`). Ha egyik sem viszi el a csomagot, ezt írd ki.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| `0,5` kg | futár 2 640, posta 1 890, automata 1 290; legolcsóbb: csomagautomata |
-| `2` kg | posta 1 890 (még az első sáv) |
-| `10` kg | automata még viszi, posta 2 690, futár 3 990 |
-| `10,5` kg | automata már nem; legolcsóbb: posta (3 490) |
-| `20,5` kg | csak futár: 5 640 Ft |
+| `0,5` kg | futár 2 640, posta 1 890, csomagautomata 1 290; a legolcsóbb a csomagautomata |
+| `2` kg | posta 1 890 (még az első sáv), futár 2 790 |
+| `10` kg | a csomagautomata még viszi; posta 2 690, futár 3 990 |
+| `10,5` kg | a csomagautomata már nem; a legolcsóbb a posta (3 490) |
+| `20,5` kg | csak a futár: 5 640 Ft |
 | `30` kg, illetve `31` kg | futár 6 990 Ft, illetve `Ilyen nehéz csomagot egyik szolgáltató sem visz.` |
 | `abc`, illetve `-1` | `Pozitív számot adj meg!` |
+| A `ParcelLocker` osztályból törlöd a `Price` metódust | fordítási hiba (`CS0535`) |
+| A `Price` elől törlöd a `public` szót | fordítási hiba (`CS0737`): a vállalt tagnak nyilvánosnak kell lennie |
 
 **Továbbfejlesztési lehetőségek:**
 
 - Új szállítási mód: személyes átvétel (0 Ft, bármekkora tömegre). Mit kellett ehhez a főprogramban átírni?
-- Az interfész kapjon egy `int DeliveryDays { get; }` tulajdonságot is, és a program a legolcsóbb mellett a leggyorsabbat is írja ki.
+- Az interfész kapjon egy `int DeliveryDays { get; }` tulajdonságot is, és a program a legolcsóbb mellett a leggyorsabbat is írja ki. Hány osztályt kellett bővítened?
+
+> **Jó tudni: interfészek, amelyeket eddig is használtál**
+>
+> - **`IEnumerable<T>`:** a lista, a tömb, a szótár és a halmaz is megvalósítja, sőt a `string` is (a karaktereivel). Ezért működik mindegyiken a `foreach` és a LINQ: ezek nem listát várnak, hanem ezt a szerződést.
+> - **`IComparable<T>`:** a számok, a szövegek és a dátumok vállalják; a `Sort()`, a `Min()`, a `Max()` és az `OrderBy` erre épít (24.1).
+> - **`IDisposable`:** a `StreamReader` és a `StreamWriter` vállalja. A `using` deklaráció (9.1) csak ilyen típussal fordul le (`CS1674`): a blokk végén a szerződés egyetlen metódusát hívja, az zárja le a fájlt.
 
 ---
 
-## 24.3 Ősosztály vagy interfész?
+## 24.3 Úszik, repül, vagy mindkettő?
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy játékos versenyre négy állat és egy drón nevezett. Az első szakasz repülés a hegy fölött, a második úszás a tavon át. Van, aki csak az egyiket tudja, van, aki mindkettőt. Öröklődéssel ez nem írható le: ha volna „repülő állat” és „úszó állat” ősosztály, a kacsának mindkettő kellene, és egy osztálynak csak egy őse lehet. A két képesség ezért két interfész lesz. (A sebességek kitaláltak.)
+
+**A nevezők:**
+
+| Név | Mi ő? | Repül (km/h) | Úszik (km/h) |
+|---|---|---|---|
+| Vihar | sas | 60 | – |
+| Hápi | kacsa | 80 | 4 |
+| Hóka | hattyú | 75 | 3 |
+| Jégcsap | pingvin | – | 10 |
+| D-7 | drón (nem állat) | 45 | – |
+
+**Minta kimenet:**
+
+```text
+Repülés, 30 km:
+  Hápi      22,5 perc
+  Hóka      24,0 perc
+  Vihar     30,0 perc
+  D-7       40,0 perc
+Úszás, 2 km:
+  Jégcsap   12,0 perc
+  Hápi      30,0 perc
+  Hóka      40,0 perc
+Mindkét szakasz:
+  Hápi      52,5 perc
+  Hóka      64,0 perc
+Állat: 4, nem állat: 1
+```
+
+> **Új elem: egy ős, több interfész**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> class Duck : Animal, IFlyer, ISwimmer                    // egy ős, két interfész
+> {
+>     public Duck(string name) : base(name)
+>     {
+>     }
+>
+>     public override string Species => "kacsa";
+>     public int FlySpeed => 80;
+>     public int SwimSpeed => 4;
+> }
+> ```
+>
+> ```csharp
+> foreach (IFlyer flyer in entrants.OfType<IFlyer>())
+> {
+>     if (flyer is ISwimmer swimmer)                       // ugyanaz az objektum, másik szerződés
+>     {
+>         double total = Minutes(FlightKm, flyer.FlySpeed) + Minutes(LakeKm, swimmer.SwimSpeed);
+>         Console.WriteLine($"  {flyer.Name,-8} {total,5:F1} perc");
+>     }
+> }
+> ```
+>
+> - **Egy osztálynak egy őse lehet, interfésze akárhány.** A felsorolásban az ős áll elöl, utána az interfészek.
+> - **A szerződést örökölt tag is teljesítheti.** Mindkét interfész előír egy `Name` tulajdonságot; a kacsa ezt az `Animal` őstől kapja, és ez mindkét szerződésnek megfelel.
+> - **Interfész típusú változón át csak a szerződés tagjai látszanak.** A `flyer.SwimSpeed` nem fordul le, hiába kacsa az objektum. A másik képességet az `is` minta kérdezi meg (21.4): `flyer is ISwimmer swimmer`.
+> - **Az `OfType<T>()` interfésszel is működik:** az `entrants.OfType<IFlyer>()` mindenkit kiválogat, aki repülni tud, bármi legyen is.
+> - **Közös ős híján a lista típusa `object`** (21.3): a drón nem állat, az öt nevezőben más közös nincs.
+>
+> Bővebben: [interfészek](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces)
+
+> **Kapaszkodó: ősosztály vagy interfész?**
+>
+> | | Absztrakt ősosztály | Interfész |
+> |---|---|---|
+> | Mit fejez ki? | mi ez: „a kacsa **egyfajta** állat” | mit tud: „a kacsa **tud** repülni” |
+> | Lehet benne adat, konstruktor, megírt metódus? | igen | nem, csak a tagok felsorolása |
+> | Hány lehet belőle egy osztálynak? | egy | akárhány |
+> | Mikor válaszd? | ha a leszármazottak közös adatot és közös kódot kapnak | ha egymástól független osztályok tudják ugyanazt |
+>
+> A kettő együtt is használható: az `Animal` ős adja a közös nevet, az interfészek a képességeket. A C# 8 óta az interfész tartalmazhat alapértelmezett megvalósítást is; a jegyzet ezt nem használja.
+
+**Működés:**
+
+1. Két interfész: `IFlyer` (`Name`, `FlySpeed`) és `ISwimmer` (`Name`, `SwimSpeed`).
+2. Absztrakt `Animal` ős névvel és absztrakt `Species` tulajdonsággal; négy leszármazott a táblázat szerint. A `Drone` nem állat: saját neve van, és csak az `IFlyer` szerződést vállalja.
+3. A főprogramban az öt nevező egy `List<object>` listába kerül.
+4. Írd ki a repülőket sebesség szerint csökkenő sorrendben, a 30 km-es szakasz idejével, percben. Az időt külön metódus számolja a távból és a sebességből.
+5. Ugyanígy az úszókat a 2 km-es szakasszal.
+6. Írd ki, kik teljesítik mindkét szakaszt, és mennyi az összidejük.
+7. Hány állat nevezett, és hány nevező nem állat?
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Repülés | Hápi 22,5; Hóka 24,0; Vihar 30,0; D-7 40,0 perc |
+| Úszás | Jégcsap 12,0; Hápi 30,0; Hóka 40,0 perc |
+| Mindkét szakasz | Hápi 52,5 perc, Hóka 64,0 perc |
+| `class Heron : IFlyer, Animal` | fordítási hiba (`CS1722`): az ősnek kell elöl állnia |
+| Két saját osztályból: `class Goose : FlyingAnimal, SwimmingAnimal` | fordítási hiba (`CS1721`), mint a 21.1 feladatban |
+| A `Duck` osztályból törlöd a `SwimSpeed` tulajdonságot | fordítási hiba (`CS0535`) |
+| `IFlyer flyer = new Penguin("Jégcsap");` | fordítási hiba (`CS0266`): a pingvin nem vállalta ezt a szerződést |
+| `Console.WriteLine(entrants[0].Name);` | fordítási hiba (`CS1061`): az `object` típusnak nincs `Name` tagja |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Új nevező: `Seaplane` (hidroplán). Nem állat, repül (150 km/h), és a vízen is halad (20 km/h). Hány helyen kellett a meglévő kódhoz nyúlnod?
+- Harmadik szakasz: futás, `IRunner` interfésszel. Ki tud mindhárom szakaszon indulni?
+
+> **Háttér: miért csak egy ős?**
+>
+> A C++ megengedi, hogy egy osztálynak több őse legyen. Ebből adódik a „gyémántprobléma”: ha a `B` és a `C` osztály ugyanattól az `A` őstől származik, és mindkettő felülírja annak egy metódusát, akkor a mindkettőből származó `D` osztályban nem egyértelmű, melyik változat érvényes. A többszörös öröklődés a kilencvenes évek elején sokat vitatott téma volt. A Java nyelvet bemutató 1995-ös tanulmány a C++-ból elhagyott elemek között sorolja fel („No More Multiple Inheritance”): a Javában egy osztálynak egy őse lehet, de több interfészt is megvalósíthat. A C# ugyanezt a megoldást választotta.
 
 ---
 
-## 24.4 Cserélhető rész
+## 24.4 Cserélhető kocka
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy kockajáték eredménye a véletlenen múlik, ezért nehéz ellenőrizni: honnan tudod, hogy a „hatos után újra dob” szabály jól működik, ha nem tudod, mikor jön hatos? A megoldás: a játék ne maga készítse a kockát, hanem kívülről kapja. Élesben véletlen kockát kap, próbához olyat, amely előre megadott számokat „dob”. A játék a kettő között nem lát különbséget.
+
+**A játék szabályai:**
+
+- A játékosok felváltva következnek. Aki soron van, dob, és a dobott szám hozzáadódik a pontjaihoz.
+- Aki hatost dob, újra dob, amíg el nem éri a 20 pontot.
+- Aki először ér el legalább 20 pontot, nyer.
+
+**Minta kimenet** (két futás):
+
+```text
+Véletlen (v) vagy megadott (m) dobások? «v»
+Anna   2         2 pont
+Bence  6 4      10 pont
+Anna   5         7 pont
+Bence  1        11 pont
+Anna   4        11 pont
+Bence  4        15 pont
+Anna   3        14 pont
+Bence  6        21 pont
+A győztes: Bence
+```
+
+```text
+Véletlen (v) vagy megadott (m) dobások? «m»
+Anna   6 6 3    15 pont
+Bence  1         1 pont
+Anna   4        19 pont
+Bence  6 2       9 pont
+Anna   5        24 pont
+A győztes: Anna
+```
+
+> **Új elem: cserélhető rész (interfész típusú mező)**
+>
+> <!-- pdf-breakable -->
+>
+> A szerződés egyetlen metódus, és a játék csak ezt ismeri:
+>
+> ```csharp
+> interface IDice
+> {
+>     int Roll();
+> }
+> ```
+>
+> ```csharp
+> private readonly IDice dice;                         // a játék csak annyit tud róla: lehet vele dobni
+> ```
+>
+> ```csharp
+> public Game(IDice dice, List<string> players)
+> {
+>     this.dice = dice;
+>     this.players = players;
+>     scores = new int[players.Count];
+> }
+> ```
+>
+> A kockát a főprogram választja ki, és adja át:
+>
+> ```csharp
+> IDice dice;
+> if (choice == "m")
+> {
+>     dice = new ScriptedDice([6, 6, 3, 1, 4, 6, 2, 5]);
+> }
+> else
+> {
+>     dice = new RandomDice(24);
+> }
+> ```
+>
+> - **A `Game` osztály nem tudja, milyen kockával játszik.** Egyetlen dolgot kér tőle: `dice.Roll()`. Új kockafajtához a `Game` osztályhoz nem kell hozzányúlni.
+> - **A próbakockával a játék minden lépése előre kiszámolható.** Így a szabályok ellenőrizhetők: a megadott dobásokra pontosan egyféle kimenet a helyes. A 25. fejezet egységtesztjei ugyanerre az ötletre épülnek.
+> - **A `Game` osztályban nincs `Console`.** A `PlayTurn` szövegként adja vissza a kör leírását, a kiírás a főprogram dolga. Ettől a játék más környezetben is használható.
+> - **A `RandomDice` tartalmaz egy `Random` objektumot,** nem abból származik (22.4): a kockának egyetlen művelete van, a dobás.
+> - **A szerződést ki kell mondani.** A `Random` osztálynak is van dobásra alkalmas metódusa, mégsem adható át a játéknak (`CS1503`): nem vállalta az `IDice` szerződést. *Más nyelvben:* a Pythonban és a JavaScriptben bármilyen objektum megfelelne, amelynek van `roll` metódusa.
+
+**Működés:**
+
+1. `IDice` interfész egyetlen `Roll()` metódussal.
+2. `RandomDice`: a konstruktora a véletlenszám-generátor kezdőértékét kapja (6.1), a `Roll` 1 és 6 közötti számot ad. `ScriptedDice`: a konstruktora a dobások listáját kapja, a `Roll` sorban adja vissza őket. Ha elfogytak, dobjon `InvalidOperationException` kivételt (10.3).
+3. `Game` osztály: a konstruktora a kockát és a játékosok névsorát kapja. A cél (20 pont) nyilvános konstans. A `Winner` tulajdonság a győztes neve, amíg nincs győztes, `null`; az `IsOver` megmondja, vége van-e a játéknak.
+4. A `PlayTurn()` metódus lejátssza a soron következő játékos körét, és visszaadja a kör leírását. A hatos utáni újradobás hátultesztelő ciklus (2. fejezet). Ha a játéknak már vége, a metódus dobjon kivételt.
+5. A főprogram megkérdezi, melyik kockával menjen a játék, létrehozza a kockát és a játékot (Anna és Bence), és addig hívja a `PlayTurn` metódust, amíg nincs győztes.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Megadott dobások: 6, 6, 3, 1, 4, 6, 2, 5 | a minta második futása: Anna nyer 24 ponttal |
+| `RandomDice(24)` | a minta első futása: Bence nyer 21 ponttal; újrafuttatva ugyanez |
+| Megadott dobások: 6, 6, 6, 2 | `Anna   6 6 6 2  20 pont`: a harmadik hatos után még dob, mert 18 pontja van |
+| Megadott dobások: 6, 6, 3 | az első kör után `InvalidOperationException`: `Elfogytak a megadott dobások.` |
+| Új osztály: `LoadedDice`, amely mindig 6-ot dob | `Anna   6 6 6 6  24 pont`; a `Game` osztályhoz nem nyúltál |
+| A játék vége után még egy `PlayTurn()` | `InvalidOperationException`: `A játéknak már vége.` |
+| `Game game = new(new Random(1), ["Anna", "Bence"]);` | fordítási hiba (`CS1503`): a `Random` nem `IDice` |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Hárman játszanak. Mit kellett a `Game` osztályon módosítani?
+- Új szabály: aki 1-est dob, elveszíti az abban a körben szerzett pontjait. Írd meg, és ellenőrizd próbakockával. Milyen dobássorozat mutatja meg, hogy a szabály működik?
+
+> **Háttér: a „négyek bandája” másik tanácsa**
+>
+> A 22.4 feladat a *Design Patterns* című könyv (1994) egyik tanácsát idézte: tartalmazás az öröklés helyett. A könyv másik sokat idézett mondata: „Program to an interface, not an implementation”, vagyis a szerződésre építs, ne egy konkrét megvalósításra. A `Game` osztály pontosan ezt teszi: nem a `RandomDice` osztályt ismeri, csak az `IDice` szerződést. Aki a szerződést teljesíti, azzal működik, olyan kockával is, amelyet a játék megírásakor még senki sem talált ki. A nagy programok cserélhető részei (adatbázis, fájlkezelés, hálózat) jellemzően így kapcsolódnak a többihez.
 
 ---
 
-## 24.5 Záró feladat
+## 24.5 Kosár és szállítás
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** záró feladat. Egy webáruház kosarában termékek, e-könyvek és szolgáltatások vannak. A program összesíti a kosarat, kiszámolja a csomag tömegét, és a 24.2 feladat szállítási módjai közül kiválasztja a legolcsóbbat. **Az osztályokat te tervezed meg** a leírás alapján: mi kerül az ősbe, mi lesz interfész, ki mit vállal.
+
+**Adatfájl:** `cart.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont). Oszlopok: `Tipus` (`termék`, `e-könyv` vagy `szolgáltatás`), `Nev`, `Egysegar` (Ft), `Darab`, `Adat`. Az `Adat` terméknél egy darab tömege kilogrammban, e-könyvnél a fájl mérete megabájtban, szolgáltatásnál `-`.
+
+```text
+Tipus,Nev,Egysegar,Darab,Adat
+termék,vezeték nélküli egér,6990,2,0.09
+e-könyv,Programozás lépésről lépésre,3490,1,12.5
+termék,billentyűzet,12900,1,0.65
+szolgáltatás,díszcsomagolás,590,1,-
+…
+```
+
+**A szabályok:**
+
+- Egy tétel összege az egységár és a darabszám szorzata.
+- Csomagba csak a termékek kerülnek; az e-könyv letölthető, a szolgáltatásnak nincs tömege.
+- A csomag tömegébe a doboz is beleszámít: 0,4 kg. A doboz nem tétel a kosárban, ára nincs.
+- A szállítási módok a 24.2 feladatéi: a négy fájlt másold át a projektbe, változtatás nélkül.
+
+**Minta kimenet:**
+
+```text
+1. feladat: 11 tétel
+  e-könyv: 3
+  szolgáltatás: 2
+  termék: 6
+2. feladat:
+  24 colos monitor                1 db  52 900 Ft  termék
+  vezeték nélküli egér            2 db  13 980 Ft  termék
+  billentyűzet                    1 db  12 900 Ft  termék
+  laptoptáska                     1 db   8 490 Ft  termék
+  …
+  díszcsomagolás                  1 db     590 Ft  szolgáltatás
+3. feladat: a kosár értéke 110 880 Ft
+4. feladat: a csomag tömege 10,30 kg (7 darabból, a dobozzal együtt)
+5. feladat:
+  futár           4 140 Ft
+  posta           3 490 Ft
+  Legolcsóbb: posta
+6. feladat: fizetendő 114 370 Ft
+7. feladat: letölthető 3 e-könyv, összesen 36,0 MB
+8. feladat: a legnehezebb tétel: másolópapír (500 lap) (4,6 kg)
+```
+
+> **Kapaszkodó: tervezés**
+>
+> A feladathoz új eszköz nem kell. Néhány kérdés, mielőtt kódot írsz:
+>
+> - Mi közös minden tételben? Az az ősbe kerül. „Tétel” önmagában nincs a kosárban: az ős legyen absztrakt, és vele a fajta neve is.
+> - A tételeket az összegük szerint kell rendezni, a legnagyobbal kezdve. A szerződést elég az ősnek vállalnia (24.1); azonos összegnél a név döntsön.
+> - Tömege csak a terméknek van, és a doboznak, amely nem is tétel. Ami bennük közös, az nem ős, hanem képesség: `IShippable` interfész egyetlen `WeightKg` tulajdonsággal.
+> - A csomag egy `List<IShippable>` lista: a kosár szállítható tételei (`OfType`) és egy doboz.
+> - A 24.2 osztályai úgy használhatók, ahogy vannak: nekik mindegy, honnan jön a tömeg.
+> - Az objektumokat a fájl soraiból külön metódus hozza létre, `switch` kifejezéssel (23.5).
+
+**Működés:**
+
+1. Olvasd be a kosarat egy listába. Írd ki, hány tétel van benne, és fajtánként hány.
+2. Írd ki a tételeket összeg szerint csökkenő sorrendben (`Sort()`): név, darab, összeg, fajta.
+3. Mennyi a kosár értéke összesen?
+4. Mennyi a csomag tömege a dobozzal együtt, és hány darabból áll?
+5. Mely szállítási módok viszik el a csomagot, és mennyiért? Melyik a legolcsóbb?
+6. Mennyi a fizetendő összeg a legolcsóbb szállítással?
+7. Hány e-könyv van a kosárban, és mennyi az összméretük?
+8. Melyik a legnehezebb tétel (a darabszámmal együtt)?
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 1. feladat | 11 tétel: 6 termék, 3 e-könyv, 2 szolgáltatás |
+| 2. feladat | elöl a monitor (52 900 Ft), a végén a díszcsomagolás; a két 2 990 Ft-os e-könyv közül a `Hálózatok röviden` áll elöl |
+| 3. és 4. feladat | `110 880 Ft`; `10,30 kg`, 7 darabból |
+| 5. és 6. feladat | futár 4 140 Ft, posta 3 490 Ft; a csomagautomata már nem viszi el; fizetendő `114 370 Ft` |
+| 7. és 8. feladat | 3 e-könyv, `36,0 MB`; a másolópapír (2 csomag, 4,6 kg) |
+| A dobozt kifelejted a csomagból | `9,90 kg`; a legolcsóbb a csomagautomata (1 290 Ft), a fizetendő `112 170 Ft` |
+| Új sor a fájlban: `előfizetés,…` | a program `Ismeretlen tételfajta: előfizetés` üzenettel áll le |
+
+**Továbbfejlesztési lehetőségek:**
+
+- 100 000 Ft fölött a szállítás ingyenes. Hol a helye ennek a szabálynak: a főprogramban, vagy egy új osztályban, amely szintén `IShippingMethod`?
+- Az e-könyvek kapjanak `IDownloadable` interfészt (`double SizeMb { get; }`), és vállalja egy új tételfajta is: a hangoskönyv.
+- Ha a csomag 20 kg-nál nehezebb, a program ossza két dobozba, és úgy keressen szállítást.
 
 ---
 
 ## Összefoglalás
 
-- **Interfész:** szerződés arról, mit tud az osztály. Őse csak egy lehet egy osztálynak, interfésze több is.
-- `IComparable<T>`: a `Sort()` ebből tudja a sorrendet.
+- **Interfész:** szerződés arról, mit tud egy osztály. Csak felsorolja a tagokat; megírni annak kell, aki vállalja. Hiányzó tag: fordítási hiba (`CS0535`).
+- **Típusnak jó, objektum nem készül belőle:** `List<IShippingMethod>`, interfész típusú változó, paraméter és mező. Rajta keresztül csak a szerződés tagjai látszanak.
+- **Egy ős, akárhány interfész:** `class Duck : Animal, IFlyer, ISwimmer`. A képességet az `is` és az `OfType<T>()` kérdezi meg.
+- **Ősosztály vagy interfész?** Ősosztály, ha a leszármazottak egyfajta dolgok, közös adattal és kóddal. Interfész, ha egymástól független osztályok tudják ugyanazt.
+- **`IComparable<T>`:** a `CompareTo` adja meg a természetes sorrendet; erre épít a `Sort()`, a `Min()` és a `Max()`.
+- **Cserélhető rész:** az osztály interfész típusú mezőt tart, a megvalósítást a konstruktorban kapja. Így a rész kicserélhető, és a működés ismert adatokkal ellenőrizhető.
+- **Beépített szerződések:** `IEnumerable<T>` (`foreach`, LINQ), `IComparable<T>` (rendezés), `IDisposable` (`using`).
 
-A fejezet mintái egy programban:
+A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
 
 ```csharp
 #nullable disable
-List<Subscription> subscriptions =
-[
-    new Magazine("Kertbarát", 1_290),
-    new GymPass("Lendület Terem", 14_900, true),
-    new GymPass("Iramlat", 9_900, false),
-];
-
-foreach (Subscription subscription in subscriptions)
+List<Media> shelf = [new Film("A nagy út", 112), new Podcast("Kódbeszéd", 45, 38), new Film("Rövid nyár", 87)];
+shelf.Sort();                                            // a Media.CompareTo szerint: hossz
+foreach (Media media in shelf)
 {
-    Console.WriteLine(subscription);                         // mindegyik a saját YearlyFee-jével számol
+    Console.WriteLine(media);
 }
 
-subscriptions.Sort();                                        // az IComparable szerint: éves díj
-Console.WriteLine($"Legolcsóbb: {subscriptions[0].Name}, legdrágább: {subscriptions[^1].Name}");
-Console.WriteLine($"Összesen: {subscriptions.Sum(s => s.YearlyFee())} Ft");
-Console.WriteLine($"Szaunával: {subscriptions.Count(s => s is GymPass g && g.HasSauna)} db");
-foreach (IPausable pausable in subscriptions.OfType<IPausable>())
+List<IDownloadable> downloads = shelf.OfType<IDownloadable>().ToList();
+downloads.Add(new Game("Toronyépítő", 950));             // nem műsor, mégis letölthető
+Console.WriteLine($"Letölthető: {downloads.Count} db, összesen {TotalSize(downloads)} MB");
+Console.WriteLine($"A leghosszabb műsor: {shelf.Max().Title}");
+
+static int TotalSize(List<IDownloadable> items)          // interfész típusú paraméter
 {
-    Console.WriteLine(pausable.Pause(2));                    // csak az, amelyik „tudja”
+    return items.Sum(i => i.SizeMb);
 }
 
-interface IPausable                                          // képesség: szüneteltethető
+interface IDownloadable                                  // szerződés: mit tud, aki megvalósítja
 {
-    string Pause(int months);
+    int SizeMb { get; }
 }
 
-abstract class Subscription : IComparable<Subscription>      // önmagában nem példányosítható
+abstract class Media : IComparable<Media>                // az ős vállalja a rendezhetőséget
 {
-    public string Name { get; }
-    public int MonthlyFee { get; }
+    public string Title { get; }
+    public int Minutes { get; }
 
-    protected Subscription(string name, int monthlyFee)
+    protected Media(string title, int minutes)
     {
-        Name = name;
-        MonthlyFee = monthlyFee;
+        Title = title;
+        Minutes = minutes;
     }
 
-    public abstract string Kind { get; }                     // a leszármazottnak kötelező
-    public virtual int YearlyFee() => MonthlyFee * 12;       // a leszármazott felülírhatja
-    public int CompareTo(Subscription other) => YearlyFee().CompareTo(other.YearlyFee());
-    public override string ToString() => $"{Name} ({Kind}): {YearlyFee()} Ft/év";
+    public abstract string Kind { get; }
+    public int CompareTo(Media other) => Minutes.CompareTo(other.Minutes);
+    public override string ToString() => $"{Kind,-8} {Title,-12} {Minutes,3} perc";
 }
 
-class Magazine : Subscription
+class Film : Media
 {
-    public Magazine(string name, int monthlyFee) : base(name, monthlyFee)
+    public Film(string title, int minutes) : base(title, minutes)
     {
     }
 
-    public override string Kind => "újság";
+    public override string Kind => "film";
 }
 
-class GymPass : Subscription, IPausable
+class Podcast : Media, IDownloadable                     // egy ős, mellette interfész
 {
-    public bool HasSauna { get; }
+    public int SizeMb { get; }
 
-    public GymPass(string name, int monthlyFee, bool hasSauna) : base(name, monthlyFee)
+    public Podcast(string title, int minutes, int sizeMb) : base(title, minutes)
     {
-        HasSauna = hasSauna;
+        SizeMb = sizeMb;
     }
 
-    public override string Kind => "bérlet";
-    public override int YearlyFee() => base.YearlyFee() - MonthlyFee;      // egy hónap ingyen
-    public string Pause(int months) => $"{Name}: {months} hónapig szünetel.";
+    public override string Kind => "podcast";
+}
+
+class Game : IDownloadable                               // ős nélkül is megvalósítható
+{
+    public string Title { get; }
+    public int SizeMb { get; }
+
+    public Game(string title, int sizeMb)
+    {
+        Title = title;
+        SizeMb = sizeMb;
+    }
 }
 ```
 
 A kimenete:
 
 ```text
-Kertbarát (újság): 15480 Ft/év
-Lendület Terem (bérlet): 163900 Ft/év
-Iramlat (bérlet): 108900 Ft/év
-Legolcsóbb: Kertbarát, legdrágább: Lendület Terem
-Összesen: 288280 Ft
-Szaunával: 1 db
-Iramlat: 2 hónapig szünetel.
-Lendület Terem: 2 hónapig szünetel.
+podcast  Kódbeszéd     45 perc
+film     Rövid nyár    87 perc
+film     A nagy út    112 perc
+Letölthető: 2 db, összesen 988 MB
+A leghosszabb műsor: A nagy út
 ```
 
 ## Mit ír ki?
 
 Először gondold végig, csak utána futtasd!
 
-**1.**
+**1.** Hangok:
 
 ```csharp
 List<ISound> sounds = [new Dog(), new Alarm(), new Puppy()];
@@ -19931,19 +20254,190 @@ foreach (ISound sound in sounds)
     Console.WriteLine($"{sound.Sound()} {sound is Dog}");
 }
 
-interface ISound { string Sound(); }
-class Dog : ISound { public virtual string Sound() => "vau"; }
-class Puppy : Dog { public override string Sound() => $"kis {base.Sound()}"; }
-class Alarm : ISound { public string Sound() => "ti-tá"; }
+interface ISound
+{
+    string Sound();
+}
+
+class Dog : ISound
+{
+    public virtual string Sound() => "vau";
+}
+
+class Puppy : Dog
+{
+    public override string Sound() => $"kis {base.Sound()}";
+}
+
+class Alarm : ISound
+{
+    public string Sound() => "ti-tá";
+}
 ```
+
+**2.** Ranglista:
+
+```csharp
+List<Player> players = [new("Lili", 70), new("Zalán", 85), new("Bori", 60), new("Áron", 95)];
+players.Sort();
+
+Console.WriteLine($"A: {string.Join(" ", players.Select(p => p.Name))}");
+Console.WriteLine($"B: {players.Min().Name} {players.Max().Name}");
+Console.WriteLine($"C: {players[0].CompareTo(players[1]) < 0} {players[1].CompareTo(players[1])}");
+Console.WriteLine($"D: {string.Join(" ", players.OrderBy(p => p.Name).Select(p => p.Name))}");
+
+class Player : IComparable<Player>
+{
+    public string Name { get; }
+    public int Points { get; }
+
+    public Player(string name, int points)
+    {
+        Name = name;
+        Points = points;
+    }
+
+    public int CompareTo(Player other) => other.Points.CompareTo(Points);
+}
+```
+
+**3.** Köszönők: az `A`–`G` sorok közül melyik nem fordul le, és miért? Mit ír ki a program, ha a hibás sorokat (a `G` sornál az egész osztályt) törlöd?
+
+```csharp
+IGreeter first = new Robot();                            // A
+IGreeter second = new IGreeter();                        // B
+IGreeter third = new Parrot();                           // C
+Robot robot = new Robot();
+
+robot.Charge();                                          // D
+first.Charge();                                          // E
+Console.WriteLine(first.Greet());                        // F
+
+interface IGreeter
+{
+    string Greet();
+}
+
+class Robot : IGreeter
+{
+    public string Greet() => "Üdv!";
+    public void Charge() => Console.WriteLine("Töltök.");
+}
+
+class Parrot
+{
+    public string Greet() => "Szia!";
+}
+
+class Clock : IGreeter                                   // G
+{
+}
+```
+
+## Kapott program: okosotthon
+
+A `ch24-smart-home.cs` fájl a jegyzet `given-programs` mappájában van. A program egy lakás lámpáit és fűtőtesteit kezeli, és jól működik. A két osztályt két ember írta, ezért ugyanazt másképp nevezik, a főprogramban pedig minden kétszer szerepel.
+
+```csharp
+#nullable disable
+List<Lamp> lamps = [new("nappali", 9), new("konyha", 12), new("előszoba", 6)];
+List<Heater> heaters = [new("fürdő", 1200), new("háló", 800)];
+lamps[1].SwitchOff();
+
+foreach (Lamp lamp in lamps.Where(l => l.IsOn))
+{
+    Console.WriteLine($"{lamp.Room} lámpa: {lamp.Watts} W");
+}
+foreach (Heater heater in heaters.Where(h => h.Active))
+{
+    Console.WriteLine($"{heater.Place} fűtés: {heater.Power} W");
+}
+int total = lamps.Where(l => l.IsOn).Sum(l => l.Watts) + heaters.Where(h => h.Active).Sum(h => h.Power);
+Console.WriteLine($"Pillanatnyi fogyasztás: {total} W");
+
+foreach (Lamp lamp in lamps)                             // éjszakai mód: minden kikapcsol
+{
+    lamp.SwitchOff();
+}
+foreach (Heater heater in heaters)
+{
+    heater.Stop();
+}
+int stillOn = lamps.Count(l => l.IsOn) + heaters.Count(h => h.Active);
+Console.WriteLine($"Éjszakai mód: {stillOn} eszköz maradt bekapcsolva.");
+
+class Lamp
+{
+    public string Room { get; }
+    public int Watts { get; }
+    public bool IsOn { get; private set; } = true;
+
+    public Lamp(string room, int watts)
+    {
+        Room = room;
+        Watts = watts;
+    }
+
+    public void SwitchOff() => IsOn = false;
+}
+
+class Heater
+{
+    public string Place { get; }
+    public int Power { get; }
+    public bool Active { get; private set; } = true;
+
+    public Heater(string place, int power)
+    {
+        Place = place;
+        Power = power;
+    }
+
+    public void Stop() => Active = false;
+}
+```
+
+**Előbb értsd meg:**
+
+1. Mely részek szerepelnek a főprogramban kétszer, majdnem ugyanúgy?
+2. Miért nem tehető a lámpák és a fűtőtestek listája egyetlen listába úgy, ahogy most vannak? Mi lenne a közös lista típusa, és mit lehetne az elemeivel kezdeni?
+3. Hány helyen kellene a főprogramot bővíteni egy harmadik eszközfajta (például tévé) miatt?
+
+**Módosítsd:**
+
+1. Írj `ISwitchable` interfészt: `Label` (a kiírt név, például `nappali lámpa`), `Watts`, `IsOn` és `TurnOff()`. Mindkét osztály vállalja. A `Heater` meglévő tagjai megmaradhatnak: az új tagok rájuk épülnek (`public int Watts => Power;`).
+2. A főprogramban egyetlen `List<ISwitchable>` lista legyen, és minden ciklusból csak egy. A kimenet betűre maradjon ugyanaz.
+3. Új eszköz: `Tv` (a nappaliban, 110 W). Hány helyen kellett a főprogramhoz nyúlnod?
+4. Megoldható lett volna a feladat közös ősosztállyal is? Mi szól mellette, és mi ellene?
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti és az átírt program | négy sor az eszközökről, majd `Pillanatnyi fogyasztás: 2015 W` és `Éjszakai mód: 0 eszköz maradt bekapcsolva.` |
+| A tévével | új sor: `nappali tévé: 110 W`; a fogyasztás `2125 W` |
+| A `Tv` osztályból kihagyod a `TurnOff` metódust | fordítási hiba (`CS0535`) |
+| `devices[0].Room` az új listán | fordítási hiba (`CS1061`): a szerződésben nincs `Room` |
 
 ## Gyakorló feladatok
 
-1. **Értesítések.** `INotifier` interfész egy `Send(string message)` metódussal; három megvalósítás: konzolra ír, fájlba ír, és egy olyan, amely csak megszámolja az üzeneteket. Mire jó a harmadik egy tesztben?
-2. **Kedvezmények.** `IDiscount` interfész `int Apply(int price)` metódussal: százalékos, fix összegű (nem mehet 0 alá), és „nincs kedvezmény”. A főprogram írja ki, melyik adja a legkisebb árat egy adott termékre.
-3. **Rendezhető túrák.** A `hikes.txt` (9. fejezet kapott programja) túrái legyenek rendezhetők táv szerint csökkenően, azonos távnál dátum szerint.
-4. **Állatmenhely, másképp.** A 23.5 feladat állatai közül melyik osztály tudna még `IComparable` vagy saját interfész megvalósítója lenni? Tedd rendezhetővé őket a napi táp szerint.
-5. **Jegypénztár, rendezve.** A 23. fejezet kapott programjának jegyei legyenek ár szerint rendezhetők a `Sort()` metódussal. Rendezés után az első `1 diákjegy`, az utolsó `csoport, 25 fő`.
+1. **Értesítések.** `INotifier` interfész egy `Send(string message)` metódussal; három megvalósítás: az egyik a konzolra ír, a másik fájlba (9.6), a harmadik csak megszámolja és megjegyzi az üzeneteket. Mire jó a harmadik, ha egy programot ellenőrizni akarsz?
+2. **Kedvezmények.** `IDiscount` interfész `int Apply(int price)` metódussal: százalékos, fix összegű (az ár nem mehet 0 alá), és „nincs kedvezmény”. A főprogram írja ki, melyik adja a legkisebb árat egy adott termékre.
+3. **Rendezhető túrák.** A `hikes.txt` (a 9. fejezet kapott programjának fájlja) túrái legyenek rendezhetők a `Sort()` metódussal: táv szerint csökkenően, azonos távnál dátum szerint.
+4. **Állatmenhely, rendezve.** A 23.5 feladat állatai legyenek rendezhetők a napi táp szerint; a szerződést az `Animal` ős vállalja. Rendezés után az első `Pamacs`, az utolsó `Vakarcs`.
+5. **Jegypénztár, rendezve.** A 23. fejezet átírt kapott programjának jegyei legyenek ár szerint rendezhetők, azonos árnál a kevesebb fő kerüljön előre. Rendezés után az első `1 diákjegy`, az utolsó `csoport, 25 fő`.
+6. **Csak olvasható lista.** A 19.2 feladat rádióműsora a számok listájáról másolatot adott ki. Add ki helyette `IReadOnlyList<T>` típusú tulajdonságként magát a listát. Mi fordul le rajta kívülről (`Count`, indexelés, `foreach`, `Add`)? Mi szól a másolat mellett?
+7. **Cinkelt kocka, másodszor.** A 22. fejezet gyakorló feladatában a cinkelt kocka a `Random` leszármazottja volt. Írd meg `IDice` megvalósításként is. Melyik megoldás függ kevésbé attól, hogyan működik belül a `Random`?
+8. **Ősosztály vagy interfész?** Döntsd el, és indokold egy mondatban: a menhely kutyái, macskái és nyulai; nyomtatható dolgok (számla, névjegy, fénykép); fizetési módok; fájlba menthető dolgok (játékállás, beállítások, ranglista); a négyzet és a téglalap.
+9. **Visszafelé.** A 22.5 feladat dolgozói legyenek rendezhetők a havi bérük szerint csökkenően. Melyik osztálynak kell vállalnia a szerződést, hogy mind a négy beosztásra érvényes legyen?
+10. **Keresd meg!** Nyisd meg a Microsoft Learn oldalán a [`String`](https://learn.microsoft.com/dotnet/api/system.string) osztály leírását, és keresd meg, mely interfészeket valósítja meg (*Implements*). Melyik miatt működik a `foreach (char c in text)`, és melyik miatt rendezhető egy `List<string>` lista?
+
+> **Vizsgaszemmel.** A konzolos vizsgafeladat jellemzően nem kér saját interfészt; a beépítettekkel viszont minden feladatban dolgozol.
+>
+> - **Rendezéshez elég az `OrderBy`.** Az `IComparable` akkor kell, ha a feladat kifejezetten a `Sort()` metódust kéri saját osztály listáján.
+> - **Olvasd el a hibaüzenetet:** a `CS0535` megnevezi a tagot, amelyet a szerződés előír, és még nem írtál meg.
+> - **Ha interfészt kapsz készen,** a dolgod annyi, hogy az osztály fejébe beírod, és minden tagját megírod, `public` láthatósággal.
+> - **A nagyobb keretrendszerek** (asztali és webes alkalmazásokhoz) sok interfészt használnak; ott már ismerős lesz, mit jelent, ha egy osztály fejében interfész áll.
 
 <!-- pdf-page-break -->
 

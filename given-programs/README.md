@@ -27,6 +27,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch21-school-library.cs` | 21 – iskolai könyvtár | – | `Book`, `Dvd` (a fájl végén) |
 | `ch22-room-rates.cs` | 22 – szállásdíj (a fordító szándékosan figyelmeztet: `CS0114`) | – | `Room`, `Suite`, `Dorm` (a fájl végén) |
 | `ch23-ticket-office.cs` | 23 – jegypénztár | – | `Ticket` (a fájl végén) |
+| `ch24-smart-home.cs` | 24 – okosotthon | – | `Lamp`, `Heater` (a fájl végén) |
 | `ch29-unfinished.cs` | 29 – félbemaradt megoldás (szándékosan nem fordul le) | `used-cars.csv` | `UsedCar` (a fájl végén) |
 | `chA-bouncing-ball.cs` | Kiegészítő A – pattogó labda | – | – |
 

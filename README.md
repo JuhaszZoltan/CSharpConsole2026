@@ -37,7 +37,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/
 |  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
 |  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | lektorálásra&nbsp;vár |
-|  | 24 | Interfész: polimorfizmus közös ős nélkül | átdolgozás&nbsp;alatt |
+|  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
 | VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |
 |  | 26 | Adatbázis-kezelés (SQLite) | készül |
 | VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | készül |
