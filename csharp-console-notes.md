@@ -524,8 +524,8 @@ Az utolsó sor sárga: ez a legfontosabb adat. A sok tizedesjegy furcsa, de ez i
 >
 > - A C# **statikusan típusos** (statically typed) nyelv: a típus a változóhoz tartozik, és a fordító még futtatás előtt ellenőrzi, hogy minden műveletnek van-e értelme. A hibás program el sem indul.
 > - A Python és a JavaScript **dinamikusan típusos** (dynamically typed): a típus az értékhez tartozik, a változóba bármi kerülhet. A hiba csak futás közben derül ki, amikor a program arra a sorra ér.
-> - A másik különbség az, hogy mennyire szigorú a nyelv. A Python szigorú (erősen típusos, strongly typed): magától nem alakít át. A `"5" * 3` ott ismétlés (háromszor egymás után az `"5"`), a `"5" + 3` pedig hiba. A JavaScript engedékeny (gyengén típusos, weakly typed): szó nélkül átalakít, a szorzáshoz a szövegből számot, az összeadáshoz a számból szöveget csinál.
-> - A C# statikus és szigorú is. Egy helyen alakít át magától: a `+` szöveg mellett összefűz, ezért lesz a `"5" + 3` eredménye `"53"`. Ha a beírt szöveggel számolni akarsz, előbb kell a `Parse`.
+> - A másik különbség az, hogy mennyire szigorú a nyelv. A Python szigorú (erősen típusos, strongly typed): szöveg és szám között magától nem alakít át. A `"5" * 3` ott ismétlés (háromszor egymás után az `"5"`), a `"5" + 3` pedig hiba. A JavaScript engedékeny (gyengén típusos, weakly typed): szó nélkül átalakít, a szorzáshoz a szövegből számot, az összeadáshoz a számból szöveget csinál.
+> - A C# statikus és szigorú is. Magától csak ott alakít át, ahol nem vész el adat (bővítő átalakítás), és a `+` jelnél, ahol a szöveg mellé írt számból szöveg lesz: ezért `"53"` a `"5" + 3` eredménye. Ha a beírt szöveggel számolni akarsz, előbb kell a `Parse`.
 > - A Pythonban a `def twice(a): return a * 2` függvény bármit elfogad, amit szorozni lehet: a `twice(4)` eredménye 8, a `twice("ab")` eredménye `"abab"`. Ennek **kacsatípusosság** (duck typing) a neve: nem az számít, mi az érték típusa, hanem az, hogy mit lehet vele csinálni. A C#-ban a függvény paraméterének is előre megadott típusa van.
 
 **Működés:**
@@ -25440,6 +25440,8 @@ A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adj
 | **hatókör** | scope | a programnak az a része, ahol egy változó elérhető | 2.3 |
 | **hátultesztelő ciklus** | post-test loop | a feltétel a ciklusmag után dől el; a mag legalább egyszer lefut (`do`–`while`) | 2.4 |
 | **hibakereső** | debugger | eszköz, amellyel a program lépésenként futtatható, és közben a változók értéke megnézhető | 2.7 |
+| **hivatkozás** | reference | a változó nem magát az adatot tárolja, hanem azt, hogy az adat hol van a memóriában | 3.5 |
+| **hozzáférési szint** | accessibility level | megmondja, honnan érhető el egy tag: `public` (bárhonnan), `private` (csak az osztályból), `protected` (a leszármazottakból is), `internal` (csak a saját projektből) | 18.2, 21.2, 25.4 |
 | **idegen kulcs** | foreign key | oszlop, amely egy másik tábla egy sorára mutat | 26.4 |
 | **index** | index | az elem sorszáma a tömbben vagy a listában; az első elemé 0 | 3.1 |
 | **információelrejtés** | information hiding | az osztály belső részletei kívülről nem látszanak | 18.2 |
@@ -25483,9 +25485,10 @@ A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adj
 | **metszet** | intersection | két sorozat közös elemei | 7.2,&nbsp;15.1 |
 | **mező** | field | az osztály változója: az objektum belső adata | 18.2 |
 | **minimumkiválasztásos rendezés** | selection sort | a legkisebb elemet az első helyre cseréli, majd a maradékkal ugyanígy folytatja; O(n²) | 7.5 |
+| **módusz** | mode | a leggyakoribb érték | 6.6 |
 | **nagy O jelölés** | big O notation | azt írja le, hogyan nő a lépések száma az adatok számával | 27.1 |
 | **névtelen típus** | anonymous type | név nélküli típus, amelyet a `new { … }` kifejezés hoz létre | 16.5 |
-| **névtér** | namespace | a típusok közös „vezetékneve”: megkülönbözteti az azonos nevű osztályokat | 25.4 |
+| **névtér** | namespace | a típusok közös „vezetékneve”: megkülönbözteti az azonos nevű osztályokat | 4.5,&nbsp;25.4 |
 | **NuGet-csomag** | NuGet package | letölthető, kész osztálykönyvtár, amelyet a projekthez adhatsz | 26.1 |
 | **null** | null | „nincs objektum”: a változó nem hivatkozik semmire | 8.4 |
 | **objektum, példány** | object, instance | az osztály alapján létrehozott, saját adatokkal rendelkező elem | 8.1 |
@@ -25523,7 +25526,7 @@ A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adj
 | **statikusan típusos nyelv** | statically typed language | a típus a változóhoz tartozik; a fordító már futtatás előtt ellenőrzi a műveleteket (C#) | 1.3 |
 | **string interpoláció** | string interpolation | változók és kifejezések beillesztése a szövegbe: `$"Név: {name}"` | 1.2 |
 | **struktúra** | struct | saját értéktípus | 11.1 |
-| **strukturált programozás** | structured programming | minden program megírható három szerkezetből: egymásután, elágazás, ciklus | 7.7 |
+| **strukturált programozás** | structured programming | a programot három szerkezetből építjük fel: egymásután, elágazás, ciklus; a Böhm–Jacopini-tétel szerint ez mindig elég | 7.7 |
 | **`switch` kifejezés** | switch expression | több eset közül választ, és egy értéket ad | 2.1 |
 | **`switch` utasítás** | switch statement | több eset közül választ, és az esethez tartozó utasításokat hajtja végre | 2.8 |
 | **számított tulajdonság** | computed property | tulajdonság, amely nem tárol adatot, hanem a többi adatból számol | 8.3 |
@@ -25550,7 +25553,6 @@ A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adj
 | **ütközés** | collision | két különböző elem ugyanabba a vödörbe kerül | 28.4 |
 | **változó** | variable | névvel ellátott tárolóhely, amelynek típusa és értéke van | 1.2 |
 | **változtathatatlan objektum** | immutable object | objektum, amelynek az adatai a létrehozása után nem változnak | 18.4 |
-| **védett tag** | protected member | az osztály és a leszármazottai érik el, kívülről nem látszik | 21.2 |
 | **véges állapotú gép** | finite-state machine | állapotok és a köztük megengedett átmenetek rendszere | 11.4 |
 | **végtelen ciklus** | infinite loop | ciklus, amelynek a feltétele sosem lesz hamis | 2.&nbsp;fejezet, 7.7 |
 | **véletlenszám magja** | seed | a véletlenszám-előállító kezdőértéke; ugyanazzal a maggal ugyanaz a számsor jön ki | 6.1 |
