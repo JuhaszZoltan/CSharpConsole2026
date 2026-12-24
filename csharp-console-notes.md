@@ -87,7 +87,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | lektorálásra&nbsp;vár |
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
-| VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | átdolgozás&nbsp;alatt |
+| VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
 |  | 26 | Adatbázis-kezelés (SQLite) | készül |
 | VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | készül |
 |  | 28 | Adatszerkezetek | készül |
@@ -20446,13 +20446,15 @@ class Heater
 
 | | |
 |---|---|
-| **Témakör** | a fájl formájának és az adatnak a szétválasztása (`Parse` metódus, külön értelmező osztály); számítás és kiírás külön; első egységtesztek (xUnit); közös osztálykönyvtár több projekthez |
-| **Előfeltétel** | 10. fejezet: kivételkezelés; 18–20. fejezet: konstruktor, `private set`, statikus tag; 09. fejezet: fájlkezelés; 12–16. fejezet: LINQ |
-| **Törzsfeladatok** | 25.2, 25.5 |
-| **Becsült idő** | kb. 10 tanóra |
+| **Témakör** | a fájl formájának és az adatnak a szétválasztása (külön értelmező osztály); számítás és kiírás külön; egységteszt (xUnit): `[Fact]`, `[Theory]`, `Assert`; több projekt egy megoldásban: osztálykönyvtár, projekthivatkozás, névtér, `public` és `internal` |
+| **Előfeltétel** | 24.4 feladat: cserélhető rész; 18–20. fejezet: egységbe zárás, statikus tagok; 10. fejezet: kivételkezelés; 09. fejezet: fájlkezelés |
+| **Törzsfeladatok** | 25.2, 25.3, 25.4, 25.5 |
+| **Becsült idő** | kb. 12 tanóra |
 | **Forrás** | a 25.5 feladat Molnár Judit Zita gyűjtése alapján készült |
 
-Honnan tudod, hogy a kódod **nem** hibás? Úgy, hogy olyan darabokra bontod, amelyeket egyenként, akár automatikusan is ki lehet próbálni.
+A 24.4 feladat kockajátékát azért lehetett megbízhatóan kipróbálni, mert a `Game` osztály nem írt a konzolra, a kockát pedig kívülről kapta: előre megadott dobásokkal pontosan tudni lehetett, mit kell számolnia. Ez a fejezet ebből a fogásból szokást csinál.
+
+Honnan tudod, hogy a kódod **nem** hibás? Úgy, hogy olyan darabokra bontod, amelyeket egyenként ki lehet próbálni, és a kipróbálást a gépre bízod. A fejezet első fele erről szól: mitől lesz egy osztály kipróbálható, és hogyan néz ki egy egységteszt. A második fele arról, hogyan fér el több program a tesztjeivel együtt egy megoldásban úgy, hogy a közös osztályokat csak egyszer kelljen megírni.
 
 **Olvasnivaló a fejezethez:** [Unit testing C# with xUnit](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-xunit) (Microsoft Learn).
 
@@ -20460,7 +20462,7 @@ Honnan tudod, hogy a kódod **nem** hibás? Úgy, hogy olyan darabokra bontod, a
 
 ## 25.1 Ki értelmezze a sort?
 
-**Cél:** egy lemezgyűjtemény adatai két fájlban vannak, két különböző alakban. A program mindkettőt beolvassa ugyanabba a listába. Közben kiderül, miért jobb, ha az `Album` osztály **nem** tudja, hogyan néz ki a fájl. *(Gyorsabban haladóknak; a gondolat viszont mindenkinek hasznos.)*
+**Cél:** egy lemezgyűjtemény adatai két fájlban vannak, két különböző alakban. A program mindkettőt ugyanabba a listába olvassa be. Közben kiderül, miért jó, ha az `Album` osztály **nem** tudja, hogyan néz ki a fájl.
 
 **Adatfájlok** (UTF-8): az `albums.csv` fejléces, pontosvesszős; az `albums-old.txt` régi, kézzel írt lista, és az egyik sora hibás.
 
@@ -20483,54 +20485,54 @@ albums-old.txt, 3. sor: nem „Előadó - Cím (év), hossz perc” alakú
   Velvet Moon: Satellites (2011), 61 perc
   Zsebrádió: Két megálló (2012), 39 perc
   Réz Angéla: Üres peron (2017), 45 perc
-  ...
+  Borostyán: Hazafelé (2019), 41 perc
+  Mira Holm: Glass (2020), 36 perc
+  Kavicsok: Papírhajó (2021), 38 perc
+  The Paper Boats: Harbour Lights (2023), 52 perc
 ```
 
-> **Új elem: három megoldás ugyanarra**
+> **Új elem: külön értelmező osztály**
 >
-> **1. A konstruktor kapja a sort** (9.4 feladat). Rövid, és egy kis programban megfelel:
+> <!-- pdf-breakable -->
 >
-> ```csharp
-> public Album(string line) { string[] parts = line.Split(';'); Title = parts[0]; … }
-> ```
+> Egy sorból eddig kétféleképpen készült objektum. Most jön a harmadik:
 >
-> A baj akkor jön elő, amikor album **nem** a fájlból készül. Ha a felhasználó gépeli be az adatokat, össze kellene ragasztani belőlük egy pontosvesszős sort, csak hogy a konstruktor szétszedhesse.
+> | Ki darabolja a sort? | Példa | Mikor elég? |
+> |---|---|---|
+> | a konstruktor | `new MarketItem(line)` (9.4) | egy fájl, kis program |
+> | statikus gyártó metódus az osztályban | `Runner.Parse(text)` (20.1) | egyféle alak; a konstruktor az adatokat kapja, így objektum máshonnan is készülhet |
+> | külön osztály | `AlbumParser.FromCsv(line)` | többféle alak, vagy az osztályt más program is használja |
 >
-> **2. Külön metódus értelmezi a sort** (`Parse`). A konstruktor az adatokat kapja, és mellé kerül egy **statikus metódus**, amely egy sorból albumot készít. Statikus, mert a hívásakor még nincs album: éppen most készül. A neve azért `Parse`, mert ugyanazt teszi, mint az `int.Parse`: szövegből értéket.
->
-> ```csharp
-> public static Album Parse(string line)
-> {
->     string[] parts = line.Split(';');
->     return new Album(parts[0], parts[1], int.Parse(parts[2]), int.Parse(parts[3]));
-> }
-> ```
->
-> A főprogramban a beolvasás ugyanolyan rövid marad: `albums.Add(Album.Parse(line));`
->
-> **3. Külön osztály értelmezi a sort** (`AlbumParser`). Ha kétféle fájl van, az `Album` osztályban két értelmező metódus állna, pedig egyiknek sincs köze ahhoz, hogy **mi** egy album. Ezért kiköltöznek:
+> Kétféle fájl mellett az `Album` osztályban két értelmező metódus állna, pedig egyiknek sincs köze ahhoz, **mi** egy album. Ezért kiköltöznek egy statikus osztályba (20.2):
 >
 > ```csharp
 > static class AlbumParser
 > {
->     public static Album FromCsv(string line) { … }
->     public static Album FromOldFormat(string line) { … }
+>     // Cim;Eloado;Ev;Perc
+>     public static Album FromCsv(string line)
+>     {
+>         string[] parts = line.Split(';');
+>         if (parts.Length != 4)
+>         {
+>             throw new FormatException($"négy mező kell, {parts.Length} van");
+>         }
+>         return new Album(parts[0], parts[1], int.Parse(parts[2]), int.Parse(parts[3]));
+>     }
+>
+>     // … és a FromOldFormat a régi alakhoz
 > }
 > ```
 >
-> **Miért éri meg?**
->
-> - Az `Album` csak azt tudja, mi egy album. Nem kell hozzányúlni, ha a fájlban pontosvessző helyett vessző lesz, vagy ha az adat holnaptól adatbázisból jön.
-> - Az értelmezés fájl nélkül is kipróbálható: `AlbumParser.FromCsv("A;B;2020;30")`.
-> - A hibaüzenet a **forrásra** mutathat: melyik fájl, hányadik sor.
->
-> **Melyiket válaszd?** Egy vizsgafeladatban, egyetlen fájllal, az 1. vagy a 2. bőven elég. A 3. akkor kell, ha több forrás van, vagy a program tovább él egy délutánnál.
+> - **Az `Album` csak azt tudja, mi egy album.** Nem kell hozzányúlni, ha a fájlban pontosvessző helyett vessző lesz, vagy ha az adat holnaptól adatbázisból jön (26. fejezet).
+> - **Az értelmezés fájl nélkül is kipróbálható:** `AlbumParser.FromCsv("A;B;2020;30")`.
+> - **A hibaüzenet két helyen áll össze:** az értelmező azt mondja meg, mi a baj a sorral; a fájl nevét és a sor számát a főprogram teszi hozzá, mert azt csak ő tudja.
+> - **Melyiket válaszd?** Egy vizsgafeladatban, egyetlen fájllal, az első kettő bármelyike elég. A harmadik akkor éri meg, ha több forrás van, vagy a program tovább él egy délutánnál.
 
 **Működés:**
 
 1. Készíts `Album` osztályt: négy csak olvasható tulajdonság (`Title`, `Performer`, `Year`, `Minutes`), konstruktor, `ToString`.
 2. Készíts `AlbumParser` statikus osztályt a két metódussal. Mindkettő vizsgálja meg, hogy a darabolás után megfelelő számú mezőt kapott-e, és ha nem, dobjon `FormatException` kivételt érthető szöveggel.
-3. A régi alakot egyetlen `Split` hívással is szét lehet szedni, ha több elválasztót adsz meg: `line.Split([" - ", " (", "), ", " perc"], StringSplitOptions.None)`. Írd ki a darabokat, mielőtt használnád őket: öt lesz, az utolsó üres.
+3. A régi alakot egyetlen `Split` hívás is szétszedi, ha több elválasztót adsz meg: `line.Split([" - ", " (", "), ", " perc"], StringSplitOptions.None)`. Írd ki a darabokat, mielőtt használnád őket: öt lesz, az utolsó üres.
 4. Olvasd be mindkét fájlt ugyanabba a listába. A régi fájl hibás sorát a fájl nevével és a sor számával jelezd.
 5. Írd ki az albumokat év szerint rendezve.
 
@@ -20540,71 +20542,86 @@ albums-old.txt, 3. sor: nem „Előadó - Cím (év), hossz perc” alakú
 |---|---|
 | Albumok száma | 8: öt az egyik, három a másik fájlból |
 | Az `albums-old.txt` 3. sora | hibaüzenet, mert hiányzik belőle az évszám |
-| `AlbumParser.FromCsv("Cím;Előadó;2020")` | `FormatException: négy mező kell, 3 van` |
+| `AlbumParser.FromCsv("Cím;Előadó;2020")` | `FormatException`: `négy mező kell, 3 van` |
 | Az `Album.cs` fájlban rákeresel a `Split` szóra | nincs találat: az osztály nem tud a fájlokról |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Harmadik forrás: a felhasználó gépel be egy albumot. Melyik osztályhoz kell hozzányúlni?
-- Írd meg a visszafelé vezető utat is: `AlbumParser.ToCsv(album)`, és mentsd a teljes listát az `albums-all.csv` fájlba.
+- Harmadik forrás: a felhasználó gépel be egy albumot. Melyik osztályhoz kell hozzányúlni, és melyikhez nem?
+- Írd meg a visszafelé vezető utat is: `AlbumParser.ToCsv(album)`, és mentsd a teljes listát az `albums-all.csv` fájlba (9.6).
 
 ---
 
 ## 25.2 Szétszedve: a pénztár
 
-**Cél:** a 20.1 feladatban a bolt bevételét egy statikus tulajdonság gyűjtötte. Most két pénztár van, délelőtti és délutáni, külön bevétellel. A számolás, az adatok tárolása és a kiírás külön helyre kerül.
+**Cél:** egy boltban két pénztár dolgozik, a délelőtti és a délutáni; mindkettő a saját bevételét számolja. A program öt eladást próbál ki. Közben a számolás, az adatok és a kiírás külön helyre kerül, hogy a következő feladatban már a gép ellenőrizhesse az eredményt.
 
 **Minta kimenet:**
 
 ```text
-20 db alma: 8 400 Ft
-4 db kenyér: 3 560 Ft
-30 db alma: 11 970 Ft
+20 db alma: 8 400 Ft
+4 db kenyér: 3 560 Ft
+30 db alma: 11 970 Ft
 8 db kenyér: sikertelen. Csak 6 db kenyér van raktáron.
 0 db alma: érvénytelen mennyiség.
-Délelőtt: 2 eladás, 11 960 Ft
-Délután: 1 eladás, 11 970 Ft
+Délelőtt: 2 eladás, 11 960 Ft
+Délután: 1 eladás, 11 970 Ft
 Raktáron: 50 db alma, 6 db kenyér
 ```
 
 > **Új elem: tesztelhető kód**
 >
-> Egy metódus akkor **tesztelhető**, ha magában, gépelés és képernyőnézés nélkül ki lehet próbálni. Három dolog rontja el:
+> <!-- pdf-breakable -->
+>
+> Egy metódus akkor **tesztelhető**, ha magában, gépelés és képernyőnézés nélkül ki lehet próbálni: megkapja az adatot, és visszaadja az eredményt. Négy dolog rontja el:
 >
 > | Ami rontja | Miért? | Helyette |
 > |---|---|---|
 > | `Console.ReadLine` a számoló metódusban | valakinek gépelnie kell hozzá | az adatot **paraméterben** kapja |
 > | `Console.WriteLine` a számoló metódusban | valakinek el kell olvasnia | az eredményt **visszaadja** |
-> | statikus, változó adat (`Product.TotalRevenue`) | közös: az egyik próba átírja a másik eredményét | az adat egy **objektumba** kerül |
+> | közös, írható statikus adat (20.3) | az egyik próba átírja a másik eredményét | az adat egy **objektumba** kerül |
+> | `DateTime.Now` vagy `new Random()` a metódusban | minden futásnál más az eredmény | az időt és a véletlent is **kívülről** kapja (24.4) |
 >
-> A statikus bevétel helyett egy pénztár objektum:
+> A bevétel ezért nem közös statikus adat, hanem egy pénztár objektumé:
 >
 > ```csharp
 > public class Register
 > {
+>     public const int DiscountLimit = 10_000;
+>
 >     public int Revenue { get; private set; }
+>     public int SaleCount { get; private set; }
+>
+>     public static int PriceOf(Product product, int quantity)
+>     {
+>         int full = product.UnitPrice * quantity;
+>         return full > DiscountLimit ? full * 95 / 100 : full;
+>     }
 >
 >     public int Sell(Product product, int quantity)
 >     {
 >         product.Remove(quantity);               // ha nem lehet, kivételt dob, és innen már nem fut tovább
 >         int price = PriceOf(product, quantity);
 >         Revenue += price;
+>         SaleCount++;
 >         return price;
 >     }
 > }
 > ```
 >
-> Két pénztár két objektum, mindkettőnek saját bevétele van. A `static` attól még jó szó: a `PriceOf` lehet statikus, mert **csak a paramétereitől függ**, és nem jegyez meg semmit.
->
-> Figyeld meg a sorrendet a `Sell` metódusban: előbb jön az, ami elromolhat, és csak utána változik a bevétel. Ha a `Remove` kivételt dob, a pénztár érintetlen marad.
+> - **Két pénztár két objektum,** mindkettőnek saját bevétele van.
+> - **A `PriceOf` statikus maradhat:** csak a paramétereitől függ, és nem jegyez meg semmit (20.2). Az ilyen metódust a legkönnyebb kipróbálni.
+> - **A sorrend számít a `Sell` metódusban:** előbb jön az, ami elromolhat, és csak utána változik a bevétel. Ha a `Remove` kivételt dob, a pénztár érintetlen marad.
+> - **Az osztályok nem írnak a konzolra.** Kiírni a főprogram dolga.
 
 **Működés:**
 
-1. `Product` osztály: `Name`, `UnitPrice` (egész), `Stock` (kívülről csak olvasható). A `Remove(int quantity)` csökkenti a készletet; nem pozitív mennyiségre `ArgumentOutOfRangeException`, a készletnél nagyobbra `InvalidOperationException`, a szövegében a készlettel.
-2. `Register` osztály: `Revenue`, `SaleCount`, a statikus `PriceOf` és a `Sell`. A 10 000 Ft **fölötti** eladás 5% kedvezményt kap (`összeg * 95 / 100`).
-3. A főprogramban két termék (alma: 420 Ft, 100 db; kenyér: 890 Ft, 10 db) és két pénztár van. Az öt eladás: délelőtt 20 alma, 4 kenyér; délután 30 alma, 8 kenyér, 0 alma.
-4. A kiírás és a kivételek elkapása egy saját metódusba kerüljön a főprogramban, hogy ne kelljen ötször leírni.
-5. Mindkét osztály elé írd oda: `public`. A következő feladatban szükség lesz rá.
+1. A projekt neve legyen `Shop`: a következő két feladat erre épít.
+2. `Product` osztály: `Name`, `UnitPrice` (egész), `Stock` (kívülről csak olvasható). A `Remove(int quantity)` csökkenti a készletet; nem pozitív mennyiségre `ArgumentOutOfRangeException`, a készletnél nagyobbra `InvalidOperationException` kivételt dob, a szövegében a készlettel (10.3).
+3. `Register` osztály: `Revenue`, `SaleCount`, a statikus `PriceOf` és a `Sell`. A 10 000 Ft **fölötti** eladás 5% kedvezményt kap.
+4. A főprogramban két termék (alma: 420 Ft, 100 db; kenyér: 890 Ft, 10 db) és két pénztár van. Az öt eladás: délelőtt 20 alma és 4 kenyér; délután 30 alma, 8 kenyér és 0 alma.
+5. A kiírás és a kivételek elkapása kerüljön egy saját metódusba a főprogramban, hogy ne kelljen ötször leírni.
+6. Mindkét osztály fejébe írd oda: `public` (ha a Visual Studio `internal` szót írt elé, azt cseréld le). A következő feladatban szükség lesz rá; hogy miért, azt a 25.4 feladat mondja el.
 
 **Ellenőrizd:**
 
@@ -20618,24 +20635,20 @@ Raktáron: 50 db alma, 6 db kenyér
 
 **Továbbfejlesztési lehetőségek:**
 
-- A pénztár jegyezze meg az eladásait egy listában, és tudja kiírni a legnagyobbat.
-- Írd át a 20.2 feladat `UnitConverter` számlálóját ugyanígy: a statikus számláló helyett egy `ConversionLog` objektum számoljon.
+- A pénztár jegyezze meg az eladásait egy listában (kifelé csak olvasható formában, 19.2), és tudja megmondani a legnagyobbat.
+- Délután más a kedvezmény határa, mint délelőtt. Hová kerüljön a határ, hogy pénztáranként megadható legyen? Mi lesz ekkor a statikus `PriceOf` metódusból?
 
 ---
 
 ## 25.3 Első egységtesztek
 
-**Cél:** az előző feladat „Ellenőrizd” táblázatát a gép ellenőrizze, egyetlen gombnyomásra, minden módosítás után.
-
-**A futás eredménye** (a *Test Explorer* ablakban zöld pipák, parancssorból `dotnet test`):
-
-```text
-Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9
-```
+**Cél:** az előző feladat „Ellenőrizd” táblázatát mostantól a gép ellenőrzi: egy kattintásra, minden módosítás után, egy-két másodperc alatt.
 
 > **Új elem: egységteszt (unit test), xUnit**
 >
-> Az **egységteszt** egy kis metódus, amely a programod egy darabját próbálja ki, és maga dönti el, jó-e az eredmény. A teszteket egy külön projektbe írod, amely hivatkozik a programodra. Az itt használt tesztkeretrendszer az xUnit; a szoftvertesztelés tantárgyban részletesen tanulod.
+> <!-- pdf-breakable -->
+>
+> Az **egységteszt** egy kis metódus, amely a programod egy darabját kipróbálja, és maga dönti el, jó-e az eredmény. A tesztek külön projektbe kerülnek, amely **hivatkozik** a programodra: így látják az osztályaidat, de a kész programba nem kerülnek bele. Az itt használt tesztkeretrendszer az xUnit; a szoftvertesztelés tantárgy részletesen foglalkozik vele.
 >
 > ```csharp
 > public class ProductTests
@@ -20652,10 +20665,14 @@ Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9
 > }
 > ```
 >
-> - A `[Fact]` jelzi, hogy ez egy teszt. A neve mondja el, mit vizsgál: *metódus_helyzet_elvárás*.
-> - `Assert.Equal(elvárt, tényleges)`: ebben a sorrendben.
-> - `Assert.Throws<InvalidOperationException>(() => bread.Remove(11));`: akkor sikeres, ha a művelet **pontosan** ilyen kivételt dob. A művelet lambdában áll, hogy a keretrendszer futtassa le, ne te.
-> - Több adat ugyanahhoz a teszthez: `[Theory]`, és adatsoronként egy `[InlineData]`.
+> - **A `[Fact]` jelzi, hogy a metódus teszt.** A szögletes zárójeles jelölés neve attribútum: címke a kódon, amelyet a tesztfuttató keres. A tesztosztály és a tesztmetódus `public`; a metódus `void`, és nincs paramétere.
+> - **A teszt neve mondja el, mit vizsgál:** *metódus_helyzet_elvárás*. Ha elbukik, már a nevéből látszik, mi romlott el.
+> - **Három lépés:** előkészítés, a vizsgált művelet, ellenőrzés.
+> - **`Assert.Equal(elvárt, tényleges)`:** ebben a sorrendben. Ha a kettő nem egyezik, a teszt elbukik, és kiírja mindkettőt.
+> - **`Assert.Throws<InvalidOperationException>(() => bread.Remove(11));`** akkor sikeres, ha a művelet **pontosan** ilyen típusú kivételt dob. A művelet lambdában áll, mert nem te futtatod le: átadod a keretrendszernek, ahogy a LINQ metódusainak a feltételt.
+> - **Minden teszt önálló:** a saját objektumaival dolgozik, és nem számít arra, hogy előtte másik teszt futott. Az xUnit minden teszthez új példányt készít a tesztosztályból.
+>
+> Több adat ugyanahhoz a teszthez: `[Theory]`, és adatsoronként egy `[InlineData]`. A zárójelben álló értékek sorban a metódus paraméterei lesznek:
 >
 > ```csharp
 > [Theory]
@@ -20670,38 +20687,143 @@ Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9
 > }
 > ```
 >
-> Ismerős? Az „Ellenőrizd” táblázat két oszlopa: *mit csinálsz* → *mi az elvárt eredmény*.
+> Ismerős? Ez az „Ellenőrizd” táblázat két oszlopa: mit csinálsz, és mi az elvárt eredmény.
 >
-> Bővebben: [egységtesztelés xUnit használatával](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-xunit)
+> *Más nyelvben:* a gondolat nem a C# sajátja. A JavaScriptben a Node.js beépített tesztfuttatója ugyanígy dolgozik: `assert.strictEqual(priceOf(1000, 11), 10450);`. Ott a sorrend fordított: elöl áll a tényleges érték, utána az elvárt. A Pythonban a `unittest` modul `assertEqual` metódusa való ugyanerre.
+>
+> Bővebben: [egységtesztelés xUnit használatával](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-xunit), [a jó egységteszt jellemzői](https://learn.microsoft.com/dotnet/core/testing/unit-testing-best-practices)
 
 **Működés:**
 
-1. Nyisd meg az előző feladat megoldását, és adj hozzá új projektet: a *Solution Explorer* ablakban jobb klikk a megoldáson → *Add → New Project…* → **xUnit Test Project**; a neve legyen a programod neve és a `.Tests` végződés.
-2. A tesztprojektben add meg a hivatkozást a programra: jobb klikk a tesztprojekten → *Add → Project Reference…*, és pipáld ki a programot.
-3. Írd meg a `ProductTests` osztályt: sikeres eladás; a készletnél több (a kivétel **és** a változatlan készlet); 0 és −3 darab.
-4. Írd meg a `RegisterTests` osztályt: a kedvezmény határa; két pénztár egymástól független; sikertelen eladásnál a bevétel nem változik.
-5. Futtasd a teszteket: *Test → Run All Tests*.
+1. Nyisd meg a 25.2 feladat megoldását. A *Solution Explorer* ablakban jobb klikk a megoldáson (a legfelső soron) → *Add → New Project…* → **xUnit Test Project**. A neve a programé és a `.Tests` végződés: `Shop.Tests`.
+2. A tesztprojektnek hivatkoznia kell a programra: jobb klikk a `Shop.Tests` projekten → *Add → Project Reference…*, és pipáld ki a `Shop` projektet.
+3. A sablon `UnitTest1.cs` fájlját nevezd át `ProductTests.cs` névre; a Visual Studio felajánlja, hogy az osztályt is átnevezi. Az első sor itt is `#nullable disable`. Az utána álló `namespace Shop.Tests;` sor maradjon: a 25.4 feladatból kiderül, mire való.
+4. Írd meg a `Product` tesztjeit: a készletnél kevesebb (a készlet csökken); a készletnél több (a kivétel **és** a változatlan készlet); 0 és −3 darab.
+5. Új osztály a tesztprojektben: `RegisterTests`, szintén `public`. A tesztjei: a kedvezmény határa; két pénztár külön számol; sikertelen eladásnál a bevétel nem változik.
+6. Futtasd a teszteket: *Test → Run All Tests*. Az eredményt a *Test Explorer* ablak mutatja.
+
+<!-- revízió: készül (képernyőkép: Add a new project ablak, xUnit Test Project; Test Explorer ablak) -->
+
+> **Jó tudni: a tesztprojekt a Visual Studióban**
+>
+> <!-- pdf-breakable -->
+>
+> ![Helykitöltő: ide képernyőkép kerül az Add a new project ablakról (az xUnit Test Project sablon kijelölve).](img/placeholder-25-xunit-template.svg)
+>
+> - Az *Add a new project* ablak keresőjébe írd be: `xunit`. A sablonok között C# és más nyelvű változat is van: a C# jelűt válaszd.
+> - A sablon projektfájljában csomaghivatkozások állnak (az xUnit és a futtatásához szükséges csomagok); ezeket a Visual Studio magától szerzi be. A csomagokról a 26. fejezet szól.
+>
+> ![Helykitöltő: ide képernyőkép kerül a Test Explorer ablakról (kilenc sikeres teszt, zöld pipákkal).](img/placeholder-25-test-explorer.svg)
+>
+> - A *Test Explorer* ablakban a zöld pipa sikeres, a piros kereszt elbukott tesztet jelöl. Az elbukott tesztre kattintva látod az elvárt és a tényleges értéket.
+> - Parancssorból a megoldás mappájában a `dotnet test` parancs futtatja le ugyanezeket a teszteket. Az összesítő sora így kezdődik (utána a tesztprojekt neve áll, az idő gépenként más):
+>
+> ```text
+> Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 31 ms
+> ```
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| Az összes teszt futtatása | 9 sikeres (a `[Theory]` minden adatsora külön számít) |
-| A `Register` osztályban a kedvezmény feltétele `>` helyett `>=` | egy teszt elbukik: `Expected: 10000`, `Actual: 9500`; a másik nyolc jó marad. Pontosan a határérték leplezte le |
-| Kiveszed a `public` szót a `Product` elől | fordítási hiba a tesztprojektben (`CS0122`): a `public` nélküli osztály csak a saját projektjében látszik |
-| Az `Assert.Equal` két értékét felcseréled | jó eredménynél nincs különbség; hibánál viszont fordítva írja ki, mit várt, és mit kapott |
+| Az összes teszt futtatása | 9 sikeres: a `[Theory]` minden adatsora külön tesztnek számít |
+| A `Register` osztályban a kedvezmény feltétele `>` helyett `>=` | egy teszt elbukik, a `PriceOf_ReturnsPriceWithDiscount` 10 darabos adatsora: `Expected: 10000`, `Actual: 9500`. A másik nyolc jó marad: a hibát pontosan a határérték leplezte le |
+| A `Sell` metódusban a `Revenue += price` a `Remove` **elé** kerül | a `Sell_NotEnoughStock_RevenueUnchanged` teszt elbukik: `Expected: 0`, `Actual: 3000` |
+| Az `Assert.Equal(6, bread.Stock)` két értékét felcseréled | jó eredménynél nincs különbség; hibánál viszont fordítva írja ki, melyik az elvárt és melyik a tényleges érték |
+| Kiveszed a `public` szót a `Product` és a `Register` elől | fordítási hiba a tesztprojektben (`CS0122`): a tesztek már nem érik el a két osztályt (25.4) |
+| Kiveszed a `public` szót a `ProductTests` elől | hiba (`xUnit1000`): a tesztosztálynak nyilvánosnak kell lennie |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írj teszteket a 10.3 feladat `Donation` osztályához és a 25.1 feladat `AlbumParser` osztályához.
-- Rontsd el szándékosan a `Remove` metódust háromféleképpen. Mindhárom hibát elkapja valamelyik teszt? Ha nem, írj hozzá egyet.
+- Írj teszteket a 10.3 feladat `Donation` osztályához (üres név, nem pozitív összeg) és a 25.1 feladat `AlbumParser` osztályához (jó sor, kevés mező).
+- Rontsd el szándékosan a `Remove` metódust háromféleképpen (például `>` helyett `>=`, vagy kimarad a kivonás). Mindhárom hibát elkapja valamelyik teszt? Ha nem, írj hozzá egyet.
+
+> **Háttér: honnan jön az xUnit neve?**
+>
+> Az első ilyen tesztkeretrendszert Kent Beck írta 1989-ben a Smalltalk nyelvhez; ez volt az SUnit. 1997-ben, egy Zürichből Atlantába tartó repülőúton Beck és Erich Gamma (a „négyek bandája” egyik tagja, 22.4) megírta a Java-változatot, a JUnitot. Ketten dolgoztak egy gépen, és előbb a tesztet írták meg, csak utána a kódot, amelyet a teszt vizsgált. A JUnit lett a család első széles körben ismert tagja, és sorra készültek a testvérei más nyelvekhez: a CppUnit, az NUnit. A családot a JUnit nyomán azóta xUnit néven emlegetik. Az itt használt keretrendszer, az xUnit.net szerzői James Newkirk és Brad Wilson; egyikük korábban az NUnit szerzője volt.
 
 ---
 
 ## 25.4 Közös osztálykönyvtár
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** a boltnak második program is kell: egy árlista arról, mennyibe kerül 1, 10, 25 és 50 darab az egyes termékekből. Az árat ugyanaz a `Register.PriceOf` metódus számolja, mint a pénztárban. A két osztályt nem másolod át: közös helyre költöznek, és a két program meg a tesztek is onnan használják.
+
+Ha a két fájlt átmásolnád az új programba, a kedvezmény szabálya két helyen élne. Az első módosítás után az egyik program még a régi szabállyal számolna, és ezt semmi sem jelezné.
+
+![Négy projekt egy megoldásban: felül a Shop és a Shop.PriceList konzolos program és a Shop.Tests tesztprojekt, alul a Shop.Core osztálykönyvtár a Product és a Register osztállyal. Mindhárom felső projekt a Shop.Core könyvtárra hivatkozik.](img/fig-25-projects.svg)
+
+**Minta kimenet** (az új `Shop.PriceList` program; a pénztárprogram kimenete nem változik):
+
+```text
+Árlista           1 db       10 db       25 db       50 db
+alma            420 Ft    4 200 Ft    9 975 Ft   19 950 Ft
+kenyér          890 Ft    8 900 Ft   21 137 Ft   42 275 Ft
+sajt          3 490 Ft   33 155 Ft   82 887 Ft  165 775 Ft
+10 000 Ft fölött 5% kedvezmény.
+```
+
+> **Új elem: osztálykönyvtár, projekthivatkozás, névtér**
+>
+> <!-- pdf-breakable -->
+>
+> - **Osztálykönyvtár (class library):** olyan projekt, amelynek nincs főprogramja, csak osztályai. Lefordítva `.dll` fájl lesz belőle (*dynamic-link library*: lefordított kód, amelyet egy program futás közben tölt be). Elindítani nem lehet; más projektek használják.
+> - **Projekthivatkozás:** aki a könyvtárat használni akarja, hivatkozik rá (*Add → Project Reference…*), ahogy a 25.3 feladatban a tesztprojekt hivatkozott a programra. A hivatkozás egyirányú: a program ismeri a könyvtárat, a könyvtár nem tud a programról.
+> - **Névtér (namespace):** a könyvtár osztályai közös „vezetéknevet” kapnak. A fájl elejére kerül: `namespace Shop.Core;`. Ettől az osztály teljes neve `Shop.Core.Product`, és nem keveredik össze egy másik könyvtár `Product` osztályával.
+> - **`using Shop.Core;`** áll annak a fájlnak az elején, amely a névtér osztályait a rövid nevükön használja. Ez ugyanaz a `using`, mint a `using System.Globalization;` (9.2): a .NET saját osztályai is névterekben vannak, a `Console` teljes neve például `System.Console`.
+>
+> ```csharp
+> #nullable disable
+> namespace Shop.Core;                 // a fájl minden osztálya ebbe a névtérbe tartozik
+>
+> public class Product                 // innentől ugyanaz, mint eddig
+> ```
+>
+> A 8.1 feladat óta a Visual Studio által írt `namespace` sort törölted: egy projekten belül nem volt rá szükség. A projektek közötti határon viszont a névtér tart rendet, és a láthatóság is számítani kezd:
+>
+> | Láthatóság | Honnan érhető el? |
+> |---|---|
+> | `public` | mindenhonnan, más projektből is |
+> | `internal` | csak a saját projektjéből. Osztálynál ez az alapértelmezés: ezt jelenti, ha semmit sem írsz elé |
+> | `protected` | az osztályból és a leszármazottaiból (21.2) |
+> | `private` | csak az osztályból (18. fejezet); tagnál ez az alapértelmezés |
+>
+> A könyvtár `public` osztályai és tagjai alkotják azt, amit a könyvtár a külvilágnak kínál. Ami `internal`, az a könyvtár belügye: a többi projekt nem látja, ezért szabadon átírható.
+>
+> *Más nyelvben:* a JavaScriptben egy fájl egy modul. Amit `export` szóval jelölsz meg (`export function priceOf(…)`), azt másik fájl az `import { priceOf } from './price.mjs';` sorral veszi át; ami nincs exportálva, kívülről nem látszik. A Pythonban az `import` mindent elér; az aláhúzással kezdődő név (`_discount_limit`) csak kérés: ehhez ne nyúlj.
+>
+> Bővebben: [osztálykönyvtár készítése Visual Studióban](https://learn.microsoft.com/dotnet/core/tutorials/library-with-visual-studio), [névterek](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/namespaces), [hozzáférési módosítók](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers)
+
+**Működés:**
+
+1. Folytasd a 25.3 feladat megoldását. Új projekt: *Add → New Project…* → **Class Library**, a neve `Shop.Core`. A sablon `Class1.cs` fájlját töröld.
+2. Költöztesd át a `Product.cs` és a `Register.cs` fájlt a `Shop` projektből a `Shop.Core` projektbe: a *Solution Explorer* ablakban vágd ki (Ctrl+X), és a `Shop.Core` projekten illeszd be (Ctrl+V). Mindkét fájlban a `#nullable disable` sor alá kerüljön: `namespace Shop.Core;`.
+3. Állítsd be a hivatkozásokat. A `Shop` hivatkozzon a `Shop.Core` projektre. A `Shop.Tests` projektben a `Shop` helyett a `Shop.Core` legyen kipipálva: a tesztek a könyvtárat vizsgálják, nem a főprogramot.
+4. A `Program.cs` és a két tesztfájl elejére, a `#nullable disable` sor alá: `using Shop.Core;`. Fordítsd le a megoldást, és futtasd a teszteket.
+5. Új konzolos projekt: `Shop.PriceList`, hivatkozással a `Shop.Core` projektre. Három termék (alma 420 Ft, kenyér 890 Ft, sajt 3 490 Ft) ára 1, 10, 25 és 50 darabra, a `Register.PriceOf` metódussal. Az utolsó sor a `Register.DiscountLimit` állandóból készül.
+6. Válaszd ki, melyik program induljon: jobb klikk a projekten → *Set as Startup Project*.
+
+<!-- revízió: készül (képernyőkép: Solution Explorer négy projekttel) -->
+
+![Helykitöltő: ide képernyőkép kerül a Solution Explorer ablakról (a megoldás négy projektje, a Shop.Core kinyitva).](img/placeholder-25-solution-explorer.svg)
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A tesztek az átrendezés után | ugyanaz a 9 sikeres teszt: az átrendezés közben semmi sem romlott el |
+| A pénztárprogram | a kimenete betűre ugyanaz, mint a 25.2 feladatban |
+| Kihagyod a `using Shop.Core;` sort a `Program.cs` elejéről | fordítási hiba (`CS0246`): a `Product` nevet a fordító nem találja |
+| A `Shop.PriceList` projektben hivatkozás nélkül írod be: `using Shop.Core;` | fordítási hiba (`CS0246`) már a `using` sorban |
+| A `Product` elől elveszed a `public` szót, a `Register` elől nem | fordítási hiba a könyvtárban (`CS0051`): a nyilvános `PriceOf` paramétere nem lehet nála kevésbé látható típus |
+| A `DiscountLimit` értékét 20 000-re írod | egy helyen írtad át, és mindkét program követi: a pénztárban 30 alma `12 600 Ft`, az árlistán 25 alma `10 500 Ft`. A tesztek közül egy elbukik: `Expected: 10450`, `Actual: 11000` |
+| Megnézed a `Shop` projekt `bin\Debug\net10.0` mappáját | a `Shop.dll` mellett ott van a `Shop.Core.dll` is: a program a könyvtárával együtt működik |
+| A `Shop.Core` projektet állítod be indulónak, és elindítod | hibaüzenet: osztálykönyvtár közvetlenül nem indítható |
+| A `Shop.Core` projektben hivatkozást adnál a `Shop` projektre | a Visual Studio nem engedi: körbehivatkozás lenne |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A kedvezmény szabálya költözzön a `Shop.Core` egy `internal` segédosztályába, amelyet csak a `Register` használ. Próbáld meg elérni a főprogramból: mit mond a fordító?
+- A 25.1 feladat `Album` és `AlbumParser` osztálya költözzön `Music.Core` könyvtárba, és készíts hozzá tesztprojektet.
 
 ---
 
@@ -20709,7 +20831,7 @@ Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9
 
 *(a 2013. májusi emelt szintű, idegen nyelvű informatikaérettségi „Számok” feladata alapján, új kérdésekkel)*
 
-**Cél:** záró feladat. Egy vetélkedő minden kérdésére egy egész szám a válasz. A kérdések egy fájlban vannak, témakörrel és pontszámmal. A program jellemzi a kérdéssort, feltesz egy véletlen kérdést a kért témakörből, és összeállít egy tízkérdéses feladatlapot.
+**Cél:** záró feladat. Egy vetélkedő minden kérdésére egy egész szám a válasz. A kérdések egy fájlban vannak, témakörrel és pontszámmal. A program jellemzi a kérdéssort, feltesz egy véletlen kérdést a kért témakörből, és összeállít egy tízkérdéses feladatlapot. A megoldás három projektből áll: a program, a közös osztálykönyvtár és a tesztek.
 
 **Adatfájl:** `quiz-questions.txt` (UTF-8, fejléc nélkül). Egy kérdés **két sor**: az első a kérdés szövege, a második a helyes válasz, a pontszám (1–3) és a témakör, szóközzel elválasztva.
 
@@ -20735,41 +20857,55 @@ Hány éle van egy kockának?
 6. feladat: quiz-sheet.txt
 ```
 
-A `quiz-sheet.txt` tartalma (a kérdések a véletlentől függnek):
+A `quiz-sheet.txt` tartalma `new Random(2026)` használatával:
 
 ```text
 1 144 Mennyi 12 négyzete?
 1 8 Hány bit egy bájt?
 2 10 Mennyi az 1010 kettes számrendszerbeli szám tízes számrendszerben?
-...
+  …
 A feladatsorra összesen 15 pont adható.
 ```
 
+**A megoldás szerkezete:**
+
+| Projekt | Mi kerül bele? |
+|---|---|
+| `Quiz.Core` (osztálykönyvtár) | `Question`: `Text`, `Answer`, `Points`, `Topic`; a konstruktor csak 1, 2 vagy 3 pontot fogad el. A statikus `Parse(string text, string details)` a fájl két sorából készít kérdést; a `Score(int answer)` megadja, hány pontot ér egy válasz. `QuizMaker`: statikus osztály a `Pick` sorsoló metódussal |
+| `Quiz` (konzolos program) | beolvasás, kérdezés, kiírás, a feladatlap fájlba írása |
+| `Quiz.Tests` (xUnit) | a `Question` és a `QuizMaker` tesztjei |
+
 > **Kapaszkodó: véletlen, amelyet ki lehet próbálni**
 >
-> Ha a sorsoló metódus maga hozza létre a `Random` objektumot, minden futásnál más jön ki, és nem tudod ellenőrizni. Ezért a véletlent is **paraméterként** kapja:
+> Ha a sorsoló metódus maga hozza létre a `Random` objektumot, minden futásnál más jön ki, és az eredményt nem lehet ellenőrizni. Ezért a véletlent is **paraméterként** kapja, ahogy a 24.4 feladat játéka a kockát:
 >
 > ```csharp
 > public static List<Question> Pick(List<Question> questions, int count, Random random)
 > {
->     …
->     Question[] shuffled = [.. questions];        // másolat: az eredeti lista sorrendje marad
->     random.Shuffle(shuffled);                    // keverés (5.5 feladat)
+>     if (count > questions.Count)
+>     {
+>         throw new ArgumentException($"Csak {questions.Count} kérdés van.", nameof(count));
+>     }
+>     Question[] shuffled = questions.ToArray();       // másolat: az eredeti lista sorrendje marad
+>     random.Shuffle(shuffled);                         // keverés (5.5)
 >     return shuffled.Take(count).ToList();
 > }
 > ```
 >
-> A főprogram `new Random()` vagy próba közben `new Random(2026)` objektumot ad át (6.1 feladat). A keverés után az első néhány elem biztosan mind különböző: ismétlődést nem kell vizsgálni.
+> - **`ToArray()`:** a `ToList()` párja, a sorozatból tömböt készít. A `Shuffle` tömböt kever.
+> - **Keverés után** az első néhány elem biztosan mind különböző: ismétlődést nem kell vizsgálni.
+> - **A főprogram** `new Random()` objektumot ad át, kipróbálás közben pedig `new Random(2026)` objektumot (6.1): az utóbbival minden futás ugyanazt sorsolja.
+> - **A tesztben** ugyanaz a mag kétszer ugyanazt az eredményt adja: így a véletlen sorsolás is ellenőrizhető.
 
 **Működés:**
 
-1. Készíts `Question` osztályt (`Text`, `Answer`, `Points`, `Topic`). A konstruktor csak 1, 2 vagy 3 pontot fogadjon el. A statikus `Parse(string text, string details)` a két sorból készítsen kérdést; a `Score(int answer)` adja meg, hány pontot ér egy válasz.
-2. Olvasd be a fájlt; egy lépésben két sort (9. fejezet, túranapló). Hány kérdés van?
-3. Hány matematikakérdés van, és közülük hány ér 1, 2, illetve 3 pontot? Egész mondatban válaszolj.
-4. Milyen határok közé esnek a válaszok? Milyen témakörök vannak, ismétlődés nélkül, névsorban?
+1. Olvasd be a fájlt egy listába. Egy kérdés két sor, ezért egy lépésben kétszer kell olvasni (a 9. fejezet kapott programja ugyanígy olvasta a három soros túranaplót). Hány kérdés van?
+2. Hány matematikakérdés van, és közülük hány ér 1, 2, illetve 3 pontot? Egész mondatban válaszolj.
+3. Milyen határok közé esnek a válaszok?
+4. Milyen témakörök vannak? Ismétlődés nélkül, névsorban írd ki őket.
 5. Kérj be egy témakört, és sorsolj belőle egy kérdést; minden ilyen kérdésnek legyen esélye. Kérd be a választ (ha nem egész szám, kérd újra), és írd ki a kapott pontot; rossz válasznál a helyeset is. Nem létező témakörnél: `Ilyen témakör nincs.`
 6. Készíts tíz **különböző** kérdésből álló feladatlapot a `quiz-sheet.txt` fájlba: soronként a pontszám, a válasz és a kérdés; az utolsó sorban az összes pont.
-7. A sorsolás kerüljön külön, `QuizMaker` nevű statikus osztályba. Ha több kérdést kérnek, mint amennyi van, dobjon `ArgumentException` kivételt.
+7. Írj teszteket: `Parse` (jó sor; szám helyett szöveg), a konstruktor (0 és 4 pont), `Score` (jó és rossz válasz), `Pick` (nincs ismétlődés; ugyanaz a mag ugyanazt adja; az eredeti lista sorrendje megmarad; túl sok kérdés).
 
 **Ellenőrizd:**
 
@@ -20780,68 +20916,76 @@ A feladatsorra összesen 15 pont adható.
 | Jó válasz | a kérdés pontszáma, és a helyes válasz nem jelenik meg újra |
 | A `quiz-sheet.txt` | 11 sor, minden kérdés egyszer; az utolsó sor összege egyezik a sorok elején álló számok összegével |
 | A programot többször futtatod `new Random()` használatával | mindig más feladatlap; `new Random(2026)` használatával mindig ugyanaz |
-| A `SheetSize` értéke 30 | `ArgumentException: Csak 24 kérdés van. (Parameter 'count')` |
+| A feladatlapra 30 kérdést kérsz | `ArgumentException`: `Csak 24 kérdés van. (Parameter 'count')` |
 | A fájlban egy pontszámot 5-re írsz át | `ArgumentOutOfRangeException` a beolvasáskor: `A pontszám 1, 2 vagy 3 lehet.` |
+| A tesztek | mind sikeres (a mintamegoldásban 10) |
+| A `Quiz.Core` fájljaiban rákeresel a `Console` és a `StreamReader` szóra | nincs találat: a könyvtár nem tud sem a konzolról, sem a fájlról |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írj egységteszteket: `Parse` (jó és hibás sor), `Score` (jó és rossz válasz), `Pick` (nincs ismétlődés; túl sok kérdés).
-- A feladatlap pontszáma legyen pontosan 20. (Keverj addig, amíg nem annyi, de legfeljebb ezerszer.)
-- Tízkérdéses játék: a végén az elért pontszám és százalék.
+- A feladatlap pontszáma legyen pontosan 20: keverj újra, amíg nem annyi, de legfeljebb ezerszer. Hogyan teszteled?
+- Tízkérdéses játék: a végén az elért pontszám és százalék. A pontok összeszámolása melyik projektbe kerüljön, hogy tesztelni lehessen?
 
 ---
 
 ## Összefoglalás
 
-- Az adat osztálya ne tudja, hogyan néz ki a fájl: `Album.Parse(line)`, vagy külön `AlbumParser`.
-- Tesztelhető kód: paraméterben kap, visszatérési értékben ad, nem ír a konzolra, és nincs közös, változó statikus adata.
-- Egységteszt: előkészítés, művelet, `Assert`. Határérték mindig legyen köztük.
+- **A fájl formája külön helyen:** az adat osztálya ne tudja, hogyan néz ki a fájl. A sort gyártó metódus (`Runner.Parse`) vagy külön értelmező osztály (`AlbumParser`) darabolja.
+- **Tesztelhető kód:** paramétert kap, eredményt ad vissza. Nem olvas a konzolról, és nem ír rá; nincs közös, írható statikus adata; az időt és a véletlent is kívülről kapja.
+- **Egységteszt:** `[Fact]`, vagy `[Theory]` és adatsoronként egy `[InlineData]`. Három lépés: előkészítés, művelet, ellenőrzés. `Assert.Equal(elvárt, tényleges)`, `Assert.Throws<T>(…)`. A határérték mindig legyen a tesztek között.
+- **Minden teszt önálló:** a saját objektumaival dolgozik, és nem épít másik teszt eredményére.
+- **Osztálykönyvtár:** főprogram nélküli projekt, lefordítva `.dll`. A programok és a tesztprojekt projekthivatkozással érik el.
+- **Névtér:** a könyvtárban `namespace Shop.Core;`, ahol használod, ott `using Shop.Core;`.
+- **Láthatóság a projektek között:** a `public` mindenhonnan elérhető, az `internal` (osztálynál az alapértelmezés) csak a saját projektjéből.
 
-A fejezet mintái egy programban:
+A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban; tesztkeretrendszer helyett egy saját `Check` metódus hasonlítja össze az elvárt és a tényleges értéket):
 
 ```csharp
 #nullable disable
-string[] lines = ["Kék Bolygó;12:30;45", "Kavicsok;14:00;", "Zsebrádió;25:10;50", "Mira Holm;16:15;-5", "Borostyán;18:00;60"];
+Order order = OrderParser.FromLine("Kék Bolygó;3;2500");            // a sor alakját csak az értelmező ismeri
+Console.WriteLine($"{order.Show}: {Pricing.Total(order):N0} Ft");   // a számolás nem ír ki: a főprogram ír
 
-List<Show> shows = [];
-for (int i = 0; i < lines.Length; i++)
+Check("3 jegy", 7_500, Pricing.Total(order));                       // kézi teszt: elvárt és tényleges érték
+Check("4 jegy: még nincs kedvezmény", 10_000, Pricing.Total(new Order("x", 4, 2_500)));
+Check("5 jegy: 10% kedvezmény", 11_250, Pricing.Total(new Order("x", 5, 2_500)));
+
+static void Check(string name, int expected, int actual)
 {
-    try                                                         // soronként: egy hibás sor nem állítja meg a többit
+    string result = expected == actual ? "rendben" : $"HIBA: elvárt {expected}, tényleges {actual}";
+    Console.WriteLine($"{name,-30}{result}");
+}
+
+class Order                                         // csak azt tudja, mi egy rendelés
+{
+    public string Show { get; }
+    public int Tickets { get; }
+    public int UnitPrice { get; }
+
+    public Order(string show, int tickets, int unitPrice)
     {
-        shows.Add(Show.Parse(lines[i]));
-    }
-    catch (FormatException ex)                                  // hibás alak
-    {
-        Console.WriteLine($"{i + 1}. sor: {ex.Message}");
-    }
-    catch (ArgumentException ex)                                // jó alak, tiltott érték
-    {
-        Console.WriteLine($"{i + 1}. sor, {ex.ParamName}: szabálytalan érték");
+        Show = show;
+        Tickets = tickets;
+        UnitPrice = unitPrice;
     }
 }
-Console.WriteLine($"{shows.Count} jó sor, összesen {shows.Sum(s => s.Minutes)} perc");
 
-class Show             // a rövidség kedvéért itt egy fájlban
+static class OrderParser                            // a fájl formája külön osztályban
 {
-    public string Performer { get; }
-    public TimeOnly Start { get; }
-    public int Minutes { get; }
-
-    public Show(string performer, TimeOnly start, int minutes)
-    {
-        if (minutes <= 0)                                       // a szabály az osztályban: nem jöhet létre rossz objektum
-        {
-            throw new ArgumentOutOfRangeException(nameof(minutes));
-        }
-        Performer = performer;
-        Start = start;
-        Minutes = minutes;
-    }
-
-    public static Show Parse(string line)                       // a fájl formája külön metódusban
+    public static Order FromLine(string line)
     {
         string[] parts = line.Split(';');
-        return new Show(parts[0], TimeOnly.Parse(parts[1]), int.Parse(parts[2]));
+        return new Order(parts[0], int.Parse(parts[1]), int.Parse(parts[2]));
+    }
+}
+
+static class Pricing                                // tesztelhető: paramétert kap, eredményt ad vissza
+{
+    public const int GroupSize = 5;
+
+    public static int Total(Order order)
+    {
+        int full = order.Tickets * order.UnitPrice;
+        return order.Tickets >= GroupSize ? full * 90 / 100 : full;
     }
 }
 ```
@@ -20849,24 +20993,295 @@ class Show             // a rövidség kedvéért itt egy fájlban
 A kimenete:
 
 ```text
-2. sor: The input string '' was not in a correct format.
-3. sor: String '25:10' was not recognized as a valid TimeOnly.
-4. sor, minutes: szabálytalan érték
-2 jó sor, összesen 105 perc
+Kék Bolygó: 7 500 Ft
+3 jegy                        rendben
+4 jegy: még nincs kedvezmény  rendben
+5 jegy: 10% kedvezmény        rendben
 ```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd!
+
+**1.** Kosár, tesztekkel: az `A`–`F` tesztek közül melyik sikeres, melyik bukik el, és miért? (Az `E` két adatsora két tesztnek számít.)
+
+```csharp
+public class Basket
+{
+    private readonly List<int> prices = [];
+
+    public int Count => prices.Count;
+    public int Total => prices.Sum();
+    public int Cheapest => prices.Min();
+
+    public void Add(int price)
+    {
+        if (price <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(price));
+        }
+        prices.Add(price);
+    }
+}
+```
+
+```csharp
+public class BasketTests
+{
+    private readonly Basket basket = new();
+
+    [Fact]
+    public void A_NewBasket_IsEmpty()
+    {
+        Assert.Equal(0, basket.Count);
+    }
+
+    [Fact]
+    public void B_Add_TwoItems_SumsPrices()
+    {
+        basket.Add(500);
+        basket.Add(300);
+
+        Assert.Equal(800, basket.Total);
+        Assert.Equal(2, basket.Count);
+    }
+
+    [Fact]
+    public void C_Add_Zero_Throws()
+    {
+        Assert.Throws<ArgumentException>(() => basket.Add(0));
+    }
+
+    [Fact]
+    public void D_Cheapest_EmptyBasket_IsZero()
+    {
+        Assert.Equal(0, basket.Cheapest);
+    }
+
+    [Theory]
+    [InlineData(200, 200)]
+    [InlineData(900, 500)]
+    public void E_Cheapest_ReturnsSmallest(int price, int expected)
+    {
+        basket.Add(500);
+        basket.Add(price);
+
+        Assert.Equal(expected, basket.Cheapest);
+    }
+
+    [Fact]
+    public void F_Count_AfterTestB()
+    {
+        Assert.Equal(2, basket.Count);          // a B teszt két tételt tett a kosárba
+    }
+}
+```
+
+**2.** Ketrecek: az első két fájl a `Zoo.Core` osztálykönyvtáré, a harmadik a rá hivatkozó program. Az `A`–`H` sorok közül melyik nem fordul le, és miért? Mit ír ki a program a hibás sorok nélkül?
+
+```csharp
+namespace Zoo.Core;
+
+public class Cage
+{
+    private int animals;
+
+    public int Number { get; }
+    internal int Capacity { get; }
+    public int Free => Capacity - animals;
+
+    public Cage(int number, int capacity)
+    {
+        Number = number;
+        Capacity = capacity;
+    }
+
+    public bool Add()
+    {
+        bool fits = animals < Capacity;
+        if (fits)
+        {
+            animals++;
+        }
+        return fits;
+    }
+
+    internal void Clear()
+    {
+        animals = 0;
+    }
+}
+```
+
+```csharp
+namespace Zoo.Core;
+
+class Keeper
+{
+    public string Name { get; }
+
+    public Keeper(string name)
+    {
+        Name = name;
+    }
+
+    public void Clean(Cage cage)
+    {
+        cage.Clear();
+    }
+}
+```
+
+```csharp
+using Zoo.Core;
+
+Cage cage = new(7, 2);                                  // A
+Console.WriteLine(cage.Number);                         // B
+Console.WriteLine(cage.Capacity);                       // C
+Console.WriteLine($"{cage.Add()} {cage.Free}");         // D
+cage.Add();
+Console.WriteLine($"{cage.Add()} {cage.Free}");         // E
+cage.Clear();                                           // F
+Keeper keeper = new("Bence");                           // G
+Console.WriteLine(cage.animals);                        // H
+```
+
+**3.** Műsor:
+
+```csharp
+string[] lines = ["Kék Bolygó;45", "Kavicsok", "Zsebrádió;sok", "Mira Holm;-5", ";30", "Borostyán;60;szünet"];
+
+int total = 0;
+foreach (string line in lines)
+{
+    try
+    {
+        Show show = ShowParser.FromLine(line);
+        total += show.Minutes;
+        Console.WriteLine($"jó: {show.Performer}");
+    }
+    catch (FormatException ex)
+    {
+        Console.WriteLine($"alak: {ex.Message}");
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"érték: {ex.ParamName}");
+    }
+}
+Console.WriteLine(total);
+
+class Show
+{
+    public string Performer { get; }
+    public int Minutes { get; }
+
+    public Show(string performer, int minutes)
+    {
+        if (performer == "")
+        {
+            throw new ArgumentException("A név nem lehet üres.", nameof(performer));
+        }
+        if (minutes <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(minutes));
+        }
+        Performer = performer;
+        Minutes = minutes;
+    }
+}
+
+static class ShowParser
+{
+    public static Show FromLine(string line)
+    {
+        string[] parts = line.Split(';');
+        if (parts.Length < 2)
+        {
+            throw new FormatException("kevés mező");
+        }
+        return new Show(parts[0], int.Parse(parts[1]));
+    }
+}
+```
+
+## Kapott program: taxióra
+
+A `ch25-taxi-meter.cs` fájl a jegyzet `given-programs` mappájában van. A program egy taxi viteldíját számolja ki, és jól működik. Kipróbálni viszont nehéz: az eredménye attól is függ, hány óra van éppen.
+
+```csharp
+#nullable disable
+const int BaseFare = 1_100;
+const int PerKm = 440;
+
+Console.Write("Megtett út (km): ");
+int km = int.Parse(Console.ReadLine());
+PrintFare(km);
+
+Console.Write("Még egy út (km): ");
+km = int.Parse(Console.ReadLine());
+PrintFare(km);
+
+static void PrintFare(int km)
+{
+    int fare = BaseFare + km * PerKm;
+    int hour = DateTime.Now.Hour;
+    if (hour >= 22 || hour < 6)
+    {
+        fare = fare * 120 / 100;                    // éjszakai pótdíj: 20%
+        Console.WriteLine("Éjszakai díjszabás.");
+    }
+    if (km > 30)
+    {
+        fare = fare * 90 / 100;                     // hosszú út: 10% kedvezmény
+    }
+    Console.WriteLine($"Fizetendő: {fare:N0} Ft");
+}
+```
+
+**Előbb értsd meg:**
+
+1. Mennyit fizet az utas 10 km-ért délben, és mennyit este 11-kor? Számold ki fejben, a program futtatása nélkül.
+2. Miért nem tudod az éjszakai díjszabást az órán, délelőtt kipróbálni?
+3. Mit ír ki a program, ha az út hossza −5 km?
+
+**Módosítsd:**
+
+1. A számolás költözzön külön statikus osztályba: `FareCalculator.Fare(int km, TimeOnly time)`. Az időt paraméterben kapja, és nem ír a konzolra. Azt, hogy éjszaka van-e, az `IsNight(TimeOnly time)` metódus döntse el. A főprogram a pillanatnyi időt adja át: `TimeOnly.FromDateTime(DateTime.Now)`.
+2. Negatív távolságra a `Fare` dobjon `ArgumentOutOfRangeException` kivételt.
+3. Adj a megoldáshoz tesztprojektet. Egy `[Theory]` a távolságot vizsgálja délben (0, 10, 30 és 31 km), egy másik az időt 10 km-es úttal (21:59, 22:00, 5:59 és 6:00); egy `[Fact]` a negatív távolságot.
+4. Írd át a `>= 22` feltételt `> 22` alakra. Melyik teszt veszi észre?
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program nappal: `10`, majd `31` km | `Fizetendő: 5 500 Ft`, illetve `Fizetendő: 13 266 Ft` |
+| Az eredeti program este 10 után | mindkét út előtt `Éjszakai díjszabás.`; `6 600 Ft`, illetve `15 919 Ft` |
+| Az eredeti program nappal, `-5` km | `Fizetendő: -1 100 Ft`: a program hibás adattal is számol |
+| A tesztek | 9 sikeres |
+| `> 22` a `>= 22` helyett | egy teszt bukik el, a 22:00-s adatsor: `Expected: 6600`, `Actual: 5500` |
+| 30, illetve 31 km délben | `14 300`, illetve `13 266`: a hosszabb út olcsóbb. Hiba ez, vagy ilyen a szabály? A teszt azt rögzíti, amit a program **most** csinál; hogy az jó-e, azt neked kell eldöntened |
 
 ## Gyakorló feladatok
 
-1. **Piaci árak.** A 9.4 feladat `MarketItem` osztályában a konstruktor kapja a sort. Alakítsd át `Parse` metódusra, hogy a konstruktor az adatokat kapja.
-2. **Átváltó, tesztekkel.** A 20.2 feladat `UnitConverter` osztályához írj egységteszteket: 0 °C, −40 °C, 100 km, 59 és 60 perc.
-3. **Gépjárműadó, tesztekkel.** A 19.3 feladat `RatePerKw` metódusához írj egyetlen `[Theory]` tesztet, amely minden sávhatár mindkét oldalát kipróbálja.
-4. **Szállítás, tesztekkel.** A 24.2 feladat három szállítási módjához írj teszteket az „Ellenőrizd” táblázat alapján.
-5. **Mentés és visszaolvasás.** Mentsd a `Donation` listát fájlba, olvasd vissza, és írj tesztet arra, hogy ugyanannyi elemet és ugyanakkora összeget kapsz.
+1. **Piaci árak.** A 9.4 feladat `MarketItem` osztályában a konstruktor kapja a sort. Alakítsd át: a konstruktor az adatokat kapja, a sort a `MarketItemParser.FromLine` metódus darabolja. Mit kellett átírnod a főprogramban?
+2. **Átváltó, tesztekkel.** A 20.2 feladat `UnitConverter` osztályához írj teszteket: 0 °C és −40 °C; 59, 60 és 135 perc; 100 km. Tört számoknál két érték ritkán egyezik az utolsó tizedesjegyig (1.3): az `Assert.Equal(62.14, UnitConverter.KmToMiles(100), 2)` harmadik paramétere megadja, hány tizedesjegyig kell egyezniük. Mit ír ki a teszt e nélkül a paraméter nélkül?
+3. **Gépjárműadó, tesztekkel.** A 19.3 feladat `RatePerKw` metódusához írj egyetlen `[Theory]` tesztet, amely minden sávhatár mindkét oldalát kipróbálja (egy 2010-es autóval ez nyolc adatsor). A `Car` konstruktora a fájl egy sorát várja: mit kell emiatt a tesztben tenned, és mi lenne kényelmesebb?
+4. **Szállítás, tesztekkel.** A 24.2 feladat három szállítási módjához írj teszteket az „Ellenőrizd” táblázat alapján: a posta sávhatárai (2 és 10 kg), a súlyhatárok (10, 20 és 30 kg), és a futár felfelé kerekítése (0,5 kg).
+5. **Kockajáték, tesztekkel.** A 24.4 feladat `Game` osztályát teszteld próbakockával (`ScriptedDice`): a 6, 6, 6, 2 dobások után Anna a győztes; a 3, 4 dobások után még nincs győztes; a játék vége után a `PlayTurn` kivételt dob. Mely típusoknak kell nyilvánosnak lenniük? A pontszámot most csak a kör szövegéből lehet kiolvasni: mivel bővítenéd az osztályt, hogy könnyebb legyen tesztelni?
+6. **Oda-vissza.** Írd meg az `AlbumParser.ToCsv(Album album)` metódust (25.1), és írj tesztet arra, hogy a `FromCsv(ToCsv(album))` ugyanazokat az adatokat adja vissza. Miért nem kell ehhez a teszthez fájl?
+7. **Szállítási díjak könyvtárból.** A 24.2 feladat interfésze és három osztálya költözzön `Shipping.Core` osztálykönyvtárba. Hivatkozzon rá az eredeti program és egy új: díjtáblázat 1, 5, 10, 20 és 30 kg-ra, mindhárom szállítási móddal; ahol a mód nem viszi el a csomagot, gondolatjel álljon.
+8. **Ötöslottó.** `Lottery.Draw(Random random)`: öt különböző szám 1 és 90 között, növekvő sorrendben. A számokat nem tudod előre, a metódus mégis tesztelhető: öt szám van, mind különböző, mind 1 és 90 közé esik (`Assert.True(feltétel)`), és ugyanaz a mag kétszer ugyanazt adja.
+9. **Tesztelhető-e?** Döntsd el mindegyikről, tesztelhető-e úgy, ahogy van; ha nem, mit változtatnál rajta? (a) `static int Age(int birthYear) => DateTime.Now.Year - birthYear;` (b) `static double Average(List<int> marks) => marks.Average();` (c) `static void PrintTotal(List<int> prices)`, amely kiírja az összeget; (d) `static int ReadPositive()`, amely addig kérdez, amíg pozitív számot nem kap; (e) `static int RollTwo() => Random.Shared.Next(1, 7) + Random.Shared.Next(1, 7);`
+10. **Keresd meg!** A Microsoft Learn [Unit testing best practices](https://learn.microsoft.com/dotnet/core/testing/unit-testing-best-practices) oldala öt tulajdonságot sorol fel a jó egységtesztről. Melyek ezek? Melyiket sérti az a teszt, amelynek az eredménye a pillanatnyi időtől függ?
 
-> **Vizsgaszemmel.** A tesztelhető kód a konzolos feladatban nem külön kérdés, de rövidebb és biztosabb megoldáshoz vezet.
+> **Vizsgaszemmel.** A konzolos vizsgafeladat jellemzően nem kér tesztet és második projektet; a fejezet szokásai viszont rövidebb és biztosabb megoldáshoz vezetnek.
 >
-> - **A számolás kerüljön metódusba vagy tulajdonságba.** Az osztály számít, a főprogram kérdez és kiír: így a kód rövidebb, és a tiszta kód elveinek is megfelel.
-> - **Az egységteszt a szakma követelményei között is szerepel** (a KKK a manuális és az automatizált tesztelést is említi), a vizsgaremekhez biztosan kelleni fog.
+> - **A számolás kerüljön metódusba vagy tulajdonságba.** Az osztály számol, a főprogram kérdez és kiír.
+> - **A határértéket mindig próbáld ki:** ha a szabály „10 000 Ft fölött”, akkor pontosan 10 000 Ft-tal is.
+> - **Az egységteszt a szakma követelményei között is szerepel:** a képzési és kimeneti követelmények szerint a szoftverfejlesztő ismeri az egységtesztelés alapelveit és alapvető eszközeit, a vizsgaremek bemutatásakor pedig a tesztelés külön értékelt szempont.
+> - **Több projekt egy megoldásban:** az asztali és a webes alkalmazásoknál megszokott felépítés. A közös osztálykönyvtár ott is ugyanezt a szerepet tölti be.
 
 <!-- pdf-page-break -->
 

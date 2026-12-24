@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="Négy projekt egy megoldásban: felül a Shop és a Shop.PriceList konzolos program és a Shop.Tests tesztprojekt, alul a Shop.Core osztálykönyvtár a Product és a Register osztállyal; mindhárom felső projektből nyíl mutat a Shop.Core felé.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .name { font-size: 13px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .member { font-size: 11.5px; fill: #1b2330; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .role { font-size: 11px; font-weight: 700; fill: #5d6878; }
+      .mid { text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="20" y="28" width="200" height="68" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="20" y="28" width="200" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="120.0" y="45">Shop</text>
+  <text class="mono member" x="30" y="69">Program.cs</text>
+  <text class="mono member" x="30" y="86"></text>
+  <text class="sans role mid" x="120.0" y="19">konzolos program</text>
+  <rect x="260" y="28" width="200" height="68" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="260" y="28" width="200" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="360.0" y="45">Shop.PriceList</text>
+  <text class="mono member" x="270" y="69">Program.cs</text>
+  <text class="mono member" x="270" y="86"></text>
+  <text class="sans role mid" x="360.0" y="19">konzolos program</text>
+  <rect x="500" y="28" width="200" height="68" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="500" y="28" width="200" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="600.0" y="45">Shop.Tests</text>
+  <text class="mono member" x="510" y="69">ProductTests.cs</text>
+  <text class="mono member" x="510" y="86">RegisterTests.cs</text>
+  <text class="sans role mid" x="600.0" y="19">tesztprojekt</text>
+  <rect x="230.0" y="170" width="260" height="68" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="230.0" y="170" width="260" height="26" fill="#f3e9d2" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="360.0" y="187">Shop.Core</text>
+  <text class="mono member" x="240.0" y="211">Product.cs</text>
+  <text class="mono member" x="240.0" y="228">Register.cs</text>
+  <path d="M 120.0 96 L 270.0 165.4" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 280.0 170 L 271.9 161.3 L 268.1 169.5 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <path d="M 360.0 96 L 360.0 159.0" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 360.0 170 L 364.5 159.0 L 355.5 159.0 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <path d="M 600.0 96 L 450.0 165.4" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 440.0 170 L 451.9 169.5 L 448.1 161.3 z" fill="#14506b" stroke="#14506b" stroke-width="1"/>
+  <text class="sans role" x="504.0" y="187">osztálykönyvtár</text>
+  <text class="sans note" x="504.0" y="203">nincs főprogramja,</text>
+  <text class="sans note" x="504.0" y="218">elindítani nem lehet</text>
+  <text class="sans note" x="20" y="187">a nyíl azt mutatja,</text>
+  <text class="sans note" x="20" y="202">ki kire hivatkozik</text>
+</svg>
