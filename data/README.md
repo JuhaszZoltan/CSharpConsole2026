@@ -5,6 +5,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 - 09., 12–14. és 16. fejezet: `tools/gen_data_1.py` (seed: 20261210).
 - 10., 11., 15., 17., 25. és 29. fejezet: `tools/gen_data_2.py` (seed: 20261223).
 - 18–19. fejezet (`barrel-events.txt`, `clubs.csv`, `club-signups.csv`): kézzel írt fájlok, generátor nélkül.
+- 21. fejezet (`devices.csv`, `real-estate.csv`): kézzel írt fájlok, generátor nélkül.
 - 19–23. fejezet (`cars.csv`, `talks.csv`, `vehicles.csv`, `shapes.txt`, `animals.csv`): korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában).
 
 ## 09. fejezet: fájlkezelés
@@ -73,6 +74,8 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | Fájl | Feladat | Mit tesztelnek a sorok |
 |---|---|---|
 | `vehicles.csv` | 21.1 Járműpark, 22.1 Flottadíj | 7 személyautó (5 és 9 ülés), 4 teherautó (3500 és 3501 kg a határ két oldalán), 3 motor (125 cm³ a határon); pontosan 8 éves (2018) és 8 évnél idősebb járművek |
+| `devices.csv` | 21.4 Milyen típusú valójában? | 9 asztali gép, 6 laptop, 3 projektor négy teremben; üres mező a típusnál nem értelmezhető oszlopokban; négy 4 GB-os gép (köztük egy laptop) és egy 2200 lumenes projektor a csere határa alatt |
+| `real-estate.csv` | 21.5 Ingatlanhirdetések | 8 lakás, 7 ház, 5 telek három kitalált településen; két földszinti lakás (az emelet 0); két közműves telek; 25 millió Ft-ból nyolc ingatlan vehető meg, 5 millióból egy sem |
 | `shapes.txt` | 23.2 Alakzatok | 3 kör, 3 téglalap, 3 négyzet; tizedespontos méretek (`2.5`, `0.5`, `3.5`) |
 | `animals.csv` | 23.5 Állatmenhely | 8 kutya, 6 macska, 3 nyúl; holtverseny a legidősebbnél (Bodri, Mirr: 2012); Csoki pontosan 365 napja, Répa 366, Bodri 363 napja érkezett; Pamacs ma (2026-12-01) |
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="Osztálydiagram négy szinten: legfelül az object, alatta a Device, annak két leszármazottja a Computer és a Projector, a Computer leszármazottja a Laptop.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .name { font-size: 13px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .member { font-size: 11.5px; fill: #1b2330; }
+      .note { font-size: 11px; fill: #5d6878; }
+      .role { font-size: 11px; font-weight: 700; fill: #5d6878; }
+    </style>
+  </defs>
+  <rect x="235" y="8" width="250" height="51" fill="#ffffff" stroke="#5d6878" stroke-width="1" stroke-dasharray="5 3"/>
+  <rect x="235" y="8" width="250" height="26" fill="#eeeeee" stroke="#5d6878" stroke-width="1" stroke-dasharray="5 3"/>
+  <text class="mono name" x="360.0" y="25">object</text>
+  <text class="mono member" x="245" y="49">ToString(), Equals(), GetType()</text>
+  <rect x="250" y="93" width="220" height="51" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="250" y="93" width="220" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="360.0" y="110">Device</text>
+  <text class="mono member" x="260" y="134">InventoryNumber, Room, Year</text>
+  <path d="M 360.0 93 L 360.0 71" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 360.0 59 l -7 12 l 14 0 z" fill="#ffffff" stroke="#14506b" stroke-width="1.5"/>
+  <rect x="130" y="194" width="190" height="51" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="130" y="194" width="190" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="225.0" y="211">Computer</text>
+  <text class="mono member" x="140" y="235">RamGb</text>
+  <rect x="400" y="194" width="190" height="51" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="400" y="194" width="190" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="495.0" y="211">Projector</text>
+  <text class="mono member" x="410" y="235">Lumens</text>
+  <path d="M 225.0 194 L 225.0 172" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 495.0 194 L 495.0 172" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 225.0 172 L 495.0 172" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 360.0 172 L 360.0 156" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 360.0 144 l -7 12 l 14 0 z" fill="#ffffff" stroke="#14506b" stroke-width="1.5"/>
+  <rect x="130" y="279" width="190" height="51" fill="#ffffff" stroke="#5d6878" stroke-width="1"/>
+  <rect x="130" y="279" width="190" height="26" fill="#e4eef3" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono name" x="225.0" y="296">Laptop</text>
+  <text class="mono member" x="140" y="320">WeightG</text>
+  <path d="M 225.0 279 L 225.0 257" stroke="#14506b" stroke-width="1.5" fill="none"/>
+  <path d="M 225.0 245 l -7 12 l 14 0 z" fill="#ffffff" stroke="#14506b" stroke-width="1.5"/>
+  <text class="sans role" x="499" y="25">minden osztály őse</text>
+  <text class="sans note" x="499" y="41">akkor is, ha nem írod ki</text>
+  <text class="sans note" x="336" y="296">a laptop egyfajta számítógép,</text>
+  <text class="sans note" x="336" y="311">a számítógép egyfajta eszköz:</text>
+  <text class="sans note" x="336" y="326">a Laptop mindhárom ős tagjait megkapja</text>
+</svg>

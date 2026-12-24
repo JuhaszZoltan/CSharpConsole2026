@@ -83,7 +83,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | lektorálásra&nbsp;vár |
 |  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | lektorálásra&nbsp;vár |
 |  | 20 | Statikus tagok és osztályok | lektorálásra&nbsp;vár |
-|  | 21 | Öröklődés: ősosztály és leszármazott | átdolgozás&nbsp;alatt |
+|  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
 |  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | átdolgozás&nbsp;alatt |
 |  | 23 | Polimorfizmus: egy lista, sokféle objektum | átdolgozás&nbsp;alatt |
 |  | 24 | Interfész: polimorfizmus közös ős nélkül | átdolgozás&nbsp;alatt |
@@ -17097,21 +17097,28 @@ class Player
 
 | | |
 |---|---|
-| **Témakör** | ősosztály és leszármazott; a `base(…)` konstruktorhívás; mit örököl a leszármazott (`private`, `protected`); több szint, az `object` mint közös ős; futás idejű típus (`is`, `OfType`) |
-| **Előfeltétel** | 18–19. fejezet: egységbe zárás, konstruktor-túlterhelés (`this(…)`); 08. fejezet: a `ToString` felülírása; 09. fejezet: beolvasás fájlból; 12–16. fejezet: LINQ |
+| **Témakör** | ősosztály és leszármazott, az „egyfajta” kapcsolat; a `base(…)` konstruktorhívás; ős típusú lista többféle objektummal; mit lát a leszármazott (`private`, `protected`); több szint, a konstruktorok sorrendje, az `object` mint közös ős; a tényleges típus (`is`, `OfType`, `GetType`) |
+| **Előfeltétel** | 18–19. fejezet: egységbe zárás, konstruktorok; 08. fejezet: a `ToString` felülírása; 09. fejezet: beolvasás fájlból; 10. fejezet: kivételek; 12–16. fejezet: LINQ |
+| **Törzsfeladatok** | 21.1, 21.2, 21.3, 21.4, 21.5 |
+| **Becsült idő** | kb. 9 tanóra |
 
-Egy flottában személyautók, teherautók és motorok vannak. Mindegyiknek van rendszáma, márkája és gyártási éve, de mindegyiknek van saját adata is. Ha mindhármat külön, egymástól függetlenül írnád meg, a közös részt háromszor kellene leírnod, és nem tudnád őket egy listában kezelni. Ebben a fejezetben a közös rész egy **ősosztályba** kerül, a különbség a **leszármazottakba**, és a program úgy kezeli őket együtt, hogy mégis mindegyik a maga módján viselkedik.
+Egy cég flottájában személyautók, teherautók és motorok vannak. Mindegyiknek van rendszáma, márkája és gyártási éve, de mindegyiknek van saját adata is: az autónak ülései, a teherautónak teherbírása, a motornak hengerűrtartalma. Ha a három osztályt egymástól függetlenül írnád meg, a közös részt háromszor kellene leírnod (és később háromszor javítanod), a járműveket pedig nem tudnád egy listában kezelni.
 
-**Olvasnivaló a fejezethez** (csharptutorial.hu): [Öröklődés és polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/oroklodes-es-polimorfizmus/), [Metódusok és a polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/metodusok-es-a-polimorfizmus/), [Az object osztály három felüldefiniálható metódusa](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/az-object-osztaly-harom-feluldefinialhato-metodusa/), [Futás idejű típus ellenőrzés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/futas-ideju-tipus-ellenorzes/).
+Az **öröklődés** (inheritance) erre ad megoldást: a közös rész egy **ősosztályba** (base class) kerül, a különbség a **leszármazottakba** (derived class). A leszármazott megkapja az ős minden tagját, és hozzáteszi a sajátját. Az objektumorientált programozás három alapelve közül (18. fejezet) ez a második.
 
-<!-- revízió: készül -->
-*A fejezet a revízió során készül el: az új feladatai és a zárása még hiányzik.*
+Mikor való öröklődés két osztály közé? Mondd ki a mondatot: „a személyautó **egyfajta** jármű”. Ha a mondat igaz, az öröklődés szóba jöhet. Az irány számít: „a jármű egyfajta személyautó” nem igaz. „Az autónak **van** motorja” másfajta kapcsolat: ott az egyik objektum tartalmazza a másikat, ahogy a 19.4 feladat boltja a termékeit. A kettő közötti választásról a 22.4 feladat szól.
+
+![Osztálydiagram: felül a Vehicle ősosztály a közös tagokkal, alatta három leszármazottja, a Car, a Truck és a Motorcycle; a nyíl a leszármazottaktól az ős felé mutat.](img/fig-21-vehicles.svg)
+
+Az ábra a 21.1 feladat osztályait mutatja. Az ilyen rajz neve **osztálydiagram**: egy doboz egy osztály, a nyíl a leszármazottól az ős felé mutat.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Öröklődés és polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/oroklodes-es-polimorfizmus/), [Az object osztály három felüldefiniálható metódusa](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/az-object-osztaly-harom-feluldefinialhato-metodusa/), [Futás idejű típus ellenőrzés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/futas-ideju-tipus-ellenorzes/).
 
 ---
 
 ## 21.1 Járműpark
 
-**Cél:** egy cég járműveit tartja nyilván a program. A közös adatok (rendszám, márka, év) az ősosztályban vannak, a típusonként eltérő adat (ülések száma, teherbírás, hengerűrtartalom) a leszármazottakban.
+**Cél:** egy cég járműveit tartja nyilván a program. A közös adatok (rendszám, márka, gyártási év) az ősosztályban vannak, a típusonként eltérő adat (ülések száma, teherbírás, hengerűrtartalom) a leszármazottakban. A járművek egyetlen listába kerülnek.
 
 **Adatfájl:** `vehicles.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`személyautó`, `teherautó` vagy `motor`), `Rendszam`, `Marka`, `Evjarat`, `Adat`. Az `Adat` jelentése típusonként más: személyautónál az ülések száma, teherautónál a teherbírás kg-ban, motornál a hengerűrtartalom cm³-ben.
 
@@ -17132,15 +17139,26 @@ teherautó,AI WD-154,Iveco,2018,1500
   AV VF-556  Kia            2016  személyautó, 9 ülés
   AI BS-594  Honda          2018  motor, 650 cm³
   AI WD-154  Iveco          2018  teherautó, 1500 kg teherbírás
-  …
-3. feladat: 7 személyautó, 4 teherautó, 3 motor
-4. feladat: a legrégebbi (2015): AY VP-407
-5. feladat: összesen 47 ülőhely
+  AN KZ-113  Opel           2023  személyautó, 5 ülés
+  AC RB-812  Škoda          2019  személyautó, 5 ülés
+  AK LE-746  MAN            2018  teherautó, 7500 kg teherbírás
+  AZ BY-364  Mercedes-Benz  2021  teherautó, 3500 kg teherbírás
+  AU FS-218  Dacia          2016  személyautó, 5 ülés
+  AY VP-407  Iveco          2015  teherautó, 3501 kg teherbírás
+  AN KY-607  Ford           2016  személyautó, 9 ülés
+  AZ GP-673  Suzuki         2019  személyautó, 5 ülés
+  AT WA-780  Yamaha         2024  motor, 125 cm³
+  AK CE-768  Dacia          2020  személyautó, 9 ülés
+3. feladat: a legrégebbi (2015): AY VP-407
+4. feladat: 8 évnél idősebb: 4 jármű
+5. feladat: több járműve van: Dacia (2), Honda (2), Iveco (2)
 ```
 
 > **Új elem: öröklődés, `base(…)`**
 >
-> A leszármazott osztály (derived class) az ősosztály (base class) minden tagját megkapja, és újakat adhat hozzá. Jelölése: `class Car : Vehicle`. A leszármazott konstruktora a `base(…)` hívással adja át az ős konstruktorának a közös adatokat:
+> <!-- pdf-breakable -->
+>
+> Az ősosztály közönséges osztály: nem látszik rajta, hogy lesznek leszármazottai.
 >
 > ```csharp
 > class Vehicle
@@ -17156,9 +17174,15 @@ teherautó,AI WD-154,Iveco,2018,1500
 >         Year = year;
 >     }
 >
+>     public int AgeIn(int year) => year - Year;
+>
 >     public override string ToString() => $"{Plate,-10} {Brand,-14} {Year}";
 > }
+> ```
 >
+> A leszármazott fejlécében kettőspont után áll az ős neve. Olvasd így: a `Car` egyfajta `Vehicle`. A `Car` megkapja a `Vehicle` minden tagját (`Plate`, `Brand`, `Year`, `AgeIn`, `ToString`), és hozzáteszi a sajátját:
+>
+> ```csharp
 > class Car : Vehicle
 > {
 >     public int Seats { get; }
@@ -17172,70 +17196,744 @@ teherautó,AI WD-154,Iveco,2018,1500
 > }
 > ```
 >
-> - A `Car` **egyben `Vehicle` is**, ezért betehető egy `List<Vehicle>`-be.
-> - A `base.ToString()` az ős változatát hívja: a közös részt nem írod le újra.
-> - Egy listából az egyik típust az `OfType<Car>()` válogatja ki, és az eredmény már `Car`-okból áll, tehát a `Seats` is elérhető.
+> - **A konstruktor nem öröklődik.** A `Car` saját konstruktort ír, és a `: base(plate, brand, year)` hívással az ős konstruktorának adja tovább a közös adatokat (ugyanott áll, ahol a 19.1 feladatban a `this(…)`). Előbb az ős konstruktora fut le, utána a leszármazotté. Ha a `base(…)` kimarad, a fordító hibát jelez (`CS7036`): a `Vehicle` nem jöhet létre rendszám, márka és év nélkül.
+> - **A `Car` egyben `Vehicle` is,** ezért `Vehicle` típusú változóba és `List<Vehicle>` listába is betehető: `Vehicle vehicle = new Car(…);`. Fordítva nem megy, mert nem minden jármű autó (`CS0266`).
+> - **A `base.ToString()`** az ős változatát hívja: a közös részt (rendszám, márka, év) nem írod le újra, csak kiegészíted.
+> - **A `Vehicle` típusú változón át csak a `Vehicle` tagjai érhetők el.** A `vehicles[1].Seats` fordítási hiba (`CS1061`), hiába személyautó a lista második eleme: a fordító csak annyit tud róla, hogy jármű. A megoldás a 21.4 feladatban jön.
+> - *Más nyelvben:* a JavaScriptben `class Car extends Vehicle`, a Pythonban `class Car(Vehicle):` a fejléc, és mindkettőben `super` a neve annak, ami itt `base`. Ha az ős konstruktorának hívása kimarad, a JavaScript futás közben áll meg hibával; a Pythonban az objektum létrejön, csak a rendszáma hiányzik, és ez az első használatnál derül ki. A C# fordítója el sem indítja az ilyen programot.
 >
-> Bővebben: [öröklődés](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance), [`base`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/base), [Öröklődés és polimorfizmus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/oroklodes-es-polimorfizmus/)
+> Bővebben: [öröklődés](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance), [`base`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/base)
 
 **Működés:**
 
-1. Készítsd el a `Vehicle` ősosztályt és a `Car`, `Truck`, `Motorcycle` leszármazottat. Mindegyik felülírja a `ToString`-et, és felhasználja az ősét.
-2. Olvasd be a fájlt egy `List<Vehicle>`-be. A sor első mezője alapján egy `switch` kifejezés döntse el, melyik osztályból készül az objektum. Ismeretlen típusnál dobjon hibát: `_ => throw new FormatException($"Ismeretlen járműtípus: {p[0]}")`.
-3. Írd ki a járművek számát, majd az összes járművet a fájl sorrendjében.
-4. Típusonként hány jármű van?
-5. Melyik a legrégebbi jármű (vagy járművek)?
-6. Hány ülőhely van összesen a személyautókban?
+1. `Vehicle` ősosztály: `Plate`, `Brand`, `Year` (csak olvasható), `AgeIn(int year)` és a fenti `ToString`. Külön fájlba kerül, ahogy a leszármazottak is.
+2. `Car` (`Seats`), `Truck` (`PayloadKg`) és `Motorcycle` (`EngineCc`). Mindegyik konstruktora a `base(…)` hívással adja tovább a közös adatokat, és mindegyik felülírja a `ToString`-et az ősét felhasználva.
+3. A főprogram végére írj `static Vehicle CreateVehicle(string line)` metódust: a sor első mezője alapján egy `switch` kifejezés dönti el, melyik osztályból készül az objektum. Ismeretlen típusnál dobjon kivételt: `_ => throw new FormatException($"Ismeretlen járműtípus: {p[0]}")`. A visszatérési típus `Vehicle`, pedig a metódus mindig valamelyik leszármazottat adja vissza.
+4. Olvasd be a fájlt egy `List<Vehicle>` listába. Írd ki a járművek számát, majd az összes járművet a fájl sorrendjében.
+5. Melyik a legrégebbi jármű? Holtverseny esetén mindegyik rendszámát írd ki.
+6. Hány jármű idősebb 8 évesnél 2026-ban? Az évszám legyen konstans; a kort az `AgeIn` számolja, amelyet mindhárom típus az őstől örökölt.
+7. Mely márkákból van egynél több jármű? Névsorban írd ki őket, a darabszámmal együtt (16.2).
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| Beolvasás, darabszám | `14 jármű`; `7 személyautó, 4 teherautó, 3 motor` |
-| Legrégebbi | `2015: AY VP-407` |
-| Ülőhelyek | `47` |
-| A fájlba beírsz egy `kerékpár,…` sort | a program `Ismeretlen járműtípus: kerékpár` üzenettel áll le (10. fejezet: így a hiba oka is látszik) |
+| Beolvasás | `14 jármű`; a lista 2. sora `AV VF-556  Kia … személyautó, 9 ülés` |
+| Legrégebbi; 8 évnél idősebb | `2015: AY VP-407`; `4 jármű` |
+| `Console.WriteLine(vehicles[1].Seats);` | fordítási hiba (`CS1061`): a lista elemei `Vehicle` típusúak |
+| A `Car` konstruktorából törlöd a `: base(plate, brand, year)` részt | fordítási hiba (`CS7036`) |
+| `Car car = new Vehicle("AA BB-123", "Kia", 2020);` | fordítási hiba (`CS0266`): nem minden jármű autó |
+| A fájlba beírsz egy `kerékpár,…` sort | a program `Ismeretlen járműtípus: kerékpár` üzenettel áll le |
 | A `Vehicle` `ToString`-jében a márka oszlopát szélesebbre állítod | mindhárom típus kiírása változik, a leszármazottakhoz nem nyúltál |
 
 **Továbbfejlesztési lehetőségek:**
 
-- A `Truck` osztályba: `bool CanCarry(int kg)`. Kérj be egy tömeget, és írd ki, melyik teherautók bírják el.
-- Írd ki márkánként a járművek számát, csökkenő sorrendben.
+- Új típus: `Bus` (`busz`, az `Adat` a férőhelyek száma). Hány helyen kellett a meglévő kódhoz nyúlnod?
+- A `Truck` osztályba: `bool CanCarry(int kg)`. Próbáld ki egy kézzel létrehozott teherautón.
+
+> **Háttér: „base” vagy „super”?**
+>
+> Az öröklődés gondolata a Simula nyelvből származik (18. fejezet). A Smalltalk az őst *superclass*, a leszármazottat *subclass* néven emlegette, és a Java, a JavaScript meg a Python ma is a `super` szóval hivatkozik az ősre. A C++ megalkotója, Bjarne Stroustrup más nevet választott: *base class* és *derived class*. Azt írta, sosem tudta megjegyezni, melyik a „sub” és melyik a „super”, és látta, hogy ezzel nincs egyedül. (A zavar érthető: a „sub”, azaz „al-” osztály tud többet.) A C# a C++ szóhasználatát vette át: ezért írsz `base(…)` hívást ott, ahol a JavaScriptben `super(…)` áll.
 
 ---
 
-## 21.2 Mit lát a leszármazott?
+## 21.2 Hős és varázsló
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** egy játék két karaktere párbajozik. Mindkettőnek van neve és életereje; a harcos üt, a varázsló varázsol és gyógyítja magát. Az életerő szabályait (0 és 100 között marad, aki elesett, nem gyógyul) az ősosztály őrzi, és a leszármazott sem kerülheti meg őket.
+
+**Minta kimenet:**
+
+```text
+Kezdés:                       Bátor: 100 életerő | Zsálya: 100 életerő, 50 mana
+1. kör: Zsálya tűzlabdát dob  Bátor: 70 életerő  | Zsálya: 78 életerő, 35 mana
+2. kör: Zsálya tűzlabdát dob  Bátor: 40 életerő  | Zsálya: 56 életerő, 20 mana
+3. kör: Zsálya gyógyít        Bátor: 40 életerő  | Zsálya: 59 életerő, 10 mana
+4. kör: Zsálya gyógyít        Bátor: 40 életerő  | Zsálya: 62 életerő, 0 mana
+5. kör: Zsálya a botjával üt  Bátor: 35 életerő  | Zsálya: 40 életerő, 0 mana
+6. kör: Zsálya a botjával üt  Bátor: 30 életerő  | Zsálya: 18 életerő, 0 mana
+7. kör: Zsálya elesett        Bátor: 30 életerő  | Zsálya: 0 életerő, 0 mana
+A győztes: Bátor, 30 életerővel, 7 kör alatt.
+```
+
+> **Új elem: mit lát a leszármazott? `protected`**
+>
+> <!-- pdf-breakable -->
+>
+> A leszármazott objektumában az ős **minden** adata benne van: a varázslónak is van életereje. Az viszont, hogy a leszármazott kódja mihez nyúlhat hozzá, az ős tagjainak láthatóságán múlik:
+>
+> | A tag az ősben | az ős kódja | a leszármazott kódja | a program többi része |
+> |---|---|---|---|
+> | `public` | eléri | eléri | eléri |
+> | `protected` (védett) | eléri | eléri | nem éri el |
+> | `private` | eléri | nem éri el | nem éri el |
+>
+> ```csharp
+> // Character
+> public int Health { get; private set; }
+>
+> protected void Heal(int amount)              // csak az osztály és a leszármazottai hívhatják
+> {
+>     if (IsAlive)
+>     {
+>         Health = Math.Min(MaxHealth, Health + amount);
+>     }
+> }
+> ```
+>
+> - A `Health` értékét a `Mage` kiolvashatja, de nem írhatja át: a `private set` az ősé (`CS0272`). Az egységbe zárás (18. fejezet) a leszármazottal szemben is véd.
+> - A varázsló ezért a `Heal` metódust hívja, amely betartja az ős szabályait: az életerő nem megy 100 fölé, és aki elesett, nem gyógyul.
+> - A `Heal` **védett:** a `Mage` hívhatja, a főprogram nem (`CS0122`). Gyógyítani így csak maga a karakter tud, kívülről senki.
+> - **Mező ne legyen `protected`.** A védett mezőt bármelyik leszármazott ellenőrzés nélkül átírhatná. A szabály csak akkor marad egy helyen, ha az adat privát, és védett metódus vezet hozzá.
+> - *Más nyelvben:* a Pythonban nincs kikényszerített láthatóság: az aláhúzással kezdett név (`_heal`) csak megállapodás, kívülről is hívható. A JavaScript `#health` mezője valóban privát, de ott a leszármazott sem látja, védett szint pedig nincs.
+>
+> Bővebben: [hozzáférési szintek](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers), [`protected`](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/protected)
+
+**Működés:**
+
+1. `Character` ősosztály: `Name`, `Health` (kívülről csak olvasható; kezdetben `MaxHealth`, azaz 100) és `IsAlive`. A `TakeDamage(int amount)` csökkenti az életerőt, de 0 alá nem viszi; negatív sebzésre `ArgumentOutOfRangeException` jár. A `Heal(int amount)` védett. A `ToString` alakja: `Bátor: 100 életerő`.
+2. `Warrior`: `Strength` és `Attack(Character target)`, amely az erejével megegyező sebzést okoz a célpontnak. A paraméter típusa `Character`: a harcos bármilyen karaktert megtámadhat.
+3. `Mage`: `Mana` (kívülről csak olvasható) és `string TakeTurn(Character enemy)`. A varázsló maga dönti el, mit lép, és visszaadja a lépés nevét. Ha az életereje 40 alatt van, és van 10 manája, **gyógyít** (25 életerő). Különben, ha van 15 manája, **tűzlabdát dob** (30 sebzés). Ha egyikre sem futja, **a botjával üt** (5 sebzés). A két költség privát konstans. A `ToString` az ősét egészíti ki a manával.
+4. A főprogramban Bátor, a harcos (22-es erővel) és Zsálya, a varázsló (50 manával) küzd. Minden körben előbb a harcos támad, utána a varázsló lép, ha még él. A kör végén írd ki a varázsló lépését és mindkét karakter állapotát.
+5. A párbaj addig tart, amíg mindketten élnek. A végén írd ki a győztest: a `winner` változó típusa `Character` legyen, hiszen harcos és varázsló is nyerhet.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A párbaj | 7 kör; a győztes Bátor, 30 életerővel |
+| A 3. és a 4. kör | Zsálya gyógyít: 34-ről 59-re, majd 37-ről 62-re |
+| Zsálya 100 manával indul | 10 kör; a győztes Zsálya, 5 életerővel |
+| `mage.Heal(50);` a főprogramban | fordítási hiba (`CS0122`) |
+| `Health = MaxHealth;` a `Mage` egyik metódusában | fordítási hiba (`CS0272`) |
+| A `Heal` elé `protected` helyett `private` kerül | a `Mage` nem fordul le (`CS0122`) |
+| `warrior.TakeDamage(-50);` | `ArgumentOutOfRangeException`. Ellenőrzés nélkül ez kívülről hívható gyógyítás lenne |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A harcos is tudjon gyógyulni: a `Rest()` 10 életerőt ad vissza. Írd át úgy a párbajt, hogy a harcos 30 életerő alatt támadás helyett pihen.
+- Legyen a párbaj két varázsló között. Mit kellett módosítani a `Mage` osztályon? (Jó esetben semmit.)
 
 ---
 
-## 21.3 Több szint, közös ős
+## 21.3 Leltár
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** az iskola informatikai eszközeit tartja nyilván a program. A laptop egyfajta számítógép, a számítógép egyfajta eszköz: az öröklődés több szintű is lehet. A feladat azt is megmutatja, mi áll minden osztály fölött.
+
+**Minta kimenet:**
+
+```text
+Az eszközök:
+  Device     INF-0031  szerver  2020
+  Computer   INF-0104  A12      2021, 16 GB memória
+  Laptop     INF-0153  tanári   2023, 8 GB memória, 1,38 kg
+  Projector  INF-0077  A12      2019, 3200 lumen
+A laptop ősei: Laptop : Computer : Device : Object
+A 42 ősei: Int32 : ValueType : Object
+Egy kivétel ősei: FormatException : SystemException : Exception : Object
+Bármi lehet object:
+  Laptop     INF-0153  tanári   2023, 8 GB memória, 1,38 kg
+  Int32      42
+  String     leltár
+  Double     3,5
+  TimeOnly   8:00
+```
+
+> **Új elem: több szint, az `object` mint közös ős**
+>
+> <!-- pdf-breakable -->
+>
+> A leszármazottnak is lehet leszármazottja:
+>
+> ![Osztálydiagram négy szinten: legfelül az object, alatta a Device, annak két leszármazottja a Computer és a Projector, a Computer leszármazottja a Laptop.](img/fig-21-devices.svg)
+>
+> ```csharp
+> class Laptop : Computer
+> {
+>     public int WeightG { get; }
+>
+>     public Laptop(string inventoryNumber, string room, int year, int ramGb, int weightG)
+>         : base(inventoryNumber, room, year, ramGb)
+>     {
+>         WeightG = weightG;
+>     }
+>
+>     public override string ToString() => $"{base.ToString()}, {WeightG / 1000.0:F2} kg";
+> }
+> ```
+>
+> - **A `base` mindig a közvetlen őst jelenti.** A `Laptop` konstruktora a `Computer` konstruktorát hívja, az pedig a `Device` konstruktorát. A konstruktorok ezért fentről lefelé futnak le: `Device`, `Computer`, `Laptop`. A kiírás ugyanígy láncban épül fel: mindegyik `ToString` az őse szövegét egészíti ki.
+> - **Egy osztálynak egy őse lehet.** A `class Laptop : Computer, Projector` fordítási hiba (`CS1721`). Leszármazottja akárhány lehet.
+> - **Minden osztály őse az `object`.** Ha nem írsz őst, a fordító az `object` osztályt teszi oda: a `class Device` ugyanaz, mint a `class Device : object`. Tőle öröklődik a `ToString`, az `Equals` és a `GetType` metódus: ezért van minden objektumnak `ToString` metódusa, és ezért áll a sajátod előtt a 8.2 feladat óta az `override` szó.
+> - **A `GetType()` az objektum tényleges típusát adja meg,** a `Name` tulajdonsága a típus nevét. Az `int` neve itt `Int32`, a `double` neve `Double`: ezek a C# típusnevek .NET-beli párjai.
+> - **`object` típusú változóba bármi belefér:** szám, szöveg, saját objektum. Rajta keresztül viszont csak az `object` tagjai érhetők el (`CS1061`), ezért ritkán jó választás: a `List<Device>` többet tud az elemeiről, mint a `List<object>`.
+
+> **Kapaszkodó: az `Ancestors` metódus**
+>
+> A `GetType()` eredménye egy `Type` objektum. A `BaseType` tulajdonsága az ős típusát adja meg; az `object` fölött már nincs semmi, ott az értéke `null`.
+>
+> ```csharp
+> static string Ancestors(object thing)
+> {
+>     List<string> names = [];
+>     Type type = thing.GetType();
+>     while (type != null)
+>     {
+>         names.Add(type.Name);
+>         type = type.BaseType;
+>     }
+>     return string.Join(" : ", names);
+> }
+> ```
+>
+> A paraméter típusa `object`, ezért a metódusnak bármi átadható.
+
+**Működés:**
+
+1. Készítsd el az ábra négy osztályát, mindegyiket külön fájlba. Mindegyik konstruktora a közvetlen ősének adja tovább, ami azé, és mindegyik `ToString` az ősét egészíti ki.
+2. Hozz létre egy laptopot, majd tegyél egy `List<Device>` listába egy általános eszközt, egy számítógépet, a laptopot és egy projektort (az adataik a minta kimenetben vannak). Írd ki őket: elöl a tényleges típus neve (`device.GetType().Name`, 10 karakter szélesen), utána az eszköz.
+3. Írd meg a főprogram végére az `Ancestors` metódust, és írd ki vele a laptop, a `42` és egy `new FormatException()` őseit.
+4. Tegyél egy `List<object>` listába vegyes dolgokat: a laptopot, egy egész számot, egy szöveget, egy tört számot és egy időpontot. Írd ki mindegyiknek a típusát és az értékét.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A laptop sora | `INF-0153  tanári   2023, 8 GB memória, 1,38 kg`: három `ToString` közös munkája |
+| Ideiglenes kiírás mindhárom konstruktor elejére (`Console.Write("[Device]");` és társai), majd `new Laptop(…)` | `[Device][Computer][Laptop]` |
+| A laptop ősei | `Laptop : Computer : Device : Object` |
+| A `42` ősei | `Int32 : ValueType : Object`: a struktúrák (11.1) is az `object` leszármazottai |
+| `class Laptop : Computer, Projector` | fordítási hiba (`CS1721`) |
+| `object thing = laptop;`, majd `thing.Room` | fordítási hiba (`CS1061`) |
+| A `Projector` osztályból törlöd a `ToString` metódust | a projektor sorából eltűnik a fényerő: az örökölt `Device`-változat fut |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Új osztály: `Tablet`, a `Computer` leszármazottja, a képátlójával. Hol a helye az ábrán?
+- Írd ki az `Ancestors` metódussal egy szöveg, egy `TimeOnly` és egy `ArgumentOutOfRangeException` őseit.
+
+> **Jó tudni: a kivételek is családfát alkotnak**
+>
+> A `FormatException` őse a `SystemException`, annak az `Exception`. Minden kivételosztály az `Exception` leszármazottja: ezért kap el a `catch (Exception)` ág bármilyen kivételt, és ezért kell több `catch` ág közül a szűkebb típusnak elöl állnia (10.2 feladat, `CS0160`). Az `ArgumentOutOfRangeException` egyfajta `ArgumentException`: aki az utóbbit elkapja, az előbbit is elkapja.
 
 ---
 
 ## 21.4 Milyen típusú valójában?
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** a 21.3 feladat osztályaival dolgozol tovább, de a leltár most fájlból érkezik, egyetlen `List<Device>` listába. A kérdések egy része csak bizonyos típusú eszközökre vonatkozik: ehhez ki kell deríteni, mi van valójában a listában.
+
+**Adatfájl:** `devices.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`számítógép`, `laptop` vagy `projektor`), `LeltariSzam`, `Terem`, `Ev`, `Ram_GB`, `Tomeg_g`, `Fenyero_lm`. Ami egy típusnál nem értelmezhető, annak a helye üres.
+
+```text
+Tipus,LeltariSzam,Terem,Ev,Ram_GB,Tomeg_g,Fenyero_lm
+számítógép,INF-0101,A12,2021,16,,
+számítógép,INF-0102,A12,2021,16,,
+projektor,INF-0077,A12,2019,,,3200
+laptop,INF-0153,tanári,2023,16,1380,
+…
+```
+
+**Minta kimenet:**
+
+```text
+1. feladat: 18 eszköz
+2. feladat: 15 számítógép, ebből 6 laptop és 9 asztali gép
+3. feladat: összesen 144 GB memória
+4. feladat: a legkönnyebb laptop: INF-0162  tanári   2024, 16 GB memória, 1,24 kg
+5. feladat:
+  A12       6 eszköz, ebből 1 projektor
+  B03       6 eszköz, ebből 1 projektor
+  könyvtár  3 eszköz, ebből 1 projektor
+  tanári    3 eszköz, ebből 0 projektor
+6. feladat: cserére szorul:
+  INF-0012: gyenge a fényerő (2200 lumen)
+  INF-0044: kevés a memória (4 GB)
+  INF-0045: kevés a memória (4 GB)
+  INF-0039: kevés a memória (4 GB)
+  INF-0090: kevés a memória (4 GB)
+7. feladat: leltári szám: «INF-0122»
+  laptop: INF-0122  B03      2022, 8 GB memória, 1,65 kg
+```
+
+> **Új elem: a változó típusa és az objektum típusa; `is`, `OfType`**
+>
+> <!-- pdf-breakable -->
+>
+> A `Device device = new Laptop(…);` sorban két típus szerepel. A **változó típusa** (`Device`) azt dönti el, mit enged a fordító: csak a `Device` tagjait. Az **objektum típusa** (`Laptop`) az, ami a memóriában valójában létrejött, és ez futás közben sem változik. A kettő között az `is` teremt kapcsolatot:
+>
+> ```csharp
+> if (device is Computer computer && computer.RamGb < MinRamGb)
+> {
+>     Console.WriteLine($"  {computer.InventoryNumber}: kevés a memória ({computer.RamGb} GB)");
+> }
+> ```
+>
+> - **`is`:** a `device is Computer` igaz, ha az objektum `Computer` vagy annak leszármazottja. Ha a típus után változónevet írsz, a vizsgálat egyben át is alakít: a `computer` változó már `Computer` típusú, a `RamGb` elérhető rajta. (A 13.4 feladat `is null` vizsgálata ugyanennek az operátornak egy másik alakja.)
+> - **`OfType<Laptop>()`:** a listából kiválogatja a laptopokat, és az eredmény már `Laptop` típusú elemekből áll: `devices.OfType<Laptop>().MinBy(l => l.WeightG)`.
+> - **A laptop is számítógép.** A `device is Computer` és az `OfType<Computer>()` a laptopokat is megtalálja. Ha pontosan az egyik típus kell, a tényleges típust hasonlítsd össze: `device.GetType() == typeof(Computer)`.
+> - **Több ág sorrendje:** ha egymás után vizsgálod a típusokat, a szűkebb (`Laptop`) álljon elöl. Fordítva a laptop már a `Computer` ágon fennakad.
+>
+> Bővebben: [típusvizsgálat mintákkal](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns), [Futás idejű típus ellenőrzés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/futas-ideju-tipus-ellenorzes/)
+
+> **Jó tudni: átalakítás zárójellel**
+>
+> A `Laptop laptop = (Laptop)device;` is átalakít, ahogy az `(int)` a számoknál (1. fejezet). Ha viszont az objektum nem laptop, a program futás közben `InvalidCastException` kivétellel áll meg. Az `is` előbb kérdez, ezért biztonságosabb.
+>
+> Sok típusvizsgálat egy programban figyelmeztető jel. Ha minden típusnak a maga módján kell ugyanazt megtennie (például megmondani a saját megnevezését), arra a 22. fejezet ad jobb eszközt.
+
+**Működés:**
+
+Másold át a 21.3 feladat négy osztályát. A beolvasáshoz írj `CreateDevice(string line)` metódust, amely a típus szerint más-más oszlopot olvas ki a sorból (a 21.1 mintájára).
+
+1. Hány eszköz van a leltárban?
+2. Hány számítógép van (a laptopokkal együtt), ebből hány a laptop, és hány az asztali gép?
+3. Mennyi memória van összesen a számítógépekben?
+4. Melyik a legkönnyebb laptop?
+5. Termenként (névsorban) hány eszköz van, és ebből hány a projektor?
+6. Mely eszközök szorulnak cserére? A számítógép, ha 8 GB-nál kevesebb a memóriája; a projektor, ha 2500 lumennél gyengébb. A két határ konstans legyen.
+7. Kérj be egy leltári számot, és írd ki az eszköz magyar megnevezését (`laptop`, `asztali gép` vagy `projektor`) és az adatait. A megnevezést `static string TypeName(Device device)` metódus adja. Ha nincs ilyen leltári szám, a program ezt írja ki.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 1. és 2. feladat | `18 eszköz`; `15 számítógép, ebből 6 laptop és 9 asztali gép` |
+| 3. és 4. feladat | `144 GB`; `INF-0162` (1,24 kg) |
+| 6. feladat | öt eszköz: egy projektor és négy 4 GB-os gép, köztük egy laptop (`INF-0090`) |
+| 7. feladat: `INF-0122`, `INF-0170`, `INF-9999` | `laptop: …`; `projektor: …`; `Nincs ilyen eszköz.` |
+| A `TypeName` metódusban a `Computer` ágat a `Laptop` ág elé teszed | az `INF-0122` megnevezése `asztali gép` |
+| `Laptop laptop = (Laptop)devices[0];` | lefordul, de futás közben `InvalidCastException`: a lista első eleme asztali gép |
+| `Projector projector = (Projector)lightest;` (a `lightest` típusa `Laptop`) | fordítási hiba (`CS0030`): laptopból sosem lehet projektor |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Most már megválaszolható a 21.1 feladatból kimaradt két kérdés: típusonként hány jármű van, és hány ülőhely van összesen a személyautókban?
+- Írd ki a 2023 előtt vásárolt laptopokat tömeg szerint növekvő sorrendben.
 
 ---
 
-## 21.5 Záró feladat
+## 21.5 Ingatlanhirdetések
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** záró feladat. Egy ingatlaniroda lakásokat, házakat és telkeket hirdet. A program beolvassa a hirdetéseket, és válaszol az érdeklődők kérdéseire. **Az osztályokat te tervezed meg** a leírás alapján: mi kerül az ősbe, mi a leszármazottakba.
+
+**Adatfájl:** `real-estate.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`lakás`, `ház` vagy `telek`), `Telepules`, `Terulet_m2`, `Ar_Ft`, `Adat`. Az `Adat` jelentése típusonként más: lakásnál az emelet (a `0` a földszint), háznál a telek területe m²-ben, teleknél az, hogy közműves-e (`igen` vagy `nem`). A terület lakásnál és háznál a lakóterület, teleknél a telek területe. A települések és az árak kitaláltak.
+
+```text
+Tipus,Telepules,Terulet_m2,Ar_Ft,Adat
+lakás,Nyárliget,54,39900000,3
+ház,Kőhíd,110,57900000,720
+telek,Szélmalom,1200,7900000,nem
+…
+```
+
+**Minta kimenet:**
+
+```text
+1. feladat: 20 hirdetés: 8 lakás, 7 ház, 5 telek
+2. feladat:
+  Szélmalom   1200 m²     7,9 M Ft  telek, közmű nélkül
+  Kőhíd        940 m²    11,9 M Ft  telek, közmű nélkül
+  Szélmalom   3400 m²    12,8 M Ft  telek, közmű nélkül
+  Kőhíd        850 m²    14,5 M Ft  telek, közműves
+  …
+  Nyárliget    165 m²   118,5 M Ft  ház, 830 m² telekkel
+3. feladat: átlagos négyzetméterár: lakás 629 741 Ft, ház 509 137 Ft
+4. feladat: a legnagyobb telkű ház: Szélmalom, 2100 m²
+5. feladat: 2 földszinti lakás; a legmagasabban: Nyárliget, 7. emelet
+6. feladat: közműves telkek:
+  Kőhíd, 850 m², 17 058 Ft/m²
+  Nyárliget, 620 m², 38 548 Ft/m²
+7. feladat:
+  Kőhíd      7 hirdetés, átlagár 35,6 M Ft
+  Nyárliget  7 hirdetés, átlagár 60,6 M Ft
+  Szélmalom  6 hirdetés, átlagár 23,4 M Ft
+8. feladat: mennyi pénzed van (millió Ft)? «25»
+  Kőhíd         47 m²    24,9 M Ft  lakás, 1. emelet
+  Szélmalom     78 m²    24,8 M Ft  ház, 980 m² telekkel
+  Nyárliget    620 m²    23,9 M Ft  telek, közműves
+  Szélmalom     58 m²    19,9 M Ft  lakás, 1. emelet
+  Kőhíd        850 m²    14,5 M Ft  telek, közműves
+  Szélmalom   3400 m²    12,8 M Ft  telek, közmű nélkül
+  Kőhíd        940 m²    11,9 M Ft  telek, közmű nélkül
+  Szélmalom   1200 m²     7,9 M Ft  telek, közmű nélkül
+```
+
+> **Kapaszkodó: tervezés öröklődéssel**
+>
+> Új eszköz nem kell hozzá. Néhány kérdés, mielőtt kódot írsz:
+>
+> - Melyik adat közös minden hirdetésben? Az kerül az ősbe, a konstruktorával együtt. (Az ős neve legyen `Listing`, azaz hirdetés: a `Property` szó a C#-ban a tulajdonságot jelenti.)
+> - A négyzetméterár (az ár osztva a területtel) minden típusnál ugyanúgy számolható. Hol a helye, hogy csak egyszer kelljen megírni?
+> - Mi tartozik csak a lakáshoz, csak a házhoz, csak a telekhez?
+> - A kiírás közös része (település, terület, ár) az ős `ToString` metódusában legyen, a leszármazottak csak kiegészítik.
+> - Az árat a program forintban tárolja, de millió forintban, egy tizedesjeggyel írja ki: `{Price / 1_000_000.0:F1} M Ft`.
+
+**Működés:**
+
+1. Olvasd be a hirdetéseket egy listába. Hány hirdetés van, és típusonként hány?
+2. Írd ki az összes hirdetést ár szerint növekvő sorrendben.
+3. Mennyi az átlagos négyzetméterár a lakásoknál, és mennyi a házaknál? (Egy hirdetés négyzetméterára egész forint; az átlagot is egészre kerekítve írd ki.)
+4. Melyik ház telke a legnagyobb?
+5. Hány lakás van a földszinten, és melyik van a legmagasabban?
+6. Mely telkek közművesek? Írd ki a területüket és a négyzetméterárukat is.
+7. Településenként (névsorban) hány hirdetés van, és mennyi az átlagár?
+8. Kérd be, mennyi pénze van az érdeklődőnek (millió Ft, egész szám), és írd ki a megvehető ingatlanokat, a legdrágábbal kezdve. Ha egy sincs, a program ezt írja ki: `Ennyiből egyik sem vehető meg.`
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| 1. feladat | `20 hirdetés: 8 lakás, 7 ház, 5 telek` |
+| A legolcsóbb és a legdrágább | 7,9 M Ft-os telek Szélmalomban; 118,5 M Ft-os ház Nyárligeten |
+| 3. feladat | lakás `629 741 Ft`, ház `509 137 Ft` |
+| 5. feladat | `2 földszinti lakás`; a legmagasabban a nyárligeti, 7. emeleti lakás van |
+| 8. feladat, `25` | nyolc ingatlan; az első a 24,9 M Ft-os kőhídi lakás |
+| 8. feladat, `5` | `Ennyiből egyik sem vehető meg.` |
+| Új sor a fájlban: `garázs,…` | a program érthető üzenettel áll le |
+| Az ős `ToString` metódusában átírod az ár formáját | mind a 20 sor változik |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Új típus: `garázs`, saját adat nélkül (az `Adat` helyén `-` áll). Kell-e neki saját osztály, ha nincs saját adata? Mire jó mégis?
+- A 8. feladat kérje be a települést is, és csak az ottani hirdetések között keressen.
 
 ---
 
 ## Összefoglalás
 
-<!-- revízió: készül -->
-*A fejezet zárása (összefoglalás, „Mit ír ki?”, kapott program, gyakorló feladatok) a revízió során készül el.*
+- **Ősosztály** a közös adatoknak és műveleteknek, **leszármazott** (`class Car : Vehicle`) a különbségnek. Öröklődés akkor való két osztály közé, ha a leszármazott **egyfajta** ős.
+- **A konstruktor nem öröklődik:** a leszármazott konstruktora a `base(…)` hívással adja át az ősnek, ami az övé. Előbb az ős konstruktora fut le.
+- **A leszármazott egyben az ős típusa is,** ezért egy listába kerülhetnek: `List<Vehicle>`. Az ős típusú változón át csak az ős tagjai érhetők el.
+- **Láthatóság:** a `private` tagot csak az osztály, a `protected` tagot az osztály és a leszármazottai, a `public` tagot mindenki eléri. Az ős szabályait a leszármazott sem kerülheti meg.
+- **Több szint:** a leszármazottnak is lehet leszármazottja, de egy osztálynak csak egy őse van. Minden osztály őse az `object`: tőle jön a `ToString`, az `Equals` és a `GetType`.
+- **A tényleges típus:** `device is Computer computer`, `devices.OfType<Laptop>()`; pontos egyezésre `GetType() == typeof(Computer)`.
+
+A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
+
+```csharp
+#nullable disable
+List<Plant> garden =
+[
+    new Tree("tölgy", 2012, 9.5),
+    new FruitTree("almafa", 2019, 3.2, "alma"),
+    new Flower("tulipán", 2026, "piros"),
+    new FruitTree("meggyfa", 2024, 1.8, "meggy"),
+];
+
+foreach (Plant plant in garden)                                  // egy lista, többféle objektum
+{
+    Console.WriteLine(plant);
+}
+Console.WriteLine($"Fák: {garden.OfType<Tree>().Count()}");      // a gyümölcsfa is fa
+foreach (Plant plant in garden)
+{
+    if (plant is FruitTree fruitTree && fruitTree.BearsFruitIn(2026))        // vizsgálat és átalakítás egyben
+    {
+        Console.WriteLine($"Idén terem: {fruitTree.Name} ({fruitTree.Fruit})");
+    }
+}
+
+class Plant                                                      // ősosztály: ami minden növényben közös
+{
+    public string Name { get; }
+    public int PlantedIn { get; }
+
+    public Plant(string name, int plantedIn)
+    {
+        Name = name;
+        PlantedIn = plantedIn;
+    }
+
+    protected int AgeIn(int year) => year - PlantedIn;           // csak a leszármazottak látják
+
+    public override string ToString() => $"{Name} ({PlantedIn})";
+}
+
+class Tree : Plant                                               // leszármazott: a fa egyfajta növény
+{
+    public double HeightM { get; }
+
+    public Tree(string name, int plantedIn, double heightM) : base(name, plantedIn)   // előbb az ős konstruktora
+    {
+        HeightM = heightM;
+    }
+
+    public override string ToString() => $"{base.ToString()}, {HeightM:F1} m";         // az ős szövege, kiegészítve
+}
+
+class FruitTree : Tree                                           // második szint: a gyümölcsfa egyfajta fa
+{
+    public string Fruit { get; }
+
+    public FruitTree(string name, int plantedIn, double heightM, string fruit) : base(name, plantedIn, heightM)
+    {
+        Fruit = fruit;
+    }
+
+    public bool BearsFruitIn(int year) => AgeIn(year) >= 4;      // a Plant védett metódusát használja
+
+    public override string ToString() => $"{base.ToString()}, termése: {Fruit}";
+}
+
+class Flower : Plant
+{
+    public string Colour { get; }
+
+    public Flower(string name, int plantedIn, string colour) : base(name, plantedIn)
+    {
+        Colour = colour;
+    }
+
+    public override string ToString() => $"{base.ToString()}, {Colour}";
+}
+```
+
+A kimenete:
+
+```text
+tölgy (2012), 9,5 m
+almafa (2019), 3,2 m, termése: alma
+tulipán (2026), piros
+meggyfa (2024), 1,8 m, termése: meggy
+Fák: 3
+Idén terem: almafa (alma)
+```
+
+## Mit ír ki?
+
+Először gondold végig, csak utána futtasd!
+
+**1.** Madarak:
+
+```csharp
+Penguin pingu = new("Pingu");
+Console.WriteLine();
+Console.WriteLine($"A: {pingu}");
+Animal animal = pingu;
+Console.WriteLine($"B: {animal.Name} {animal.Legs}");
+Console.WriteLine($"C: {animal.GetType().Name}");
+
+Bird bird = new("rigó", true);
+Console.WriteLine();
+Console.WriteLine($"D: {bird}");
+
+class Animal
+{
+    public string Name { get; }
+    public int Legs { get; }
+
+    public Animal(string name, int legs)
+    {
+        Console.Write("[Animal]");
+        Name = name;
+        Legs = legs;
+    }
+
+    public override string ToString() => $"{Name}, {Legs} láb";
+}
+
+class Bird : Animal
+{
+    public bool CanFly { get; }
+
+    public Bird(string name, bool canFly) : base(name, 2)
+    {
+        Console.Write("[Bird]");
+        CanFly = canFly;
+    }
+
+    public override string ToString() => $"{base.ToString()}, repül: {CanFly}";
+}
+
+class Penguin : Bird
+{
+    public Penguin(string name) : base(name.ToUpper(), false)
+    {
+        Console.Write("[Penguin]");
+    }
+}
+```
+
+**2.** Állatkert:
+
+```csharp
+List<Animal> zoo =
+[
+    new Bird("rigó"), new Penguin("Pingu"), new Animal("csiga"), new Fish("ponty"), new Bird("sas"),
+];
+
+Console.WriteLine($"A: {zoo.Count(a => a is Bird)} {zoo.OfType<Penguin>().Count()}");
+Console.WriteLine($"B: {zoo.Count(a => a.GetType() == typeof(Bird))} {zoo.Count(a => a is Animal)}");
+Console.WriteLine($"C: {zoo[1] is Bird} {zoo[0] is Penguin} {zoo[3] is Bird}");
+
+int wings = 0;
+foreach (Animal animal in zoo)
+{
+    if (animal is Bird bird)
+    {
+        wings += bird.Wings;
+    }
+}
+Console.WriteLine($"D: {wings}");
+
+object first = zoo[0];
+Console.WriteLine($"E: {first is Animal} {first is string} {first.GetType().Name}");
+
+class Animal
+{
+    public string Name { get; private set; }
+
+    public Animal(string name)
+    {
+        Name = name;
+    }
+
+    protected void Rename(string name)
+    {
+        Name = name;
+    }
+}
+
+class Bird : Animal
+{
+    public int Wings { get; }
+
+    public Bird(string name) : base(name)
+    {
+        Wings = 2;
+    }
+}
+
+class Penguin : Bird
+{
+    public Penguin(string name) : base(name)
+    {
+    }
+}
+
+class Fish : Animal
+{
+    public Fish(string name) : base(name)
+    {
+    }
+}
+```
+
+**3.** A 2. blokk osztályaival: mely sorok nem fordulnak le, és miért? A megmaradó sorok egyike lefordul, de futás közben kivételt dob: melyik, és mit ír ki előtte a program?
+
+```csharp
+Animal a = new Bird("rigó");                // A
+Bird b = new Animal("csiga");               // B
+Bird c = a;                                 // C
+Console.WriteLine(a.Wings);                 // D
+object o = a;                               // E
+Console.WriteLine(o.Name);                  // F
+Console.WriteLine(a is Bird);               // G
+Penguin p = new();                          // H
+a.Rename("feketerigó");                     // I
+Console.WriteLine(a.Name);                  // J
+Fish f = (Fish)a;                           // K
+```
+
+## Kapott program: iskolai könyvtár
+
+A `ch21-school-library.cs` fájl a jegyzet `given-programs` mappájában van. Egy iskolai könyvtár könyveit és filmjeit tartja nyilván. Lefut, de a két osztály szinte ugyanaz, és az egyik szabály kétféleképpen szerepel benne.
+
+```csharp
+#nullable disable
+const int CurrentYear = 2026;
+List<Book> books = [new("Egri csillagok", 2004, 520), new("Programozás lépésről lépésre", 2016, 310)];
+List<Dvd> dvds = [new("Madarak nyomában", 2011, 52), new("A Balaton élővilága", 2016, 47)];
+
+foreach (Book book in books)
+{
+    Console.WriteLine(book);
+}
+foreach (Dvd dvd in dvds)
+{
+    Console.WriteLine(dvd);
+}
+int old = books.Count(b => b.IsOld(CurrentYear)) + dvds.Count(d => d.IsOld(CurrentYear));
+Console.WriteLine($"Selejtezhető (10 évnél régebbi): {old} tétel");
+
+class Book
+{
+    public string Title { get; }
+    public int Year { get; }
+    public int Pages { get; }
+
+    public Book(string title, int year, int pages)
+    {
+        Title = title;
+        Year = year;
+        Pages = pages;
+    }
+
+    public bool IsOld(int currentYear) => currentYear - Year > 10;
+
+    public override string ToString() => $"{Title} ({Year}), {Pages} oldal";
+}
+
+class Dvd
+{
+    public string Title { get; }
+    public int Year { get; }
+    public int Minutes { get; }
+
+    public Dvd(string title, int year, int minutes)
+    {
+        Title = title;
+        Year = year;
+        Minutes = minutes;
+    }
+
+    public bool IsOld(int currentYear) => currentYear - Year >= 10;
+
+    public override string ToString() => $"{Title} ({Year}), {Minutes} perc";
+}
+```
+
+**Előbb értsd meg:**
+
+1. Mely sorok ismétlődnek a két osztályban szó szerint vagy majdnem szó szerint?
+2. A szabály: selejtezhető, ami 10 évnél régebbi. A két `IsOld` metódus nem egyforma: miben különböznek? Melyik tételről dönt emiatt rosszul a program?
+3. Hogyan írnád ki ezzel a programmal a könyvtár legrégebbi tételét? Miért körülményes?
+
+**Módosítsd:**
+
+1. Emeld ki a közös részt egy `LibraryItem` ősosztályba: `Title`, `Year`, `IsOld` és a `ToString` közös része. A két osztály legyen a leszármazottja, és csak a saját adatát tartalmazza.
+2. A két lista helyett egy `List<LibraryItem>` legyen, a két ciklus helyett egy.
+3. Vegyél fel új fajtát: folyóirat (`Magazine`, lapszámmal), két tétellel: `Csillagles` (2015, 3. szám) és `Kerti Kalauz` (2024, 11. szám). Hány meglévő osztályhoz kellett hozzányúlnod?
+4. Írd ki a legrégebbi tételt és a könyvek összes oldalszámát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program | a négy tétel, majd `Selejtezhető (10 évnél régebbi): 3 tétel` |
+| Az 1. és a 2. lépés után | ugyanaz a négy sor, de `2 tétel`: a két 2016-os tételre most ugyanaz a szabály érvényes |
+| A két folyóirattal | hat sor, `3 tétel`; a `Book` és a `Dvd` osztályhoz nem kellett nyúlni |
+| Legrégebbi; oldalszám | `Egri csillagok (2004)`; `830` |
+| Az `IsOld` szabályát 15 évre írod át | egyetlen helyen kellett módosítani; `1 tétel` |
+
+## Gyakorló feladatok
+
+1. **Hangszerek.** `Instrument` ősosztály névvel és árral; `StringInstrument` a húrok számával, `WindInstrument` az anyagával. Mindegyik írja felül a `ToString` metódust úgy, hogy az ősét is felhasználja. Tegyél öt hangszert egy listába, és írd ki a legdrágábbat.
+2. **Járműpark, típus szerint.** A 21.1 feladat listájából: típusonként hány jármű van, hány ülőhely van összesen a személyautókban, és mely teherautók teherbírása nagyobb 3500 kg-nál?
+3. **Íjász.** A 21.2 feladathoz: `Archer`, nyilakkal. Amíg van nyila, 15 sebzést okoz, és eggyel kevesebb nyila marad; utána az íjával üt, 3 sebzéssel. Rendezz párbajt az íjász és a harcos között.
+4. **Iskola.** `Person` (név, születési év); `Student` (osztály) és `Teacher` (tantárgy); `HeadTeacher`, aki egyfajta tanár, és van osztálya. Rajzold le az osztálydiagramot, utána írd meg az osztályokat a `ToString` metódusukkal együtt.
+5. **Körszámláló.** `Counter` privát értékkel, `Value` tulajdonsággal, `Increment()` metódussal és védett `Reset()` metódussal. A `LapCounter` leszármazott a köröket is számolja: a `NextLap()` növeli a körök számát, és nullázza a számlálót. Kívülről a számláló ne legyen nullázható.
+6. **Saját kivétel.** A kivételosztály is lehet ős: `class OutOfManaException : InvalidOperationException`, a konstruktora a `base(message)` hívással adja tovább az üzenetet. Írj a varázslónak `Teleport()` metódust, amely 40 manába kerül, és ezt a kivételt dobja, ha nincs elég. A főprogram kapja el.
+7. **Kivételek családfája.** Írd ki a 21.3 feladat `Ancestors` metódusával a `FileNotFoundException`, a `DivideByZeroException` és a `KeyNotFoundException` őseit. Melyik az a legszűkebb típus, amelyet egy `catch` ágba írva mindhármat elkapod?
+8. **Leltár, nyomtató.** Új eszköz a 21.4 feladathoz: `Printer`, amely színes vagy fekete-fehér. Mit kell módosítani az osztályokon, a fájlon, a beolvasáson és a `TypeName` metóduson? Írd ki, mely termekben van színes nyomtató.
+9. **Egyfajta, vagy van neki?** Döntsd el a mondat kimondásával, melyik párnál jöhet szóba öröklődés, és melyiknél tartalmazza az egyik a másikat: diák és személy; autó és motor; e-könyv és könyv; osztály és tanuló; csapat és játékos; vizsla és kutya.
+10. **Keresd meg!** A Microsoft Learn oldalán minden .NET-osztály leírásának elején áll egy *Inheritance* sor, amely az `Object` osztálytól indulva mutatja az ősöket. Keresd meg a [`FormatException`](https://learn.microsoft.com/dotnet/api/system.formatexception) oldalát: egyezik a sor a 21.3 feladat kimenetével? Nézd meg ugyanezt a `StreamReader` oldalán is ([StreamReader](https://learn.microsoft.com/dotnet/api/system.io.streamreader)).
+
+> **Vizsgaszemmel.** A konzolos vizsgafeladat jellemzően egy saját osztállyal és egy listával megoldható; öröklődést akkor írj, ha a feladat kéri.
+>
+> - **Ha a feladat osztálydiagramot ad,** a nyíl a leszármazottól az ős felé mutat. Előbb az őst írd meg, utána egyetlen leszármazottat, fordíts, és csak ezután jöjjön a többi.
+> - **Leggyakoribb hiba:** kimarad a `base(…)` hívás. A fordító üzenete (`CS7036`) az ős konstruktorának hiányzó paraméterét nevezi meg.
+> - **Típus szerinti kérdésnél** (hány teherautó van, mennyi az autók összes ülése) az `OfType<Truck>()` a legrövidebb út.
+> - **A grafikus felületnél** is öröklődéssel találkozol: az ablakod osztálya a `Form` leszármazottja.
 
 <!-- pdf-page-break -->
 
