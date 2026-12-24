@@ -9268,6 +9268,8 @@ Console.WriteLine($"7. {structSeats.Contains(y)} {structSeats.IndexOf(y)}");
 
 > **Új elem: egyenlőség: `==` és `Equals`**
 >
+> <!-- pdf-breakable -->
+>
 > Két dolgot kétféleképpen lehet egyenlőnek tekinteni: **ugyanaz** a kettő (egy objektum, két név), vagy **egyforma** a kettő (két külön példány, azonos adatokkal). Hogy a `==` művelet és az `Equals` metódus melyiket vizsgálja, az a típustól függ.
 >
 > | Típus | `a == b` | `a.Equals(b)` |
@@ -9282,6 +9284,7 @@ Console.WriteLine($"7. {structSeats.Contains(y)} {structSeats.IndexOf(y)}");
 > - A `string` referenciatípus, mégis a tartalma szerint hasonlítható össze: a nyelv tervezői így írták meg, mert szövegnél szinte mindig ez kell (3.5).
 > - Osztálynál az adatok szerinti összehasonlítást neked kell megírnod: tulajdonságonként (`a.Row == b.Row && a.Number == b.Number`), keresésnél pedig az eldöntés tételével (6.3).
 > - Az `Equals` metódus osztályban felüldefiniálható, ahogy a `ToString` (8.2); erről a 22.3 feladat szól. Többnyire egyszerűbb megoldás a rekord: ez a következő feladat.
+> - *Más nyelvben:* a Pythonban két külön, egyforma tartalmú lista egyenlő (`[1, 2] == [1, 2]` igaz). A C#-ban a lista is osztály, ezért két külön listára a `==` hamis, akkor is, ha ugyanazok az elemeik. A JavaScript tömbjei ugyanígy viselkednek.
 >
 > Bővebben: [Egyenlőség vizsgálata](https://learn.microsoft.com/dotnet/csharp/programming-guide/statements-expressions-operators/equality-comparisons)
 
@@ -10036,6 +10039,8 @@ Dél előtt indult: 22
 > A lambda (λ) a görög ábécé egyik betűje. Alonzo Church amerikai matematikus az 1930-as években ezzel a betűvel jelölte a név nélküli függvényt abban a rendszerben, amelyet ma lambdakalkulusnak hívnak. Programozható számítógép akkor még nem volt: Church azt vizsgálta, mit lehet egyáltalán kiszámolni.
 >
 > A jelölést az 1958-ban tervezett Lisp nyelv vette át (ugyanaz a nyelv, amelyhez a szemétgyűjtést kitalálták, 3.5 feladat), onnan pedig sok más nyelv. A C#-ban a betűből nyíl lett, a név megmaradt: a `=>` jel neve lambdaoperátor.
+>
+> *Más nyelvben:* a JavaScript nyílfüggvénye (arrow function) ugyanez a dolog, ugyanazzal a jellel. A `t => t.Delay > 0` kifejezés ott is ugyanazt jelenti.
 
 ---
 
@@ -11177,6 +11182,8 @@ Fordulo,Datum,Hazai,Vendeg,HazaiGol,VendegGol,Nezok
 | Van-e, és ha igen, melyik? | keresés: megálló ciklus; ha a vége előtt állt meg, az index a találat helye | `trains.FirstOrDefault(t => …)` és `is null` | ugyanaz a lekérdezés; ha nincs találat, nulla sort ad |
 | Hol van? Hányadik? | keresés | `trains.FindIndex(t => …)` | – (a táblának nincs sorrendje) |
 
+*Más nyelvben:* a JavaScriptben az `Any`, az `All` és a `FirstOrDefault` párja a tömbök `some`, `every` és `find` metódusa. A `find` találat nélkül `undefined` értéket ad vissza; ezt ugyanúgy meg kell vizsgálni, mint itt a `null` értéket.
+
 ## Összefoglalás
 
 - `Any(feltétel)`: van-e legalább egy ilyen elem. `All(feltétel)`: minden elem ilyen-e. Üres sorozatra az `Any` hamis, az `All` igaz.
@@ -12059,6 +12066,11 @@ WHERE stage = 'Nagyszínpad'
 ORDER BY audience DESC
 LIMIT 5;
 ```
+
+*Más nyelvben:* a JavaScriptben a `Where`, a `Select` és az `OrderBy` párja a tömbök `filter`, `map` és `sort` metódusa. Két különbségre figyelj:
+
+- A `filter` és a `map` azonnal lefut, és kész tömböt ad vissza. A `Where` és a `Select` csak „recept”, amely a használatakor fut le (14.6 feladat).
+- A `sort` magát a tömböt rendezi át, ahogy itt a lista `Sort` metódusa (6.8 feladat), és ha nem adsz meg szempontot, a számokat is szövegként hasonlítja össze: `[10, 9, 1].sort()` eredménye `1, 10, 9`. Az `OrderBy` új sorozatot ad, a számokat pedig számként rendezi.
 
 ## Összefoglalás
 
