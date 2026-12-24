@@ -13085,6 +13085,8 @@ Melyik műfaj érdekel? «jazz»
 >
 > Ha a kulcs nincs meg, a `count` értéke 0 lesz, de ez nem darabszám: a hamis eredmény azt jelzi, hogy nincs mit kiolvasni. A szótár közben nem változik, a hiányzó kulcs nem kerül bele.
 >
+> *Más nyelvben:* a hiányzó kulcs olvasása a Pythonban is hiba (`KeyError`). A JavaScript objektuma ilyenkor `undefined` értéket ad, a `counts["pop"]++` pedig hiba nélkül `NaN` értéket tesz a kulcs alá: ott a rossz számlálás csendben marad.
+>
 > Bővebben: [Dictionary](https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2), [Asszociatív tömb (Dictionary)](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/asszociativ-tomb-dictionary/)
 
 **Működés:**
@@ -13284,7 +13286,7 @@ Előadók országonként:
 |---|---|
 | A három színpad nézőinek összege | 6 674 + 125 868 + 38 324 = 170 866, ugyanannyi, mint `concerts.Sum(c => c.Audience)` |
 | A legnagyobb átlagú műfaj és a legtöbb nézőt vonzó műfaj | most mindkettő az elektronikus; a kettő nem mindig esik egybe (a popnak 13 koncertje volt, de kisebb átlaggal) |
-| A műfajok átlagainak átlaga és az összes koncert átlaga | 3 480, illetve 3 797: nem ugyanaz, mert a műfajoknak nem ugyanannyi koncertjük volt |
+| A műfajok átlagainak átlaga és az összes koncert átlaga | 3 479, illetve 3 797: nem ugyanaz, mert a műfajoknak nem ugyanannyi koncertjük volt |
 | A nap legnagyobb koncertje | Villanyfény, Éjjeli Őrjárat, Static Garden |
 | A napok rendezés (`OrderBy(g => g.Key)`) nélkül | szombat, vasárnap, péntek: a fájl első sora szombati |
 | Zenével töltött idő | 17 óra 35 perc, 16 óra 40 perc, 15 óra 55 perc |
@@ -13344,7 +13346,7 @@ Előadók országonként:
 >
 > A második fajta feltétel mindig egy **összesített** értékre vonatkozik (`g.Count()`, `g.Sum(…)`, `g.Average(…)`): ilyet a csoportosítás előtt még nem lehet kérdezni, mert az egyes koncertek nem tudják, hányan vannak a csoportjukban.
 >
-> *Más nyelvben:* az SQL-ben az első a `WHERE`, a második a `HAVING`.
+> Az SQL-ben ugyanez a kettő: az első a `WHERE`, a második a `HAVING`.
 >
 > A „hány olyan csoport van, amely…” kérdésre a csoportok sorozatán hívott `Count` felel, feltétellel: `concerts.GroupBy(c => c.Performer).Count(g => g.Count() == 1)`. A külső `Count` csoportokat számol, a belső egy csoport elemeit.
 
@@ -13443,7 +13445,7 @@ elektronikus (10 koncert)
 | A műfajok sorrendje | pop (13), elektronikus (10), rock (9), jazz (5), népzene (5), hiphop (3) |
 | A jazz és a népzene sorrendje | mindkettő 5 koncert; a névsor dönt (`ThenBy`), a jazz áll elöl |
 | A hiphop kártyája | előadók: Árnyékbokszoló, Kontraszt; átlag 5 097 fő; a legnagyobb: Árnyékbokszoló, 07. 18., 8 802 fő |
-| `Console.WriteLine(stats.First());` | a névtelen típus kiírja magát: `{ Genre = pop, Count = 13, … }` (hibakereséshez hasznos) |
+| `Console.WriteLine(stats.First());` | a névtelen típus kiírja magát: `{ Genre = pop, Count = 13, … }` (hibakereséshez hasznos). A `Best` után a koncert `ToString` szövege áll; ha a `Concert` osztálynak nincs saját `ToString` metódusa (8.2), csak a `Concert` szó |
 | A cikluson belül `s.Count = 0;` | fordítási hiba: a névtelen típus tulajdonságai csak olvashatók |
 | A rendezésben `s.Key` | fordítási hiba: a `Select` után már nincs `Key`, csak az általad adott nevek |
 
@@ -13538,7 +13540,7 @@ elektronikus (10 koncert)
 1. Új projekt, a szokásos kezdéssel. A következő öt lépés a minta öt kérdése, ugyanabban a sorrendben.
 2. Csoportosíts a kezdés órája szerint; órák szerint növekvő sorrendben írd ki a darabszámot és ugyanannyi `#` jelet (`new string('#', darab)`).
 3. Csoportosíts aszerint, hogy az előadó magyar-e; írd ki a fellépések számát és az átlagos nézőszámot. A `true` és a `false` helyett `hazai` és `külföldi` álljon.
-4. Sorold a koncerteket három sávba a nézőszám alapján (1000 alatt; 1000–4999; legalább 5000), és írd ki sávonként a darabszámot, a kis koncertektől a nagyok felé.
+4. Sorold a koncerteket három sávba a nézőszám alapján (1000 alatt; 1000–4999; legalább 5000), és írd ki sávonként a darabszámot, a kis koncertektől a nagyok felé. A sávokat a tartalmuk szerint rendezd, például a legkisebb nézőszámuk szerint: `OrderBy(g => g.Min(c => c.Audience))`.
 5. Csoportosíts nap és színpad szerint; nap, azon belül színpad szerint rendezve írd ki az összes nézőt.
 6. Az előadókat (mindegyiket egyszer!) csoportosítsd a nevük kezdőbetűje szerint, és írd ki a három leggyakoribb kezdőbetűt a hozzájuk tartozó nevekkel.
 
@@ -13549,6 +13551,7 @@ elektronikus (10 koncert)
 | 1. kérdés | kilenc sor 15 órától 23 óráig; a legtöbb koncert 17 és 20 órakor kezdődik (9–9) |
 | 2. kérdés | hazai 33, külföldi 12; a `g.Key` itt `bool` |
 | 3. kérdés | 15 + 16 + 14 = 45 |
+| 3. kérdés rendezés nélkül | kicsi, nagy, közepes: a csoportok az első előfordulás sorrendjében állnak. A kulcs szerinti rendezés itt jó sorrendet adna, de csak azért, mert a három szó ábécérendje véletlenül ugyanez |
 | 4. kérdés | kilenc csoport (3 nap × 3 színpad) |
 | 4. kérdés: a 07. 18-i Nagyszínpad | 43 952 néző, a legnagyobb a kilenc közül |
 | 5. kérdés | K (3 előadó), H (2), M (2); a kétnevesek között az ábécérend dönt |
@@ -13725,7 +13728,7 @@ A `representatives.txt` tartalma:
 
 - Írd ki körzetenként a részvételt (a leadott szavazatok számát), és a legszorosabb körzetet: ahol a legkisebb volt a különbség az első és a második helyezett között.
 - Írd ki csoportonként a legtöbb szavazatot kapott jelöltet.
-- Hány szavazattal kapott volna több képviselőt a Zöld Suli? Keresd meg azt a körzetet, ahol a jelöltjük a legkevesebbel maradt le az első helyről.
+- Hány szavazat hiányzott a Zöld Sulinak az első képviselőhöz? Keresd meg azt a körzetet, ahol a jelöltjük a legkevesebbel maradt le az első helyről.
 
 ---
 
@@ -13741,6 +13744,8 @@ A `representatives.txt` tartalma:
 | Melyik kategória a legnagyobb? | maximumkiválasztás a szótáron | `….GroupBy(…).MaxBy(g => g.Count())` | `… GROUP BY … ORDER BY COUNT(*) DESC LIMIT 1` |
 | Két szempont szerint | szótár összetett kulccsal | `GroupBy(c => new { c.Day, c.Stage })` | `GROUP BY day, stage` |
 | Két tábla összekapcsolása | keresés a másik listában | `ToDictionary`, majd `stageByName[c.Stage]` | `JOIN stages ON …` |
+
+*Más nyelvben:* a JavaScriptben a `GroupBy` párja az `Object.groupBy(concerts, c => c.genre)`. Objektumot ad vissza, amelyben minden kulcshoz egy tömb tartozik. Új nyelvi elem, régebbi böngészőben hiányozhat.
 
 ## Összefoglalás
 
