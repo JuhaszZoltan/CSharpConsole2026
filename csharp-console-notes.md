@@ -2811,7 +2811,7 @@ Console.WriteLine($"Tej nélkül: {items.Count} tétel");
 
 | | |
 |---|---|
-| **Témakör** | a `string` mint karakterek sora (`Length`, indexelés, `^1`); `char` és a `char.Is…` vizsgálatok; szövegmetódusok (`ToUpper`, `ToLower`, `Trim`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf`, `Replace`); tartomány (`s[1..3]`, `s[..2]`, `s[^2..]`) és `Substring`; darabolás (`Split` több elválasztóval, `StringSplitOptions`); `ToCharArray`, `new string(…)`; `StringBuilder`; `Random.Shared.Shuffle`; haladóknak: reguláris kifejezés (`Regex`), szó szerinti szöveg (`@"…"`) |
+| **Témakör** | a `string` mint karakterek sora (`Length`, indexelés, `^1`); `char` és a `char.Is…` vizsgálatok; szövegmetódusok (`ToUpper`, `ToLower`, `Trim`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf`, `Replace`); tartomány (`s[1..3]`, `s[..2]`, `s[^2..]`) és `Substring`; darabolás (`Split` több elválasztóval, `StringSplitOptions`); `ToCharArray`, `new string(…)`; `StringBuilder`; `Random.Shared.Shuffle`; `char.ToLower`, `char.ToUpper`, körbejárás a `%` művelettel (Caesar-kód); haladóknak: reguláris kifejezés (`Regex`), szó szerinti szöveg (`@"…"`) |
 | **Előfeltétel** | 03. fejezet: tömb, lista, `foreach`, `Array.Sort`, `string.Join`; a `string` nem módosítható (3.5); 02. fejezet: `switch` kifejezés, `do`–`while` |
 | **Törzsfeladatok** | 4.1, 4.2, 4.3, 4.4, 4.6, 4.7 |
 | **Becsült idő** | kb. 9 tanóra |
@@ -2868,7 +2868,7 @@ Mondattípus: kérdő
 > | `ToUpper()`, `ToLower()` | `"Alma".ToUpper()` | `"ALMA"` |
 > | `Trim()` | `"  alma ".Trim()` | `"alma"` (csak a két végéről vág) |
 > | `Contains(x)` | `"körte".Contains("rt")` | `true` (kis- és nagybetűt megkülönbözteti) |
-> | `StartsWith(x)`, `EndsWith(x)` | `"körte".EndsWith("te")` | `true` |
+> | `StartsWith(x)`, `EndsWith(x)` | `"körte".EndsWith("te")` | `true` (a kis- és nagybetűt ez is megkülönbözteti) |
 > | `IndexOf(x)`, `LastIndexOf(x)` | `"banán".IndexOf('a')` | `1` (az első előfordulás indexe; ha nincs: −1) |
 > | `Replace(régi, új)` | `"banán".Replace("n", "")` | `"baá"` (minden előfordulást cserél) |
 > | `Split(c)` | `"a b".Split(' ')` | `["a", "b"]` (3.4) |
@@ -2901,7 +2901,7 @@ Mondattípus: kérdő
 > Két szabály következik ebből:
 >
 > - **Egy betűt karakterként keress:** `name.StartsWith('S')` vagy `name[0] == 'S'`.
-> - **Hosszabb részletnél kérd külön a karakterenkénti egyezést:** `word.StartsWith("kős", StringComparison.Ordinal)`. E nélkül a „kőszívű” magyar beállítású gépen nem a `kős`, csak a `kő` és a `kősz` szöveggel kezdődik.
+> - **Hosszabb részletnél kérd külön a karakterenkénti egyezést:** `word.StartsWith("kős", StringComparison.Ordinal)`. E nélkül a „kőszívű” magyar beállítású gépen nem a `kős`, csak a `kő` és a `kősz` szöveggel kezdődik. Ha a kis- és nagybetű se számítson, a paraméter `StringComparison.OrdinalIgnoreCase`: így a „Szabó” az `sz` és az `SZ` szöveggel is kezdődik.
 >
 > A gép nem tud magyarul, csak a szabályt követi. A „község” szóban a z és az s két külön betű (köz + ség), a `"község".StartsWith("köz")` eredménye mégis `False`, mert a program zs betűt lát benne. Angol beállítású gépen mindez nem történik meg: ott a kettős betű két külön betű. Ugyanaz a program így két gépen kétféle eredményt adhat; a két szabállyal ezt elkerülöd.
 >
@@ -3399,6 +3399,75 @@ Reggel 7:45-kor az ABC-123 állt a kapu előtt, 8:05-kor a RBX-456 és az AAAA-9
 
 ---
 
+## 4.9 Titkosírás
+
+**Cél:** Julius Caesar római hadvezér a feljegyzések szerint úgy titkosította a leveleit, hogy minden betű helyett az ábécében hárommal később következőt írta. A program ugyanezt teszi a magyar szövegek betűivel: bekér egy üzenetet és egy kulcsot (ennyivel tolja el a betűket), és kiírja a titkosított szöveget. A szóköz, az írásjel és a számjegy változatlan marad, a nagybetűből nagybetű lesz.
+
+**Minta kimenet:**
+
+<!-- színek: 3:1-21 sárga -->
+```text
+Üzenet: «A kocka el van vetve.»
+Kulcs (1–34): «3»
+C nőénc go ycö ygüyg.
+```
+
+Az eredmény sárga.
+
+> **Új elem: körbe a `%` művelettel**
+>
+> ```csharp
+> const string Alphabet = "aábcdeéfghiíjklmnoóöőpqrstuúüűvwxyz";   // 35 karakter
+>
+> int index = Alphabet.IndexOf('y');                        // 33
+> char shifted = Alphabet[(index + 3) % Alphabet.Length];   // (33 + 3) % 35 = 1, ez az 'á'
+> char upper = char.ToUpper(shifted);                       // 'Á'
+> ```
+>
+> - Az `y` után az ábécében már csak a `z` áll: a hárommal későbbi hely nem létezik. A maradék (`%`, 1.5 feladat) visszavisz az elejére: 35 karakternél a 35. hely újra a 0., a 36. az 1.
+> - Ugyanez a fogás kell mindenhol, ahol valami körbejár: az óra számlapján, a hét napjainál, a körben ülő játékosoknál.
+> - A `char.ToLower(c)` és a `char.ToUpper(c)` egyetlen karaktert alakít kis-, illetve nagybetűssé. Így elég a kisbetűket felsorolni: a nagybetűt kisbetűként keresed meg, és a végén visszaalakítod.
+> - Az ábécé itt karakterekből áll, ezért a kettős betű (4.1 feladat) két külön karakter: az `sz` egy `s` és egy `z`, és mindkettő külön lép.
+> - **Visszafejteni** ugyanez a program tud: ha a titkosítás kulcsa 3, a visszafejtésé 32, mert a kettő együtt 35, vagyis egy teljes kör.
+> - *Más nyelvben:* negatív számnál a `%` nem mindenütt ugyanazt adja. A `-3 % 35` értéke C#-ban és JavaScriptben −3, Pythonban 32.
+>
+> Bővebben: [Aritmetikai operátorok](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators), [Char.ToUpper](https://learn.microsoft.com/dotnet/api/system.char.toupper)
+
+**Működés:**
+
+1. Vedd fel az ábécét konstansként, majd kérd be az üzenetet és a kulcsot.
+2. Egy `foreach` ciklussal menj végig az üzenet karakterein, és egy üres szövegből indulva építsd fel az eredményt.
+3. Keresd meg az ábécében a karakter kisbetűs változatát. Ha nincs benne (az `IndexOf` −1-et ad), a karaktert változatlanul fűzd az eredményhez.
+4. Ha benne van, vedd a kulccsal eltolt helyen álló betűt. Ha az eredeti karakter nagybetű volt (`char.IsUpper`), az eltolt betűt is alakítsd nagybetűssé.
+5. Írd ki az eredményt sárgával.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `A kocka el van vetve.`, a kulcs `3` | `C nőénc go ycö ygüyg.` |
+| Az előbbi eredmény, a kulcs `32` | `A kocka el van vetve.` |
+| `Árvíztűrő tükörfúrógép`, a kulcs `1` | `Bswjauvsp uűlősgüsöhfq`: az ékezetes betűk is lépnek egyet |
+| `Zebra, 2026!`, a kulcs `35` | `Zebra, 2026!`: egy teljes kör után minden betű a helyére ér |
+| `zebra`, a kulcs `3`, a `% Alphabet.Length` nélkül | `IndexOutOfRangeException`: a `z` a 37-es indexre mutatna |
+| `zebra`, a kulcs `-3` | `IndexOutOfRangeException`: a `b` helye 2, és a `-1 % 35` értéke −1 |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A program kérdezze meg, titkosítani vagy visszafejteni kell-e; visszafejtésnél a kulcs `Alphabet.Length - key`.
+- Működjön negatív kulccsal is: a maradékhoz adj hozzá még egy kört, és vedd újra a maradékát (`((index + key) % 35 + 35) % 35`).
+- Számold meg, melyik betű a leggyakoribb a titkosított szövegben. A magyar szövegekben az `e` és az `a` fordul elő a legtöbbször: hosszabb üzenetnél ebből kitalálható a kulcs.
+
+> **Háttér: Alan Turing és az Enigma**
+>
+> A Caesar-kódot bárki feltöri, hiszen csak 34 kulcsot kell végigpróbálni. A második világháborúban a német hadsereg Enigma nevű gépe a betűcsere ötletét a végletekig vitte: minden leütés után másik csereszabályt használt, a lehetséges napi beállításainak száma pedig huszonegy jegyű szám.
+>
+> Az Enigmát először lengyel matematikusok fejtették meg, még a háború előtt. A munka az angliai Bletchley Parkban folytatódott, ahol az egyik vezető kódfejtő Alan Turing (1912–1954) angol matematikus volt. Az ő terve alapján épült meg a „Bombe” nevű gép, amely emberek helyett kereste a napi beállítást. Egy sokat idézett becslés szerint a megfejtett üzenetek legalább két évvel rövidítették meg a háborút.
+>
+> Turing a háború előtt és után is alapvetőt alkotott. 1936-ban leírt egy elképzelt gépet, amely egy szalagon jeleket olvas és ír, néhány egyszerű szabály szerint. Megmutatta, hogy egyetlen ilyen gép a kapott utasításoktól függően bármelyik másik ilyen gép munkáját el tudja végezni: ez a programozható számítógép gondolata, évekkel az első ilyen gépek megépülése előtt. 1950-ben azt kérdezte, tud-e gondolkodni egy gép, és próbát is javasolt rá, amelyet ma Turing-tesztnek hívunk. Az informatika legrangosabb elismerése 1966 óta a Turing-díj, az arcképe pedig 2021 óta az angol 50 fontos bankjegyen látható.
+
+---
+
 ## Összefoglalás
 
 - A `string` karakterek (`char`) sora: `Length`, `s[0]`, `s[^1]`, `foreach (char c in s)`. Nem módosítható: minden metódus új szöveget ad.
@@ -3407,7 +3476,8 @@ Reggel 7:45-kor az ABC-123 állt a kapu előtt, 8:05-kor a RBX-456 és az AAAA-9
 - Részszöveg: tartomány `s[1..3]` (a vég már nincs benne), `s[..2]`, `s[^2..]`; vagy `s.Substring(kezdet, hossz)`.
 - Darabolás: `Split(elválasztó)`; több elválasztóval tömbben; `RemoveEmptyEntries`, `TrimEntries`. Összefűzés: `string.Join`.
 - Karaktertömb: `ToCharArray()`, rendezés `Array.Sort`, vissza `new string(tömb)`. A karakterek rendezése kód szerint történik.
-- `char` vizsgálatok: `char.IsLetter`, `char.IsDigit`, `char.IsUpper`, `char.IsWhiteSpace`.
+- `char` vizsgálatok: `char.IsLetter`, `char.IsDigit`, `char.IsUpper`, `char.IsWhiteSpace`; átalakítás: `char.ToLower`, `char.ToUpper`.
+- Körbejárás egy sorozatban: `(index + lépés) % hossz` (4.9, Caesar-kód).
 - Sok hozzáfűzés ciklusban: `StringBuilder` (`Append`, `ToString`).
 - Haladóknak: minta szerinti keresés reguláris kifejezéssel (`Regex.IsMatch`, `Regex.Matches`); a mintát szó szerinti szövegbe írjuk: `@"\d{3}"`.
 
@@ -3528,7 +3598,7 @@ Console.WriteLine($"Vezetéknév: {name.Substring(0, space)}, keresztnév: {name
 5. **Nagy kezdőbetűk.** Kérj be egy mondatot, és írd ki úgy, hogy minden szava nagybetűvel kezdődjön, a többi betűje kisbetű legyen.
 6. **Akasztófa (szorgalmi).** A program egy szólistából véletlenszerűen választ egy szót, és vonalakkal (`_ _ _ _`) kiírja. A játékos betűket tippel; a jó tipp betűi megjelennek a helyükön, a rossz tippeket a program számolja, és ki is írja. Hat rossz tipp után vége a játéknak. A már tippelt betűt ne számolja újra.
 7. **Palindrom.** Döntsd el egy beírt mondatról, hogy visszafelé olvasva ugyanaz-e, ha a szóközöket és a kis- és nagybetűket nem nézzük (`Indul a görög aludni` → palindrom).
-8. **Caesar-kód.** Kérj be egy szöveget kisbetűkkel, ékezet nélkül, és told el minden betűjét az angol ábécében hárommal (`a` → `d`, `x` → `a`). Ami nem betű, maradjon változatlan. Utána írd ki a visszafejtett szöveget is. (Ötlet: `(char)('a' + (c - 'a' + 3) % 26)`.)
+8. **Kódfejtő.** Ezt az üzenetet a 4.9 feladat programja titkosította, de a kulcs elveszett: `Nförfphfr oríypyrő, f xkvőkü f őkő laéjxhjr bfr.` Írasd ki a szöveget mind a 34 lehetséges kulccsal, minden sor elején a kulccsal, és keresd meg az értelmes sort. (A 4.9 ciklusa köré egy `for` ciklus kell, amely a kulcsokon megy végig.)
 9. **E-mail-cím.** Kérj be egy e-mail-címet, és döntsd el, formailag jó-e: pontosan egy `@` van benne, előtte nem üres, utána van pont, de nem közvetlenül a `@` után és nem a végén, és nincs benne szóköz. Ha rossz, írd ki pirossal az első hibát.
 10. **Keresd meg!** A jegyzet nem tanít meg minden metódust: ami hiányzik, azt a dokumentációban találod meg. Nyisd meg a [String osztály](https://learn.microsoft.com/dotnet/api/system.string) leírását, és keresd meg a metódusok között azt, amelyik egy szöveget **balról** egészít ki adott hosszúságúra egy megadott karakterrel, és a párját, amelyik jobbról. Írd ki velük a sorszámokat 1-től 12-ig három számjegyen (`001`, `002`, …, `012`), utána egy háromtételes árlistát, amelyben a tétel neve után pontok töltik ki a helyet az árig (`kenyér........ 899 Ft`). Megjegyzésben írd a program elejére, mi a két metódus neve, és milyen paramétereket várnak.
 
@@ -10129,7 +10199,7 @@ Dél előtt indult: 22
 
 > **Háttér: honnan jön a „lambda” szó?**
 >
-> A lambda (λ) a görög ábécé egyik betűje. Alonzo Church amerikai matematikus az 1930-as években ezzel a betűvel jelölte a név nélküli függvényt abban a rendszerben, amelyet ma lambdakalkulusnak hívnak. Programozható számítógép akkor még nem volt: Church azt vizsgálta, mit lehet egyáltalán kiszámolni.
+> A lambda (λ) a görög ábécé egyik betűje. Alonzo Church amerikai matematikus az 1930-as években ezzel a betűvel jelölte a név nélküli függvényt abban a rendszerben, amelyet ma lambdakalkulusnak hívnak. Programozható számítógép akkor még nem volt: Church azt vizsgálta, mit lehet egyáltalán kiszámolni. Ugyanerre a kérdésre keresett választ a maga elképzelt gépével a tanítványa, Alan Turing is (4.9 feladat).
 >
 > A jelölést az 1958-ban tervezett Lisp nyelv vette át (ugyanaz a nyelv, amelyhez a szemétgyűjtést kitalálták, 3.5 feladat), onnan pedig sok más nyelv. A C#-ban a betűből nyíl lett, a név megmaradt: a `=>` jel neve lambdaoperátor.
 >
