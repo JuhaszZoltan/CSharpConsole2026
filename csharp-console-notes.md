@@ -91,7 +91,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 |  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
 | VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | lektorálásra&nbsp;vár |
 |  | 28 | Adatszerkezetek | lektorálásra&nbsp;vár |
-| VIII. Vizsga | 29 | Vizsgafelkészítés | átdolgozás&nbsp;alatt |
+| VIII. Vizsga | 29 | Vizsgafelkészítés | lektorálásra&nbsp;vár |
 
 **Rövid út a vizsgáig.** A 29. fejezet vizsgaszintű feladatsorai a 01–06., a 08–09., a 12–14. és a 16–17. fejezet törzsfeladataira építenek. Ha kevés az idő, ezekkel kezdd; a többi fejezet ezt mélyíti el, és a szakma többi részére készít fel.
 
@@ -24894,6 +24894,22 @@ Az arányos idő csak számolás: a 240 percet te osztod be, a KKK részenként 
 
 **A feladatsorokról.** A 29.3–29.5 feladatsor saját, kitalált feladat: a 15 ponthoz és az 55 perchez igazodik, de nem korábbi vizsgafeladat. A valódi feladatok szövege, sorrendje és pontozása ettől eltérhet.
 
+**Hol találod a jegyzetben?** A konzolos feladat lépései jellemzően ugyanazok. Ha valamelyik bizonytalan, ide lapozz vissza:
+
+| A feladat lépése | Eszköz | Hol van? |
+|---|---|---|
+| osztály az adatoknak | tulajdonság, számított tulajdonság, konstruktor, metódus | 8. fejezet; 18–19. fejezet |
+| beolvasás fájlból listába | `StreamReader`, `Split`, `int.Parse` | 9.3 feladat |
+| dátum, időpont, időtartam | `DateTime`, `TimeSpan`, `TimeOnly` | 9.5, 9.8 és 12.1 feladat |
+| darabszám, összeg, átlag, legnagyobb | `Count`, `Sum`, `Average`, `Max`, `MaxBy` | 12. fejezet |
+| „van-e ilyen?”, keresés bekért adattal | `Any`, `FirstOrDefault`, `is null` | 13. fejezet |
+| kiválogatás, rendezés, „az első három” | `Where`, `OrderBy`, `Take`, `Distinct` | 14. fejezet |
+| „…-nként”, „melyikből van a legtöbb?” | `GroupBy`, szótár | 16. fejezet |
+| futó összeg, szomszédos elemek | ciklus indexszel | 17.1 és 17.4 feladat |
+| fájlba írás | `StreamWriter` | 9.6 feladat |
+
+A 18–28. fejezetből a konzolos feladat jellemzően keveset kér: konstruktort, csak olvasható tulajdonságot, metódust (ilyen a 29.4 feladatsor első feladata). A többi a grafikus felületű és a webes alkalmazásokban térül meg.
+
 ---
 
 ## 29.1 Az első tíz perc
@@ -24966,7 +24982,7 @@ class Item             // a saját fájljába kerül: Item.cs
 1. **Ami nem fordul le, az mindent magával ránt.** Egyetlen hibás sor miatt a jó kérdések sem futnak le. A hibás részt tedd megjegyzésbe (`Ctrl+K`, `Ctrl+C`), és írj mellé egy mondatot: mit szerettél volna.
 2. **A kérdések többsége nem függ egymástól.** Ha a 4. nem megy, attól az 5. még mehet.
 3. **Ha a beolvasás nem megy,** vegyél fel kézzel három objektumot a listába, és oldd meg a kérdéseket azokon. Így a lekérdezéseid láthatók és futtathatók.
-4. **Hosszabban is jó.** Ha a LINQ nem jut eszedbe, írj ciklust. Ha a `GroupBy` nem megy, számolj szótárral (16.1 feladat).
+4. **Hosszabban is jó.** Ha a LINQ nem jut eszedbe, írj ciklust. Ha a `GroupBy` nem megy, számolj szótárral (6.7 és 16.1 feladat).
 5. **A kimenet számít.** A sorszám (`5. feladat:`), a kiírt szöveg és a tizedesjegyek száma olcsó pont: ezeken ne veszíts.
 
 **Hibaüzenetből javítás.** Ezek a leggyakoribb üzenetek, és ez szokott mögöttük lenni:
@@ -24977,12 +24993,26 @@ class Item             // a saját fájljába kerül: Item.cs
 | `CS0103: The name '…' does not exist` | elgépelt vagy másik blokkban létrehozott változó |
 | `CS0029: Cannot implicitly convert type 'string' to 'int'` | kimaradt az `int.Parse` |
 | `CS0029: … 'int' to '…'` (saját osztály) | `Min` vagy `Max` a `MinBy`, `MaxBy` helyett: az érték kell, vagy az elem? |
+| `CS0266: Cannot implicitly convert type 'double' to 'int'` | az átlag (`Average`) és a tört osztás eredménye `double`: a változó is az legyen |
 | `CS1061: 'IGrouping<…>' does not contain a definition for '…'` | a csoportnak `Key` tulajdonsága van, nem az elem tulajdonságai |
 | `FormatException` a beolvasáskor | a fejlécet is számnak olvasod; rossz elválasztó vagy tizedesjel; üres mező |
 | `IndexOutOfRangeException` a beolvasáskor | rossz elválasztó, üres sor a fájl végén, vagy eggyel nagyobb index |
 | `FileNotFoundException`, `DirectoryNotFoundException` | a fájl nincs a projekt `data` mappájában, vagy hibás az útvonal |
+| `InvalidOperationException: Sequence contains no elements` | `First`, `Max`, `Min` vagy `Average` üres sorozaton: a szűrés után nem maradt elem (12.4 feladat) |
+| `NullReferenceException` | a `FirstOrDefault` nem talált semmit, és az eredményét vizsgálat nélkül használod (13.4 feladat) |
 
 A kapott program (a fejezet végén) pont erről szól: egy félbemaradt, le nem forduló megoldást kell tíz perc alatt működővé tenned.
+
+**Ellenőrzőlista a beadás előtt:**
+
+- [ ] A program **lefordul**, és hiba nélkül végigfut.
+- [ ] A projekt, az osztály és a kimeneti fájl neve **betűre** az, amit a feladat kér.
+- [ ] Minden kiírás előtt ott a feladat sorszáma.
+- [ ] A darabszámok, összegek, tizedesjegyek egyeznek a mintával.
+- [ ] A bekérős feladatot létező **és** nem létező adattal is kipróbáltam.
+- [ ] A kimeneti fájlt megnyitottam, és megnéztem.
+- [ ] A nem működő részek megjegyzésben vannak, egy mondat magyarázattal.
+- [ ] A **teljes** projektmappát adom be, nem csak a `Program.cs` fájlt.
 
 ---
 
@@ -25060,8 +25090,6 @@ A `monthly-balance.txt` tartalma:
 | A darabszámok összege a 7. feladatban | 38 + 28 + 4 + 22 = 92 |
 
 ---
-
-<!-- pdf-page-break -->
 
 ## 29.4 Feladatsor: Délelőtt a rádióban
 
@@ -25224,17 +25252,6 @@ Nádas: csuszka, erdei pinty, kék cinege, széncinege, tengelic, vörösbegy, z
 
 ---
 
-## Ellenőrzőlista a beadás előtt
-
-- [ ] A program **lefordul**, és hiba nélkül végigfut.
-- [ ] A projekt, az osztály és a kimeneti fájl neve **betűre** az, amit a feladat kér.
-- [ ] Minden kiírás előtt ott a feladat sorszáma.
-- [ ] A darabszámok, összegek, tizedesjegyek egyeznek a mintával.
-- [ ] A bekérős feladatot létező **és** nem létező adattal is kipróbáltam.
-- [ ] A kimeneti fájlt megnyitottam, és megnéztem.
-- [ ] A nem működő részek megjegyzésben vannak, egy mondat magyarázattal.
-- [ ] A **teljes** projektmappát adom be, nem csak a `Program.cs` fájlt.
-
 ## Kapott program: félbemaradt megoldás
 
 A `ch29-unfinished.cs` fájl a jegyzet `given-programs` mappájában van, a `used-cars.csv` (14.7 feladat) kell hozzá. Ez egy félbemaradt vizsgamegoldás. **Nem fordul le.** Állíts be tíz percet, és tedd működővé.
@@ -25271,7 +25288,11 @@ foreach (var g in cars.GroupBy(c => c.Fuel).OrderByDescending(g => g.Count()))
 {
     Console.WriteLine($"    {g.Fuel}: {g.Count()} db");
 }
+```
 
+Az osztály a rövidség kedvéért ugyanennek a fájlnak a végén áll:
+
+```csharp
 class UsedCar
 {
     public string Brand { get; set; }
