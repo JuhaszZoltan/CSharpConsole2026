@@ -23766,7 +23766,7 @@ A két cím cián, a „rendben” zöld, a hibaüzenet piros.
 > | `Peek()` | visszaadja a legfelső elemet, de bent hagyja | `InvalidOperationException` |
 > | `Count` | az elemek száma | 0 |
 >
-> - **Létrehozás:** `new()`. A vermet nem lehet a lista `[]` jelölésével létrehozni.
+> - **Létrehozás:** `new()`. Az üres `[]` is lefordul, elemeket viszont nem lehet így megadni: a `Stack<int> s = [1, 2];` fordítási hiba (`CS1061`), mert a veremnek nincs `Add` metódusa. A jegyzet a vermet, a sort és a láncolt listát `new()` kifejezéssel hozza létre.
 > - **Üres veremből nem lehet kivenni.** A `Pop` és a `Peek` előtt kérdezz rá: `if (history.Count > 0)`.
 > - **A veremnek nincs indexe:** a `history[0]` fordítási hiba (`CS0021`). A `foreach` bejárja, felülről lefelé, és közben semmit nem vesz ki.
 > - **Mindhárom művelet gyors,** akárhány elem van a veremben: O(1) (27.1). Kivétel az a ritka `Push`, amelynél a verem belső tömbje megtelik, és nagyobbat kell foglalni (a 28.3 feladat megmutatja, hogyan).
@@ -24223,7 +24223,7 @@ A két cím cián, az összegző sor sárga.
 - Írd ki, melyik a legteltebb vödör, és hány üres vödör van. Próbáld ki 7, 10, 13 és 16 vödörrel.
 - `Remove(string name)`: törlés a halmazból. Melyik vödörből?
 - Készíts a halmazból szótárt: a vödrökben név–telefonszám párok álljanak (rekord vagy tuple), és legyen `Get(string name)` metódusa.
-- Jobb hasítófüggvény: a betűk helye is számítson, hogy az `Anna` és a `Nana` kódja különbözzön (például `sum = sum * 31 + c;`). Hogyan változik a 20 összehasonlítás?
+- Jobb hasítófüggvény: a betűk helye is számítson, hogy az `Anna` és a `Nana` kódja különbözzön (például `sum = sum * 31 + c;`). Tíz vödörrel a 20 összehasonlítás nem változik: minden név ugyanabba a vödörbe kerül, mint eddig. Miért? (Mennyi a 31 tízes maradéka?) Próbáld ki 13 vödörrel: ott 18 helyett 15 összehasonlítás kell. Hosszú névnél a szorzás túlcsordul, és a kód negatív lesz (próbáld ki a `Zsuzsanna` névvel): a vödör sorszáma ezért `Math.Abs(Hash(name) % buckets.Length)` legyen.
 
 > **Háttér: vagdalt adat**
 >
@@ -24336,7 +24336,7 @@ Egymillió véletlen szám:
 4. `HeightOf(TreeNode node)`: rekurzív. Az üres fa magassága 0; egyébként 1 és a két részfa közül a magasabbik magassága.
 5. `WriteInOrderFrom(TreeNode node)`: a doboz szerint. `WriteSidewaysFrom(TreeNode node, int depth)`: ugyanez fordított sorrendben (jobb részfa, csomópont, bal részfa), a mélységgel arányos behúzással: így lesz a kimenet a fa elfordított képe.
 6. A három rekurzív metódus privát. A nyilvános `Height()`, `WriteInOrder()` és `WriteSideways()` csak elindítja a párját a gyökérrel.
-7. A főprogram a tíz számmal felépíti a fát, kiírja, keres benne; utána ugyanazt a tíz számot rendezve szúrja be egy másik fába (`numbers.Order()`); végül egymillió véletlen számmal mér (`new Random(28)`).
+7. A főprogram a tíz számmal felépíti a fát, kiírja, keres benne; utána ugyanazt a tíz számot rendezve szúrja be egy másik fába (`numbers.Order()`); végül egymillió véletlen számmal mér. A véletlent a `Random random = new(28);` adja, a számokat a határ nélküli `random.Next()`: más maggal vagy határral más eredményt kapsz.
 
 > **Kapaszkodó: magasság és beszúrás**
 >
@@ -24544,7 +24544,7 @@ Ellenőrzés: találatok: 198, 198, 198, 198; az összegek egyeznek: True; a leg
 
 **Működés:**
 
-1. Két konstans: `Count` (100 000 elem) és `Repeat` (2 000 ismétlés). A számok a 0, 10, 20, … sorozat összekeverve (`random.Shuffle`, 27.1), a keresett értékek véletlen számok 0 és `Count * 10` között: nagyjából minden tizedik szerepel a sorozatban.
+1. Két konstans: `Count` (100 000 elem) és `Repeat` (2 000 ismétlés). A számok a 0, 10, 20, … sorozat összekeverve (`random.Shuffle`, 27.1), a keresett értékek véletlen számok 0 és `Count * 10` között (`random.Next(Count * 10)`): nagyjából minden tizedik szerepel a sorozatban. A véletlent itt is a `Random random = new(28);` adja; a minta találatszámai ezzel a maggal jönnek ki.
 2. Egy mérés mindig ugyanaz a három lépés: `watch.Restart();`, a művelet ciklusban, utána az idő kiolvasása: `watch.Elapsed.TotalMilliseconds` (27.1). A sorszám szerinti elérés `Step` lépésközzel halad végig a sorozaton (`Count / Repeat`).
 3. Egy táblázatsor négy mérés eredménye. A sort a `WriteRow` metódus írja ki; ha egy szerkezetnek nincs ilyen művelete, a helyére negatív szám kerül, ebből a `Cell` metódus gondolatjelet készít.
 4. A keresésnél mind a négy szerkezet megszámolja a találatait; a négy számnak egyeznie kell, ezt az utolsó sor mutatja meg.
