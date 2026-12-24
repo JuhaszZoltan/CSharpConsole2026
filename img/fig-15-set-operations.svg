@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 172" width="680" height="172" role="img" aria-label="Négy halmazművelet két körrel: a metszet a közös rész, a két különbség a csak az egyik körbe eső rész, az unió a két kör együtt.">
+  <defs>
+    <style>
+      .sans { font-family: "Inter Display", Inter, "Segoe UI", Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+      .title { font-size: 13px; font-weight: 700; fill: #14506b; text-anchor: middle; }
+      .note { font-size: 11px; fill: #5d6878; text-anchor: middle; }
+      .code { font-size: 12px; fill: #1b2330; text-anchor: middle; }
+      .set { font-size: 13px; fill: #1b2330; text-anchor: middle; }
+      .op { font-size: 13px; fill: #5d6878; text-anchor: middle; }
+      .eq { font-size: 22px; fill: #5d6878; text-anchor: middle; }
+    </style>
+  </defs>
+  <text class="sans title" x="85" y="18">metszet</text>
+  <clipPath id="clip1"><circle cx="62.0" cy="78" r="44"/></clipPath>
+  <circle cx="62.0" cy="78" r="44" fill="#ffffff"/>
+  <circle cx="108.0" cy="78" r="44" fill="#ffffff"/>
+  <circle cx="108.0" cy="78" r="44" fill="#a9cfdc" clip-path="url(#clip1)"/>
+  <circle cx="62.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <circle cx="108.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono set" x="42.2" y="82">a</text>
+  <text class="mono set" x="127.8" y="82">b</text>
+  <text class="mono code" x="85" y="146">a.Intersect(b)</text>
+  <text class="sans note" x="85" y="163">mindkettőben benne van</text>
+  <text class="sans title" x="255" y="18">különbség</text>
+  <clipPath id="clip2"><circle cx="232.0" cy="78" r="44"/></clipPath>
+  <circle cx="232.0" cy="78" r="44" fill="#a9cfdc"/>
+  <circle cx="278.0" cy="78" r="44" fill="#ffffff"/>
+  <circle cx="278.0" cy="78" r="44" fill="#ffffff" clip-path="url(#clip2)"/>
+  <circle cx="232.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <circle cx="278.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono set" x="212.2" y="82">a</text>
+  <text class="mono set" x="297.8" y="82">b</text>
+  <text class="mono code" x="255" y="146">a.Except(b)</text>
+  <text class="sans note" x="255" y="163">csak az elsőben</text>
+  <text class="sans title" x="425" y="18">különbség</text>
+  <clipPath id="clip3"><circle cx="402.0" cy="78" r="44"/></clipPath>
+  <circle cx="402.0" cy="78" r="44" fill="#ffffff"/>
+  <circle cx="448.0" cy="78" r="44" fill="#a9cfdc"/>
+  <circle cx="448.0" cy="78" r="44" fill="#ffffff" clip-path="url(#clip3)"/>
+  <circle cx="402.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <circle cx="448.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono set" x="382.2" y="82">a</text>
+  <text class="mono set" x="467.8" y="82">b</text>
+  <text class="mono code" x="425" y="146">b.Except(a)</text>
+  <text class="sans note" x="425" y="163">csak a másodikban</text>
+  <text class="sans title" x="595" y="18">unió</text>
+  <clipPath id="clip4"><circle cx="572.0" cy="78" r="44"/></clipPath>
+  <circle cx="572.0" cy="78" r="44" fill="#a9cfdc"/>
+  <circle cx="618.0" cy="78" r="44" fill="#a9cfdc"/>
+  <circle cx="618.0" cy="78" r="44" fill="#a9cfdc" clip-path="url(#clip4)"/>
+  <circle cx="572.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <circle cx="618.0" cy="78" r="44" fill="none" stroke="#5d6878" stroke-width="1"/>
+  <text class="mono set" x="552.2" y="82">a</text>
+  <text class="mono set" x="637.8" y="82">b</text>
+  <text class="mono code" x="595" y="146">a.Union(b)</text>
+  <text class="sans note" x="595" y="163">legalább az egyikben</text>
+</svg>

@@ -18,6 +18,7 @@ A fejezetvégi „Kapott program” feladatok kiinduló programjai. Készíts ú
 | `ch12-station.cs` | 12 – a pályaudvar adatai ciklussal | `trains.csv` | `Train` |
 | `ch13-train-info.cs` | 13 – járatinformáció | `trains.csv` | `Train` |
 | `ch14-top-list.cs` | 14 – a Nagyszínpad toplistája | `concerts.csv` | `Concert` |
+| `ch15-attendance.cs` | 15 – jelenléti ív | – | – |
 | `ch16-stage-audience.cs` | 16 – nézőszámok színpadonként | `concerts.csv` | `Concert` |
 | `ch17-contest-report.cs` | 17 – versenyjegyzőkönyv | `coding-contest.csv` | `Contestant` |
 | `ch20-parking-garage.cs` | 20 – parkolóház | – | `ParkingGarage` (a fájl végén) |

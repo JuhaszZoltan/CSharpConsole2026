@@ -1,4 +1,4 @@
-# Adatgenerátor a jegyzet 10., 11., 17., 25. és 29. fejezetéhez. Rögzített seed, kitalált adatok.
+# Adatgenerátor a jegyzet 10., 11., 15., 17., 25. és 29. fejezetéhez. Rögzített seed, kitalált adatok.
 # Futtatás a jegyzet gyökeréből: python tools/gen_data_2.py
 import random, datetime
 SEED = 20261223
@@ -211,3 +211,23 @@ Q = [('Melyik évben volt a mohácsi csata?', 1526, 1, 'történelem'), ('Hány 
      ('Melyik a legkisebb háromjegyű prímszám?', 101, 3, 'matematika'), ('Melyik évben foglalták vissza Budát a töröktől?', 1686, 3, 'történelem'), ('Mi az oldal nem található hiba HTTP-kódja?', 404, 1, 'informatika'),
      ('Mennyi 12 négyzete?', 144, 1, 'matematika'), ('Hány méter magas a Mount Everest, egészre kerekítve?', 8849, 3, 'földrajz'), ('Hány különböző értéke lehet egy bájtnak?', 256, 2, 'informatika')]
 write('quiz-questions.txt', [x for q, a, p, t in Q for x in (q, f'{a} {p} {t}')])
+
+# ---------- 15.5 inventory-spring.csv, inventory-autumn.csv (ugyanaz a leltár két időpontban; az őszi más sorrendben) ----------
+INV = [('E-1001', 'laptop', 'Informatika 1', 'jó'), ('E-1002', 'laptop', 'Informatika 1', 'jó'), ('E-1003', 'laptop', 'Informatika 1', 'javítandó'),
+       ('E-1004', 'laptop', 'Informatika 2', 'jó'), ('E-1005', 'laptop', 'Informatika 2', 'jó'), ('E-1006', 'projektor', 'Informatika 1', 'jó'),
+       ('E-1007', 'projektor', 'Informatika 2', 'javítandó'), ('E-1008', 'projektor', 'Díszterem', 'jó'), ('E-1009', 'nyomtató', 'Tanári', 'jó'),
+       ('E-1010', 'nyomtató', 'Könyvtár', 'javítandó'), ('E-1011', 'mikroszkóp', 'Fizika szertár', 'jó'), ('E-1012', 'mikroszkóp', 'Fizika szertár', 'jó'),
+       ('E-1013', 'dokumentumkamera', 'Fizika szertár', 'jó'), ('E-1014', 'hangfal', 'Díszterem', 'jó'), ('E-1015', 'hangfal', 'Díszterem', 'jó'),
+       ('E-1016', 'keverőpult', 'Díszterem', 'jó'), ('E-1017', 'mikrofon', 'Díszterem', 'javítandó'), ('E-1018', 'táblagép', 'Könyvtár', 'jó'),
+       ('E-1019', 'táblagép', 'Könyvtár', 'jó'), ('E-1020', 'táblagép', 'Könyvtár', 'jó'), ('E-1021', 'írásvetítő', 'Raktár', 'selejt'),
+       ('E-1022', 'monitor', 'Raktár', 'jó'), ('E-1023', 'monitor', 'Raktár', 'selejt'), ('E-1024', '3D nyomtató', 'Informatika 2', 'jó')]
+GONE = {'E-1010', 'E-1021', 'E-1023'}                                   # ősszel már nincs meg
+CHANGED = {'E-1003': ('Informatika 1', 'jó'), 'E-1007': ('Informatika 2', 'selejt'), 'E-1012': ('Fizika szertár', 'javítandó'),
+           'E-1016': ('Stúdió', 'jó'), 'E-1017': ('Stúdió', 'jó'), 'E-1018': ('Fizika szertár', 'jó'), 'E-1022': ('Informatika 1', 'jó')}
+NEW = [('E-1025', 'laptop', 'Informatika 1', 'jó'), ('E-1026', 'laptop', 'Informatika 2', 'jó'), ('E-1027', 'mikrofon', 'Stúdió', 'jó'),
+       ('E-1028', 'kamera', 'Stúdió', 'jó')]
+autumn = [(i, n) + CHANGED.get(i, (r, c)) for i, n, r, c in INV if i not in GONE] + NEW
+autumn.sort(key=lambda x: (x[2], x[0]))                                 # terem, azon belül leltári szám szerint
+HEAD = 'Leltari_szam,Megnevezes,Terem,Allapot'
+write('inventory-spring.csv', [HEAD] + [','.join(x) for x in INV])
+write('inventory-autumn.csv', [HEAD] + [','.join(x) for x in autumn])

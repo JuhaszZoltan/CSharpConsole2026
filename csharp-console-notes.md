@@ -77,7 +77,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | lektorálásra&nbsp;vár |
 |  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | lektorálásra&nbsp;vár |
 |  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | lektorálásra&nbsp;vár |
-|  | 15 | Több sorozatból egy: halmazműveletek | készül |
+|  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
 |  | 16 | Sorozatból csoportok: csoportosítás és szótár | átdolgozás&nbsp;alatt |
 |  | 17 | Vizsgaszintű feladatsorok | átdolgozás&nbsp;alatt |
 | V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | átdolgozás&nbsp;alatt |
@@ -12277,105 +12277,711 @@ Az 1–6. feladat a `concerts.csv`, a 7–9. a korábbi fejezetek fájljaival do
 
 | | |
 |---|---|
-| **Témakör** | két sorozatból egy: metszet (`Intersect`), unió (`Union`), különbség (`Except`), összefűzés (`Concat`); szimmetrikus különbség; ismétlődések kiszűrése (`Distinct`); kulcs szerinti változatok objektumokon (`DistinctBy`, `ExceptBy`, `IntersectBy`, `UnionBy`); párosítás (`Zip`) |
-| **Előfeltétel** | 14. fejezet: `Where`, `Select`, `OrderBy`, `Distinct`; 11. fejezet: egyenlőség, rekord; 7.2 feladat: metszet, unió és különbség ciklussal |
+| **Témakör** | két sorozatból egy: metszet (`Intersect`), különbség (`Except`), unió (`Union`); szimmetrikus különbség; a halmaz mint típus (`HashSet<T>`); halmazműveletek objektumokon: kulcs szerint (`DistinctBy`, `ExceptBy`, `IntersectBy`, `UnionBy`) és rekorddal; összefűzés (`Concat`), párosítás (`Zip`) |
+| **Előfeltétel** | 14. fejezet: `Where`, `Select`, `Distinct`, `OrderBy`, `ToList`; 11. fejezet: egyenlőség (11.2), rekord (11.3); 7.2 feladat: metszet, unió és különbség ciklussal; 5.4 feladat: tuple |
+| **Törzsfeladatok** | 15.1, 15.2, 15.3, 15.5 |
+| **Becsült idő** | kb. 8 tanóra |
 
-A 7.2 feladatban két névsor közös elemeit, összes elemét és különbségét ciklussal állítottad elő. A LINQ ezekre kész metódust ad: mindegyik **két sorozatból készít egy harmadikat**. A fejezet a 14. fejezet `concerts.csv` fájljával és `Concert` osztályával dolgozik.
+Az előző három fejezetben minden lekérdezés **egy** sorozatból indult. Most kettőből: „kik szerepelnek mindkét névsorban?”, „ki hiányzik az egyikből?”, „mi változott a tavaszi állapothoz képest?”. Két lista összevetése a hétköznapi programozás egyik leggyakoribb feladata. Ilyenkor a sorozatot **halmaznak** tekinted: csak az számít, mi van benne, az nem, hogy hányadik helyen áll és hányszor szerepel.
 
-<!-- revízió: készül -->
-*Új fejezet, a revízió során készül el; az első feladata a régi helyéről került ide.*
+A 7.2 feladatban ugyanezt ciklussal oldottad meg: három saját metódust írtál a metszetre, az unióra és a különbségre. A LINQ mindháromra kész metódust ad, és mindegyik **két sorozatból készít egy harmadikat**.
+
+A 15.1–15.4 feladat a 14. fejezet `concerts.csv` fájljával és `Concert` osztályával dolgozik, a 15.5 feladat két új fájllal.
+
+**Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [LINQ halmazműveletek, összefűzés, szeletelés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-halmaz-muveletek-osszefuzes-szeleteles/).
 
 ---
 
 ## 15.1 Ki lép fel többször?
 
-**Cél:** kitekintés. A szervezők tudni szeretnék, mely előadók lépnek fel pénteken és szombaton is, kik csak pénteken, és kik mindhárom napon. Ehhez két névsort kell összehasonlítani: ezek **halmazműveletek**.
+**Cél:** a szervezők tudni szeretnék, mely előadók lépnek fel pénteken és szombaton is, kik csak pénteken, hányan lépnek fel a két nap valamelyikén, és kik állnak színpadra mindhárom napon. Mindegyik kérdés két névsort vet össze.
 
 **Minta kimenet:**
 
 ```text
-Pénteken és szombaton is fellép: Árnyékbokszoló, Hajnali Járat, Holdvilág Kvartett, Los Girasoles, Mákvirág, Ötödik Évszak, Szélkakas
-Csak pénteken, szombaton nem: Búzavirág Banda, Cserebogár, Kék Bolygó, Kontraszt, Piccola Luna, Static Garden, Tengerszem, Villanyfény
-Pénteken vagy szombaton fellépők száma: 23
+Pénteken és szombaton is fellép (7):
+  Árnyékbokszoló, Hajnali Járat, Holdvilág Kvartett, Los Girasoles, Mákvirág, Ötödik Évszak, Szélkakas
+Pénteken igen, szombaton nem (8):
+  Búzavirág Banda, Cserebogár, Kék Bolygó, Kontraszt, Piccola Luna, Static Garden, Tengerszem, Villanyfény
+Pénteken vagy szombaton fellép: 23 előadó
+Ellenőrzés: 15 + 15 − 7 = 23
 Mindhárom napon fellép: Los Girasoles, Mákvirág
 Csak vasárnap lép fel: Parázs, Velvet Harbour, Zápor
 ```
 
-> **Új elem: halmazműveletek**
+> **Új elem: metszet, különbség, unió (`Intersect`, `Except`, `Union`)**
 >
-> Két sorozat összehasonlítására négy metódus való. Mindegyik két sorozatból készít egy harmadikat:
+> <!-- pdf-breakable -->
 >
-> | Metódus | Mit ad? | Halmazművelet |
+> ![Négy kis ábra két-két körrel. Metszet: a két kör közös része. Különbség: az egyik kör a közös rész nélkül, kétféle irányban. Unió: a két kör együtt.](img/fig-15-set-operations.svg)
+>
+> | Metódus | Mit ad? | A 7.2 feladatban |
 > |---|---|---|
-> | `a.Intersect(b)` | ami mindkettőben benne van | metszet |
-> | `a.Except(b)` | ami `a`-ban benne van, de `b`-ben nincs | különbség |
-> | `a.Union(b)` | ami legalább az egyikben benne van, minden érték egyszer | unió |
-> | `a.Concat(b)` | a két sorozat egymás után fűzve, ismétlődésekkel | (nem halmazművelet) |
+> | `a.Intersect(b)` | ami mindkét sorozatban benne van | `Intersection` |
+> | `a.Except(b)` | ami `a`-ban benne van, de `b`-ben nincs | `Difference` |
+> | `a.Union(b)` | ami legalább az egyikben benne van | `Union` |
 >
 > ```csharp
 > var friday = concerts.Where(c => c.Day == new DateTime(2026, 7, 17)).Select(c => c.Performer);
 > var saturday = concerts.Where(c => c.Day == new DateTime(2026, 7, 18)).Select(c => c.Performer);
-> var both = friday.Intersect(saturday);
+> var both = friday.Intersect(saturday);          // mindkét napon
+> var onlyFriday = friday.Except(saturday);       // pénteken igen, szombaton nem
+> var any = friday.Union(saturday);               // legalább az egyik napon
 > ```
 >
-> Egyszerű értékek (szövegek, számok) sorozatán működnek jól, ezért előttük `Select` áll. Ritkábban van rájuk szükség, mint a fejezet többi metódusára; elég, ha tudod, hogy léteznek, és mire valók.
+> - Mindhárom **új sorozatot** ad, a két eredeti nem változik. Az eredmény ugyanolyan lekérdezés, mint a `Where` eredménye: megszámolható, rendezhető, és újabb halmazművelet is követheti (`friday.Intersect(saturday).Intersect(sunday)`).
+> - Az eredményben **minden érték egyszer** szerepel, akkor is, ha az eredeti sorozatokban többször állt. Ettől halmazművelet: a halmazban egy elem vagy benne van, vagy nincs; „kétszer benne lenni” nem lehet.
+> - A különbségnél **számít a sorrend**: a `friday.Except(saturday)` a csak pénteken, a `saturday.Except(friday)` a csak szombaton fellépőket adja. A metszetnél és az uniónál a két sorozat felcserélhető, legfeljebb az elemek sorrendje lesz más.
+> - Az elemek az első sorozat sorrendjében következnek, az uniónál utánuk a második sorozat új elemei. Ha névsor kell, a végére `Order()` kerül.
+> - Az összehasonlítás **egyszerű értékeken** (szöveg, szám) működik úgy, ahogy várod: ezért áll a két lekérdezés végén `Select`. Hogy teljes `Concert` objektumokkal mi történik, az a 15.3 feladat témája.
+> - Ellenőrzés, ahogy a 7.2 feladatban: az unió elemszáma a két névsor elemszámának összege, mínusz a metszet elemszáma.
 >
 > Bővebben: [halmazműveletek](https://learn.microsoft.com/dotnet/csharp/linq/standard-query-operators/set-operations), [LINQ halmazműveletek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-halmaz-muveletek-osszefuzes-szeleteles/)
 
 **Működés:**
 
-1. Új projekt, a szokásos kezdéssel.
-2. Készítsd el a három nap előadóinak névsorát (három lekérdezés).
-3. Írd ki a minta öt sorát; a neveket ábécérendben, vesszővel elválasztva.
+1. Új projekt, a szokásos kezdéssel: a `Concert` osztály és a beolvasás a 14. fejezetből.
+2. Készítsd el a három nap előadóinak névsorát: három lekérdezés, mindegyik végén `Select(c => c.Performer)`.
+3. A péntek és a szombat metszetét, különbségét és unióját tedd egy-egy változóba (`both`, `onlyFriday`, `any`): a létszámukat és az elemeiket is kiírod.
+4. A neveket névsorban, vesszővel elválasztva írd ki (`string.Join`, 3.3 feladat). A hosszú névsor a címsor alá, külön sorba kerüljön.
+5. Az ellenőrző sor a két névsor és a metszet létszámából számolja ki az unió létszámát.
+6. A mindhárom napon fellépőkhöz két metszet kell egymás után, a csak vasárnap fellépőkhöz két különbség.
 
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| Pénteken és szombaton is | 7 előadó |
-| Pénteken vagy szombaton (`Union`) | 23 előadó; `Concat` hívással 30 név, mert a 7 közös kétszer szerepel |
+| Pénteken és szombaton is | 7 előadó, névsorban az első az Árnyékbokszoló |
+| Pénteken igen, szombaton nem | 8 előadó |
+| Felcseréled: `saturday.Except(friday)` | szintén 8 előadó, de mások: DJ Tücsök, Éjjeli Őrjárat, Kaltwasser, Mare Blu, Neon Liget, Northern Lanterns, Öreg Híd, Rozsda |
+| Az unió és az ellenőrző sor | 23 előadó; `15 + 15 − 7 = 23` |
 | Mindhárom napon | Los Girasoles, Mákvirág |
 | Csak vasárnap | Parázs, Velvet Harbour, Zápor |
+| A csak vasárnap fellépőket így számolod: `sunday.Except(friday.Union(saturday))` | ugyanaz a három név: „se pénteken, se szombaton” annyi, mint „a kettő uniójában nincs benne” |
+| A metszet kiírásából elhagyod az `Order()` hívást | ugyanaz a 7 név a fájl sorrendjében: az első a Holdvilág Kvartett |
 
 **Továbbfejlesztési lehetőségek:**
 
-- Mely műfajok szólaltak meg a Nagyszínpadon, de az Akusztik sátorban nem?
-- Van-e olyan előadó, aki mindhárom színpadon fellépett?
+- Mely műfajok szólalnak meg a Nagyszínpadon, de az Akusztik sátorban nem? (Három ilyen van.)
+- Van-e olyan előadó, aki mindhárom színpadon fellép? Ha nincs, a program ezt írja ki (`Any`, 13.1).
+- Kérj be egy előadót, és írd ki, mely napokon lép fel; ha egyiken sem, azt.
+
+> **Háttér: körök, amelyekkel gondolkodni lehet**
+>
+> A doboz ábráin két egymást metsző kör látható: ez a **Venn-diagram**. John Venn angol logikus vezette be 1880-ban. Minden halmaznak egy kör felel meg, és a körök úgy metszik egymást, hogy **minden lehetséges eset** külön tartományt kapjon. Két körnél négy tartomány van: csak az egyik, csak a másik, mindkettő, és egyik sem (ez a körökön kívüli rész).
+>
+> Venn nem a semmiből indult: Leonhard Euler svájci matematikus már 1768-ban körökkel magyarázta a logikai következtetéseket, és Venn a saját ábráit még „Euler-köröknek” nevezte.
+>
+> Ha egy halmazos feladatban elakadsz, rajzold le a köröket, satírozd be, ami kell, és csak utána írd le a metódusokat. Három halmazhoz három kör és nyolc tartomány tartozik.
 
 ---
 
 ## 15.2 Vagy az egyik, vagy a másik
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** két színpad műsorát hasonlítod össze. Mely műfajok szólnak a Nagyszínpad és az Akusztik sátor közül **pontosan az egyiken**? Hány előadó lép fel a Nagyszínpad és a Tóparti színpad közül pontosan az egyiken? Ez a **szimmetrikus különbség**. Kész LINQ-metódus nincs rá: a meglévő háromból kell összerakni, és ez kétféleképpen is megtehető.
+
+**Minta kimenet:**
+
+```text
+Műfajok
+  Nagyszínpad: elektronikus, hiphop, pop, rock
+  Akusztik sátor: jazz, népzene, pop
+  Mindkét színpadon: pop
+  Csak az egyiken: elektronikus, hiphop, jazz, népzene, rock
+
+Előadók
+  Nagyszínpad: 11, Tóparti színpad: 14, mindkettőn: 5
+  Csak a Nagyszínpadon: 6, csak a Tóparti színpadon: 9
+  Pontosan az egyiken: 15 (a másik képlettel is 15)
+  Névsorban az első három: DJ Tücsök, Éjjeli Őrjárat, Kaltwasser
+  Ellenőrzés: 11 + 14 − 2 · 5 = 15
+  Halmazzal (HashSet): 15
+```
+
+> **Új elem: szimmetrikus különbség**
+>
+> <!-- pdf-breakable -->
+>
+> ![Két sor, mindkettőben három kis ábra. Felül: az egyik különbség és a másik különbség együtt. Alul: az unió a metszet nélkül. Mindkét sor eredménye ugyanaz: a két kör a közös rész nélkül.](img/fig-15-symmetric-difference.svg)
+>
+> ```csharp
+> var onlyOne = a.Except(b).Union(b.Except(a));            // a két különbség együtt
+> var onlyOneAgain = a.Union(b).Except(a.Intersect(b));    // az unió a metszet nélkül
+> ```
+>
+> - A szimmetrikus különbség azokat az elemeket adja, amelyek a két sorozat közül **pontosan az egyikben** szerepelnek: vagy az egyikben, vagy a másikban, de nem mindkettőben.
+> - A két képlet ugyanazt a sorozatot adja; az ábra két sora mutatja, miért. Azt használd, amelyiket könnyebben elolvasod.
+> - Azért **szimmetrikus**, mert a két sorozat felcserélhető: `a` és `b` cseréje után ugyanazok az elemek maradnak. Az `Except` önmagában nem ilyen.
+> - Az elemszáma az unió elemszáma mínusz a metszeté. Másképp: a két sorozat elemszámának összege mínusz a metszet elemszámának **kétszerese**, mert a közös elemek mindkét sorozatból kiesnek.
+> - Ha elemszámokkal számolsz, a névsorokban ne legyen ismétlődés. Egy előadó ugyanazon a színpadon kétszer is felléphet, ezért áll a `Select` után `Distinct`.
+
+> **Jó tudni: a halmaz mint típus (`HashSet<T>`)**
+>
+> A lista sorszámozott, és ugyanaz az érték többször is szerepelhet benne. A **halmaz** (`HashSet<T>`) olyan gyűjtemény, amelyben minden érték legfeljebb egyszer szerepel, és nincs sorszámozás (nincs `[0]`).
+>
+> ```csharp
+> HashSet<string> genres = ["rock", "pop"];
+> bool added = genres.Add("jazz");                  // True: bekerült
+> added = genres.Add("pop");                        // False: már benne volt, a halmaz nem változik
+> Console.WriteLine(genres.Count);                  // 3
+>
+> HashSet<string> mainSet = mainActs.ToHashSet();   // lekérdezésből halmaz
+> mainSet.SymmetricExceptWith(lakeActs);            // a mainSet tartalma megváltozik
+> ```
+>
+> - Az `Add` logikai értéket ad vissza: bekerült-e az elem. A „hozzáadás, ha még nincs benne” így egyetlen hívás.
+> - A halmaznak saját halmazműveletei vannak: `UnionWith`, `IntersectWith`, `ExceptWith`, `SymmetricExceptWith`. A szimmetrikus különbségre itt van kész metódus.
+> - A nagy különbség a LINQ-hoz képest: ezek a metódusok **nem adnak vissza semmit**, hanem azt a halmazt módosítják, amelyiken meghívod őket. A LINQ metódusai új sorozatot adnak, az eredetihez nem nyúlnak.
+> - A `ToHashSet()` ugyanúgy „lefényképezi” a lekérdezés eredményét, mint a `ToList()` (14.6), csak halmazba.
+> - A halmazban a `Contains` nagy adatmennyiségnél is gyors. Hogy miért, azt a 28. fejezet mutatja meg.
+>
+> Bővebben: [HashSet&lt;T&gt;](https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1)
+
+**Működés:**
+
+1. Új projekt, a szokásos kezdéssel.
+2. Készítsd el a Nagyszínpad és az Akusztik sátor műfajainak sorozatát (`Where`, `Select`, `Distinct`). Írd ki mindkettőt, a közös műfajokat, végül a csak az egyiken megszólalókat; az utóbbihoz az első képletet használd.
+3. Készítsd el ugyanígy a Nagyszínpad és a Tóparti színpad előadóinak névsorát, a végén `Distinct` hívással.
+4. Tedd külön változóba a metszetet és a két különbséget. Ezekből rakd össze a szimmetrikus különbséget mindkét képlettel, és írd ki mindkettő elemszámát.
+5. Írd ki névsorban az első három nevet (`Order`, `Take`).
+6. Az ellenőrző sor a létszámokból számol: a két névsor létszámának összege mínusz a közös létszám kétszerese.
+7. Végül ugyanez halmazzal: a két névsorból `ToHashSet`, az egyiken `SymmetricExceptWith`, és a halmaz `Count` tulajdonsága.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Műfajok csak az egyik színpadon | öt műfaj; a pop hiányzik, mert az mindkettőn szól |
+| Előadók pontosan az egyik színpadon | 15, mindkét képlettel |
+| Az ellenőrző sor | `11 + 14 − 2 · 5 = 15` |
+| A `mainSet.Count` értéke a `SymmetricExceptWith` előtt és után | előtte 11, utána 15: a hívás magát a halmazt alakította át |
+| Az első képletben felcseréled a két színpadot | ugyanaz a 15 előadó; névsorba rendezve ugyanaz a lista |
+| Az előadók névsorából elhagyod a `Distinct` hívást | `Nagyszínpad: 15`, az ellenőrző sor `15 + 15 − 2 · 5 = 20`, pedig a helyes érték 15: létszámokkal csak ismétlődés nélküli névsoron lehet számolni |
+| Egy sorozat szimmetrikus különbsége önmagával | üres sorozat |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd meg a szimmetrikus különbséget harmadik módon is, egyetlen `Where` hívással: az unió elemei közül az kell, amelyre a két `Contains` eredménye **különbözik** (`a.Contains(x) != b.Contains(x)`). Két logikai érték akkor különbözik, ha pontosan az egyik igaz: ez a „kizáró vagy”.
+- Mely előadók lépnek fel a három nap közül **pontosan egy** napon? Vigyázz: ha a péntek és a szombat szimmetrikus különbségét a vasárnappal újra szimmetrikus különbségbe vonod, 11 nevet kapsz, pedig a helyes válasz 9. Rajzold le három körrel, mit ad a kétszeres szimmetrikus különbség, és kik a fölösleges ketten.
+- A program kérje be a két színpad nevét.
 
 ---
 
-## 15.3 Halmazműveletek objektumokon
+## 15.3 Egy előadó, egy sor
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** eddig névsorokat hasonlítottál össze, és neveket kaptál vissza. A műsorfüzetbe most több kell: az előadók listája műfajjal és országgal (minden előadó egyszer), és azoknak a szombati koncerteknek minden adata, amelyek előadója pénteken még nem lépett fel. Ehhez a halmazműveleteket **objektumokon** kell elvégezni.
+
+**Minta kimenet:**
+
+```text
+Koncertek: 45; Distinct után: 45
+Előadók: 26; névsorban az első öt:
+  Árnyékbokszoló (hiphop, HU)
+  Búzavirág Banda (népzene, HU)
+  Cserebogár (népzene, HU)
+  DJ Tücsök (elektronikus, HU)
+  Éjjeli Őrjárat (rock, HU)
+Szombaton fellép, pénteken nem lépett fel (8 koncert):
+  16:00 Northern Lanterns (rock, UK), Tóparti színpad
+  17:00 Kaltwasser (elektronikus, DE), Nagyszínpad
+  17:30 Öreg Híd (rock, HU), Tóparti színpad
+  18:30 Éjjeli Őrjárat (rock, HU), Nagyszínpad
+  18:45 Mare Blu (jazz, IT), Akusztik sátor
+  19:00 DJ Tücsök (elektronikus, HU), Tóparti színpad
+  20:00 Neon Liget (elektronikus, HU), Nagyszínpad
+  20:30 Rozsda (rock, HU), Tóparti színpad
+Szombaton és pénteken is fellép: 7 koncert
+Rekorddal: mindkét napon 7, a két napon összesen 23 előadó
+  például: Act { Name = Árnyékbokszoló, Genre = hiphop, Country = HU }
+```
+
+> **Új elem: halmazművelet kulcs szerint (`DistinctBy`, `ExceptBy`, `IntersectBy`, `UnionBy`)**
+>
+> <!-- pdf-breakable -->
+>
+> A `concerts.Distinct()` mind a 45 koncertet visszaadja: két `Concert` objektum csak akkor egyenlő, ha ugyanaz az objektum (11.2), ilyen pedig a listában nincs. Ugyanezért adna a pénteki és a szombati koncertek metszete üres sorozatot. Meg kell mondanod, **mi szerint** számít két koncert azonosnak: ez a kulcs.
+>
+> ```csharp
+> var acts = concerts.DistinctBy(c => c.Performer);        // előadónként egy koncert: az első
+>
+> var fridayNames = fridayConcerts.Select(c => c.Performer);
+> var newcomers = saturdayConcerts.ExceptBy(fridayNames, c => c.Performer);
+> var returning = saturdayConcerts.IntersectBy(fridayNames, c => c.Performer);
+> ```
+>
+> | Metódus | Mit ad? |
+> |---|---|
+> | `a.DistinctBy(kulcs)` | kulcsonként az első elem |
+> | `a.ExceptBy(kulcsok, kulcs)` | `a` azon elemei, amelyek kulcsa nincs a megadott kulcsok között |
+> | `a.IntersectBy(kulcsok, kulcs)` | `a` azon elemei, amelyek kulcsa a megadott kulcsok között van |
+> | `a.UnionBy(b, kulcs)` | `a` és `b` elemei együtt, kulcsonként az első |
+>
+> - Az eredmény **teljes objektumok** sorozata: a `newcomers` elemeinek megvan a kezdése, a színpada, a műfaja. Ez a nyereség a 15.1 feladat névsoraihoz képest.
+> - Az `ExceptBy` és az `IntersectBy` második sorozata nem koncertekből, hanem **kulcsokból** áll (itt nevekből): ezért kell előbb a `fridayNames`. Az `UnionBy` kivétel, ott mindkét sorozat objektumokból áll.
+> - Ezek is halmazműveletek: **kulcsonként egy** elem marad. Ha egy előadónak a sorozatban több koncertje van, csak az elsőt kapod vissza. Ha mindegyik kell, szűrj: `Where(c => !fridayNames.Contains(c.Performer))`.
+>
+> Bővebben: [Enumerable.DistinctBy](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.distinctby), [Enumerable.ExceptBy](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.exceptby)
+
+> **Jó tudni: rekorddal a sima halmazműveletek is működnek**
+>
+> A rekord (11.3) adat szerint egyenlő: két rekord azonos, ha minden adatuk megegyezik. Rekordok sorozatán ezért a `Distinct`, az `Intersect`, az `Except` és az `Union` kulcs megadása nélkül is azt teszi, amit vársz.
+>
+> ```csharp
+> record Act(string Name, string Genre, string Country);
+> ```
+>
+> ```csharp
+> var fridayActs = fridayConcerts.Select(c => new Act(c.Performer, c.Genre, c.Country));
+> var saturdayActs = saturdayConcerts.Select(c => new Act(c.Performer, c.Genre, c.Country));
+> var bothDays = fridayActs.Intersect(saturdayActs);       // 7 előadó
+> ```
+>
+> A `Select` minden koncertből kis rekordot készít, csak azokkal az adatokkal, amelyek az összehasonlításban számítanak. A koncert napja és kezdése szándékosan marad ki: azokkal együtt két különböző napi fellépés sosem lenne egyenlő.
+>
+> Egyenlőséget a rekord tud, sorrendet nem: rekordok sorozatán az `Order()` futási hibát ad. Rendezni az `OrderBy(a => a.Name)` hívással lehet.
+>
+> Melyiket válaszd? Ha az eredményben az eredeti objektumok kellenek minden adatukkal, a kulcs szerinti metódust. Ha elég néhány adat, és ezeket több helyen is össze kell hasonlítanod, a rekordot.
+
+**Működés:**
+
+1. Új projekt, a szokásos kezdéssel.
+2. Írd ki a koncertek számát és a `concerts.Distinct()` elemszámát: a kettő megegyezik.
+3. `DistinctBy` hívással készíts előadónként egy koncertből álló sorozatot. Írd ki az elemszámát, és névsorban az első öt előadót műfajjal és országgal.
+4. Készítsd el a pénteki és a szombati koncertek sorozatát (most `Select` nélkül, teljes objektumokkal), és külön a pénteki nevekét.
+5. `ExceptBy` hívással válogasd ki a szombati koncertek közül azokat, amelyek előadója pénteken nem lépett fel. Írd ki őket kezdés szerint, a színpaddal együtt.
+6. `IntersectBy` hívással számold meg, hány szombati koncert előadója lépett fel pénteken is.
+7. Készíts `Act` rekordot külön fájlban, és a két nap koncertjeiből készíts rekordok sorozatát. Írd ki a metszet és az unió elemszámát, és névsorban az első közös előadót a rekord szöveges alakjával.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `concerts.Distinct().Count()` | 45: az objektumok mind különbözők |
+| `DistinctBy` az előadó szerint | 26 előadó; névsorban az első az Árnyékbokszoló |
+| Szombaton fellép, pénteken nem | 8 koncert; az első 16:00-kor a Northern Lanterns |
+| Szombaton és pénteken is | 7 koncert; 8 + 7 = 15, ennyi koncert van szombaton |
+| Rekorddal | mindkét napon 7, a két napon összesen 23 előadó: ugyanaz, mint a 15.1 feladatban |
+| Az `Act` rekord helyett ugyanilyen tulajdonságú osztályt használsz | a metszet 0, az unió 30 elemű: az osztály példányai nem adat szerint egyenlők |
+| A közös előadókat `Order()` hívással rendezed | futási hiba (`ArgumentException`): a rekordnak nincs sorrendje, `OrderBy(a => a.Name)` kell |
+| A teljes `concerts` listán: `ExceptBy(fridayNames, c => c.Performer)`, illetve `Where(c => !fridayNames.Contains(c.Performer))` | 11, illetve 16 koncert: az `ExceptBy` előadónként csak egyet ad vissza |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki országonként az első koncertet (`DistinctBy` az ország szerint). Miért éppen ezek kerültek a listába?
+- Hány külföldi előadó lép fel a fesztiválon? (Szűrés, utána `DistinctBy`.)
+- A péntek és a szombat összes előadója egy sorozatban, teljes koncertadatokkal: `fridayConcerts.UnionBy(saturdayConcerts, c => c.Performer)`. Hány eleme van, és melyik napi koncertje marad meg annak, aki mindkét napon fellép?
 
 ---
 
-## 15.4 Összefűzés és párosítás
+## 15.4 Fellépések és szünetek
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** két olyan művelet, amely szintén két sorozatból készít egyet, de nem halmazművelet. Az **összefűzés** egymás után teszi a két sorozatot, ismétlődésekkel együtt: ebből derül ki, hány fellépés van pénteken és szombaton összesen. A **párosítás** a két sorozat azonos sorszámú elemeit teszi egymás mellé: ezzel nézed meg, mennyi idő marad a Nagyszínpadon két egymást követő koncert között az átszerelésre, és hol csúszik egymásra kettő.
+
+**Minta kimenet:**
+
+<!-- színek: 11:3-43 piros -->
+```text
+Péntek és szombat együtt: 30 fellépés, 23 előadó
+
+Nagyszínpad, július 17.
+  17:00–18:00 Static Garden
+  18:30–20:15 Villanyfény
+  20:00–21:30 Mákvirág
+  21:45–23:30 Hajnali Járat
+  23:30–00:45 Kék Bolygó
+Váltások:
+  Static Garden és Villanyfény: 30 perc szünet
+  Villanyfény és Mákvirág: 15 perc átfedés!
+  Mákvirág és Hajnali Járat: 15 perc szünet
+  Hajnali Járat és Kék Bolygó: 0 perc szünet
+```
+
+A piros sor átfedést jelez: a következő koncert előbb kezdődik, mint ahogy az előző véget ér.
+
+> **Új elem: összefűzés (`Concat`)**
+>
+> ```csharp
+> var appearances = friday.Concat(saturday);      // 30 név: a pénteki 15, utána a szombati 15
+> var performers = friday.Union(saturday);        // 23 név: mindenki egyszer
+> ```
+>
+> A `Concat` semmit nem vizsgál: a második sorozat elemeit az első után fűzi. Aki mindkét napon fellép, kétszer szerepel benne. Az unió ugyanez ismétlődések nélkül: a `friday.Concat(saturday).Distinct()` és a `friday.Union(saturday)` ugyanazt adja.
+>
+> Mikor melyik kell? Ha az a kérdés, **kik**, akkor `Union`. Ha az, hogy **hány alkalom**, vagy egyszerűen két listát kell egymás után tenni (két fájl sorait, két hónap adatait), akkor `Concat`.
+>
+> Bővebben: [Enumerable.Concat](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.concat)
+
+> **Új elem: párosítás (`Zip`)**
+>
+> <!-- pdf-breakable -->
+>
+> ```csharp
+> string[] names = ["Anna", "Bence", "Csilla"];
+> int[] points = [42, 37, 45];
+> var lines = names.Zip(points, (name, point) => $"{name}: {point} pont");
+> // Anna: 42 pont, Bence: 37 pont, Csilla: 45 pont
+> ```
+>
+> - A `Zip` az első sorozat első elemét a második sorozat első elemével párosítja, a másodikat a másodikkal, és így tovább. A lambda **két paramétert** kap, a pár két tagját, és azt adja meg, mi legyen a párból.
+> - Ha a két sorozat nem egyforma hosszú, a **rövidebb dönt**: a hosszabb maradék elemei kimaradnak, hiba nincs.
+> - Lambda nélkül a `Zip` eredménye párok (tuple, 5.4) sorozata; a `foreach` fejében a pár rögtön két változóra bontható.
+>
+> Gyakori fogás, hogy a sorozatot **önmaga eggyel eltolt másolatával** párosítod: így minden elem a rákövetkezőjével kerül párba.
+>
+> ```csharp
+> foreach ((Concert previous, Concert next) in evening.Zip(evening.Skip(1)))
+> ```
+>
+> Öt koncertből négy pár lesz, mert az utolsónak már nincs párja:
+>
+> | `evening` | `evening.Skip(1)` |
+> |---|---|
+> | Static Garden | Villanyfény |
+> | Villanyfény | Mákvirág |
+> | Mákvirág | Hajnali Járat |
+> | Hajnali Járat | Kék Bolygó |
+> | Kék Bolygó | (nincs párja, kimarad) |
+>
+> Bővebben: [Enumerable.Zip](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.zip)
+
+**Működés:**
+
+1. Új projekt, a szokásos kezdéssel; a `WriteLineColored` metódust az 5.1 feladatból veheted át.
+2. Készítsd el a pénteki és a szombati előadók névsorát (15.1), és írd ki az összefűzött sorozat és az unió elemszámát.
+3. Válogasd ki a Nagyszínpad pénteki koncertjeit, rendezd kezdés szerint, és tedd **listába** (`ToList`), mert többször használod.
+4. Írd ki a koncerteket a kezdés és a befejezés időpontjával. A befejezés: `c.Start.AddMinutes(c.Minutes)`.
+5. Párosítsd a listát az eggyel eltolt önmagával, és járd be a párokat.
+6. A szünet hossza percben: a két kezdés különbsége (a későbbiből a korábbit, 9.8), mínusz az első koncert hossza. Egy sorban: `(int)(next.Start - previous.Start).TotalMinutes - previous.Minutes`.
+7. Ha a szünet negatív, piros sor az átfedés hosszával (a szám ellentettjével); különben a szünet hossza.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az első sor | 30 fellépés, 23 előadó |
+| A `friday.Concat(saturday).Distinct()` elemszáma | 23, mint az unióé |
+| A váltások száma | 4 sor: öt koncert, négy pár |
+| Villanyfény és Mákvirág | piros sor, 15 perc átfedés: a Villanyfény 20:15-ig játszik, a Mákvirág 20:00-kor kezd |
+| Hajnali Járat és Kék Bolygó | 0 perc szünet; ez nem átfedés, a sor nem piros |
+| A szünetet így számolod: `(next.Start - previous.Start.AddMinutes(previous.Minutes)).TotalMinutes` | az átfedésnél −15 helyett 1425 percet kapsz: két `TimeOnly` különbsége sosem negatív, „átfordul” az éjfélen |
+| A Tóparti színpad, július 19. | négy szünet: 40, 30, 45 és 40 perc; átfedés nincs |
+| Az Akusztik sátor, július 18. | 30 és 15 perc szünet, 15 perc átfedés (Szélkakas és Mare Blu), majd 15 perc szünet |
+
+**Továbbfejlesztési lehetőségek:**
+
+- A program vizsgálja végig mind a három színpad mind a három napját (két egymásba ágyazott ciklus a színpadok és a napok különböző értékein), és csak az átfedéseket írja ki. A teljes műsorban négy van.
+- Írd ki a leghosszabb szünetet is: a `Zip` lambdás alakjával készíts a szünetek hosszából számsorozatot, és vedd a legnagyobbat (`Max`, 12.3).
+- A három legnézettebb koncert kapjon érmet: párosítsd a nézőszám szerint csökkenően rendezett előadóneveket az `["arany", "ezüst", "bronz"]` tömbbel. Miért nem kell hozzá `Take(3)`?
+
+> **Háttér: a cipzár**
+>
+> A `Zip` név a cipzárból jön (angolul *zipper*): annak a két fogsora is úgy kapcsolódik össze, hogy az egyik oldal első foga a másik oldal első fogával találkozik, a második a másodikkal. A művelet a funkcionális programozási nyelvekből került a C#-ba, és ott is így hívják. A tömörített `.zip` fájlokhoz nincs köze, csak a nevük egyezik.
 
 ---
 
-## 15.5 Záró feladat
+## 15.5 Tavaszi és őszi leltár
 
-<!-- revízió: készül -->
-*Új feladat, a revízió során készül el.*
+**Cél:** záró feladat. Az iskola eszközeit évente kétszer leltározzák, a két leltár két fájlban van. A program megmondja, mi tűnt el, mi új, és mi változott (másik terembe került, vagy más lett az állapota), a változásokat pedig fájlba is írja. Két állapot összehasonlítása a halmazműveletek leggyakoribb gyakorlati haszna.
+
+Az `inventory-spring.csv` eleje; az `inventory-autumn.csv` felépítése ugyanilyen:
+
+```text
+Leltari_szam,Megnevezes,Terem,Allapot
+E-1001,laptop,Informatika 1,jó
+E-1002,laptop,Informatika 1,jó
+E-1003,laptop,Informatika 1,javítandó
+```
+
+A leltári szám egyedi: ez azonosítja az eszközt. Az állapot `jó`, `javítandó` vagy `selejt`. A tavaszi fájl leltári szám szerint, az őszi termenként rendezett: **a két fájl sorrendje nem egyezik**, sorról sorra összehasonlítani nem lehet.
+
+**Minta kimenet:**
+
+```text
+Tavaszi leltár: 24 tétel, őszi leltár: 25 tétel
+A két leltárban együtt 28 különböző leltári szám szerepel.
+Hiányzik (tavasszal megvolt, ősszel nincs): 3
+  E-1010 nyomtató (Könyvtár, javítandó)
+  E-1021 írásvetítő (Raktár, selejt)
+  E-1023 monitor (Raktár, selejt)
+Új (csak az őszi leltárban): 4
+  E-1025 laptop (Informatika 1, jó)
+  E-1026 laptop (Informatika 2, jó)
+  E-1027 mikrofon (Stúdió, jó)
+  E-1028 kamera (Stúdió, jó)
+Mindkét leltárban szerepel: 21, ebből változatlan: 14, megváltozott: 7
+  E-1003 laptop | tavasz: Informatika 1, javítandó | ősz: Informatika 1, jó
+  E-1007 projektor | tavasz: Informatika 2, javítandó | ősz: Informatika 2, selejt
+  E-1012 mikroszkóp | tavasz: Fizika szertár, jó | ősz: Fizika szertár, javítandó
+  E-1016 keverőpult | tavasz: Díszterem, jó | ősz: Stúdió, jó
+  E-1017 mikrofon | tavasz: Díszterem, javítandó | ősz: Stúdió, jó
+  E-1018 táblagép | tavasz: Könyvtár, jó | ősz: Fizika szertár, jó
+  E-1022 monitor | tavasz: Raktár, jó | ősz: Informatika 1, jó
+Csak az egyik leltárban szereplő terem: Raktár, Stúdió
+A változások listája elkészült: inventory-changes.csv (14 sor)
+```
+
+> **Kapaszkodó: melyik kérdéshez melyik művelet?**
+>
+> Az eszköz rekord: `record Item(string Id, string Name, string Room, string Condition);`. Így a feladatban mindkét összehasonlítás előkerül: **kulcs szerint** (ugyanaz az eszköz-e?) és **adat szerint** (ugyanúgy szerepel-e?).
+>
+> | A kérdés | Mit hasonlítasz össze? | Művelet |
+> |---|---|---|
+> | Mi tűnt el? | a leltári számokat | `spring.ExceptBy(autumnIds, i => i.Id)` |
+> | Mi új? | a leltári számokat, fordítva | `autumn.ExceptBy(springIds, i => i.Id)` |
+> | Mi maradt meg? | a leltári számokat | `spring.IntersectBy(autumnIds, i => i.Id)` |
+> | Mi maradt változatlan? | a teljes rekordot | `spring.Intersect(autumn)` |
+> | Mi változott? | előbb a számot, utána a rekordot | a megmaradtak közül az, ami ősszel nem ugyanúgy szerepel: `kept.Except(autumn)` |
+
+**Működés:**
+
+1. Új projekt. Az `Item` rekord külön fájlba kerül, a mappa útvonala konstans.
+2. Írj `static List<Item> Load(string path)` metódust: beolvas egy leltárfájlt (a fejlécet átugorja), és a tételek listáját adja vissza. Kétszer hívod meg.
+3. Készítsd el a két leltár leltári számainak sorozatát (`springIds`, `autumnIds`). Írd ki a két darabszámot, és azt, hány különböző leltári szám van összesen (`Union`).
+4. A hiányzó tételek: `ExceptBy`. Tedd listába, írd ki a darabszámot, utána a tételeket.
+5. Az új tételek: ugyanez fordítva, leltári szám szerint rendezve.
+6. A megmaradt tételek (`kept`), közülük a változatlanok és a megváltozottak a kapaszkodó szerint. A megváltozottak listájában a tavaszi adatok állnak; az őszit keresd meg hozzá: `autumn.First(i => i.Id == before.Id)` (13.2).
+7. A termek: mindkét leltárból a különböző teremnevek, és a kettő szimmetrikus különbsége (15.2).
+8. A változások fájlba: három `Select` készíti el a sorokat (`hiányzik,…`, `új,…`, `változott,…`), a `Concat` egymás után fűzi őket, és egy `StreamWriter` (9.6) kiírja az `inventory-changes.csv` fájlba.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| A két darabszám és az unió | 24, 25 és 28 |
+| Hiányzik | 3 tétel: E-1010, E-1021, E-1023 |
+| Új | 4 tétel: E-1025, E-1026, E-1027, E-1028 |
+| Megmaradt, változatlan, megváltozott | 21, 14 és 7 |
+| Számvetés | 24 − 3 = 21 és 25 − 4 = 21: a megmaradt tételek száma mindkét leltárból kijön; 14 + 7 = 21 |
+| A megváltozott tételek | négy másik terembe került (E-1016, E-1017, E-1018, E-1022), négynek az állapota változott (E-1003, E-1007, E-1012, E-1017); az E-1017 mindkét csoportban benne van |
+| Csak az egyik leltárban szereplő terem | Raktár (kiürült) és Stúdió (új) |
+| Az `inventory-changes.csv` | 14 sor: 3 `hiányzik`, 4 `új`, 7 `változott` |
+| `spring.Except(autumn).Count()` | 10: a 3 hiányzó és a 7 megváltozott együtt; az adat szerinti különbség egyedül nem tudja szétválasztani a kettőt |
+| Az `Item` rekord helyett ugyanilyen adatú osztályt használsz | `változatlan: 0, megváltozott: 21`: az osztály példányai nem adat szerint egyenlők |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki külön a másik terembe került, és külön a megváltozott állapotú tételeket.
+- Hány javítandó eszköz volt tavasszal, és hány ősszel? Melyeket javították meg (tavasszal `javítandó`, ősszel `jó`)?
+- Melyik megnevezés szerepel csak az egyik leltárban?
+- A program kérje be a két fájl nevét: így bármelyik két leltárt össze tudja hasonlítani.
+
+> **Háttér: a `diff`, avagy mi változott?**
+>
+> Amit ebben a feladatban csináltál, azt a programozók naponta használják, csak szövegfájlokon: két változat közül mi tűnt el, mi új, mi maradt. A Git is ezt mutatja meg, amikor a *Git Changes* ablakban egy módosított fájlra kattintasz: a törölt sor piros, az új zöld.
+>
+> Az ős a Unix rendszer `diff` nevű programja (a *difference*, vagyis különbség szóból). Az 1970-es évek elején készült a Bell Labs kutatóintézetben, Douglas McIlroy és James Hunt munkájaként, és 1974-ben került a rendszerbe. A feladata nehezebb, mint a leltáré: a sorok sorrendje is számít, ezért nem elég halmazként kezelni őket. A „diff” szó azóta köznév lett: a fejlesztők így hívják két változat különbségét.
 
 ---
+
+## Tétel, LINQ, SQL
+
+| A kérdés | Tétel (ciklus) | LINQ | SQL |
+|---|---|---|---|
+| Mi van meg mindkettőben? | metszet: kiválogatás, a feltétel `Contains` a másik sorozaton (7.2) | `a.Intersect(b)` | `INTERSECT` |
+| Mi van meg az elsőben, de a másodikban nem? | különbség: ugyanaz tagadott feltétellel (7.2) | `a.Except(b)` | `EXCEPT` |
+| Mi van meg legalább az egyikben? | unió: az első másolata, utána ami még nincs benne (7.2) | `a.Union(b)` | `UNION` |
+| A kettő egymás után, ismétlődésekkel | két ciklus egymás után | `a.Concat(b)` | `UNION ALL` |
+| Mi van meg pontosan az egyikben? | a két különbség uniója | `a.Except(b).Union(b.Except(a))` | két `EXCEPT` eredménye `UNION` kapcsolattal |
+
+Az SQL-ben a halmazművelet két teljes lekérdezés közé kerül:
+
+```sql
+SELECT performer FROM concerts WHERE day = '2026-07-17'
+INTERSECT
+SELECT performer FROM concerts WHERE day = '2026-07-18';
+```
+
+A kulcs szerinti változatoknak (`DistinctBy`, `ExceptBy`) és a `Zip` metódusnak nincs ilyen egyszerű SQL megfelelője.
 
 ## Összefoglalás
 
-<!-- revízió: készül -->
-*A fejezet zárása (összefoglalás, „Mit ír ki?”, kapott program, gyakorló feladatok) a revízió során készül el.*
+- `a.Intersect(b)`: metszet; `a.Except(b)`: különbség, itt számít a sorrend; `a.Union(b)`: unió. Mindhárom új sorozatot ad, benne minden érték egyszer szerepel.
+- Szimmetrikus különbség (ami pontosan az egyikben van): `a.Except(b).Union(b.Except(a))` vagy `a.Union(b).Except(a.Intersect(b))`.
+- Ellenőrzés elemszámmal: az unió a két elemszám összege mínusz a metszet. Csak ismétlődés nélküli sorozatokra igaz.
+- `HashSet<T>`: a halmaz mint típus. Minden érték egyszer szerepel, sorszámozás nincs; az `Add` megmondja, bekerült-e az elem. A saját halmazműveletei (`UnionWith`, `SymmetricExceptWith`) magát a halmazt módosítják.
+- Objektumokon a sima halmazműveletek azt nézik, ugyanaz az objektum-e. Két megoldás van: kulcs szerinti változat (`DistinctBy`, `ExceptBy`, `IntersectBy`, `UnionBy`), vagy rekord, amely adat szerint egyenlő.
+- `Concat`: egymás után fűz, ismétlődésekkel együtt. A `Concat` és utána a `Distinct` ugyanaz, mint az `Union`.
+- `Zip`: az azonos sorszámú elemek párosítása; a rövidebb sorozat dönt. A szomszédos elemek párjai: `x.Zip(x.Skip(1))`.
+- Mielőtt kódot írsz, rajzold le a köröket.
+
+A fejezet mintái egy programban. Az első fele a 7.2 feladat két névsorával dolgozik: vesd össze az ott megírt három metódussal.
+
+```csharp
+#nullable disable
+List<string> robotics = ["Anna", "Bence", "Csilla", "Dani", "Emese", "Feri", "Gréta"];
+List<string> chess = ["Bence", "Hanna", "Dani", "Imre", "Gréta", "Janka"];
+
+var both = robotics.Intersect(chess);                                        // metszet
+Console.WriteLine($"Mindkettőre jár ({both.Count()}): {string.Join(", ", both)}");
+
+var any = robotics.Union(chess);                                             // unió
+Console.WriteLine($"Legalább az egyikre jár ({any.Count()}): {string.Join(", ", any)}");
+
+var onlyRobotics = robotics.Except(chess);                                   // különbség
+var onlyChess = chess.Except(robotics);                                      // a sorrend számít
+Console.WriteLine($"Csak robotikára jár ({onlyRobotics.Count()}): {string.Join(", ", onlyRobotics)}");
+Console.WriteLine($"Csak sakkra jár ({onlyChess.Count()}): {string.Join(", ", onlyChess)}");
+
+var exactlyOne = onlyRobotics.Union(onlyChess);                              // szimmetrikus különbség
+Console.WriteLine($"Pontosan az egyikre jár ({exactlyOne.Count()}): {string.Join(", ", exactlyOne)}");
+
+Console.WriteLine($"Jelentkezések: {robotics.Concat(chess).Count()}");       // összefűzés: ismétlődésekkel
+
+List<Member> members = [new("Anna", "9.a"), new("Bence", "9.b"), new("Csilla", "9.a"), new("Dani", "10.a")];
+var onePerClass = members.DistinctBy(m => m.Class);                          // kulcsonként az első
+Console.WriteLine($"Osztályonként egy: {string.Join(", ", onePerClass.Select(m => m.Name))}");
+
+var notInChess = members.ExceptBy(chess, m => m.Name);                       // különbség kulcs szerint
+Console.WriteLine($"Nem sakkozik: {string.Join(", ", notInChess.Select(m => $"{m.Name} ({m.Class})"))}");
+
+Console.WriteLine(members.Contains(new Member("Dani", "10.a")));             // rekord: adat szerint egyenlő
+
+string[] clubs = ["robotika", "sakk", "rajz"];
+string[] days = ["hétfő", "szerda"];
+var timetable = clubs.Zip(days, (club, day) => $"{club}: {day}");            // párosítás: a rövidebb dönt
+Console.WriteLine(string.Join("; ", timetable));
+
+record Member(string Name, string Class);        // a rövidség kedvéért itt egy fájlban
+```
+
+A kimenete:
+
+```text
+Mindkettőre jár (3): Bence, Dani, Gréta
+Legalább az egyikre jár (10): Anna, Bence, Csilla, Dani, Emese, Feri, Gréta, Hanna, Imre, Janka
+Csak robotikára jár (4): Anna, Csilla, Emese, Feri
+Csak sakkra jár (3): Hanna, Imre, Janka
+Pontosan az egyikre jár (7): Anna, Csilla, Emese, Feri, Hanna, Imre, Janka
+Jelentkezések: 13
+Osztályonként egy: Anna, Bence, Dani
+Nem sakkozik: Anna (9.a), Csilla (9.a)
+True
+robotika: hétfő; sakk: szerda
+```
+
+## Mit ír ki?
+
+Előbb gondold végig papíron, utána futtasd le.
+
+**1.** Egyszerű tömbökön:
+
+```csharp
+int[] a = [1, 2, 3, 4, 5, 6];
+int[] b = [4, 5, 6, 7, 8];
+int[] c = [3, 3, 9, 4, 9];
+
+Console.WriteLine($"A: {string.Join(" ", a.Intersect(b))}");
+Console.WriteLine($"B: {string.Join(" ", a.Except(b))} | {string.Join(" ", b.Except(a))}");
+Console.WriteLine($"C: {string.Join(" ", b.Union(a))}");
+Console.WriteLine($"D: {a.Concat(b).Count()} {a.Union(b).Count()}");
+Console.WriteLine($"E: {string.Join(" ", c.Distinct())}");
+Console.WriteLine($"F: {string.Join(" ", c.Except(a))}");
+Console.WriteLine($"G: {string.Join(" ", c.Intersect(a))}");
+Console.WriteLine($"H: {string.Join(" ", a.Except(b).Union(b.Except(a)))}");
+Console.WriteLine($"I: {string.Join(" ", a.Zip(b, (x, y) => x + y))}");
+Console.WriteLine($"J: {a.Intersect(b).Intersect(c).Count()} {a.Except(a).Any()}");
+```
+
+**2.** Rekordok listáján. Ha a tíz sorral megvagy: melyik sorok eredménye változna, ha a `Pet` rekord helyett ugyanilyen adatú osztály lenne?
+
+```csharp
+List<Pet> shelter = [new("Bodri", "kutya"), new("Cirmi", "macska"), new("Morzsi", "kutya"), new("Füles", "nyúl")];
+List<Pet> adopted = [new("Cirmi", "macska"), new("Bodri", "macska"), new("Pamacs", "nyúl")];
+var adoptedNames = adopted.Select(p => p.Name);
+
+Console.WriteLine($"A: {shelter.Intersect(adopted).Count()}");
+Console.WriteLine($"B: {string.Join(", ", shelter.Select(p => p.Name).Intersect(adoptedNames))}");
+Console.WriteLine($"C: {string.Join(", ", shelter.ExceptBy(adoptedNames, p => p.Name).Select(p => p.Name))}");
+Console.WriteLine($"D: {shelter.Union(adopted).Count()}");
+Console.WriteLine($"E: {shelter.UnionBy(adopted, p => p.Name).Count()}");
+Console.WriteLine($"F: {string.Join(", ", shelter.DistinctBy(p => p.Kind).Select(p => p.Name))}");
+Console.WriteLine($"G: {shelter.Concat(adopted).Select(p => p.Kind).Distinct().Count()}");
+Console.WriteLine($"H: {string.Join(", ", shelter.Zip(adopted, (s, a) => $"{s.Name}-{a.Name}"))}");
+Console.WriteLine($"I: {shelter.Contains(new Pet("Füles", "nyúl"))}");
+
+record Pet(string Name, string Kind);
+```
+
+## Kapott program: jelenléti ív
+
+A `ch15-attendance.cs` fájl a jegyzet `given-programs` mappájában van. Egy szakkör névsora és két alkalom jelenléti íve áll benne; az íveket abban a sorrendben vitték fel, ahogy az aláírások következtek. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le.
+
+```csharp
+#nullable disable
+List<string> group =
+    ["Antal Lili", "Bodó Máté", "Cseh Anna", "Dudás Bence", "Erdős Dóra", "Fodor Gergő", "Gál Hanna", "Halmai Zsolt"];
+List<string> monday =
+    ["Cseh Anna", "Antal Lili", "Gál Hanna", "Bodó Máté", "Halmai Zsolt", "Cseh Anna", "Vendég Viktor"];
+List<string> tuesday =
+    ["Dudás Bence", "Antal Lili", "Erdős Dóra", "Halmai Zsolt", "Cseh Anna", "Gál Hanna "];
+
+Console.WriteLine($"Hétfő: {monday.Count} aláírás, {monday.Distinct().Count()} név");
+Console.WriteLine($"Hétfőn hiányzott: {string.Join(", ", group.Except(monday))}");
+Console.WriteLine($"Kedden hiányzott: {string.Join(", ", group.Except(tuesday))}");
+
+var bothDays = monday.Intersect(tuesday);
+Console.WriteLine($"Mindkét nap jelen volt: {string.Join(", ", bothDays)}");
+
+var missedSomething = group.Except(bothDays);
+Console.WriteLine($"Legalább egyszer hiányzott: {string.Join(", ", missedSomething)}");
+
+var neverCame = group.Except(monday.Union(tuesday));
+Console.WriteLine($"Egyszer sem volt jelen: {string.Join(", ", neverCame)}");
+
+var strangers = monday.Union(tuesday).Except(group);
+Console.WriteLine($"Nem a csoport tagja: {string.Join(", ", strangers)}");
+```
+
+**Előbb értsd meg:**
+
+1. Hétfőn hét aláírás van, mégis csak hat név. Kié szerepel kétszer? A „Mindkét nap jelen volt” sorban `Distinct` hívás nélkül is csak egyszer látod: miért?
+2. Gál Hanna kedden is aláírta az ívet, a program szerint mégis hiányzott, sőt a „Nem a csoport tagja” sorban is megjelenik. Keresd meg az okát az adatokban. (A képernyőn nem látszik.)
+3. A „Legalább egyszer hiányzott” sor a névsorból azokat hagyja el, akik mindkét nap jelen voltak. Írd fel ugyanezt a két hiányzólistából kiindulva: melyik művelet kell hozzá?
+4. Mit ad a `monday.Except(group)`, és mit a `group.Except(monday)`? Melyik melyik kérdésre válaszol?
+
+**Módosítsd:**
+
+1. Javítsd a 2. kérdés hibáját az adatok tisztításával: a jelenléti ívek minden nevéről vágd le a fölösleges szóközt (`Select`, `Trim`, `ToList`).
+2. Minden névsort névsorban írj ki (`Order`).
+3. Új sor: a hétfő és a kedd közül kik voltak jelen **pontosan az egyik** napon? Csak a csoport tagjai számítanak.
+4. Vedd fel a szerdai ívet: `List<string> wednesday = ["Antal Lili", "Fodor Gergő", "Cseh Anna", "Erdős Dóra", "Bodó Máté"];`. Írd ki a szerdai hiányzókat; a „Mindkét nap jelen volt” sor helyett azt, ki volt jelen mindhárom nap; az „Egyszer sem volt jelen” sor is három napra vonatkozzon. Ha ilyen tag nincs, a program ezt írja ki: `Mindenki volt legalább egyszer.`
+5. A program végén jelenjen meg a jelenléti táblázat: minden tag neve mellett naponként egy `X` (jelen volt) vagy `-` (hiányzott).
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Az eredeti program hiányzói | hétfőn Dudás Bence, Erdős Dóra, Fodor Gergő; kedden Bodó Máté, Fodor Gergő, Gál Hanna |
+| Az eredeti program utolsó két sora | egyszer sem volt jelen: Fodor Gergő; nem a csoport tagja: Vendég Viktor, Gál Hanna |
+| Az 1. módosítás után | kedden hiányzott: Bodó Máté, Fodor Gergő; nem a csoport tagja: Vendég Viktor |
+| Pontosan az egyik napon | Bodó Máté, Dudás Bence, Erdős Dóra |
+| Szerdán hiányzott | Dudás Bence, Gál Hanna, Halmai Zsolt |
+| Mindhárom nap jelen volt | Antal Lili, Cseh Anna |
+| Egyszer sem volt jelen, három napra | `Mindenki volt legalább egyszer.` |
+| A táblázat első és negyedik sora | Antal Lili: `X X X`; Dudás Bence: `- X -` |
+
+## Gyakorló feladatok
+
+Az 1–5. feladat a `concerts.csv`, a 6–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Mielőtt nekikezdesz, rajzold le a köröket.
+
+1. **Két műfaj.** Mely országokból érkezett rock- és popelőadó is? Melyekből csak az egyik műfaj előadója?
+2. **Délután és este.** Mely előadók léptek fel 20:00 előtt, és 20:00-kor vagy később is? Kik léptek fel csak este?
+3. **Pontosan egy napon.** Mely előadók lépnek fel a három nap közül pontosan egyen? (Három „csak ezen a napon” névsor uniója; a buktatót a 15.2 feladat második továbbfejlesztése mutatja meg.)
+4. **Két színpad.** Kérj be két színpadnevet. Írd ki a közös előadókat, a csak az elsőn és a csak a másodikon fellépőket, mindhárom csoportot létszámmal. Ha valamelyik színpad nem létezik, jelezd.
+5. **Átfedések.** Vizsgáld végig a teljes műsort (mindhárom színpad, mindhárom nap), és listázd azokat a koncertpárokat, amelyek ugyanazon a színpadon egymásra csúsznak (15.4).
+6. **Vonatok.** A `trains.csv` alapján: mely célállomásokra megy InterCity és gyorsvonat is? Mely célállomásokra indul vonat csak délelőtt, és melyekre csak délután?
+7. **Bajnokság.** A `matches.csv` alapján: mely csapatok nyertek otthon is és idegenben is? Melyik csapat nem nyert otthon egyszer sem? (A csapatok névsora a hazai és a vendégcsapatok uniója.)
+8. **Használt autók.** A `used-cars.csv` alapján: mely márkákból van dízel és benzines autó is a készletben? Melyekből csak benzines? Mely márkák kaphatók a szegedi és a győri telephely közül pontosan az egyiken?
+9. **Kölcsönző.** A `rentals.csv` alapján: mely eszközöket adták ki szeptemberben és novemberben is? Melyeket adták ki októberben úgy, hogy szeptemberben még nem? Van-e olyan eszköz, amelyet mindhárom hónapban kiadtak?
+10. **Keresd meg!** Nézd meg a Microsoft Learn oldalán a `HashSet<T>` típus `IsSubsetOf`, `Overlaps` és `SetEquals` metódusát: mit ad vissza mindegyik, és melyik hétköznapi kérdésnek felel meg? Próbáld ki őket a 15.2 feladat két halmazán. Keresd meg azt is, hogyan mondhatod meg az `Intersect` metódusnak, hogy ne különböztesse meg a kis- és nagybetűt (`StringComparer`).
+
+> **Vizsgaszemmel.** A vizsgafeladatok a halmazműveleteket jellemzően nem nevezik meg, a kérdés mögött viszont ott lehetnek: „mely … szerepel mindkét listában?”, „melyik … hiányzik?”, „van-e olyan …, amely ilyen is, olyan is?”.
+>
+> - **Előbb a kulcs:** döntsd el, mi szerint azonos két elem (név, azonosító, rendszám), és `Select` hívással ezt emeld ki. Teljes objektumokon a sima `Intersect` üres, az `Except` teljes sorozatot ad, hibaüzenet nélkül.
+> - **Az irány:** „az elsőben igen, a másodikban nem” nem ugyanaz, mint fordítva. A kész sort olvasd össze a feladat szövegével.
+> - **Az ellenőrzés:** számold össze a darabszámokat (a két rész és a közös rész), ahogy a 15.1 feladat ellenőrző sora teszi. Ha nem jön ki, valamelyik névsorban ismétlődés van, vagy rossz irányba vontál ki.
+>
+> Ha a halmazművelet neve nem jut eszedbe, a `Where` és a `Contains` párosa is célhoz ér: `a.Where(x => b.Contains(x))` a közös elemeket, `a.Where(x => !b.Contains(x))` a csak az elsőben szereplőket adja (ismétlődésekkel együtt).
 
 <!-- pdf-page-break -->
 

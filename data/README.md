@@ -3,7 +3,7 @@
 Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM nélkül), a tizedesjel pont, az elválasztó `,` (kivétel, szándékosan: a `market-prices.csv`, a `coding-contest.csv`, a `parcels.csv`, a `donations.csv` és az `albums.csv` pontosvesszős). Az oszlopnevek magyarok, ékezet nélkül. A személynevek, telefonszámok és rendszámok nem valódiak.
 
 - 09., 12–14. és 16. fejezet: `tools/gen_data_1.py` (seed: 20261210).
-- 10., 17., 25. és 29. fejezet: `tools/gen_data_2.py` (seed: 20261223).
+- 10., 11., 15., 17., 25. és 29. fejezet: `tools/gen_data_2.py` (seed: 20261223).
 - 19–23. fejezet (`cars.csv`, `talks.csv`, `vehicles.csv`, `shapes.txt`, `animals.csv`): korábbi generátorral készült (seed: 20261204; a szkript nincs a mappában).
 
 ## 09. fejezet: fájlkezelés
@@ -47,7 +47,8 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 
 | Fájl | Feladat | Mit tesztelnek a sorok |
 |---|---|---|
-| `concerts.csv` | 14.1–14.6, 15.1, 16.1–16.7 és a két kapott program | egy fesztivál 45 koncertje három színpadon (15–15–15), **nem időrendben**; hat műfaj; öt ország; három nap; előadók, akik többször lépnek fel; holtverseny a nézőszám szerinti 3–4. helyen; egy koncert a színpad befogadóképessége felett (4150 a 4000-ből), egy pontosan annyi (800) |
+| `concerts.csv` | 14.1–14.6, 15.1–15.4, 16.1–16.7 és a két kapott program | egy fesztivál 45 koncertje három színpadon (15–15–15), **nem időrendben**; hat műfaj; öt ország; három nap; előadók, akik többször lépnek fel; holtverseny a nézőszám szerinti 3–4. helyen; egy koncert a színpad befogadóképessége felett (4150 a 4000-ből), egy pontosan annyi (800) |
+| `inventory-spring.csv`, `inventory-autumn.csv` | 15.5 Tavaszi és őszi leltár | egy iskola eszközleltára két időpontban (24 és 25 tétel), **eltérő sorrendben**; 3 tétel eltűnt, 4 új; 7 megváltozott: 3 másik terembe került, 3-nak az állapota változott, 1-nek mindkettő; egy terem kiürült (Raktár), egy új (Stúdió); azonos megnevezés több tételnél (a leltári szám a kulcs) |
 | `stages.csv` | 16.7 Színpadok befogadóképessége | 4 színpad; a Gyerekszínpadon nincs koncert (kulcs, amelyhez nem tartozik csoport) |
 | `used-cars.csv` | 14.7 Használtautó-kereskedés | 34 autó; ár pontosan a határon (3 000 000 Ft), futás pontosan a határon (100 000 km), 2020-as évjárat a „2020 utáni” kérdéshez; holtverseny a legolcsóbbnál (890 000 Ft kétszer) |
 | `election.csv` | 16.8 Diákönkormányzati választás | 40 jelölt 8 körzetben; négy csoport és 10 független jelölt (`-`); holtverseny a legtöbb szavazatnál, két külön körzetben; körzeten belül nincs holtverseny; a nevek egyediek |

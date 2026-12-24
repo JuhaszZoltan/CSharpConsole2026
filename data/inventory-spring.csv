@@ -1,0 +1,25 @@
+Leltari_szam,Megnevezes,Terem,Allapot
+E-1001,laptop,Informatika 1,jó
+E-1002,laptop,Informatika 1,jó
+E-1003,laptop,Informatika 1,javítandó
+E-1004,laptop,Informatika 2,jó
+E-1005,laptop,Informatika 2,jó
+E-1006,projektor,Informatika 1,jó
+E-1007,projektor,Informatika 2,javítandó
+E-1008,projektor,Díszterem,jó
+E-1009,nyomtató,Tanári,jó
+E-1010,nyomtató,Könyvtár,javítandó
+E-1011,mikroszkóp,Fizika szertár,jó
+E-1012,mikroszkóp,Fizika szertár,jó
+E-1013,dokumentumkamera,Fizika szertár,jó
+E-1014,hangfal,Díszterem,jó
+E-1015,hangfal,Díszterem,jó
+E-1016,keverőpult,Díszterem,jó
+E-1017,mikrofon,Díszterem,javítandó
+E-1018,táblagép,Könyvtár,jó
+E-1019,táblagép,Könyvtár,jó
+E-1020,táblagép,Könyvtár,jó
+E-1021,írásvetítő,Raktár,selejt
+E-1022,monitor,Raktár,jó
+E-1023,monitor,Raktár,selejt
+E-1024,3D nyomtató,Informatika 2,jó
