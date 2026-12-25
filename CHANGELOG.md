@@ -4,10 +4,19 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 
 ## [1.0.2] – 2026-12-25
 
+### Új
+
+- 3.9 feladat (haladóknak): Neumann-gép. Egy kis számítógép, amelynek a memóriája egyetlen tömb, benne a program és az adat egymás mellett; a feladat végén Háttér doboz Neumann Jánosról és a tárolt programról. Három új fogalom a fogalomtárban.
+- 2.7 feladat: mottó Salvador Dalí naplójából.
+
 ### Javítva
 
 - 1.5 feladat, ellenőrző táblázat: a `(double)` elhagyása a `Math.Ceiling` zárójelében fordítási hiba (`CS0121`), nem rossz eredmény. Külön sorban szerepel a rossz helyre tett átalakítás: az fordul le, és ad hibaüzenet nélkül 2 buszt.
 - 1.3 feladat, ellenőrző táblázat: a `double` típusú árfolyamnál a beolvasás is `double.Parse`, így a leírt egyetlen hiba jelenik meg.
+
+### Módosítva
+
+- A fejezetek táblázatából kikerült az állapotoszlop: mind a 29 fejezet átnézve, a jegyzet kész.
 
 ## [1.0.1] – 2026-12-25
 

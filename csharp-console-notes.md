@@ -61,37 +61,37 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 ## Fejezetek
 
-| Rész | Fejezet | Téma | Állapot |
-|---|---|---|---|
-| I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás | lektorálásra&nbsp;vár |
-|  | 02 | Elágazások és ciklusok; hibakeresés lépésenként | lektorálásra&nbsp;vár |
-|  | 03 | Tömb, lista, szótár, érték- és referenciatípus | lektorálásra&nbsp;vár |
-|  | 04 | Szövegek | lektorálásra&nbsp;vár |
-|  | 05 | Metódusok | lektorálásra&nbsp;vár |
-| II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat | lektorálásra&nbsp;vár |
-|  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások | lektorálásra&nbsp;vár |
-| III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum | lektorálásra&nbsp;vár |
-|  | 09 | Fájlkezelés: adatok beolvasása és mentése | lektorálásra&nbsp;vár |
-|  | 10 | Kivételkezelés | lektorálásra&nbsp;vár |
-|  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás | lektorálásra&nbsp;vár |
-| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték | lektorálásra&nbsp;vár |
-|  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés | lektorálásra&nbsp;vár |
-|  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés | lektorálásra&nbsp;vár |
-|  | 15 | Több sorozatból egy: halmazműveletek | lektorálásra&nbsp;vár |
-|  | 16 | Sorozatból csoportok: csoportosítás és szótár | lektorálásra&nbsp;vár |
-|  | 17 | Vizsgaszintű feladatsorok | lektorálásra&nbsp;vár |
-| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira | lektorálásra&nbsp;vár |
-|  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok | lektorálásra&nbsp;vár |
-|  | 20 | Statikus tagok és osztályok | lektorálásra&nbsp;vár |
-|  | 21 | Öröklődés: ősosztály és leszármazott | lektorálásra&nbsp;vár |
-|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése | lektorálásra&nbsp;vár |
-|  | 23 | Polimorfizmus: egy lista, sokféle objektum | lektorálásra&nbsp;vár |
-|  | 24 | Interfész: polimorfizmus közös ős nélkül | lektorálásra&nbsp;vár |
-| VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt | lektorálásra&nbsp;vár |
-|  | 26 | Adatbázis-kezelés (SQLite) | lektorálásra&nbsp;vár |
-| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió | lektorálásra&nbsp;vár |
-|  | 28 | Adatszerkezetek | lektorálásra&nbsp;vár |
-| VIII. Vizsga | 29 | Vizsgafelkészítés | lektorálásra&nbsp;vár |
+| Rész | Fejezet | Téma |
+|---|---|---|
+| I. Alapok | 01 | Első programok C#-ban: projekt, kiírás, bekérés, típusok, számolás |
+|  | 02 | Elágazások és ciklusok; hibakeresés lépésenként |
+|  | 03 | Tömb, lista, szótár, érték- és referenciatípus |
+|  | 04 | Szövegek |
+|  | 05 | Metódusok |
+| II. Algoritmusok ciklussal | 06 | Programozási tételek 1.: egy sorozat |
+|  | 07 | Programozási tételek 2.: több sorozat, rendezés; ugróutasítások |
+| III. Objektumok és adatfájlok | 08 | Saját típus: osztály és objektum |
+|  | 09 | Fájlkezelés: adatok beolvasása és mentése |
+|  | 10 | Kivételkezelés |
+|  | 11 | Érték- és referenciatípus: osztály és struktúra, egyenlőség, rekord, felsorolás |
+| IV. Lekérdezések (LINQ) | 12 | Sorozatból érték: lambda, megszámlálás, összegzés, szélsőérték |
+|  | 13 | Sorozatból egy elem: eldöntés, kiválasztás, keresés |
+|  | 14 | Sorozatból sorozat: kiválogatás, leképezés, rendezés |
+|  | 15 | Több sorozatból egy: halmazműveletek |
+|  | 16 | Sorozatból csoportok: csoportosítás és szótár |
+|  | 17 | Vizsgaszintű feladatsorok |
+| V. Objektumorientált programozás | 18 | Egységbe zárás: az objektum vigyáz az adataira |
+|  | 19 | Egységbe zárás: konstruktorok, számított értékek, együttműködő objektumok |
+|  | 20 | Statikus tagok és osztályok |
+|  | 21 | Öröklődés: ősosztály és leszármazott |
+|  | 22 | Öröklődés: felülírás, az ős metódusának kiegészítése |
+|  | 23 | Polimorfizmus: egy lista, sokféle objektum |
+|  | 24 | Interfész: polimorfizmus közös ős nélkül |
+| VI. Nagyobb programok | 25 | Tesztelhető kód, több projekt |
+|  | 26 | Adatbázis-kezelés (SQLite) |
+| VII. Algoritmusok és adatszerkezetek | 27 | Futásidő, keresés, rendezés, rekurzió |
+|  | 28 | Adatszerkezetek |
+| VIII. Vizsga | 29 | Vizsgafelkészítés |
 
 **Rövid út a vizsgáig.** A 29. fejezet vizsgaszintű feladatsorai a 01–06., a 08–09., a 12–14. és a 16–17. fejezet törzsfeladataira építenek. Ha kevés az idő, ezekkel kezdd; a többi fejezet ezt mélyíti el, és a szakma többi részére készít fel.
 
@@ -1581,6 +1581,16 @@ A sárga számok az átlóban állnak: ott a sor és az oszlop sorszáma egyezik
 
 ## 2.7 Lépésenként: hibakeresés
 
+> *“Mistakes are almost always of a sacred nature. Never try to correct them. On the contrary: rationalize them, understand them thoroughly. After that, it will be possible for you to sublimate them.”*
+>
+> Salvador Dalí: *Egy zseni naplója* (1964)
+>
+> Dalí (1904–1989) katalán festő volt, a 20. századi szürrealizmus egyik legismertebb alakja: a szürrealisták az álmok és a tudatalatti világát jelenítették meg. Leghíresebb képén, *Az emlékezet állandósága* (1931) címűn, a zsebórák úgy folynak szét, mintha megolvadtak volna. 1976-ban pedig olyan képet festett, amely közelről a feleségét, Galát mutatja, húsz méterről viszont Abraham Lincoln nagy négyzetekből, mai szóval pixelekből kirakott arcát.
+
+Magyarul nagyjából: a hibák szinte mindig megvilágító erejűek. Ne kijavítani próbáld őket, hanem keresd meg az okukat, és értsd meg őket alaposan. Utána már szublimálni is tudod őket.
+
+A szublimálás a fizikában azt jelenti, hogy egy szilárd anyag közvetlenül gázzá válik, a folyékony állapot kihagyásával. A szárazjég is így tűnik el: tócsa sem marad utána. A megértett hibával ugyanez történik: nem foltozgatod, hanem nyom nélkül eltűnik a programból. Ez a feladat a megértésről szól.
+
 **Cél:** az alábbi programnak öt jegy átlagát kellene kiszámolnia, de rosszul működik. A hibát nem találgatással keresed meg, hanem a Visual Studio **hibakeresőjével** (debugger): megállítod a programot futás közben, lépésenként haladsz, és közben figyeled a változók értékét.
 
 ```csharp
@@ -1998,7 +2008,7 @@ else
 
 | | |
 |---|---|
-| **Témakör** | tömb (`int[]`, `string[]`), indexelés, `Length`, `foreach`; `Array.Sort`; lista (`List<T>`): `Add`, `Insert`, `Remove`, `Count`, `Contains`, `IndexOf`, `Sort`; a típusparaméter (`<T>`); `string.Join`; kétdimenziós tömb (`bool[,]`, `GetLength`); érték- és referenciatípus, verem, halom, szemétgyűjtés; párhuzamos listák; szótár (`Dictionary<TKey, TValue>`): kulcs és érték, `ContainsKey`, bejárás (`KeyValuePair`) |
+| **Témakör** | tömb (`int[]`, `string[]`), indexelés, `Length`, `foreach`; `Array.Sort`; lista (`List<T>`): `Add`, `Insert`, `Remove`, `Count`, `Contains`, `IndexOf`, `Sort`; a típusparaméter (`<T>`); `string.Join`; kétdimenziós tömb (`bool[,]`, `GetLength`); érték- és referenciatípus, verem, halom, szemétgyűjtés; párhuzamos listák; szótár (`Dictionary<TKey, TValue>`): kulcs és érték, `ContainsKey`, `KeyValuePair`; Neumann-gép (haladóknak) |
 | **Előfeltétel** | 02. fejezet: elágazás, `for`, `do`–`while`, bekérés ellenőrzéssel |
 | **Törzsfeladatok** | 3.1, 3.2, 3.3, 3.5, 3.6, 3.7 |
 | **Becsült idő** | kb. 9 tanóra |
@@ -2584,7 +2594,7 @@ A cím és a lista fejsora cián, a visszakérdezés sárga.
 
 ## 3.8 Szekrénysor
 
-**Cél:** az iskola öltözőjében 100 szekrény áll sorban, mind zárva. Száz diák sorban végigmegy a szekrénysoron. Az 1. diák minden szekrényt kinyit. A 2. diák minden második szekrény állapotát megváltoztatja (ha nyitva van, bezárja, ha zárva, kinyitja), a 3. diák minden harmadikét, és így tovább, egészen a 100. diákig, aki csak a 100. szekrényhez nyúl. Melyik szekrények maradnak nyitva? Ez a fejezet záró feladata.
+**Cél:** az iskola öltözőjében 100 szekrény áll sorban, mind zárva. Száz diák sorban végigmegy a szekrénysoron. Az 1. diák minden szekrényt kinyit. A 2. diák minden második szekrény állapotát megváltoztatja (ha nyitva van, bezárja, ha zárva, kinyitja), a 3. diák minden harmadikét, és így tovább, egészen a 100. diákig, aki csak a 100. szekrényhez nyúl. Melyik szekrények maradnak nyitva?
 
 (Az informatika alapismeretek 2006. májusi emelt szintű érettségi egyik feladata alapján.)
 
@@ -2626,6 +2636,105 @@ Nyitott szekrények: 10
 - Írd ki, hányszor nyúltak az egyes szekrényekhez. Mi a közös a nyitva maradtakban?
 - Kérd be a szekrények számát (1–1000), és ellenőrizd, hogy a nyitott szekrények száma mindig a szám négyzetgyökének egészrésze (`(int)Math.Sqrt(n)`).
 - Írd ki a szekrénysor állapotát 10 × 10-es rácsban (`#` nyitott, `.` zárt); a nyitott szekrény jele legyen zöld.
+
+---
+
+## 3.9 Neumann-gép (haladóknak)
+
+**Cél:** egy nagyon egyszerű számítógép utánzata. A gép memóriája egyetlen tömb, és nemcsak az adatok vannak benne, hanem maga a program is: az utasítások is számok. A gép sorra veszi és végrehajtja őket. A memóriájában most egy szorzó program van, pedig a gép csak összeadni és kivonni tud. Ez a fejezet záró feladata.
+
+**Minta kimenet:**
+
+<!-- színek: 2:1-16 sárga -->
+```text
+Memória előtte: 111 608 412 211 113 310 213 500 713 0 7 6 1 0
+A gép kiírja: 42
+Memória utána:  111 608 412 211 113 310 213 500 713 0 7 0 1 42
+Végrehajtott utasítások: 52
+```
+
+A gép kiírása sárga.
+
+> **Új elem: a program is csak szám**
+>
+> <!-- pdf-breakable -->
+>
+> Az utasítás háromjegyű szám. Az első jegye a **kód**: megmondja, mit kell tenni. Az utolsó két jegye azt mondja meg, a memória **melyik rekeszével**. A két részt egész osztás és maradék választja szét (1.5):
+>
+> ```csharp
+> int code = memory[next] / 100;   // 310 / 100 → 3: hozzáadás
+> int cell = memory[next] % 100;   // 310 % 100 → 10: a 10. rekesz
+> ```
+>
+> | Kód | Mit csinál a gép? |
+> |---|---|
+> | `0` | megáll |
+> | `1` | a rekesz értékét betölti az akkumulátorba |
+> | `2` | az akkumulátor értékét beírja a rekeszbe |
+> | `3` | a rekesz értékét hozzáadja az akkumulátorhoz |
+> | `4` | a rekesz értékét kivonja az akkumulátorból |
+> | `5` | **ugrás:** a megadott rekesznél folytatja |
+> | `6` | **feltételes ugrás:** ha az akkumulátor értéke 0, a megadott rekesznél folytatja; ha nem, továbbmegy |
+> | `7` | kiírja a rekesz értékét |
+>
+> - Az **akkumulátor** (accumulator, „gyűjtő”) itt nem áramforrás, hanem az a hely, ahol a gép számol. A programodban egy `int` változó.
+> - A gép azt is számon tartja, melyik rekeszben van a következő utasítás. Ennek **utasításszámláló** (program counter) a neve; ez is egy `int` változó.
+> - Ciklus és elágazás ezen a gépen nincs, csak ugrás. A valódi processzor is így működik: a C# programod ciklusaiból és elágazásaiból a végén ugrások lesznek.
+
+**A memória tartalma:** a program ismételt összeadással szoroz: a 7-et hatszor adja hozzá az összeghez.
+
+| Rekesz | Tartalom | Mit jelent? |
+|---|---|---|
+| 0 | `111` | betölti a 11. rekeszt: hányszor kell még összeadni? |
+| 1 | `608` | ha már egyszer sem, a 8. rekesznél folytatja |
+| 2 | `412` | kivon belőle 1-et (ez áll a 12. rekeszben) |
+| 3 | `211` | visszaírja a 11. rekeszbe |
+| 4 | `113` | betölti az eddigi összeget |
+| 5 | `310` | hozzáadja a 10. rekesz értékét, a 7-et |
+| 6 | `213` | visszaírja az összeget a 13. rekeszbe |
+| 7 | `500` | elölről kezdi: vissza a 0. rekeszhez |
+| 8 | `713` | kiírja az összeget |
+| 9 | `0` | megáll |
+| 10 | `7` | adat: az egyik szorzótényező |
+| 11 | `6` | adat: a másik szorzótényező, innen számol vissza |
+| 12 | `1` | adat: ennyit von ki minden körben |
+| 13 | `0` | adat: az összeg |
+
+**Működés:**
+
+1. Hozd létre a memóriát: `int[] memory = [111, 608, 412, 211, 113, 310, 213, 500, 713, 0, 7, 6, 1, 0];`. Írd ki egy sorban (`string.Join`).
+2. Három `int` változó kell, mind 0-ról indul: az akkumulátor (`accumulator`), a következő utasítás rekesze (`next`) és a végrehajtott utasítások száma (`steps`). Egy `bool` változó (`running`) mondja meg, hogy a gép működik-e.
+3. Amíg a gép működik: vedd ki a `next` rekeszből az utasítást, bontsd kódra és rekeszszámra, majd növeld eggyel a `next` és a `steps` értékét. A növelés azért áll a végrehajtás előtt, mert az ugrás felülírja a `next` értékét.
+4. Hajtsd végre az utasítást: `switch` a kódra (2.8), kódonként egy `case` ággal.
+5. Ha a gép megállt, írd ki újra a memóriát és a végrehajtott utasítások számát.
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Futtatás | 42, 52 utasítás; a memóriában csak a 11. és a 13. rekesz változott |
+| A 10. rekeszben `7` helyett `9` áll | 54, ugyanúgy 52 utasítás |
+| A 11. rekeszben `6` helyett `0` áll | 0, és csak 4 utasítás: a gép az első feltételes ugrásnál kilép a körből |
+| Az 5. rekeszben `310` helyett `410` áll | `-42`: egyetlen szám átírásától más lett a program |
+| A 3. rekeszben `211` helyett `203` áll | a gép 12 utasítás után kiírás nélkül megáll: a program a saját 3. rekeszét írta felül 5-tel, és az `5 / 100` nulla, vagyis „megáll” |
+| A `next++;` sort kitörlöd | a gép nem áll meg: mindig a 0. rekesz utasítását hajtja végre. Shift+F5 állítja le (2.4) |
+
+**Továbbfejlesztési lehetőségek:**
+
+- Írd ki minden utasításnál a rekesz számát, az utasítást és az akkumulátor értékét. Így lépésről lépésre látod, hogyan lesz a két ugrásból ciklus.
+- Írj másik programot a gépnek: számoljon vissza 10-től 1-ig. (Kilenc rekesz elég hozzá.)
+- Új utasítás: a `8` kérjen be egy számot, és írja a megadott rekeszbe. Szorozzon így a gép két bekért számot.
+- Mit csinál a géped, ha ismeretlen utasítást talál (például `900`)? Írjon ilyenkor piros hibaüzenetet, és álljon meg (`default:` ág).
+
+> **Háttér: Neumann János és a tárolt program**
+>
+> Neumann János 1903-ban született Budapesten. A Fasori Evangélikus Gimnáziumba járt, ahol Rátz László tanította matematikára; egy évvel fölötte tanult a későbbi Nobel-díjas fizikus, Wigner Jenő. 1926-ban a budapesti egyetemen a matematika doktora lett, közben Zürichben vegyészmérnöki diplomát is szerzett. 1933-tól az Egyesült Államokban, a princetoni Institute for Advanced Study professzoraként dolgozott; a világ John von Neumann néven ismerte meg.
+>
+> Az egyik első elektronikus számítógépet, az ENIAC-ot kapcsolókkal és kábelekkel programozták: egy új feladatra átállítani több napig is eltarthatott. Neumann 1944-ben tanácsadóként csatlakozott a tervezőihez, John Mauchlyhoz és J. Presper Eckerthez. 1945 júniusában egy 101 oldalas jelentésben írta le a következő gép, az EDVAC felépítését. A kulcsgondolat: az utasítások ugyanabban a memóriában vannak, mint az adatok, így a programot ugyanolyan könnyű kicserélni, mint a számokat. Ezt a felépítést ma **Neumann-architektúrának** hívjuk, és lényegében a te számítógéped is így működik.
+>
+> A jelentésen csak Neumann neve állt. A csapat több tagja szerint a gondolat a közös megbeszéléseken született, és ma sem tudjuk biztosan, ki vetette fel először. Az első program, amelyet egy elektronikus számítógép a saját memóriájából hajtott végre, 1948-ban futott le Manchesterben. Neumann princetoni gépe 1952-ben készült el; a leírását nem tartotta titokban, ezért Stockholmtól Sydneyig sok helyen építettek hozzá hasonlót.
+>
+> Neumann a matematika és a fizika több ágában is maradandót alkotott, és a játékelmélet egyik megalapítója. Részt vett az első számítógépes időjárás-előrejelzésben, és az amerikai atombomba kifejlesztésében is. 1957-ben, 53 évesen halt meg. Az ő nevét viseli a magyar informatikusok szakmai szervezete, a Neumann János Számítógép-tudományi Társaság.
 
 ---
 
@@ -5748,7 +5857,7 @@ A „Közös menetrend:” címsor cián, az utolsó sor sárga.
 >
 > Az összefuttatás régebbi, mint a számítógép. A 20. század első felében az adatokat lyukkártyán tárolták; a módszer Herman Hollerith nevéhez fűződik, és az 1890-es amerikai népszámláláshoz készült. Külön gépek szolgáltak arra, hogy két rendezett kártyaköteget egyetlen rendezett köteggé fésüljenek össze. A gép ugyanazt csinálta, amit a 7.3 feladat programja: megnézte a két köteg soron következő lapját, és a kisebbet engedte tovább.
 >
-> Neumann János 1945-ben erre az ötletre építette az egyik első programot, amelyet tárolt programú számítógépre szántak: egy rendezést. A lényege: ha két rendezett sorozatot gyorsan össze lehet fésülni, akkor egy rendezetlent úgy is rendezhetünk, hogy kettévágjuk, a két felét külön rendezzük, majd összefésüljük. Ez az **összefésülő rendezés** (merge sort).
+> Neumann János 1945-ben erre az ötletre építette az egyik első programot, amelyet tárolt programú számítógépre (3.9) szántak: egy rendezést. A lényege: ha két rendezett sorozatot gyorsan össze lehet fésülni, akkor egy rendezetlent úgy is rendezhetünk, hogy kettévágjuk, a két felét külön rendezzük, majd összefésüljük. Ez az **összefésülő rendezés** (merge sort).
 
 ---
 
@@ -25555,6 +25664,7 @@ A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adj
 | **absztrakt metódus** | abstract method | törzs nélküli metódus; a leszármazottnak meg kell írnia | 23.2 |
 | **absztrakt osztály** | abstract class | olyan osztály, amelyből nem készíthető objektum; a leszármazottai közös őse | 23.2 |
 | **adatbázis** | database | tartósan tárolt, rendezett adatok; a program csak azt kéri el, amire éppen szüksége van | 26.&nbsp;fejezet |
+| **akkumulátor** | accumulator | a processzor számolóhelye: ide tölti az értéket, és itt végzi el rajta a műveletet | 3.9 |
 | **alapértelmezett konstruktor** | default constructor | paraméter nélküli konstruktor; ha nem írsz konstruktort, a fordító ilyet ad | 8.2 |
 | **alapértelmezett paraméterérték** | optional parameter | a paraméter értéke, ha a hívó nem ad meg mást | 19.1 |
 | **argumentum** | argument | az az érték, amelyet a híváskor a paraméter helyére írsz | 5.1 |
@@ -25655,6 +25765,7 @@ A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adj
 | **minimumkiválasztásos rendezés** | selection sort | a legkisebb elemet az első helyre cseréli, majd a maradékkal ugyanígy folytatja; O(n²) | 7.5 |
 | **módusz** | mode | a leggyakoribb érték | 6.6 |
 | **nagy O jelölés** | big O notation | azt írja le, hogyan nő a lépések száma az adatok számával | 27.1 |
+| **Neumann-architektúra** | von Neumann architecture | olyan számítógép-felépítés, amelyben a program és az adat ugyanabban a memóriában van | 3.9 |
 | **névtelen típus** | anonymous type | név nélküli típus, amelyet a `new { … }` kifejezés hoz létre | 16.5 |
 | **névtér** | namespace | a típusok közös „vezetékneve”: megkülönbözteti az azonos nevű osztályokat | 4.5,&nbsp;25.4 |
 | **NuGet-csomag** | NuGet package | letölthető, kész osztálykönyvtár, amelyet a projekthez adhatsz | 26.1 |
@@ -25717,6 +25828,7 @@ A jegyzet fontosabb fogalmai betűrendben. Az **Angolul** oszlop azt a nevet adj
 | **ugróutasítás** | jump statement | megszakítja a ciklus vagy a metódus menetét (`break`, `continue`, `return`) | 7.7 |
 | **Unicode** | Unicode | szabvány, amely a világ írásainak minden jeléhez számot rendel | 4.1 |
 | **unió** | union | két sorozat összes eleme, mindegyik egyszer | 7.2,&nbsp;15.1 |
+| **utasításszámláló** | program counter | azt tartja számon, hol van a memóriában a következő utasítás | 3.9 |
 | **üres igazság** | vacuous truth | üres sorozatra a „minden elem ilyen” állítás igaz (`All`) | 13.1 |
 | **ütközés** | collision | két különböző elem ugyanabba a vödörbe kerül | 28.4 |
 | **változó** | variable | névvel ellátott tárolóhely, amelynek típusa és értéke van | 1.2 |
