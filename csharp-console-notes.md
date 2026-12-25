@@ -14315,7 +14315,7 @@ Idopont,Rendszam,Uzemanyag,Liter
 
 ## 17.2 Programozási verseny
 
-*(a Nemes Tihamér Országos Informatikai Tanulmányi Verseny 2000. évi feladata alapján, új adatokkal)*
+*(a Nemes Tihamér verseny 2000. évi feladata alapján, új adatokkal)*
 
 **Cél:** egy programozási versenyen mindenki maga választott nyelvet. A program ugyanarra a kérdésre (melyik nyelvet hányan választották) kétféleképpen is felel: szótárral és csoportosítással. A végén te döntöd el, melyik mikor jobb.
 
@@ -14405,7 +14405,7 @@ Vajda Nóra;Python;80
 
 ## 17.3 Névnapok
 
-*(a Nemes Tihamér Országos Informatikai Tanulmányi Verseny 1996. évi feladata alapján)*
+*(a Nemes Tihamér verseny 1996. évi feladata alapján)*
 
 **Cél:** egy naptár, amely mindkét irányban keres: megmondja, kinek van névnapja egy adott napon, és azt is, mikor van egy adott név napja.
 
