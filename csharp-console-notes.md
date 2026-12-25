@@ -3470,9 +3470,7 @@ Az eredmény sárga.
 >
 > Turing a háború előtt és után is alapvetőt alkotott. 1936-ban leírt egy elképzelt gépet, amely egy szalagon jeleket olvas és ír, néhány egyszerű szabály szerint. Megmutatta, hogy egyetlen ilyen gép a kapott utasításoktól függően bármelyik másik ilyen gép munkáját el tudja végezni: ez a programozható számítógép gondolata, évekkel az első ilyen gépek megépülése előtt. 1950-ben azt kérdezte, tud-e gondolkodni egy gép, és próbát is javasolt rá, amelyet ma Turing-tesztnek hívunk.
 >
-> Az élete méltatlanul ért véget. Turing homoszexuális volt. 1952-ben elítélték, mert férfival volt kapcsolata: az akkori brit törvények ezt bűncselekménynek tekintették. A börtönt csak úgy kerülhette el, hogy hormonkezelést vállalt, a titkos kormányzati munkát pedig nem folytathatta. 1954-ben, 41 évesen halt meg.
->
-> Ami vele történt, igazságtalanság volt: senkit sem szabad azért büntetni, hogy kit szeret. Ezt később a brit állam is kimondta. A kormány 2009-ben nyilvánosan bocsánatot kért azért, ahogyan bántak vele, 2013-ban pedig posztumusz (a halála után) kegyelmet kapott. A 2017-es törvényt, amely a hasonló okból elítélt emberek ezreinek adott posztumusz kegyelmet, az ő nevén emlegetik: „Turing-törvény”.
+> Turing homoszexuális volt. 1952-ben elítélték, mert férfival volt kapcsolata: az akkori brit törvények ezt bűncselekménynek tekintették. A börtönt csak úgy kerülhette el, hogy hormonkezelést vállalt, a titkos kormányzati munkát pedig nem folytathatta. 1954-ben, 41 évesen halt meg. Igazságtalanság volt, ami vele történt: senkit sem szabad azért büntetni, hogy kit szeret. Ezt később a brit állam is kimondta. A kormány 2009-ben nyilvánosan bocsánatot kért azért, ahogyan bántak vele, 2013-ban pedig posztumusz (a halála után) kegyelmet kapott. A 2017-es törvényt, amely a hasonló okból elítélt emberek ezreinek adott posztumusz kegyelmet, az ő nevén emlegetik: „Turing-törvény”.
 >
 > Az informatika legrangosabb elismerése 1966 óta a Turing-díj, Turing arcképe pedig 2021 óta az angol 50 fontos bankjegyen látható.
 
