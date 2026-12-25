@@ -2,7 +2,7 @@
 
 Jegyzet és feladatgyűjtemény a C# nyelv alapjaitól a szakmai vizsga konzolos programozási feladatáig. Azoknak szól, akik programoztak már valamilyen nyelven, de C#-ot még nem láttak: az első fejezetek újra elővesznek minden alapot, utána jönnek a programozási tételek, az osztályok és az adatfájlok, a lekérdezések (LINQ), az objektumorientált programozás (egységbe zárás, öröklődés, polimorfizmus), a tesztelhető kód és az adatbázis, az algoritmusok és az adatszerkezetek, végül a vizsgafelkészítés.
 
-**Verzió:** [1.0.0](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [1.0.1](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest
 

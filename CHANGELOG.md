@@ -2,6 +2,25 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [1.0.1] – 2026-12-25
+
+Javítások a gyakorló feladatokban, miután mindet végigoldottuk a jegyzet eszközeivel. A feladatok száma és sorrendje nem változott.
+
+### Javítva
+
+- 13. fejezet, 4. („Olcsóbb járat”, új neve „Pontosabb járat”): egy célállomásra minden járat ugyanannyiba kerül, ezért olcsóbb sosem volt; a kérdés most a késésre vonatkozik.
+- 9. fejezet, 8.: október a vizsgált hónap (szeptemberben egyszerre legfeljebb egy eszköz volt kint).
+- 8. fejezet, 3. és a 8.2 továbbfejlesztése: olyan rendezési szempont, amelynél a hibás rendezés is látszik.
+- 19. fejezet, 7.: a feladat megnevezi a díjszabást, és ellenőrző összeget ad.
+- 15. fejezet, 8. és 20. fejezet, 7.: egyértelműbb kérdés.
+
+### Módosítva
+
+- A hiányzó eszközt a feladat szövege adja meg: kétdimenziós tömb kezdőértékekkel (3. fejezet, 10.), számból szöveg (4. fejezet, 10.), tíz alatti másodperc (5. fejezet, 10.), `IReadOnlyList<T>` (24. fejezet, 6.).
+- 8. fejezet, 2. és 3.: jelzi, hogy a 7.4 feladat kell hozzájuk, ezért a rövid úton kihagyhatók.
+- Pontosabb szöveg vagy ellenőrző érték: 1. fejezet, 3.; 9. fejezet, 5.; 12. fejezet, 3.; 22. fejezet, 3.
+- 17.2 és 17.3 feladat: rövidebb forrásmegjelölés.
+
 ## [1.0.0] – 2026-12-24
 
 A jegyzet teljes átdolgozása: 29 fejezet nyolc részben, az első programtól a szakmai vizsga konzolos feladatáig.
@@ -146,6 +165,7 @@ Az első kiadott változat: a fájlkezelés, a LINQ négy fejezete és a két ob
 - A 08–12. fejezet végén összefoglalás mintaprogrammal, „Mit ír ki?” kérdések, módosítandó kapott program és tíz gyakorló feladat; a LINQ-fejezetekben „Tétel, LINQ, SQL” táblázat.
 - Adatfájlok a `data` mappában (leírás: `data/README.md`), kapott programok a `given-programs` mappában.
 
+[1.0.1]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.1
 [1.0.0]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.0
 [0.17]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.17
 [0.14]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.14
