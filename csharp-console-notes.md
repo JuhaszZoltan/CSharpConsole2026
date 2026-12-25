@@ -1040,7 +1040,7 @@ Console.WriteLine($"Fejenként: {total / people} Ft");
 
 1. **Postacím.** Kérd be az irányítószámot, a település nevét, a közterület nevét és jellegét (utca, tér, út), valamint a házszámot, és írd ki a címet egy sorban: `1234 Mintaváros, Fő utca 1.`
 2. **Szobafestés.** Kérd be a szoba két oldalának hosszát és a falak magasságát méterben. Egy liter festék 8 m² falra elég, két rétegben festesz, a festék 2,5 literes dobozban kapható. Hány doboz kell? (Az ajtót és az ablakot ne vond le.) Például 4 × 3,5 m-es, 2,7 m magas szobához 5 doboz.
-3. **Mértékegységek.** Kérj be egy sebességet km/h-ban, és írd ki m/s-ban két tizedesjegyre (osztás 3,6-tal; 50 km/h → 13,89 m/s). Kérj be egy hőmérsékletet Celsius-fokban, és írd ki Fahrenheitben (`C × 9 / 5 + 32`) és kelvinben (`C + 273,15`) egy tizedesjegyre. Mi a különbség, ha a Fahrenheit-értéket formázás nélkül írod ki?
+3. **Mértékegységek.** Kérj be egy sebességet km/h-ban, és írd ki m/s-ban két tizedesjegyre (osztás 3,6-tal; 50 km/h → 13,89 m/s). Kérj be egy hőmérsékletet Celsius-fokban, és írd ki Fahrenheitben (`C × 9 / 5 + 32`) egy, kelvinben (`C + 273,15`) két tizedesjegyre (36,6 °C → 97,9 °F és 309,75 K). Mi jelenik meg ugyanerre a bemenetre, ha a Fahrenheit-értéket formázás nélkül írod ki?
 4. **Kölcsönbringa.** A városi kölcsönbringa díja minden megkezdett fél óra után 450 Ft. Kérd be, hány percig bicikliztél, és írd ki a díjat sárgával. (65 perc → 3 fél óra → 1 350 Ft; 60 perc → 900 Ft.)
 5. **Hordó és kancsó.** Kérd be egy hordó és egy kancsó térfogatát egész literben. Hány teli kancsó mérhető ki a hordóból, és mennyi víz marad benne? Mennyi a két térfogat hányadosa két tizedesjegyre? (180 és 7 liter: 25 kancsó, 5 liter marad, a hányados 25,71.)
 6. **Bankjegyautomata.** Az automatából legfeljebb 300 000 forint vehető fel 10 000, 5 000 és 1 000 forintos címletekben. Kérj be egy ezerrel osztható összeget, és írd ki, melyik címletből hány darab kell, ha a lehető legkevesebb bankjegyet akarjuk kiadni. (287 000 Ft: 28 db 10 000-es, 1 db 5 000-es, 2 db 1 000-es.)
@@ -2799,7 +2799,7 @@ Console.WriteLine($"Tej nélkül: {items.Count} tétel");
 7. **Lista műveletei.** Indulj a `["hétfő", "kedd", "csütörtök", "péntek"]` listából. Szúrd be a szerdát a helyére (`Insert`), fűzd a végére a szombatot és a vasárnapot, töröld a pénteket (`Remove`), és írd ki a listát minden lépés után. Melyik index lett a csütörtöké? A végén írd ki a napokat fordított sorrendben, `for` ciklussal visszafelé haladva.
 8. **Fővárosok.** Egy szótár kulcsa az ország, értéke a főváros; legalább hat párt adj meg a programban. Kérj be országokat üres sorig: ha a szótár ismeri, írd ki a fővárosát, ha nem, írd ki, hogy nincs a szótárban. A végén írd ki az összes párt `ország: főváros` formában és a párok számát.
 9. **Mi lett vele?** Írj programot, amely egy tömböt két külön változón keresztül módosít, és egy másolaton keresztül is. Írd ki az eredményt, és magyarázd el megjegyzésben, miért ez lett (3.5).
-10. **Hőmérsékleti napló.** Egy hét minden napján négyszer mérték a hőmérsékletet (`double[7, 4]`, a mérések legyenek a programban megadva). Írd ki naponként az átlagot és a napi legnagyobb ingadozást (a legnagyobb és a legkisebb mérés különbsége).
+10. **Hőmérsékleti napló.** Egy hét minden napján négyszer mérték a hőmérsékletet (`double[,]`, 7 sor és 4 oszlop, a mérések legyenek a programban megadva). Kétdimenziós tömbnél az értékeket soronként, belső kapcsos zárójelben sorolod fel: `double[,] t = { { 3.5, 7.1 }, { 2.8, 6.4 } };` két sor és két oszlop. Írd ki naponként az átlagot és a napi legnagyobb ingadozást (a legnagyobb és a legkisebb mérés különbsége).
 
 > **Vizsgaszemmel.**
 >
@@ -3609,7 +3609,7 @@ Console.WriteLine($"Vezetéknév: {name.Substring(0, space)}, keresztnév: {name
 7. **Palindrom.** Döntsd el egy beírt mondatról, hogy visszafelé olvasva ugyanaz-e, ha a szóközöket és a kis- és nagybetűket nem nézzük (`Indul a görög aludni` → palindrom).
 8. **Kódfejtő.** Ezt az üzenetet a 4.9 feladat programja titkosította, de a kulcs elveszett: `Nförfphfr oríypyrő, f xkvőkü f őkő laéjxhjr bfr.` Írasd ki a szöveget mind a 34 lehetséges kulccsal, minden sor elején a kulccsal, és keresd meg az értelmes sort. (A 4.9 ciklusa köré egy `for` ciklus kell, amely a kulcsokon megy végig.)
 9. **E-mail-cím.** Kérj be egy e-mail-címet, és döntsd el, formailag jó-e: pontosan egy `@` van benne, előtte nem üres, utána van pont, de nem közvetlenül a `@` után és nem a végén, és nincs benne szóköz. Ha rossz, írd ki pirossal az első hibát.
-10. **Keresd meg!** A jegyzet nem tanít meg minden metódust: ami hiányzik, azt a dokumentációban találod meg. Nyisd meg a [String osztály](https://learn.microsoft.com/dotnet/api/system.string) leírását, és keresd meg a metódusok között azt, amelyik egy szöveget **balról** egészít ki adott hosszúságúra egy megadott karakterrel, és a párját, amelyik jobbról. Írd ki velük a sorszámokat 1-től 12-ig három számjegyen (`001`, `002`, …, `012`), utána egy háromtételes árlistát, amelyben a tétel neve után pontok töltik ki a helyet az árig (`kenyér........ 899 Ft`). Megjegyzésben írd a program elejére, mi a két metódus neve, és milyen paramétereket várnak.
+10. **Keresd meg!** A jegyzet nem tanít meg minden metódust: ami hiányzik, azt a dokumentációban találod meg. Nyisd meg a [String osztály](https://learn.microsoft.com/dotnet/api/system.string) leírását, és keresd meg a metódusok között azt, amelyik egy szöveget **balról** egészít ki adott hosszúságúra egy megadott karakterrel, és a párját, amelyik jobbról. Írd ki velük a sorszámokat 1-től 12-ig három számjegyen (`001`, `002`, …, `012`; mindkettő szöveg metódusa, a számból előbb `$"{i}"` alakkal lesz szöveg), utána egy háromtételes árlistát, amelyben a tétel neve után pontok töltik ki a helyet az árig (`kenyér........ 899 Ft`). Megjegyzésben írd a program elejére, mi a két metódus neve, és milyen paramétereket várnak.
 
 > **Vizsgaszemmel.**
 >
@@ -4520,7 +4520,7 @@ static string Grade(int score)
 7. **Párosak előre.** Írj metódust, amely egy egész elemű tömbből új tömböt készít: elöl a páros elemek, utánuk a páratlanok, mindkét csoport az eredeti sorrendben. Az eredeti tömb ne változzon.
 8. **Prím, amely 1-re végződik.** Írj metódust, amely egy *n* pozitív egészhez (1–6) visszaadja az első olyan *n* jegyű prímszámot, amely 1-re végződik (az 5.6 `IsPrime` metódusával; a ciklus álljon meg az első találatnál). Mi legyen az eredmény *n* = 1 esetén?
 9. **Refaktorálás.** Vedd elő a 2.8 vagy a 4.1 feladat megoldását, és emeld ki belőle a jól elkülöníthető részeket metódusokba (**Ctrl + .**, *Extract local function*). A színes sorokat a `WriteLineColored` írja. A főprogram végül néhány beszédes nevű hívásból álljon. Ellenőrizd, hogy a kimenet ugyanaz maradt.
-10. **Keresd meg!** Nyisd meg a [Math osztály](https://learn.microsoft.com/dotnet/api/system.math) leírását, és keresd meg a metódusok között azt, amelyik egy számot két határ közé szorít (ha a szám kisebb az alsó határnál, az alsót, ha nagyobb a felsőnél, a felsőt adja vissza), és azt, amelyik egyszerre adja meg egy egész osztás hányadosát és maradékát. Az elsővel írd át a kapott program `AddBonus` metódusát úgy, hogy a pontszám 0 és 20 között maradjon, akkor is, ha a „pótpont” negatív (levonás). A másodikkal válts át másodperceket perc:másodperc alakra (200 másodperc → `3:20`). Ennek a metódusnak két változata van: az egyik tuple-t ad vissza, a másik `out` paramétert használ (5.4). Próbáld ki mindkettőt, és megjegyzésben írd a program elejére a két metódus nevét és paramétereit.
+10. **Keresd meg!** Nyisd meg a [Math osztály](https://learn.microsoft.com/dotnet/api/system.math) leírását, és keresd meg a metódusok között azt, amelyik egy számot két határ közé szorít (ha a szám kisebb az alsó határnál, az alsót, ha nagyobb a felsőnél, a felsőt adja vissza), és azt, amelyik egyszerre adja meg egy egész osztás hányadosát és maradékát. Az elsővel írd át a kapott program `AddBonus` metódusát úgy, hogy a pontszám 0 és 20 között maradjon, akkor is, ha a „pótpont” negatív (levonás). A másodikkal válts át másodperceket perc:másodperc alakra (200 másodperc → `3:20`, 185 másodperc → `3:05`: tíz alatti másodperc elé nulla kell, elég hozzá egy feltétel). Ennek a metódusnak két változata van: az egyik tuple-t ad vissza, a másik `out` paramétert használ (5.4). Próbáld ki mindkettőt, és megjegyzésben írd a program elejére a két metódus nevét és paramétereit.
 
 > **Vizsgaszemmel.**
 >
@@ -6869,7 +6869,7 @@ Triton      Neptunusz       354 759     2 707
 
 **Továbbfejlesztési lehetőségek:**
 
-- Írd ki a Jupiter holdjait távolság szerint növekvő sorrendben (a 7.4 buborékrendezése objektumlistán: a `Distance` alapján hasonlíts, és az objektumokat cseréld).
+- Írd ki a Jupiter holdjait távolság szerint csökkenő sorrendben (a 7.4 buborékrendezése objektumlistán: a `Distance` alapján hasonlíts, és az objektumokat cseréld).
 - Melyik hold kering a bolygójához a legközelebb?
 
 > **Háttér: a teve és Pascal**
@@ -7440,8 +7440,8 @@ class CartItem
 ## Gyakorló feladatok
 
 1. **Téglalapok.** Készíts `Rectangle` osztályt (`Width`, `Height`, `Left`, `Top`) `Area()` és `Perimeter()` metódussal. Hozz létre 5 véletlen méretű téglalapot (szélesség 1–40, magasság 1–20), írd ki az adataikat, és add meg a legnagyobb kerületűt és a legnagyobb területűt.
-2. **Pályázat sorrendben.** A 8.3 iskoláit írd ki pontszám szerint csökkenő sorrendben (buborékrendezés az objektumlistán, 7.4).
-3. **Holdak sorrendben.** A 8.2 égitestjei közül válogasd ki a Jupiter holdjait egy új listába, rendezd távolság szerint, és írd ki őket.
+2. **Pályázat sorrendben.** A 8.3 iskoláit írd ki pontszám szerint csökkenő sorrendben. (Buborékrendezés az objektumlistán: ehhez és a következő feladathoz a 7.4 feladat kell; ha a rövid úton haladsz, ezt a kettőt hagyd ki.)
+3. **Holdak sorrendben.** A 8.2 égitestjei közül válogasd ki a Jupiter holdjait egy új listába, rendezd átmérő szerint csökkenő sorrendbe, és írd ki őket. Ellenőrzés: a legnagyobb a Ganümédész, a legkisebb az Európé.
 4. **Készletérték.** A 8.5 termékeihez írj `int StockValue()` metódust (egységár × készlet). Melyik termék készlete ér a legtöbbet? Szállítónként mennyi a készlet értéke? (Szállítónként: a szállítók tömbjén menj végig, és mindegyikre összegezz.)
 5. **Diákok jegyei.** Készíts `Student` osztályt névvel és a jegyek listájával (`List<int> Grades { get; set; } = [];`), és `double Average()` metódussal. Hozz létre négy diákot jegyekkel, és írd ki a legjobb átlagút. Mi történik, ha egy diáknak nincs jegye?
 6. **Dobókocka.** Készíts `Die` osztályt: `Sides` tulajdonság (alapból 6), `int Roll()` metódus, amely dob és meg is jegyzi a dobást (`LastRoll`), és `int RollCount` számláló. Dobj egy 6 és egy 20 oldalú kockával 10-10-szer.
@@ -8428,10 +8428,10 @@ Console.WriteLine($"Túrák száma: {count}");
 2. **Monogramok.** A `choir.txt` minden nevéből készíts monogramot (`A. B.`), és írd ki a név mellé.
 3. **Hideg reggelek.** A `pool-temperatures.txt` alapján írd ki azoknak a napoknak a sorszámát, amikor a víz 23 foknál hidegebb volt.
 4. **Leghosszabb meleg időszak.** Hány egymást követő reggelen volt legalább 24 fokos a víz a leghosszabb ilyen időszakban?
-5. **Játékidő szerint.** A `boardgames.csv` játékait írd három fájlba: `short.csv` (30 percig), `medium.csv` (31–60 perc), `long.csv` (60 perc felett).
+5. **Játékidő szerint.** A `boardgames.csv` játékait írd három fájlba: `short.csv` (30 percig), `medium.csv` (31–60 perc), `long.csv` (60 perc felett). Mindhárom fájl a `boardgames.csv` fejlécsorával kezdődjön.
 6. **Áremelés.** A `market-prices.csv` minden árát emeld 8%-kal, és mentsd az új árlistát `market-prices-new.csv` néven, ugyanabban a formában, fölösleges szóközök és üres sor nélkül. Az árak két tizedesjegyre legyenek kerekítve.
 7. **Késedelmi díj.** A kölcsönzőben a 7 napnál hosszabb kölcsönzésre a 8. naptól másfélszeres napidíj jár. Mennyivel nőne így a `rentals.csv` alapján számolt bevétel?
-8. **Foglaltság.** A `rentals.csv` alapján írd ki szeptember minden napjára, hány eszköz volt kölcsönben.
+8. **Foglaltság.** A `rentals.csv` alapján írd ki október minden napjára, hány eszköz volt kölcsönben (a kiadás és a visszahozás napja is számít). Hány eszköz volt kint egyszerre legfeljebb, és hány napon?
 9. **Napi hívások.** A `calls.csv` alapján írd ki naponként a hívások számát és összes időtartamát. (A fájl időrendben van: figyeld, mikor vált a dátum.)
 10. **Saját adatfájl.** Készíts saját CSV-fájlt legalább 10 sorral és 4 mezővel egy téged érdeklő témáról (filmek, játékok, edzések). Írj hozzá osztályt, beolvasást és három kérdést. Ha a 9.7 feladatot is megoldottad, a listát mentsd JSON-fájlba is.
 
@@ -10829,7 +10829,7 @@ A feladatokat LINQ-val oldd meg. Az 1–5. a `trains.csv`, a 6–9. a 09. fejeze
 
 1. **Vágányok.** Hány járat indult páratlan számú vágányról? Hány utas indult a 10-es vagy annál nagyobb sorszámú vágányokról?
 2. **Reggeli csúcs.** Hány járat indult 6:00 és 9:00 között (a határokat is beleértve), és mennyi volt ezek átlagos utasszáma?
-3. **Olcsó és drága.** Mennyi a legolcsóbb és a legdrágább jegy különbsége? Melyik járatokhoz tartoznak?
+3. **Olcsó és drága.** Mennyi a legolcsóbb és a legdrágább jegy különbsége? Melyik járatokhoz tartoznak? (Az egyik árhoz több járat is tartozik: hány?)
 4. **Nemzetközi.** A nemzetközi járatok közül melyik vitte a legkevesebb utast, és mennyi a nemzetközi járatok összes bevétele?
 5. **Egy célállomás.** Kérj be egy célállomást; írd ki az oda induló járatok számát, az első és az utolsó indulás idejét és az átlagos késést. Ha oda nem indul járat, a program ezt írja ki.
 6. **Társasjátékok.** A `boardgames.csv` alapján: mennyi a legalább 8,0 értékelésű játékok átlagára; melyik a legrövidebb játék; hány játék játszható egyedül.
@@ -11556,7 +11556,7 @@ Az 1–5. feladat a `trains.csv`, a 6–9. a korábbi fejezetek fájljaival dolg
 1. **Igaz vagy hamis.** Igaz-e, hogy minden gyorsvonat legalább 4 kocsis? Van-e személyvonat, amely 20 percnél többet késett? Van-e olyan vágány (1–12), amelyről egyetlen vonat sem indult? (Az utolsóhoz ciklus és `Any` kell.)
 2. **Vágány szerint.** Kérj be egy vágányszámot; írd ki az onnan induló első és utolsó járatot, vagy azt, hogy onnan ma nem indult vonat. Hibás (nem szám) bemenetre kérdezzen újra.
 3. **Átszállás.** Az utas megad egy időpontot és két célállomást. Melyik az első járat az időpont után az egyik, illetve a másik célállomásra? Amelyikre nincs, arra a program ezt írja ki.
-4. **Olcsóbb járat.** Kérj be egy járatszámot. Van-e ugyanarra a célállomásra olcsóbb járat? Ha van, melyik az első ilyen?
+4. **Pontosabb járat.** Kérj be egy járatszámot. Van-e ugyanarra a célállomásra olyan járat, amelyik kevesebbet késett? Ha van, melyik az első ilyen?
 5. **Hosszú szünet.** Melyik két egymást követő járat indulása között telt el a legtöbb idő? Holtversenynél az első ilyen párt írd ki. (Ciklus a szomszédos elemeken; a 13.5 feladat mintájára.)
 6. **Kórus.** A `choir.txt` alapján: kérj be egy nevet; a program írja ki, hányadik a névsorban, ki áll előtte és utána, vagy azt, hogy nem kórustag.
 7. **Társasjáték-ajánló.** A `boardgames.csv` alapján: a felhasználó megadja a játékosok számát és a legnagyobb játékidőt. Van-e megfelelő játék? Ha van, melyik az első a fájlban?
@@ -13170,7 +13170,7 @@ Az 1–5. feladat a `concerts.csv`, a 6–9. a korábbi fejezetek fájljaival do
 5. **Átfedések.** Vizsgáld végig a teljes műsort (mindhárom színpad, mindhárom nap), és listázd azokat a koncertpárokat, amelyek ugyanazon a színpadon egymásra csúsznak (15.4).
 6. **Vonatok.** A `trains.csv` alapján: mely célállomásokra megy InterCity és gyorsvonat is? Mely célállomásokra indul vonat csak délelőtt, és melyekre csak délután?
 7. **Bajnokság.** A `matches.csv` alapján: mely csapatok nyertek otthon is és idegenben is? Melyik csapat nem nyert otthon egyszer sem? (A csapatok névsora a hazai és a vendégcsapatok uniója.)
-8. **Használt autók.** A `used-cars.csv` alapján: mely márkákból van dízel és benzines autó is a készletben? Melyekből csak benzines? Mely márkák kaphatók a szegedi és a győri telephely közül pontosan az egyiken?
+8. **Használt autók.** A `used-cars.csv` alapján: mely márkákból van dízel és benzines autó is a készletben? Melyekből van benzines, de dízel nincs? Mely márkák kaphatók a szegedi és a győri telephely közül pontosan az egyiken?
 9. **Kölcsönző.** A `rentals.csv` alapján: mely eszközöket adták ki szeptemberben és novemberben is? Melyeket adták ki októberben úgy, hogy szeptemberben még nem? Van-e olyan eszköz, amelyet mindhárom hónapban kiadtak?
 10. **Keresd meg!** Nézd meg a Microsoft Learn oldalán a `HashSet<T>` típus `IsSubsetOf`, `Overlaps` és `SetEquals` metódusát: mit ad vissza mindegyik, és melyik hétköznapi kérdésnek felel meg? Próbáld ki őket a 15.2 feladat két halmazán. Keresd meg azt is, hogyan mondhatod meg az `Intersect` metódusnak, hogy ne különböztesse meg a kis- és nagybetűt (`StringComparer`).
 
