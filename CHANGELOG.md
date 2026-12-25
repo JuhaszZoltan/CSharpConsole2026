@@ -2,7 +2,7 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
-## [Kiadatlan]
+## [1.0.2] – 2026-12-25
 
 ### Javítva
 
@@ -172,6 +172,7 @@ Az első kiadott változat: a fájlkezelés, a LINQ négy fejezete és a két ob
 - A 08–12. fejezet végén összefoglalás mintaprogrammal, „Mit ír ki?” kérdések, módosítandó kapott program és tíz gyakorló feladat; a LINQ-fejezetekben „Tétel, LINQ, SQL” táblázat.
 - Adatfájlok a `data` mappában (leírás: `data/README.md`), kapott programok a `given-programs` mappában.
 
+[1.0.2]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.2
 [1.0.1]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.1
 [1.0.0]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.0
 [0.17]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v0.17
