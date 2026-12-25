@@ -2,6 +2,13 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [Kiadatlan]
+
+### Javítva
+
+- 1.5 feladat, ellenőrző táblázat: a `(double)` elhagyása a `Math.Ceiling` zárójelében fordítási hiba (`CS0121`), nem rossz eredmény. Külön sorban szerepel a rossz helyre tett átalakítás: az fordul le, és ad hibaüzenet nélkül 2 buszt.
+- 1.3 feladat, ellenőrző táblázat: a `double` típusú árfolyamnál a beolvasás is `double.Parse`, így a leírt egyetlen hiba jelenik meg.
+
 ## [1.0.1] – 2026-12-25
 
 Javítások a gyakorló feladatokban, miután mindet végigoldottuk a jegyzet eszközeivel. A feladatok száma és sorrendje nem változott.

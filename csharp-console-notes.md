@@ -544,7 +544,7 @@ Az utolsó sor sárga: ez a legfontosabb adat. A sok tizedesjegy furcsa, de ez i
 | 0 euró | minden összeg 0 (`0,0` és `0,0000`) |
 | Az árfolyamot ponttal írod be: `392.5` | a program leáll: `FormatException: The input string '392.5' was not in a correct format.` |
 | Az euróhoz tört számot írsz: `120,5` | a program leáll (`FormatException`): az `int` egész számot vár |
-| Az árfolyam változója `decimal` helyett `double` | fordítási hiba: `CS0266: Cannot implicitly convert type 'double' to 'decimal'` |
+| Az árfolyam változója `decimal` helyett `double` (a jobb oldalon is `double.Parse`) | fordítási hiba: `CS0266: Cannot implicitly convert type 'double' to 'decimal'` |
 | Az euró változójának típusa `long` (a jobb oldalon marad az `int.Parse`) | a program ugyanúgy működik: az `int` értékből magától `long` lesz (bővítő átalakítás) |
 | Az euró változójának típusa `byte` (a jobb oldalon marad az `int.Parse`) | fordítási hiba: `CS0266: Cannot implicitly convert type 'int' to 'byte'`; ez szűkítő átalakítás volna |
 
@@ -699,7 +699,8 @@ Egy buszra átlagosan: 34,33 diák (egész osztással: 34)
 | 103 diák | a minta kimenet |
 | 90 diák | pontosan 2 busz, a maradék 0; 23 szoba, 2 üres ágy; átlag 45,00. Ha itt 3 busz jön ki, rosszul kerekítesz |
 | 44 diák | 0 teli busz, a maradék 44; 1 busz; 11 szoba, 0 üres ágy |
-| A `Math.Ceiling` zárójelében elhagyod a `(double)` részt | 103 diáknál 2 busz: 13 diák otthon marad |
+| A `Math.Ceiling` zárójelében elhagyod a `(double)` részt | fordítási hiba (`CS0121`): a `Math.Ceiling` `double` és `decimal` számot is elfogad, az egész hányadosról pedig a fordító nem tudja eldönteni, melyiknek vegye |
+| A `(double)` rossz helyre kerül: `Math.Ceiling((double)(students / SeatsPerBus))` | 103 diáknál 2 busz: 13 diák otthon marad. Ez a veszélyesebb hiba, mert a program lefordul és hibaüzenet nélkül számol rosszul |
 | 0 diák | a program az átlagnál leáll: `DivideByZeroException` (egészet nullával osztani nem lehet). Ezt a 02. fejezetben elágazással kivédheted |
 
 **Továbbfejlesztési lehetőségek:**
