@@ -20,7 +20,7 @@ Mind kitalált adat, rögzített seeddel előállítva. UTF-8 kódolás (BOM né
 | `market-prices.csv` | 9.4 Piaci árak | szándékosan „piszkos”: nincs fejléc, `;` az elválasztó, tizedesvessző, két sorban szóközök az elválasztó körül (újhagyma, méz), egy üres sor a fájl közepén |
 | `rentals.csv` | 9.5 Szerszámkölcsönző | 20 kölcsönzés; aznapi visszahozás (1 nap); hónaphatáron átnyúló kölcsönzés; október első és utolsó napja, november első napja; holtverseny a leghosszabbnál (8 nap kétszer); szombati és vasárnapi visszahozás |
 | `calls.csv` | 9.8 Hívásnapló | 40 hívás időrendben; a csúcsidő (7:00–18:00) mindkét határa másodpercre (6:59:59, 7:00:00, 17:59:59, 18:00:00); 59, 60 és 61 másodperces hívás a megkezdett percekhez; 1 másodperces hívás; pontosan 1 órás hívás (a leghosszabb); éjfélen átnyúló hívás; mobil-, budapesti és vidéki számok |
-| `quiz-scores.csv` | 09. fejezet összefoglalása | 8 sor; két azonos pontszám (25) |
+| `quiz-scores.csv` | 09. fejezet összefoglaló programja (`samples/ch09-summary.cs`) | 8 sor; két azonos pontszám (25) |
 | `hikes.txt` | 09. fejezet kapott programja | 6 túra, mindegyik három sorban (név, dátum, táv); holtverseny a leghosszabbnál (21.3 km kétszer) |
 
 ## 10. fejezet: kivételkezelés

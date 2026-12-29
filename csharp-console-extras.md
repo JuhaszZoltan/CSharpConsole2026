@@ -39,7 +39,7 @@ Ez a füzet a *C# konzolos programozás* jegyzet kiegészítője. Szorgalmi: a v
 | `...` a minta kimenetben | itt több sor is megjelenik, csak a füzet nem közli mindet |
 | `…` a kódban | ide a saját kódod kerül |
 
-A kapott program a jegyzet `given-programs` mappájában van (`chA-bouncing-ball.cs`).
+A kapott program a jegyzet `given-programs` mappájában van ([`chA-bouncing-ball.cs`](given-programs/chA-bouncing-ball.cs)).
 
 <!-- pdf-page-break -->
 
@@ -454,7 +454,7 @@ Console.SetCursorPosition(0, 5);
 
 ## Kapott program: pattogó labda
 
-A `chA-bouncing-ball.cs` fájl a jegyzet `given-programs` mappájában van. Bármelyik billentyűre leáll.
+A [`chA-bouncing-ball.cs`](given-programs/chA-bouncing-ball.cs) fájl a jegyzet `given-programs` mappájában van. Bármelyik billentyűre leáll.
 
 ```csharp
 #nullable disable

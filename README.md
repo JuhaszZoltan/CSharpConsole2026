@@ -2,7 +2,7 @@
 
 Jegyzet és feladatgyűjtemény a C# nyelv alapjaitól a szakmai vizsga konzolos programozási feladatáig. Azoknak szól, akik programoztak már valamilyen nyelven, de C#-ot még nem láttak: az első fejezetek újra elővesznek minden alapot, utána jönnek a programozási tételek, az osztályok és az adatfájlok, a lekérdezések (LINQ), az objektumorientált programozás (egységbe zárás, öröklődés, polimorfizmus), a tesztelhető kód és az adatbázis, az algoritmusok és az adatszerkezetek, végül a vizsgafelkészítés.
 
-**Verzió:** [1.0.2](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.2) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [1.0.3](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.3) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest
 
@@ -10,7 +10,7 @@ A kiadás oldaláról három fájl tölthető le (a név végén a verziószám 
 
 - `CSharpConsoleNotes2026ByJZv….pdf`: a jegyzet;
 - `CSharpConsoleExtras2026ByJZv….pdf`: a kiegészítő füzet (konzolgrafika és játékok);
-- `CSharpConsoleFiles2026ByJZv….zip`: a feladatok fájljai, vagyis a `data` és a `given-programs` mappa.
+- `CSharpConsoleFiles2026ByJZv….zip`: a feladatok fájljai, vagyis a `data`, a `given-programs` és a `samples` mappa.
 
 ## Jegyzet
 
@@ -54,7 +54,7 @@ A szorgalmi feladatok (konzolgrafika és játékok) külön füzetben vannak: [c
 
 A célokat és az alapelveket (tiszta kód és elnevezés, miért .NET 10, miért modern C#, felkészítés a tesztelésre) a jegyzet elején „A jegyzetről: célok és elvek” rész foglalja össze.
 
-A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás, „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 29. fejezet végén villámkérdések). A 17. fejezetben két, a 29.-ben három teljes, pontozott feladatsor van. A jegyzet végén fogalomtár áll: a fontosabb fogalmak betűrendben, magyarul és angolul, azzal a feladattal, ahol először előkerülnek. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
+A fejezetek fejlécében a **Törzsfeladatok** sor mutatja, mely feladatok kellenek feltétlenül a továbbhaladáshoz. A fejezetek végén összefoglalás mintaprogrammal (az 5. fejezettől a program a [samples](samples) mappában van), „Mit ír ki?” kérdések, egy módosítandó kapott program és gyakorló feladatok állnak (a 29. fejezet végén villámkérdések). A 17. fejezetben két, a 29.-ben három teljes, pontozott feladatsor van. A jegyzet végén fogalomtár áll: a fontosabb fogalmak betűrendben, magyarul és angolul, azzal a feladattal, ahol először előkerülnek. A feladatokhoz nincs mintamegoldás: a leírás, a minta kimenet és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
 
 ## Mappaszerkezet
 
@@ -66,6 +66,8 @@ CSharpConsole2026/
 │   └── README.md             melyik fájl melyik feladathoz kell, és mit tesztelnek a sorai
 ├── given-programs/           a fejezetvégi „Kapott program” feladatok kiinduló programjai
 │   └── README.md             melyik fájl melyik fejezethez és adatfájlhoz tartozik
+├── samples/                  az 5–28. fejezet összefoglaló programjai, megjegyzésekkel és a kimenetükkel
+│   └── README.md             melyik fájl melyik fejezethez tartozik, és mi kell hozzá
 ├── img/                      az iskolák címere a borítóhoz és a jegyzet ábrái (fig-….svg)
 ├── tools/
 │   ├── build.sh              a két PDF újraépítése egy lépésben
@@ -73,7 +75,7 @@ CSharpConsole2026/
 │   ├── gen_data_1.py         a 09., a 12–14. és a 16. fejezet adatfájljainak előállítása rögzített seeddel
 │   ├── gen_data_2.py         a 10., a 17., a 25. és a 29. fejezet adatfájljainak előállítása rögzített seeddel
 │   ├── conshot.py            minta kimenet rögzítése egy program tényleges futásából, a színekkel együtt
-│   ├── check_refs.py         ellenőrzés: minden fejezet- és feladathivatkozás létezőre mutat-e
+│   ├── check_refs.py         ellenőrzés: minden fejezet-, feladat- és fájlhivatkozás létezőre mutat-e
 │   ├── check_order.py        ellenőrzés: egy nyelvi eszköz csak a tanítása után szerepel-e
 │   ├── notes_model.py        a két ellenőrző közös alapja
 │   └── pdf/
@@ -95,7 +97,7 @@ A `<!-- pdf-… -->` megjegyzések csak a PDF-építést vezérlik, a Markdown n
 
 Kell hozzá a [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) és a Visual Studio (a *.NET desktop development* munkaterheléssel) vagy más C#-szerkesztő. Külön telepítendő csomag (NuGet package) csak a 26. fejezethez kell: a `Microsoft.Data.Sqlite`, a telepítését a 26.1 feladat mutatja meg. A 25.3 feladat xUnit-tesztjei a Visual Studio *xUnit Test Project* sablonjával készülnek, ott a csomagokat a sablon adja a projekthez.
 
-Minden feladat új konzolos projekt (*Console App*, .NET 10). Ahol a feladat adatfájlt olvas, a fájlt a `data` mappából a saját projekted `data` mappájába kell másolnod; a 9.1 feladat lépésről lépésre megmutatja, hogyan.
+Minden feladat új konzolos projekt (*Console App*, .NET 10). Ahol a feladat adatfájlt olvas, a fájlt a `data` mappából a saját projekted `data` mappájába kell másolnod; a 9.1 feladat lépésről lépésre megmutatja, hogyan. A `given-programs` és a `samples` fájljait ugyanígy próbálod ki: új projekt, a fájl szövege a `Program.cs` fájlba.
 
 ## A PDF elkészítése
 
@@ -105,7 +107,7 @@ Kell hozzá: Python 3, [pandoc](https://pandoc.org/), Node.js és [Playwright](h
 sh tools/build.sh
 ```
 
-Az eredmény a `csharp-console-notes.pdf` és a `csharp-console-extras.pdf`; a `.gitignore` mindkettőt kihagyja a repóból.
+Az eredmény a `csharp-console-notes.pdf` és a `csharp-console-extras.pdf`; a `.gitignore` mindkettőt kihagyja a repóból. A fájlokra mutató hivatkozások (`data/…`, `given-programs/…`, `samples/…`) a PDF-ben a CHANGELOG legfelső verziójának címkéjére mutatnak a GitHubon.
 
 Az adatfájlok újra előállíthatók: `python tools/gen_data_1.py` és `python tools/gen_data_2.py` (a repó gyökeréből futtatva, csak a standard library kell hozzá).
 

@@ -1,7 +1,9 @@
-// használat: node build_pdf.js <bemenet.html> <kimenet.pdf> <láblécszöveg>
+// használat: node build_pdf.js <bemenet.html> <kimenet.pdf> <láblécszöveg> [hivatkozások alapcíme]
+// Az alapcím a repó mappája a GitHubon, a végén perjellel (például …/blob/v1.0.3/): a Markdown relatív
+// hivatkozásai (data/…, samples/…) a PDF-ben oda mutatnak. Alapcím nélkül sima szöveg lesz belőlük.
 const { chromium } = require('playwright');
 const pageBreaks = require('./page_breaks.js');
-const [,, input, output, footer = ''] = process.argv;
+const [,, input, output, footer = '', base = ''] = process.argv;
 // A CSS méretei 100%-ra vannak megadva; a nyomtatási kép ennyire kicsinyítve fér el jól A4-en.
 const SCALE = 0.9;
 (async () => {
@@ -12,6 +14,15 @@ const SCALE = 0.9;
   // Ha valami szélesebb az oldalnál, a böngésző magától lekicsinyítené az egész oldalt: ezt jelezzük.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (overflow > 0) console.error(`FIGYELEM: a tartalom ${overflow}px-lel szélesebb az oldalnál.`);
+  // Relatív hivatkozások átírása: enélkül a PDF-ben a saját gép mappájára mutató file:/// cím lenne belőlük.
+  await page.evaluate((base) => {
+    for (const a of document.querySelectorAll('a[href]')) {
+      const href = a.getAttribute('href');
+      if (/^(#|[a-z][a-z0-9+.-]*:)/i.test(href)) continue;
+      if (base) a.href = new URL(href, base).href;
+      else a.removeAttribute('href');
+    }
+  }, base);
   // A kimeneti minta (kódblokk) feladatonként külön blokkba kerül, hogy oldaltörés csak két feladat közé eshessen.
   await page.evaluate(() => {
     const start = /^\s*\d+\. feladat:/;

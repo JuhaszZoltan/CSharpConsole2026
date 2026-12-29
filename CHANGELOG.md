@@ -2,6 +2,27 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [1.0.3] – 2026-12-29
+
+A hosszú, teljes programok a jegyzetből a repó mappáiba kerültek, a fájlnevek hivatkozások lettek. A feladatok szövege, száma és sorrendje nem változott.
+
+### Új
+
+- `samples` mappa: az 5–28. fejezet összefoglaló programjai (24 fájl), megjegyzésekkel, a fájl végén a program kimenetével. A kiadás zip fájljában is benne van.
+- Hivatkozások: az adatfájlok, a kapott programok és a mintaprogramok neve feladatonként az első említésnél a fájlra mutat. A PDF-ben a kiadás címkéjéhez tartozó GitHub-oldal nyílik meg.
+
+### Módosítva
+
+- 5–28. fejezet, „Összefoglalás”: a mintaprogram és a kimenete helyett hivatkozás áll a `samples` megfelelő fájljára. A 8. fejezetben a `Pet` osztály a jegyzetben is maradt, mert a „Mit ír ki?” 2. kérdése erre épül.
+- 5–29. fejezet, „Kapott program”, és a kiegészítő füzet kapott programja: a program szövege csak a `given-programs` fájljában van. A 12–14. és a 16–17. fejezetben egy-egy mondat ehhez igazodott.
+- Az 1–4. fejezetben az összefoglaló és a kapott program továbbra is a jegyzetben olvasható.
+- A jegyzet elején a letölthető fájlokról szóló rész: mi melyik mappában van.
+- 27. fejezet: az összefoglaló program három algoritmusa több magyarázó megjegyzést kapott.
+
+### Javítva
+
+- PDF: a 29. fejezet ellenőrző listájának négyzetei nem lógnak ki a szedéstükörből.
+
 ## [1.0.2] – 2026-12-25
 
 ### Új
@@ -181,6 +202,7 @@ Az első kiadott változat: a fájlkezelés, a LINQ négy fejezete és a két ob
 - A 08–12. fejezet végén összefoglalás mintaprogrammal, „Mit ír ki?” kérdések, módosítandó kapott program és tíz gyakorló feladat; a LINQ-fejezetekben „Tétel, LINQ, SQL” táblázat.
 - Adatfájlok a `data` mappában (leírás: `data/README.md`), kapott programok a `given-programs` mappában.
 
+[1.0.3]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.3
 [1.0.2]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.2
 [1.0.1]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.1
 [1.0.0]: https://github.com/JuhaszZoltan/CSharpConsole2026/releases/tag/v1.0.0

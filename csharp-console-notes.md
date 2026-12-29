@@ -116,7 +116,7 @@ A sárgás hátterű **„Háttér”** dobozok olvasnivalók: honnan jön egy s
 
 A dőlt betűvel kezdődő *Más nyelvben:* megjegyzések a Pythonhoz és a JavaScripthez hasonlítják a C#-ot, főleg ott, ahol ugyanaz a sor a három nyelvben mást csinál. Feladat ezekre sem épül.
 
-A fejezetek végén **összefoglalás** áll egy rövid mintaprogrammal, utána **„Mit ír ki?”** kérdések (a kódot fejben kell lefuttatnod), egy **kapott program**, amelyet előbb megértened, aztán módosítanod kell, végül **gyakorló feladatok**.
+A fejezetek végén **összefoglalás** áll egy mintaprogrammal, utána **„Mit ír ki?”** kérdések (a kódot fejben kell lefuttatnod), egy **kapott program**, amelyet előbb megértened, aztán módosítanod kell, végül **gyakorló feladatok**.
 
 A jegyzet végén **fogalomtár** áll: a fontosabb fogalmak betűrendben, magyarul és angolul, azzal a feladattal, ahol először előkerülnek.
 
@@ -129,11 +129,12 @@ A jegyzet végén **fogalomtár** áll: a fontosabb fogalmak betűrendben, magya
 | színes szöveg a minta kimenetben | a program ilyen színnel ír (az 1.2 feladattól). A színek a PDF-ben látszanak; a feladat szövege is megnevezi őket |
 | `…` a kódban | ide a saját kódod kerül |
 
-### Adatfájlok és kapott programok
+### Letölthető fájlok: adatfájlok, kapott programok, mintaprogramok
 
-- **Honnan töltöd le őket?** A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest): a PDF mellett ott van a `CSharpConsoleFiles2026ByJZ` kezdetű zip fájl. Kicsomagolva a `data` és a `given-programs` mappát találod benne.
+- **Honnan töltöd le őket?** A jegyzet [kiadási oldaláról](https://github.com/JuhaszZoltan/CSharpConsole2026/releases/latest): a PDF mellett ott van a `CSharpConsoleFiles2026ByJZ` kezdetű zip fájl. Kicsomagolva a `data`, a `given-programs` és a `samples` mappát találod benne. A szövegben a fájlnevek hivatkozások: egyenként is megnyithatod őket a GitHubon.
 - Az adatfájlok a jegyzet `data` mappájában vannak. Ahol egy feladat fájlt olvas, a fájlt a **saját projekted** `data` mappájába kell másolnod; a 9.1 feladat lépésről lépésre megmutatja, hogyan.
-- A fejezetvégi kapott programok a `given-programs` mappában vannak (`ch01-pizza.cs`, `ch02-pin.cs`, …). Új projektet készítesz, és a fájl tartalmát a `Program.cs` fájlba másolod.
+- A fejezetvégi kapott programok a `given-programs` mappában vannak ([`ch01-pizza.cs`](given-programs/ch01-pizza.cs), [`ch02-pin.cs`](given-programs/ch02-pin.cs), …). Új projektet készítesz, és a fájl tartalmát a `Program.cs` fájlba másolod. Az 5. fejezettől a jegyzet nem közli a szövegüket: a kódot a szerkesztőben olvasod, ahogy a munkahelyen is.
+- A fejezetek összefoglaló programjai az 5. fejezettől a `samples` mappában vannak ([`ch05-summary.cs`](samples/ch05-summary.cs), [`ch06-summary.cs`](samples/ch06-summary.cs), …), megjegyzésekkel; a kimenetük a fájl végén áll. Ugyanúgy próbálod ki őket, mint a kapott programokat.
 - **Egy osztály, egy fájl.** A fő program a `Program.cs` fájlban van, minden osztály a saját fájljában (*Solution Explorer → jobb klikk a projekten → Add → Class…*; a fájl neve egyezzen az osztály nevével).
 
 <!-- pdf-page-break -->
@@ -988,7 +989,7 @@ Console.WriteLine("D");
 
 ## Kapott program: pizzarendelés
 
-A `ch01-pizza.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+A [`ch01-pizza.cs`](given-programs/ch01-pizza.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 ```csharp
 // Kapott program az 1. fejezethez: pizzarendelés az osztálybulira.
@@ -1913,7 +1914,7 @@ Console.WriteLine($"A: {total}");
 
 ## Kapott program: PIN-kód
 
-A `ch02-pin.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+A [`ch02-pin.cs`](given-programs/ch02-pin.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 ```csharp
 // Kapott program a 2. fejezethez: a telefon PIN-kódjának bekérése.
@@ -2860,7 +2861,7 @@ Console.WriteLine($"E: {stock["radír"]}");
 
 ## Kapott program: bevásárlólista
 
-A `ch03-shopping-list.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+A [`ch03-shopping-list.cs`](given-programs/ch03-shopping-list.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 ```csharp
 // Kapott program a 3. fejezethez: bevásárlólista.
@@ -3671,7 +3672,7 @@ A 3. blokk magyarázata a futtatás után: a `char` belül egy szám (a karakter
 
 ## Kapott program: monogram
 
-A `ch04-monogram.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
+A [`ch04-monogram.cs`](given-programs/ch04-monogram.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 ```csharp
 // Kapott program a 4. fejezethez: monogram.
@@ -4346,87 +4347,7 @@ A 09. fejezetben a `DateTime` típus ezt egyszerűbben tudja (`DayOfYear`, `Date
 
 > **Jó tudni: túlterhelés.** A beépített metódusoknak gyakran több változata van ugyanazzal a névvel, más paraméterekkel: `Math.Round(x)` és `Math.Round(x, 2)`, vagy a `Console.WriteLine` szöveggel, számmal, paraméter nélkül. Ez a **túlterhelés** (overloading). A `Program.cs` végére írt metódusoknál ez nem megy: két azonos nevű metódusra a fordító `CS0128` hibát ad (*A local variable or function named 'Area' is already defined in this scope*). Osztályban már írhatsz túlterhelt metódusokat; a 19. fejezetben több konstruktor is lesz ugyanabban az osztályban.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-int[] scores = [12, 18, 7, 20];
-Console.WriteLine($"Átlag: {Average(scores):F2}");       // hívás: név, zárójelben az argumentum
-(int min, int max) = MinMax(scores);                     // két érték egyszerre
-Console.WriteLine($"Legkisebb: {min}, legnagyobb: {max}");
-int index = IndexOfFirstBelow(scores, 10);               // keresés: hol az első 10 pont alatti?
-Console.WriteLine(index >= 0 ? $"Az első 10 pont alatti: a(z) {index + 1}. dolgozat" : "Nincs 10 pont alatti.");
-AddBonus(scores, 2);                                     // a tömböt a metódus módosítja
-Console.WriteLine($"Pótponttal: {string.Join(", ", scores)}");
-if (IsPassed(scores[2]))
-{
-    WriteLineColored("A 3. dolgozat megfelelt.", ConsoleColor.Green);
-}
-else
-{
-    WriteLineColored("A 3. dolgozat nem felelt meg.", ConsoleColor.Red);
-}
-
-static double Average(int[] numbers)                     // visszatérési típus, név, paraméterek
-{
-    int sum = 0;
-    foreach (int n in numbers)
-    {
-        sum += n;
-    }
-    return (double)sum / numbers.Length;                 // return: az eredmény
-}
-
-static (int Min, int Max) MinMax(int[] numbers)          // tuple: több visszatérési érték
-{
-    int min = numbers[0];
-    int max = numbers[0];
-    foreach (int n in numbers)
-    {
-        min = Math.Min(min, n);
-        max = Math.Max(max, n);
-    }
-    return (min, max);
-}
-
-static int IndexOfFirstBelow(int[] numbers, int limit)   // a ciklus megáll a találatnál
-{
-    int i = 0;
-    while (i < numbers.Length && numbers[i] >= limit)
-    {
-        i++;
-    }
-    return i < numbers.Length ? i : -1;                  // -1: nincs ilyen elem
-}
-
-static void AddBonus(int[] numbers, int bonus)           // void: nincs visszatérési érték
-{
-    for (int i = 0; i < numbers.Length; i++)
-    {
-        numbers[i] += bonus;
-    }
-}
-
-static bool IsPassed(int score) => score >= 10;          // egysoros metódus
-
-static void WriteLineColored(string text, ConsoleColor color)
-{
-    Console.ForegroundColor = color;
-    Console.WriteLine(text);
-    Console.ResetColor();
-}
-```
-
-A program kimenete (az utolsó sor piros):
-
-<!-- színek: 5:1-29 piros -->
-```text
-Átlag: 14,25
-Legkisebb: 7, legnagyobb: 20
-Az első 10 pont alatti: a(z) 3. dolgozat
-Pótponttal: 14, 20, 9, 22
-A 3. dolgozat nem felelt meg.
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch05-summary.cs`](samples/ch05-summary.cs). Innentől ez a program nem a jegyzetben áll, hanem a `samples` mappában; ugyanúgy próbálod ki, mint a kapott programot: új projekt, a szöveg a `Program.cs` fájlba.
 
 ## Mit ír ki?
 
@@ -4539,62 +4460,7 @@ A 2. blokkban a `numbers = [20, 20];` sor a paramétert egy **új** tömbre áll
 
 ## Kapott program: dolgozatpontok
 
-A `ch05-test-scores.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
-
-```csharp
-// Kapott program az 5. fejezethez: dolgozatpontok.
-#nullable disable
-int[] points = [12, 18, 7, 20, 15];
-
-AddBonus(points[2]);
-Console.WriteLine($"A 3. dolgozat a pótpontokkal: {points[2]} pont");
-Console.WriteLine($"Átlag: {Average(points)} pont");
-for (int i = 0; i < points.Length; i++)
-{
-    Console.WriteLine($"{i + 1}. dolgozat: {points[i]} pont, {Grade(points[i])}");
-}
-
-static void AddBonus(int score)
-{
-    score += 2;
-}
-
-static double Average(int[] numbers)
-{
-    int sum = 0;
-    foreach (int n in numbers)
-    {
-        sum += n;
-    }
-    return sum / numbers.Length;
-}
-
-static string Grade(int score)
-{
-    string grade;
-    if (score >= 18)
-    {
-        grade = "jeles";
-    }
-    else if (score >= 15)
-    {
-        grade = "jó";
-    }
-    else if (score >= 12)
-    {
-        grade = "közepes";
-    }
-    else if (score >= 9)
-    {
-        grade = "elégséges";
-    }
-    else
-    {
-        grade = "elégtelen";
-    }
-    return grade;
-}
-```
+A [`ch05-test-scores.cs`](given-programs/ch05-test-scores.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 **Előbb értsd meg:**
 
@@ -5294,80 +5160,7 @@ Ez a fejezet záró feladata: az eddigi tételek egy adatsoron. Mielőtt kódols
 - A keresés, az eldöntés és a „mind” ciklusa megáll, amint megvan a válasz; a ciklus után az index megmondja, miért állt meg.
 - Ismételhető véletlen teszteléshez: `new Random(2026)`. Rendezés: `Sort`, `Reverse`, `Array.Sort`.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-int[] points = [12, 18, 7, 20, 15, 9];
-
-int sum = 0;                                    // összegzés: 0-ról indul
-int passed = 0;                                 // megszámlálás: 0-ról indul
-int maxIndex = 0;                               // szélsőérték: az első elem
-foreach (int p in points)
-{
-    sum += p;
-    if (p >= 10)
-    {
-        passed++;
-    }
-}
-for (int i = 1; i < points.Length; i++)
-{
-    if (points[i] > points[maxIndex])
-    {
-        maxIndex = i;
-    }
-}
-Console.WriteLine($"Összeg: {sum}, megfelelt: {passed}, legjobb: {points[maxIndex]} ({maxIndex + 1}. dolgozat)");
-
-int full = 0;                                   // eldöntés: megáll az első 20 pontosnál vagy a végén
-while (full < points.Length && points[full] != 20)
-{
-    full++;
-}
-bool hasFull = full < points.Length;            // a vége előtt állt meg?
-int firstFail = 0;                              // keresés: megáll az első 10 pont alattinál vagy a végén
-while (firstFail < points.Length && points[firstFail] >= 10)
-{
-    firstFail++;
-}
-Console.WriteLine($"Van teljes pontszám: {hasFull}; első bukás: {(firstFail == points.Length ? "nincs" : firstFail + 1 + ". dolgozat")}");
-
-List<int> good = [];                            // kiválogatás: üres lista
-foreach (int p in points)
-{
-    if (p >= 15)
-    {
-        good.Add(p);
-    }
-}
-good.Sort();                                    // rendezés
-Console.WriteLine($"Legalább 15 pont, növekvő sorrendben: {string.Join(", ", good)}");
-
-string[] groups = ["A", "B", "A", "C", "A", "B"];
-Dictionary<string, int> headcount = [];         // gyakoriság szótárral: kulcs a csoport, érték a létszám
-foreach (string g in groups)
-{
-    if (headcount.ContainsKey(g))
-    {
-        headcount[g]++;                         // volt már ilyen kulcs
-    }
-    else
-    {
-        headcount[g] = 1;                       // új kulcs
-    }
-}
-Console.WriteLine($"Csoportok: {headcount.Count}, az A csoport létszáma: {headcount["A"]}");
-```
-
-A program kimenete:
-
-```text
-Összeg: 81, megfelelt: 4, legjobb: 20 (4. dolgozat)
-Van teljes pontszám: True; első bukás: 3. dolgozat
-Legalább 15 pont, növekvő sorrendben: 15, 18, 20
-Csoportok: 3, az A csoport létszáma: 3
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch06-summary.cs`](samples/ch06-summary.cs).
 
 ## Mit ír ki?
 
@@ -5486,39 +5279,7 @@ Console.WriteLine($"D: {counts.ContainsKey("sárga")}");
 
 ## Kapott program: téli hőmérsékletek
 
-A `ch06-winter-temperatures.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
-
-```csharp
-// Kapott program a 6. fejezethez: téli hőmérsékletek.
-#nullable disable
-int[] temperatures = [-3, -7, -1, -12, -5, -2, -8];
-
-int sum = 0;
-for (int i = 0; i < temperatures.Length; i++)
-{
-    sum += temperatures[i];
-}
-Console.WriteLine($"Átlag: {sum / temperatures.Length} °C");
-
-int max = 0;
-int maxDay = 0;
-for (int i = 1; i < temperatures.Length; i++)
-{
-    if (temperatures[i] > max)
-    {
-        max = temperatures[i];
-        maxDay = i;
-    }
-}
-Console.WriteLine($"A legmelegebb nap: {maxDay + 1}. nap, {max} °C");
-
-int day = 0;
-while (temperatures[day] > -10)
-{
-    day++;
-}
-Console.WriteLine($"-10 °C alatt először: {day + 1}. nap");
-```
+A [`ch06-winter-temperatures.cs`](given-programs/ch06-winter-temperatures.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 **Előbb értsd meg:**
 
@@ -6421,103 +6182,7 @@ A jegyzet **mostantól** ott használ ugróutasítást, ahol a kód ettől rövi
 - **Strukturált programozás:** egymásután, elágazás, ciklus; mindegyiknek egy bejárata és egy kijárata van, és ez a három elég minden algoritmushoz (Böhm–Jacopini-tétel).
 - **Ugróutasítások:** `break` (ki a ciklusból), `continue` (a következő körre), korai `return` (ki a metódusból), `while (true)` (a kijárat a ciklusmagban van). Rövid kódban olvashatóbbá tehetik a programot; a zárt forma mindig helyes.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-int[] morning = [3, 8, 12, 15];                          // két rendezett sorozat
-int[] evening = [5, 8, 20];
-
-List<int> even = [];                                     // szétválogatás: egy listából kettő
-List<int> odd = [];
-foreach (int number in morning)
-{
-    if (number % 2 == 0)
-    {
-        even.Add(number);
-    }
-    else
-    {
-        odd.Add(number);
-    }
-}
-Console.WriteLine($"Párosak: {string.Join(" ", even)}; páratlanok: {string.Join(" ", odd)}");
-
-List<int> common = [];                                   // metszet: mindkettőben benne van
-List<int> eveningList = [.. evening];
-foreach (int number in morning)
-{
-    if (eveningList.Contains(number))
-    {
-        common.Add(number);
-    }
-}
-Console.WriteLine($"Közös: {string.Join(" ", common)}");
-
-List<int> merged = [];                                   // összefuttatás: két index
-int i = 0;
-int j = 0;
-while (i < morning.Length && j < evening.Length)
-{
-    if (morning[i] <= evening[j])
-    {
-        merged.Add(morning[i]);
-        i++;
-    }
-    else
-    {
-        merged.Add(evening[j]);
-        j++;
-    }
-}
-while (i < morning.Length)                               // a maradék
-{
-    merged.Add(morning[i]);
-    i++;
-}
-while (j < evening.Length)
-{
-    merged.Add(evening[j]);
-    j++;
-}
-Console.WriteLine($"Összefuttatva: {string.Join(" ", merged)}");
-
-int[] numbers = [9, 4, 7, 1];                            // minimumkiválasztásos rendezés
-for (int start = 0; start < numbers.Length - 1; start++)
-{
-    int minIndex = start;
-    for (int k = start + 1; k < numbers.Length; k++)
-    {
-        if (numbers[k] < numbers[minIndex])
-        {
-            minIndex = k;
-        }
-    }
-    (numbers[start], numbers[minIndex]) = (numbers[minIndex], numbers[start]);
-}
-Console.WriteLine($"Rendezve: {string.Join(" ", numbers)}");
-
-int firstBig = -1;                                       // keresés ugróutasítással (7.7)
-foreach (int number in merged)
-{
-    if (number > 10)
-    {
-        firstBig = number;
-        break;
-    }
-}
-Console.WriteLine($"Az első 10-nél nagyobb: {firstBig}");
-```
-
-A program kimenete:
-
-```text
-Párosak: 8 12; páratlanok: 3 15
-Közös: 8
-Összefuttatva: 3 5 8 8 12 15 20
-Rendezve: 1 4 7 9
-Az első 10-nél nagyobb: 12
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch07-summary.cs`](samples/ch07-summary.cs).
 
 ## Mit ír ki?
 
@@ -6650,48 +6315,7 @@ Az 1. blokk `A` sorából hiányzik egy szám. Melyik, és mit kellene a ciklus 
 
 ## Kapott program: két csapat pontjai
 
-A `ch07-team-points.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
-
-```csharp
-// Kapott program a 7. fejezethez: két csapat pontjai.
-#nullable disable
-int[] teamA = [12, 15, 15, 21, 30];
-int[] teamB = [9, 15, 18, 22, 27, 35];
-
-List<int> merged = [];
-int i = 0;
-int j = 0;
-while (true)
-{
-    if (i == teamA.Length || j == teamB.Length)
-    {
-        break;
-    }
-    if (teamA[i] < teamB[j])
-    {
-        merged.Add(teamA[i]);
-        i++;
-        continue;
-    }
-    merged.Add(teamB[j]);
-    j++;
-}
-Console.WriteLine($"Összefuttatva ({merged.Count} db): {string.Join(" ", merged)}");
-
-List<int> common = [];
-foreach (int a in teamA)
-{
-    foreach (int b in teamB)
-    {
-        if (a == b)
-        {
-            common.Add(a);
-            break;
-        }
-    }
-}
-Console.WriteLine($"Közös pontszámok: {string.Join(" ", common)}");
-```
+A [`ch07-team-points.cs`](given-programs/ch07-team-points.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 **Előbb értsd meg:**
 
@@ -7316,7 +6940,7 @@ Ez a fejezet záró feladata: osztály konstruktorral, `ToString`-gel és állap
 - Az objektumváltozó hivatkozás: az értékadás nem másol, a `==` azt nézi, ugyanaz-e az objektum. A metódus a hivatkozás másolatát kapja: az objektumot módosíthatja, a hívó változóját nem állíthatja át.
 - `null`: nincs objektum; tagjának elérése `NullReferenceException`. Értéktípusnál `int?` jelzi, hogy hiányozhat az érték.
 
-A fejezet mintái egy programban (a `Pet` osztály a `Pet.cs` fájlban):
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch08-summary.cs`](samples/ch08-summary.cs). A program `Pet` osztálya:
 
 ```csharp
 #nullable disable
@@ -7337,38 +6961,6 @@ class Pet                                              // osztály: saját típu
     public override string ToString() => $"{Name} ({Age} éves)";   // szöveges alak
 }
 ```
-
-```csharp
-#nullable disable
-List<Pet> pets =
-[
-    new Pet("Bodri", 3),                               // példányosítás
-    new Pet("Cirmi", 1),
-    new Pet("Morzsa", 7),
-];
-
-Pet oldest = pets[0];                                  // szélsőérték objektumlistán
-int young = 0;
-foreach (Pet pet in pets)
-{
-    if (pet.Age > oldest.Age)
-    {
-        oldest = pet;
-    }
-    if (pet.IsYoung())
-    {
-        young++;
-    }
-}
-Console.WriteLine($"Legidősebb: {oldest}");            // ToString hívódik
-Console.WriteLine($"Fiatal: {young}");
-
-Pet same = pets[1];                                    // referencia: ugyanaz az objektum
-same.Age++;
-Console.WriteLine($"{pets[1].Name} most {pets[1].Age} éves");
-```
-
-A program kimenete: `Legidősebb: Morzsa (7 éves)`, `Fiatal: 1`, `Cirmi most 2 éves`.
 
 ## Mit ír ki?
 
@@ -7492,38 +7084,7 @@ class Ticket
 
 ## Kapott program: bevásárlókosár
 
-A `ch08-shopping-cart.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz. Itt az osztály kivételesen a `Program.cs` végén áll, hogy a program egy fájlban legyen.
-
-```csharp
-// Kapott program a 8. fejezethez: bevásárlókosár.
-// Az osztály itt a Program.cs végén áll, hogy egy fájlban legyen; a saját programodban tedd külön fájlba.
-#nullable disable
-List<CartItem> cart = [];
-cart.Add(new CartItem { Name = "tej", Price = 459, Quantity = 2 });
-CartItem bread = new() { Name = "kenyér", Price = 899, Quantity = 1 };
-cart.Add(bread);
-cart.Add(bread);
-bread.Quantity = 2;
-
-int total = 0;
-foreach (CartItem item in cart)
-{
-    total += item.Price;
-}
-Console.WriteLine($"Tételek: {cart.Count}, fizetendő: {total} Ft");
-Console.WriteLine($"Első tétel: {cart[0]}");
-foreach (CartItem item in cart)
-{
-    Console.WriteLine($"{item.Name}: {item.Quantity} db");
-}
-
-class CartItem
-{
-    public string Name { get; set; }
-    public int Price { get; set; }
-    public int Quantity { get; set; }
-}
-```
+A [`ch08-shopping-cart.cs`](given-programs/ch08-shopping-cart.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz. Itt az osztály kivételesen a `Program.cs` végén áll, hogy a program egy fájlban legyen.
 
 **Előbb értsd meg:**
 
@@ -7591,7 +7152,7 @@ A fejezet feladataiban a kérdésekre még **ciklussal** válaszolsz (összegzé
 
 ## 9.1 Kórustagok
 
-**Cél:** az iskolai kórus névsora a `choir.txt` fájlban van, soronként egy névvel. A program beolvassa a neveket egy listába, kiírja, hányan vannak, és sorszámozva felsorolja őket.
+**Cél:** az iskolai kórus névsora a [`choir.txt`](data/choir.txt) fájlban van, soronként egy névvel. A program beolvassa a neveket egy listába, kiírja, hányan vannak, és sorszámozva felsorolja őket.
 
 **Minta kimenet:**
 
@@ -7676,7 +7237,7 @@ A kórusnak 12 tagja van.
 
 ## 9.2 Vízhőmérséklet
 
-**Cél:** a strand úszómestere július első három hetében minden reggel megmérte a tó vizének hőmérsékletét. A `pool-temperatures.txt` első sora egy cím, utána soronként egy mérés áll, tizedes**ponttal**. A program kiírja a címet, a mérések számát, az átlagot, a legalább 24 fokos reggelek számát és a legmelegebb reggelt.
+**Cél:** a strand úszómestere július első három hetében minden reggel megmérte a tó vizének hőmérsékletét. A [`pool-temperatures.txt`](data/pool-temperatures.txt) első sora egy cím, utána soronként egy mérés áll, tizedes**ponttal**. A program kiírja a címet, a mérések számát, az átlagot, a legalább 24 fokos reggelek számát és a legmelegebb reggelt.
 
 **Minta kimenet:**
 
@@ -7743,7 +7304,7 @@ A legmelegebb reggel: július 10. (26,3 °C)
 
 ## 9.3 Társasjátékok
 
-**Cél:** a társasjátékklub nyilvántartása a `boardgames.csv` fájlban van. Egy sor egy játék: cím, legkevesebb és legtöbb játékos, játékidő percben, ár forintban, értékelés. A program a sorokból **objektumokat** készít, és öt kérdésre válaszol.
+**Cél:** a társasjátékklub nyilvántartása a [`boardgames.csv`](data/boardgames.csv) fájlban van. Egy sor egy játék: cím, legkevesebb és legtöbb játékos, játékidő percben, ár forintban, értékelés. A program a sorokból **objektumokat** készít, és öt kérdésre válaszol.
 
 A fájl eleje:
 
@@ -7832,7 +7393,7 @@ Várépítők,2,5,90,14990,8.4
 
 ## 9.4 Piaci árak
 
-**Cél:** a termelői piac árlistáját kézzel gépelték, ezért a `market-prices.csv` fájl „piszkos”: nincs fejléce, az elválasztó pontosvessző, az ár tizedes**vesszővel** áll, néhol fölösleges szóközök vannak, és üres sor is akad benne. A program ennek ellenére hibátlanul beolvassa, táblázatosan kiírja, és három kérdésre válaszol.
+**Cél:** a termelői piac árlistáját kézzel gépelték, ezért a [`market-prices.csv`](data/market-prices.csv) fájl „piszkos”: nincs fejléce, az elválasztó pontosvessző, az ár tizedes**vesszővel** áll, néhol fölösleges szóközök vannak, és üres sor is akad benne. A program ennek ellenére hibátlanul beolvassa, táblázatosan kiírja, és három kérdésre válaszol.
 
 A fájl egy részlete:
 
@@ -7934,7 +7495,7 @@ A legolcsóbb kilós termék: burgonya (399,90 Ft/kg)
 
 ## 9.5 Szerszámkölcsönző
 
-**Cél:** a szerszámkölcsönző őszi forgalma a `rentals.csv` fájlban van: azonosító, eszköz, a kiadás és a visszahozás napja, napidíj. A kölcsönzés díját **megkezdett naponként** számolják: aki hétfőn viszi el és szerdán hozza vissza, három napot fizet; aki még aznap visszahozza, egyet.
+**Cél:** a szerszámkölcsönző őszi forgalma a [`rentals.csv`](data/rentals.csv) fájlban van: azonosító, eszköz, a kiadás és a visszahozás napja, napidíj. A kölcsönzés díját **megkezdett naponként** számolják: aki hétfőn viszi el és szerdán hozza vissza, három napot fizet; aki még aznap visszahozza, egyet.
 
 A fájl eleje:
 
@@ -8216,7 +7777,7 @@ A létrejövő `games.json` eleje:
 1. Új projektet készíts; a `Game` osztályt és a CSV beolvasását a 9.3 feladatból vedd át. Az útvonalak konstansok, a mappa külön konstans (9.6).
 2. Írd ki, hány játékot olvastál be.
 3. Sorosítsd a listát a két beállítással, és írd a szöveget a `games.json` fájlba. A mentésről szóló sor zöld (`WriteLineColored`, 5.1).
-4. Nyisd meg a `games.json` fájlt Visual Studióban, és vesd össze a `boardgames.csv` fájllal.
+4. Nyisd meg a `games.json` fájlt Visual Studióban, és vesd össze a [`boardgames.csv`](data/boardgames.csv) fájllal.
 5. Olvasd vissza a fájlt egy **másik** listába, és írd ki az elemszámát, az első és az utolsó elemét. Ha a két lista elemszáma egyezik, és a két játék adatai is stimmelnek, a mentés jó.
 
 **Ellenőrizd:**
@@ -8249,7 +7810,7 @@ A létrejövő `games.json` eleje:
 
 *(a 2006-os emelt szintű informatikaérettségi „Telefonszámla” feladata alapján, új történettel és adatokkal)*
 
-**Cél:** záró feladat. Egy kisvállalkozás szeptemberi kimenő hívásai a `calls.csv` fájlban vannak: a hívott szám, a hívás kezdete és vége. A program kiszámolja a havi telefonszámlát, és részletes számlát ment fájlba.
+**Cél:** záró feladat. Egy kisvállalkozás szeptemberi kimenő hívásai a [`calls.csv`](data/calls.csv) fájlban vannak: a hívott szám, a hívás kezdete és vége. A program kiszámolja a havi telefonszámlát, és részletes számlát ment fájlba.
 
 A fájl eleje:
 
@@ -8374,47 +7935,7 @@ A `bill.txt` eleje és vége:
 - Ami a fájlból kiszámítható (napok száma, díj), azt nem tároljuk külön, hanem számított tulajdonság adja. Ha a számításhoz elágazás kell, a tulajdonság törzset kap: `get { … return …; }`.
 - Kitekintő: a JSON-fájlban minden adat mellett ott a neve. Mentés: `File.WriteAllText(fájl, JsonSerializer.Serialize(lista, options))`; visszaolvasás: `JsonSerializer.Deserialize<List<Game>>(File.ReadAllText(fájl))`.
 
-A fejezet mintái egy programban (a `quiz-scores.csv` fejléce `Nev,Pont`):
-
-```csharp
-#nullable disable
-const string DataFolder = "..\\..\\..\\data\\";
-const int Limit = 25;
-
-List<Score> scores = [];
-using StreamReader reader = new(DataFolder + "quiz-scores.csv");      // olvasás
-reader.ReadLine();                                                    // fejléc
-while (!reader.EndOfStream)                                           // soronként
-{
-    string[] parts = reader.ReadLine().Split(',');                    // darabolás
-    scores.Add(new Score { Name = parts[0], Points = int.Parse(parts[1]) });
-}
-Console.WriteLine($"Beolvasott sorok: {scores.Count}");
-
-int passed = 0;
-using StreamWriter writer = new(DataFolder + "passed.csv");           // írás: felülír
-writer.WriteLine("Nev,Pont");
-foreach (Score score in scores)
-{
-    if (score.Points >= Limit)
-    {
-        writer.WriteLine($"{score.Name},{score.Points}");
-        passed++;
-    }
-}
-Console.WriteLine($"Legalább {Limit} pontos: {passed}");
-
-using StreamWriter log = new(DataFolder + "log.txt", append: true);   // hozzáfűzés
-log.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm} határ: {Limit} pont, megfelelt: {passed}");
-
-class Score            // a rövidség kedvéért itt egy fájlban; a saját projektedben külön fájlba kerül
-{
-    public string Name { get; set; }
-    public int Points { get; set; }
-}
-```
-
-A program kimenete: `Beolvasott sorok: 8`, `Legalább 25 pontos: 5`.
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch09-summary.cs`](samples/ch09-summary.cs). Az adatfájlja a [`quiz-scores.csv`](data/quiz-scores.csv) (a fejléce `Nev,Pont`).
 
 ## Mit ír ki?
 
@@ -8483,27 +8004,7 @@ Console.WriteLine($"G: {end.Day - start.Day}");
 
 ## Kapott program: túranapló
 
-A `ch09-hikes.cs` fájl a jegyzet `given-programs` mappájában van, a hozzá tartozó `hikes.txt` a `data` mappában. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
-
-```csharp
-// Kapott program a 09. fejezethez: túranapló. Egy túra adatai három sorban állnak.
-#nullable disable
-using System.Globalization;
-
-const string FilePath = "..\\..\\..\\data\\hikes.txt";
-
-using StreamReader reader = new(FilePath);
-int count = 0;
-while (!reader.EndOfStream)
-{
-    string name = reader.ReadLine();
-    DateTime date = DateTime.Parse(reader.ReadLine());
-    double km = double.Parse(reader.ReadLine(), CultureInfo.InvariantCulture);
-    count++;
-    Console.WriteLine($"{count}. {name}: {date:yyyy. MM. dd.}, {km:F1} km");
-}
-Console.WriteLine($"Túrák száma: {count}");
-```
+A [`ch09-hikes.cs`](given-programs/ch09-hikes.cs) fájl a jegyzet `given-programs` mappájában van, a hozzá tartozó [`hikes.txt`](data/hikes.txt) a `data` mappában. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le, mielőtt bármit átírsz.
 
 **Előbb értsd meg:**
 
@@ -8532,15 +8033,15 @@ Console.WriteLine($"Túrák száma: {count}");
 
 ## Gyakorló feladatok
 
-1. **Névsor visszafelé.** Olvasd be a `choir.txt` fájlt, és írd a neveket fordított sorrendben a `choir-reversed.txt` fájlba.
-2. **Monogramok.** A `choir.txt` minden nevéből készíts monogramot (`A. B.`), és írd ki a név mellé.
-3. **Hideg reggelek.** A `pool-temperatures.txt` alapján írd ki azoknak a napoknak a sorszámát, amikor a víz 23 foknál hidegebb volt.
+1. **Névsor visszafelé.** Olvasd be a [`choir.txt`](data/choir.txt) fájlt, és írd a neveket fordított sorrendben a `choir-reversed.txt` fájlba.
+2. **Monogramok.** A [`choir.txt`](data/choir.txt) minden nevéből készíts monogramot (`A. B.`), és írd ki a név mellé.
+3. **Hideg reggelek.** A [`pool-temperatures.txt`](data/pool-temperatures.txt) alapján írd ki azoknak a napoknak a sorszámát, amikor a víz 23 foknál hidegebb volt.
 4. **Leghosszabb meleg időszak.** Hány egymást követő reggelen volt legalább 24 fokos a víz a leghosszabb ilyen időszakban?
-5. **Játékidő szerint.** A `boardgames.csv` játékait írd három fájlba: `short.csv` (30 percig), `medium.csv` (31–60 perc), `long.csv` (60 perc felett). Mindhárom fájl a `boardgames.csv` fejlécsorával kezdődjön.
-6. **Áremelés.** A `market-prices.csv` minden árát emeld 8%-kal, és mentsd az új árlistát `market-prices-new.csv` néven, ugyanabban a formában, fölösleges szóközök és üres sor nélkül. Az árak két tizedesjegyre legyenek kerekítve.
-7. **Késedelmi díj.** A kölcsönzőben a 7 napnál hosszabb kölcsönzésre a 8. naptól másfélszeres napidíj jár. Mennyivel nőne így a `rentals.csv` alapján számolt bevétel?
-8. **Foglaltság.** A `rentals.csv` alapján írd ki október minden napjára, hány eszköz volt kölcsönben (a kiadás és a visszahozás napja is számít). Hány eszköz volt kint egyszerre legfeljebb, és hány napon?
-9. **Napi hívások.** A `calls.csv` alapján írd ki naponként a hívások számát és összes időtartamát. (A fájl időrendben van: figyeld, mikor vált a dátum.)
+5. **Játékidő szerint.** A [`boardgames.csv`](data/boardgames.csv) játékait írd három fájlba: `short.csv` (30 percig), `medium.csv` (31–60 perc), `long.csv` (60 perc felett). Mindhárom fájl a `boardgames.csv` fejlécsorával kezdődjön.
+6. **Áremelés.** A [`market-prices.csv`](data/market-prices.csv) minden árát emeld 8%-kal, és mentsd az új árlistát `market-prices-new.csv` néven, ugyanabban a formában, fölösleges szóközök és üres sor nélkül. Az árak két tizedesjegyre legyenek kerekítve.
+7. **Késedelmi díj.** A kölcsönzőben a 7 napnál hosszabb kölcsönzésre a 8. naptól másfélszeres napidíj jár. Mennyivel nőne így a [`rentals.csv`](data/rentals.csv) alapján számolt bevétel?
+8. **Foglaltság.** A [`rentals.csv`](data/rentals.csv) alapján írd ki október minden napjára, hány eszköz volt kölcsönben (a kiadás és a visszahozás napja is számít). Hány eszköz volt kint egyszerre legfeljebb, és hány napon?
+9. **Napi hívások.** A [`calls.csv`](data/calls.csv) alapján írd ki naponként a hívások számát és összes időtartamát. (A fájl időrendben van: figyeld, mikor vált a dátum.)
 10. **Saját adatfájl.** Készíts saját CSV-fájlt legalább 10 sorral és 4 mezővel egy téged érdeklő témáról (filmek, játékok, edzések). Írj hozzá osztályt, beolvasást és három kérdést. Ha a 9.7 feladatot is megoldottad, a listát mentsd JSON-fájlba is.
 
 > **Vizsgaszemmel.** A vizsgafeladatok konzolos része jellemzően azzal indul, hogy egy kapott szövegfájlt be kell olvasnod egy saját osztály példányainak listájába. A többi részfeladat erre a listára épül.
@@ -8571,7 +8072,7 @@ Eddig ha valami nem stimmelt, a program leállt: hiányzott a fájl, betű volt 
 
 **Cél:** egy iskolai gyűjtés adományait kell összeadni. A felhasználó adja meg a fájl nevét; ha elgépeli, a program nem áll le, hanem újra kérdez. Ha a fájl tartalma hibás, a program ezt érthetően megmondja.
 
-**Adatfájl:** `donations.csv` (UTF-8, fejléccel, az elválasztó pontosvessző). A fájlban **szándékosan vannak hibás sorok**: nézd végig, és keresd meg őket, mielőtt kódolni kezdesz.
+**Adatfájl:** [`donations.csv`](data/donations.csv) (UTF-8, fejléccel, az elválasztó pontosvessző). A fájlban **szándékosan vannak hibás sorok**: nézd végig, és keresd meg őket, mielőtt kódolni kezdesz.
 
 ```text
 Nev;Datum;Osszeg_Ft
@@ -8795,7 +8296,7 @@ A jó sorok összege: 61 500 Ft
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| A `donations.csv` | 11 jó és 4 hibás sor; 61 500 Ft, kétezerrel több, mint az előbb |
+| A [`donations.csv`](data/donations.csv) | 11 jó és 4 hibás sor; 61 500 Ft, kétezerrel több, mint az előbb |
 | `new Donation("Temesi Liza", DateTime.Today, -500)` `try` nélkül | a program leáll: `Az adomány csak pozitív lehet. (Parameter 'amount')`, a következő sorban `Actual value was -500.` |
 | `new Donation("", DateTime.Today, 500)` | `A név nem lehet üres. (Parameter 'name')` |
 | A konstruktorból kiveszed az `amount` vizsgálatát | újra 12 jó sor és 59 500 Ft |
@@ -8957,7 +8458,7 @@ Főprogram: vége
 
 ## 10.5 Tábori jelentkezések
 
-**Cél:** záró feladat. A nyári tábor jelentkezéseit egy űrlapról mentették a `camp-registrations.csv` fájlba, ellenőrzés nélkül: van benne elgépelt összeg, nem létező dátum, hiányos sor és szabálytalan adat is. A program a jó sorokból kimutatást készít, a hibás sorokat pedig a sor számával együtt külön fájlba gyűjti, hogy a szervezők kijavíthassák őket.
+**Cél:** záró feladat. A nyári tábor jelentkezéseit egy űrlapról mentették a [`camp-registrations.csv`](data/camp-registrations.csv) fájlba, ellenőrzés nélkül: van benne elgépelt összeg, nem létező dátum, hiányos sor és szabálytalan adat is. A program a jó sorokból kimutatást készít, a hibás sorokat pedig a sor számával együtt külön fájlba gyűjti, hogy a szervezők kijavíthassák őket.
 
 A tábor három turnusban indul (1, 2, 3), egy turnus díja 48 000 Ft. A befizetett összeg 0 és a teljes díj közé esik, a határokat is beleértve.
 
@@ -9052,72 +8553,7 @@ Ez a fejezet záró feladata: fájl megnyitása újrakérdezéssel (10.1), soron
 - Amit egy metódus nem kap el, az a hívójához megy tovább, végül a főprogramhoz. A leállás üzenete, a veremnyom ezt az utat mutatja: legfelül a hiba helye, alatta a hívók.
 - Ott kapd el a kivételt, ahol tudsz vele mit kezdeni. A `finally` akkor is lefut, ha a kivétel csak áthalad a metóduson.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-string[] lines = ["Kék Bolygó;45", "Kavicsok;", "Zsebrádió", "Mira Holm;-5", "Borostyán;60"];
-
-List<Show> shows = [];
-int totalMinutes = 0;
-for (int i = 0; i < lines.Length; i++)
-{
-    try                                                         // a try egyetlen sort véd
-    {
-        string[] parts = lines[i].Split(';');
-        Show show = new(parts[0], int.Parse(parts[1]));         // itt háromféle kivétel keletkezhet
-        shows.Add(show);                                        // hiba esetén ez a két sor kimarad
-        totalMinutes += show.Minutes;
-    }
-    catch (FormatException ex)                                  // nem szám
-    {
-        Console.WriteLine($"{i + 1}. sor: {ex.Message}");
-    }
-    catch (IndexOutOfRangeException)                            // hiányzó mező
-    {
-        Console.WriteLine($"{i + 1}. sor: hiányzó mező");
-    }
-    catch (ArgumentException ex)                                // az osztály szabálya
-    {
-        Console.WriteLine($"{i + 1}. sor: szabálytalan adat ({ex.ParamName})");
-    }
-    finally                                                     // mindig lefut
-    {
-        Console.WriteLine($"   feldolgozva: {lines[i]}");
-    }
-}
-Console.WriteLine($"{shows.Count} jó sor, összesen {totalMinutes} perc");
-
-class Show             // a rövidség kedvéért itt egy fájlban; a saját projektedben külön fájlba kerül
-{
-    public string Performer { get; }
-    public int Minutes { get; }
-
-    public Show(string performer, int minutes)
-    {
-        if (minutes <= 0)                                       // a szabály az osztályban van
-        {
-            throw new ArgumentOutOfRangeException(nameof(minutes), minutes, "A műsoridő csak pozitív lehet.");
-        }
-        Performer = performer;
-        Minutes = minutes;
-    }
-}
-```
-
-A program kimenete:
-
-```text
-   feldolgozva: Kék Bolygó;45
-2. sor: The input string '' was not in a correct format.
-   feldolgozva: Kavicsok;
-3. sor: hiányzó mező
-   feldolgozva: Zsebrádió
-4. sor: szabálytalan adat (minutes)
-   feldolgozva: Mira Holm;-5
-   feldolgozva: Borostyán;60
-2 jó sor, összesen 105 perc
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch10-summary.cs`](samples/ch10-summary.cs).
 
 ## Mit ír ki?
 
@@ -9254,39 +8690,7 @@ class Visitor
 
 ## Kapott program: elnyelt hiba
 
-A `ch10-donations.cs` fájl a jegyzet `given-programs` mappájában van, a `donations.csv` fájl kell hozzá. A program lefut, nem jelez hibát, és **rossz eredményt** ír ki.
-
-```csharp
-#nullable disable
-const string FilePath = "..\\..\\..\\data\\donations.csv";
-
-int count = 0;
-int total = 0;
-int largest = 0;
-string largestName = "";
-try
-{
-    using StreamReader reader = new(FilePath);
-    reader.ReadLine();
-    while (!reader.EndOfStream)
-    {
-        string[] parts = reader.ReadLine().Split(';');
-        int amount = int.Parse(parts[2]);
-        count++;
-        total += amount;
-        if (amount > largest)
-        {
-            largest = amount;
-            largestName = parts[0];
-        }
-    }
-}
-catch
-{
-}
-Console.WriteLine($"{count} adomány, összesen {total:N0} Ft");
-Console.WriteLine($"A legnagyobb: {largestName}, {largest:N0} Ft");
-```
+A [`ch10-donations.cs`](given-programs/ch10-donations.cs) fájl a jegyzet `given-programs` mappájában van, a [`donations.csv`](data/donations.csv) fájl kell hozzá. A program lefut, nem jelez hibát, és **rossz eredményt** ír ki.
 
 **Előbb értsd meg:**
 
@@ -9315,9 +8719,9 @@ Console.WriteLine($"A legnagyobb: {largestName}, {largest:N0} Ft");
 1. **Osztás.** Kérj be két egész számot, és írd ki a hányadosukat. Kezeld külön a nem szám bemenetet (`FormatException`) és a nullával osztást (`DivideByZeroException`). Utána írd át a programot úgy, hogy egyetlen `try` se legyen benne (`TryParse`, `if`). Melyik változat olvashatóbb?
 2. **Hányadik elem?** A program egy tízelemű tömbből kiírja a bekért sorszámú elemet. Oldd meg kétféleképpen: az `IndexOutOfRangeException` elkapásával, majd a sorszám előzetes ellenőrzésével. Melyiket választanád, és miért?
 3. **Fővárosok.** Készíts szótárat öt ország fővárosával (3.7). Ismeretlen országra a program ne álljon le: először a `KeyNotFoundException` elkapásával, utána a `ContainsKey` vizsgálatával oldd meg.
-4. **Hőmérsékletek hibákkal.** Másold le a `pool-temperatures.txt` fájlt, és ronts el benne három mérést háromféleképpen: az egyik helyére írj szót, a másikat töröld ki (üres sor), a harmadikban a tizedespontot cseréld vesszőre. A program a jó sorokból számoljon átlagot, a hibásakat sorolja fel a sor számával. Az egyik hibát a program nem veszi észre: melyiket, és mi lett belőle? Hogyan szűrnéd ki?
+4. **Hőmérsékletek hibákkal.** Másold le a [`pool-temperatures.txt`](data/pool-temperatures.txt) fájlt, és ronts el benne három mérést háromféleképpen: az egyik helyére írj szót, a másikat töröld ki (üres sor), a harmadikban a tizedespontot cseréld vesszőre. A program a jó sorokból számoljon átlagot, a hibásakat sorolja fel a sor számával. Az egyik hibát a program nem veszi észre: melyiket, és mi lett belőle? Hogyan szűrnéd ki?
 5. **Társasjátékok, szabályokkal.** A 9.3 feladat `Game` osztálya kapjon konstruktort, amely nem enged meg negatív árat, 1-nél kisebb létszámot, és azt sem, hogy a legkisebb létszám nagyobb legyen a legnagyobbnál. Próbáld ki mindhárom szabályt egy-egy kézzel létrehozott játékkal.
-6. **Piaci árak, hibás sorral.** A `market-prices.csv` másolatából törölj ki egy pontosvesszőt. A 9.4 programja ettől leáll; érd el, hogy a hibás sort a sor számával jelezze, a többit pedig feldolgozza.
+6. **Piaci árak, hibás sorral.** A [`market-prices.csv`](data/market-prices.csv) másolatából törölj ki egy pontosvesszőt. A 9.4 programja ettől leáll; érd el, hogy a hibás sort a sor számával jelezze, a többit pedig feldolgozza.
 7. **Kölcsönzések szabályai.** A 9.5 feladat `Rental` osztálya kapjon konstruktort, és dobjon kivételt, ha a visszahozás napja korábbi, mint a kiadásé, vagy ha a napidíj nem pozitív. Melyik kivételtípust választod a két esetben, és miért?
 8. **A nyom olvasása.** Egy program ezzel az üzenettel állt le. Milyen kivétel keletkezett? Melyik fájl hányadik sorában? Melyik metódus hívta azt a metódust, amelyikben a hiba történt, és a főprogram hányadik sorából indult az egész? Mi lehetett a baj a beolvasott fájllal?
 
@@ -9701,7 +9105,7 @@ Foglalt helyek: 4
 
 ## 11.4 Rendelés állapota
 
-**Cél:** egy pizzéria rendelései a `pizza-orders.csv` fájlban vannak. Minden rendelésnek állapota van: beérkezett, készül, átvehető, kiszállítva vagy törölve. Az állapot **felsorolás** (enum): olyan típus, amelynek csak néhány, névvel megadott értéke lehet. A program beolvassa a rendeléseket, kiírja őket az állapotuk szerint színezve, megszámolja őket állapotonként, és a kért rendelést a következő állapotba lépteti.
+**Cél:** egy pizzéria rendelései a [`pizza-orders.csv`](data/pizza-orders.csv) fájlban vannak. Minden rendelésnek állapota van: beérkezett, készül, átvehető, kiszállítva vagy törölve. Az állapot **felsorolás** (enum): olyan típus, amelynek csak néhány, névvel megadott értéke lehet. A program beolvassa a rendeléseket, kiírja őket az állapotuk szerint színezve, megszámolja őket állapotonként, és a kért rendelést a következő állapotba lépteti.
 
 **Adatfájl:** `pizza-orders.csv` (UTF-8, fejléccel, az elválasztó vessző). Két sorában hibás az állapot.
 
@@ -9816,7 +9220,7 @@ Melyik rendelés lép tovább (0: vége)? «0»
 
 ## 11.5 Parkolóház
 
-**Cél:** záró feladat. Egy háromszintes parkolóház (szintenként 20 hely) egy napjának parkolásai a `parking.csv` fájlban vannak. A díj megkezdett óránként értendő, és a jármű típusától függ: motorkerékpár 200 Ft, személyautó 400 Ft, kisteherautó 700 Ft. A program hat kérdésre válaszol.
+**Cél:** záró feladat. Egy háromszintes parkolóház (szintenként 20 hely) egy napjának parkolásai a [`parking.csv`](data/parking.csv) fájlban vannak. A díj megkezdett óránként értendő, és a jármű típusától függ: motorkerékpár 200 Ft, személyautó 400 Ft, kisteherautó 700 Ft. A program hat kérdésre válaszol.
 
 **Adatfájl:** `parking.csv` (UTF-8, fejléccel, az elválasztó vessző): rendszám, típus (`Motorcycle`, `Car` vagy `Van`), szint, hely, érkezés, távozás. A fájlban két hibás sor van.
 
@@ -9901,59 +9305,7 @@ Ez a feladat a 08–11. fejezetet is összefoglalja: osztály számított tulajd
 - Melyiket válaszd? Ami változik, és számít, melyik példányról van szó: osztály. Amit a tartalma azonosít: rekord. Ami néhány érték egyike: felsorolás. Struktúrát ritkán kell írnod, de sokat használsz (`int`, `DateTime`).
 - Állapotot és megengedett lépéseket érdemes előbb lerajzolni (állapotdiagram), és csak utána kódolni.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-// Felsorolás: a változó csak a felsorolt értékek egyikét veheti fel.
-Level level = Level.Medium;
-Console.WriteLine($"{level} {(int)level} {level > Level.Easy}");
-
-// Rekord: adat szerint egyenlő, nem módosítható; a with másolatot készít.
-Card first = new("tök", 7);
-Card second = new("tök", 7);
-Card third = first with { Rank = 8 };
-Console.WriteLine($"{first == second} {first == third} {third}");
-
-// Osztály: a változó hivatkozás; két külön objektum akkor sem egyenlő, ha az adataik egyformák.
-Player anna = new() { Name = "Anna", Score = 10 };
-Player same = anna;
-Player other = new() { Name = "Anna", Score = 10 };
-same.Score = 20;
-Console.WriteLine($"{anna.Score} {anna == same} {anna == other}");
-
-// Struktúra: a változó maga az érték; az értékadás másol.
-Size small = new() { Width = 2, Height = 3 };
-Size copy = small;
-copy.Width = 9;
-Console.WriteLine($"{small.Width} {copy.Width} {small.Equals(copy)}");
-
-// A típusok a rövidség kedvéért itt egy fájlban állnak; a saját projektedben külön fájlba kerülnek.
-enum Level { Easy, Medium, Hard }
-
-record Card(string Suit, int Rank);
-
-class Player
-{
-    public string Name { get; set; }
-    public int Score { get; set; }
-}
-
-struct Size
-{
-    public int Width { get; set; }
-    public int Height { get; set; }
-}
-```
-
-A program kimenete:
-
-```text
-Medium 1 True
-True False Card { Suit = tök, Rank = 8 }
-20 True False
-2 9 False
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch11-summary.cs`](samples/ch11-summary.cs).
 
 ## Mit ír ki?
 
@@ -10068,64 +9420,7 @@ class Item
 
 ## Kapott program: hibajegyek
 
-A `ch11-tickets.cs` fájl a jegyzet `given-programs` mappájában van. Az iskola géptermeinek hibajegyeit összesíti. Lefut, nem jelez hibát, és **két számot rosszul** ír ki.
-
-```csharp
-#nullable disable
-List<Ticket> tickets =
-[
-    new(new Workstation("B12", 3), "nem kapcsol be a projektor", "nyitott"),
-    new(new Workstation("A04", 1), "ragad a szóköz billentyű", "lezárt"),
-    new(new Workstation("B12", 3), "recseg a hangszóró", "folyamatban"),
-    new(new Workstation("C21", 7), "nem mozog az egér", "nyitott"),
-    new(new Workstation("A04", 1), "villog a monitor", "Nyitott"),
-    new(new Workstation("B12", 5), "hiányzik a tápkábel", "lezárt"),
-    new(new Workstation("C21", 7), "két betű nem működik", "folyamatban"),
-    new(new Workstation("B12", 3), "nincs hálózat", "nyitott")
-];
-
-int open = 0;
-List<Workstation> machines = [];
-foreach (Ticket ticket in tickets)
-{
-    if (ticket.Status == "nyitott")
-    {
-        open++;
-    }
-    if (!machines.Contains(ticket.Machine))
-    {
-        machines.Add(ticket.Machine);
-    }
-}
-Console.WriteLine($"Hibajegyek: {tickets.Count}, ebből nyitott: {open}");
-Console.WriteLine($"Érintett gépek: {machines.Count}");
-
-class Workstation
-{
-    public string Room { get; }
-    public int Number { get; }
-
-    public Workstation(string room, int number)
-    {
-        Room = room;
-        Number = number;
-    }
-}
-
-class Ticket
-{
-    public Workstation Machine { get; }
-    public string Problem { get; }
-    public string Status { get; }
-
-    public Ticket(Workstation machine, string problem, string status)
-    {
-        Machine = machine;
-        Problem = problem;
-        Status = status;
-    }
-}
-```
+A [`ch11-tickets.cs`](given-programs/ch11-tickets.cs) fájl a jegyzet `given-programs` mappájában van. Az iskola géptermeinek hibajegyeit összesíti. Lefut, nem jelez hibát, és **két számot rosszul** ír ki.
 
 **Előbb értsd meg:**
 
@@ -10158,7 +9453,7 @@ class Ticket
 5. **Közlekedési lámpa.** Készíts `Light` felsorolást (`Red`, `RedYellow`, `Green`, `Yellow`) és `Light Next(Light light)` metódust. Rajzold le előbb az állapotdiagramot. A program nyolc lépésen át írja ki a lámpa állapotát magyarul, a megfelelő színnel.
 6. **A robot útja.** Egy robot a (0, 0) pontból indul, és az `FFJJLLBFJ` betűsor szerint lép (`F`: fel, `L`: le, `J`: jobbra, `B`: balra). A meglátogatott pontokat `Point` rekordok listájában tárold. Melyik az első pont, ahová a robot másodszor is odalép, és hányadik lépésben?
 7. **Osztályzat.** Készíts `Grade` felsorolást (`Fail`, `Pass`, `Fair`, `Good`, `Excellent`) úgy, hogy a sorszámozás 1-től induljon: az első érték után írd oda, hogy `= 1`. Írj metódust, amely a százalékból osztályzatot ad a 2.1 feladat ponthatáraival, és egy másikat, amely a magyar nevét adja meg. Mit ír ki a `(int)Grade.Good`?
-8. **Létszámtartományok.** A `boardgames.csv` (9.3) minden játékához tartozik egy legkisebb és egy legnagyobb létszám. Készíts `PlayerRange(int Min, int Max)` rekordot, és számold meg szótárral (6.7), melyik tartomány hányszor fordul elő. Melyik a leggyakoribb?
+8. **Létszámtartományok.** A [`boardgames.csv`](data/boardgames.csv) (9.3) minden játékához tartozik egy legkisebb és egy legnagyobb létszám. Készíts `PlayerRange(int Min, int Max)` rekordot, és számold meg szótárral (6.7), melyik tartomány hányszor fordul elő. Melyik a leggyakoribb?
 9. **Melyik típus?** Döntsd el, és indokold egy-egy mondatban, minek készítenéd el: bankszámla; GPS-koordináta; a tanuló egy tantárgyi jegye; kártyaszín (pikk, kőr, káró, treff); egy webáruház kosara; egy sakkfigura helye a táblán; a nyomtató állapota; pénzösszeg a pénznemével.
 10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `DayOfWeek` felsorolás leírását: melyik nap sorszáma a 0? Írj programot, amely kiírja mind a hét nap nevét és sorszámát (`Enum.GetValues`). Utána nézd meg a `ConsoleColor` leírását: hány értéke van, és melyik szín a 12-es? Ellenőrizd programmal is: `(ConsoleColor)12`.
 
@@ -10203,7 +9498,7 @@ A LINQ-t hat fejezetben tanulod meg. A fejezetek aszerint követik egymást, hog
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Lambdakifejezések](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/lambda-kifejezesek/), [LINQ bevezető](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-bevezeto/), [LINQ alap műveletek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-alap-muveletek/), [Legkisebb, legnagyobb elem kiválasztása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/legkisebb-legnagyobb-elem-kivalasztasa/).
 
-**A fejezet adatfájlja.** A 12.1–12.5 feladat (és az egész 13. fejezet) a `trains.csv` fájllal dolgozik: egy pályaudvarról egy napon induló 51 vonat adatai, indulási idő szerint rendezve. A járatszámok, az adatok kitaláltak.
+**A fejezet adatfájlja.** A 12.1–12.5 feladat (és az egész 13. fejezet) a [`trains.csv`](data/trains.csv) fájllal dolgozik: egy pályaudvarról egy napon induló 51 vonat adatai, indulási idő szerint rendezve. A járatszámok, az adatok kitaláltak.
 
 ```text
 Jaratszam,Tipus,Celallomas,Indulas,Vagany,Kocsik,Utasok,Jegyar_Ft,Keses_perc
@@ -10293,7 +9588,7 @@ Dél előtt indult: 22
 
 1. Készíts `Train` osztályt külön fájlban: `Number`, `Type`, `Destination` (szöveg), `Departure` (`TimeOnly`), `Platform`, `Cars`, `Passengers`, `Price`, `Delay` (egész).
 2. Írd felül a `ToString()` metódust; a 12.3 feladattól használni fogod. Például: `EC955 (nemzetközi) Kolozsvár, 06:17, 5. vágány, 8 kocsi, 371 utas, késés: 47 perc`.
-3. Olvasd be a `trains.csv` fájlt egy `List<Train>` listába (9.3 feladat), és írd ki a járatok számát.
+3. Olvasd be a [`trains.csv`](data/trains.csv) fájlt egy `List<Train>` listába (9.3 feladat), és írd ki a járatok számát.
 4. Számold meg **ciklussal**, hány járat indult késve.
 5. Számold meg ugyanezt `Count` metódussal, majd a másik négy adatot is. A „dél előtt” azt jelenti: 12:00 előtt.
 
@@ -10641,7 +9936,7 @@ Egy kocsira jutó utasok átlaga: 48,52
 
 ## 12.6 Színházi november
 
-**Cél:** záró feladat. A városi színház novemberi előadásainak adatai a `theatre.csv` fájlban vannak. Készíts programot, amely a gazdasági igazgató tíz kérdésére válaszol. Minden választ LINQ-val adj meg; a kiírás formáját a minta mutatja.
+**Cél:** záró feladat. A városi színház novemberi előadásainak adatai a [`theatre.csv`](data/theatre.csv) fájlban vannak. Készíts programot, amely a gazdasági igazgató tíz kérdésére válaszol. Minden választ LINQ-val adj meg; a kiírás formáját a minta mutatja.
 
 A fájl eleje:
 
@@ -10723,55 +10018,7 @@ Ugyanaz a kérdés háromféleképpen. A ciklus kezdőértékét és frissítés
 - Üres sorozat: a `Count` és a `Sum` 0-t ad, az `Average`, a `Max` és a `Min` hibával leáll, a `MaxBy` és a `MinBy` `null` értéket ad.
 - A lambdában is van egész osztás: ha tört eredmény kell, az egyik tag legyen `double`.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-List<Student> students =
-[
-    new() { Name = "Antal Lili", Group = "A", Points = 72 },
-    new() { Name = "Bodó Máté", Group = "B", Points = 38 },
-    new() { Name = "Cseh Anna", Group = "A", Points = 91 },
-    new() { Name = "Dudás Bence", Group = "B", Points = 55 },
-    new() { Name = "Erdős Dóra", Group = "A", Points = 91 },
-];
-
-Console.WriteLine($"Létszám: {students.Count}");                              // a lista tulajdonsága
-Console.WriteLine($"A csoport: {students.Count(s => s.Group == "A")} fő");    // megszámlálás
-Console.WriteLine($"Összpontszám: {students.Sum(s => s.Points)}");            // összegzés
-Console.WriteLine($"Átlag: {students.Average(s => s.Points):F1}");            // átlag
-Console.WriteLine($"Legjobb pontszám: {students.Max(s => s.Points)}");        // a legnagyobb ÉRTÉK
-Student weakest = students.MinBy(s => s.Points);                              // a legkisebb ELEM
-Console.WriteLine($"Leggyengébb: {weakest.Name} ({weakest.Points} pont)");
-
-double groupAverage = students.Where(s => s.Group == "B").Average(s => s.Points);   // előbb szűrés
-Console.WriteLine($"B csoport átlaga: {groupAverage:F1}");
-
-if (students.Count(s => s.Group == "C") == 0)                                 // üres sorozatra nincs átlag
-{
-    Console.WriteLine("C csoport nincs.");
-}
-
-class Student          // a rövidség kedvéért itt egy fájlban
-{
-    public string Name { get; set; }
-    public string Group { get; set; }
-    public int Points { get; set; }
-}
-```
-
-A kimenete:
-
-```text
-Létszám: 5
-A csoport: 3 fő
-Összpontszám: 347
-Átlag: 69,4
-Legjobb pontszám: 91
-Leggyengébb: Bodó Máté (38 pont)
-B csoport átlaga: 46,5
-C csoport nincs.
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch12-summary.cs`](samples/ch12-summary.cs).
 
 ## Mit ír ki?
 
@@ -10823,87 +10070,7 @@ class Song
 
 ## Kapott program: a pályaudvar adatai ciklussal
 
-A `ch12-station.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás, itt csak az utána következő hat részt látod.
-
-```csharp
-int longTrains = 0;
-foreach (Train train in trains)
-{
-    if (train.Cars >= 8)
-    {
-        longTrains++;
-    }
-}
-Console.WriteLine($"1. Legalább 8 kocsis szerelvények: {longTrains}");
-
-int fastPassengers = 0;
-foreach (Train train in trains)
-{
-    if (train.Type == "gyors")
-    {
-        fastPassengers += train.Passengers;
-    }
-}
-Console.WriteLine($"2. A gyorsvonatok utasai: {fastPassengers}");
-```
-
-**A 3. és a 4. rész:**
-
-```csharp
-int localSum = 0;
-int localCount = 0;
-foreach (Train train in trains)
-{
-    if (train.Type == "személy")
-    {
-        localSum += train.Price;
-        localCount++;
-    }
-}
-Console.WriteLine($"3. A személyvonatok átlagos jegyára: {(double)localSum / localCount:F0} Ft");
-
-int mostPassengers = trains[0].Passengers;
-foreach (Train train in trains)
-{
-    if (train.Passengers > mostPassengers)
-    {
-        mostPassengers = train.Passengers;
-    }
-}
-Console.WriteLine($"4. A legtöbb utas egy vonaton: {mostPassengers}");
-```
-
-**Az 5. és a 6. rész:**
-
-```csharp
-Train cheapestIc = null;
-foreach (Train train in trains)
-{
-    if (train.Type == "InterCity" && (cheapestIc == null || train.Price < cheapestIc.Price))
-    {
-        cheapestIc = train;
-    }
-}
-Console.WriteLine($"5. A legolcsóbb InterCity: {cheapestIc.Number} ({cheapestIc.Destination}), {cheapestIc.Price} Ft");
-
-int lateBeforeNoon = 0;
-int lateAfterNoon = 0;
-foreach (Train train in trains)
-{
-    if (train.Delay > 0)
-    {
-        if (train.Departure.Hour < 12)
-        {
-            lateBeforeNoon++;
-        }
-        else
-        {
-            lateAfterNoon++;
-        }
-    }
-}
-Console.WriteLine($"6. Késő járatok: délelőtt {lateBeforeNoon}, délután {lateAfterNoon}");
-```
+A [`ch12-station.cs`](given-programs/ch12-station.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás, utána hat számozott rész következik.
 
 **Előbb értsd meg:**
 
@@ -10933,17 +10100,17 @@ Console.WriteLine($"6. Késő járatok: délelőtt {lateBeforeNoon}, délután {
 
 ## Gyakorló feladatok
 
-A feladatokat LINQ-val oldd meg. Az 1–5. a `trains.csv`, a 6–9. a 09. fejezet fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Hármat közülük írj meg ciklussal is: a két eredménynek egyeznie kell.
+A feladatokat LINQ-val oldd meg. Az 1–5. a [`trains.csv`](data/trains.csv), a 6–9. a 09. fejezet fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Hármat közülük írj meg ciklussal is: a két eredménynek egyeznie kell.
 
 1. **Vágányok.** Hány járat indult páratlan számú vágányról? Hány utas indult a 10-es vagy annál nagyobb sorszámú vágányokról?
 2. **Reggeli csúcs.** Hány járat indult 6:00 és 9:00 között (a határokat is beleértve), és mennyi volt ezek átlagos utasszáma?
 3. **Olcsó és drága.** Mennyi a legolcsóbb és a legdrágább jegy különbsége? Melyik járatokhoz tartoznak? (Az egyik árhoz több járat is tartozik: hány?)
 4. **Nemzetközi.** A nemzetközi járatok közül melyik vitte a legkevesebb utast, és mennyi a nemzetközi járatok összes bevétele?
 5. **Egy célállomás.** Kérj be egy célállomást; írd ki az oda induló járatok számát, az első és az utolsó indulás idejét és az átlagos késést. Ha oda nem indul járat, a program ezt írja ki.
-6. **Társasjátékok.** A `boardgames.csv` alapján: mennyi a legalább 8,0 értékelésű játékok átlagára; melyik a legrövidebb játék; hány játék játszható egyedül.
-7. **Piac.** A `market-prices.csv` alapján: mennyibe kerül a legdrágább bio termék; mennyi a darabra, csomóra vagy üvegre árult termékek száma.
-8. **Kölcsönző.** A `rentals.csv` alapján: mennyi a kölcsönzések átlagos hossza napban; melyik kölcsönzés hozta a legtöbb bevételt; mennyi volt az októberi bevétel.
-9. **Hívások.** A `calls.csv` alapján: mennyi a mobilhívások átlagos hossza másodpercben; melyik volt a legdrágább hívás; mennyi a csúcsidős hívások összes díja.
+6. **Társasjátékok.** A [`boardgames.csv`](data/boardgames.csv) alapján: mennyi a legalább 8,0 értékelésű játékok átlagára; melyik a legrövidebb játék; hány játék játszható egyedül.
+7. **Piac.** A [`market-prices.csv`](data/market-prices.csv) alapján: mennyibe kerül a legdrágább bio termék; mennyi a darabra, csomóra vagy üvegre árult termékek száma.
+8. **Kölcsönző.** A [`rentals.csv`](data/rentals.csv) alapján: mennyi a kölcsönzések átlagos hossza napban; melyik kölcsönzés hozta a legtöbb bevételt; mennyi volt az októberi bevétel.
+9. **Hívások.** A [`calls.csv`](data/calls.csv) alapján: mennyi a mobilhívások átlagos hossza másodpercben; melyik volt a legdrágább hívás; mennyi a csúcsidős hívások összes díja.
 10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán az `Enumerable.Sum` leírását: milyen típusú számokat tud összeadni? Nézd meg a `Count` mellett a `LongCount` metódust is: miben különbözik? Végül olvasd el az `Enumerable.Max` leírásában, milyen kivételt dob üres sorozatra, és próbáld ki programmal.
 
 > **Vizsgaszemmel.** A vizsgafeladatok kérdéseinek nagy része ebbe a fejezetbe tartozik: hány, mennyi összesen, mennyi átlagosan, melyik a legnagyobb. Ha a beolvasás megvan, ezekre egy-egy LINQ-sor a válasz, de a pontok a részleteken múlnak.
@@ -10974,7 +10141,7 @@ Az előző fejezet kérdéseire többnyire egy szám volt a válasz. Most a 6.3 
 
 A kiválasztás és a keresés között egyetlen különbség van, de azon múlik, hogy a program leáll-e: a keresésnél a „nincs ilyen” esetet **neked kell** lekezelned. A fejezet nagyobb része erről szól.
 
-A fejezet a 12. fejezet `trains.csv` fájljával és `Train` osztályával dolgozik. A vonatok indulási idő szerint rendezve állnak a fájlban; ezért az „első” a listában egyben a legkorábbit is jelenti.
+A fejezet a 12. fejezet [`trains.csv`](data/trains.csv) fájljával és `Train` osztályával dolgozik. A vonatok indulási idő szerint rendezve állnak a fájlban; ezért az „első” a listában egyben a legkorábbit is jelenti.
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [LINQ sorozat és elem műveletek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-sorozat-es-elem-muveletek/), [Lineáris keresés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/linearis-kereses/), [Null típus](https://csharptutorial.hu/docs/hellovilag-hellocsharp/5-osztalyok-objektumok/null-tipus/), [Null ellenőrzés lehetőségei](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/null-ellenorzes-lehetosegei/).
 
@@ -11393,7 +10560,7 @@ Jó utat!
 
 ## 13.7 Bajnokság
 
-**Cél:** záró feladat. Egy megyei labdarúgó-bajnokság őszi idényének mérkőzései a `matches.csv` fájlban vannak, időrendben. Hat csapat játszik, mindenki mindenkivel oda-vissza. Készíts programot, amely válaszol a szövetség tíz kérdésére.
+**Cél:** záró feladat. Egy megyei labdarúgó-bajnokság őszi idényének mérkőzései a [`matches.csv`](data/matches.csv) fájlban vannak, időrendben. Hat csapat játszik, mindenki mindenkivel oda-vissza. Készíts programot, amely válaszol a szövetség tíz kérdésére.
 
 A fájl eleje:
 
@@ -11476,59 +10643,7 @@ Fordulo,Datum,Hazai,Vendeg,HazaiGol,VendegGol,Nezok
 - `FindIndex`: az elem helye a listában, vagy −1. Akkor kell, ha a szomszédos elemekre is szükség van.
 - Amit a felhasználó ad meg, arra mindig a kereső változatot használd, és írd meg a „nincs ilyen” ágat.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-List<Student> students =
-[
-    new() { Name = "Antal Lili", Group = "A", Points = 72 },
-    new() { Name = "Bodó Máté", Group = "B", Points = 38 },
-    new() { Name = "Cseh Anna", Group = "A", Points = 91 },
-    new() { Name = "Dudás Bence", Group = "B", Points = 55 },
-    new() { Name = "Erdős Dóra", Group = "A", Points = 91 },
-];
-const int PassLimit = 40;
-
-Console.WriteLine($"Volt bukás: {students.Any(s => s.Points < PassLimit)}");          // van-e olyan?
-Console.WriteLine($"Mindenki átment: {students.All(s => s.Points >= PassLimit)}");    // mind olyan?
-
-Student firstTop = students.First(s => s.Points == 91);                    // biztosan van ilyen
-Console.WriteLine($"Az első 91 pontos: {firstTop.Name}");
-Student lastTop = students.Last(s => s.Points == 91);
-Console.WriteLine($"Az utolsó 91 pontos: {lastTop.Name}");
-
-Console.Write("Kit keresel? ");
-string name = Console.ReadLine();
-Student found = students.FirstOrDefault(s => s.Name == name);              // lehet, hogy nincs ilyen
-if (found is null)
-{
-    Console.WriteLine("Nincs ilyen nevű tanuló.");
-}
-else
-{
-    int index = students.FindIndex(s => s.Name == name);                   // hányadik?
-    Console.WriteLine($"{found.Name}: {found.Points} pont, a névsor {index + 1}. tanulója");
-}
-
-class Student          // a rövidség kedvéért itt egy fájlban
-{
-    public string Name { get; set; }
-    public string Group { get; set; }
-    public int Points { get; set; }
-}
-```
-
-A kimenete, ha a keresett név `Dudás Bence`:
-
-```text
-Volt bukás: True
-Mindenki átment: False
-Az első 91 pontos: Cseh Anna
-Az utolsó 91 pontos: Erdős Dóra
-Kit keresel? «Dudás Bence»
-Dudás Bence: 55 pont, a névsor 4. tanulója
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch13-summary.cs`](samples/ch13-summary.cs).
 
 ## Mit ír ki?
 
@@ -11584,52 +10699,7 @@ class Book
 
 ## Kapott program: járatinformáció
 
-A `ch13-train-info.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és próbáld ki a `G676`, az `IC714` és az `S890` járatszámmal. A program eleje a szokásos beolvasás, itt csak az utána következő részt látod. A három ciklus a 6.3 feladat megálló ciklusa: a feltételükben a keresett tulajdonság tagadása áll.
-
-```csharp
-Console.Write("Járatszám: ");
-string number = Console.ReadLine();
-
-Train train = trains.First(t => t.Number == number);
-Console.WriteLine(train);
-
-int later = 0;
-while (later < trains.Count
-    && !(trains[later].Destination == train.Destination && trains[later].Departure > train.Departure))
-{
-    later++;
-}
-bool hasLater = later < trains.Count;
-Console.WriteLine(hasLater ? "Később még indul járat ugyanoda." : "Ma ez az utolsó járat oda.");
-```
-
-**A második és a harmadik ciklus:**
-
-```csharp
-int next = 0;
-while (next < trains.Count
-    && !(trains[next].Platform == train.Platform && trains[next].Departure > train.Departure))
-{
-    next++;
-}
-if (next == trains.Count)
-{
-    Console.WriteLine("Erről a vágányról ma már nem indul több vonat.");
-}
-else
-{
-    Console.WriteLine($"A vágányról a következő vonat: {trains[next].Number}, {trains[next].Departure:HH:mm}");
-}
-
-int late = 0;
-while (late < trains.Count
-    && !(trains[late].Destination == train.Destination && trains[late].Delay > 0))
-{
-    late++;
-}
-bool allOnTime = late == trains.Count;
-Console.WriteLine(allOnTime ? "Ide ma minden járat pontosan indult." : "Ide ma volt késő járat.");
-```
+A [`ch13-train-info.cs`](given-programs/ch13-train-info.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Train` osztállyal, a program szövegét másold a `Program.cs` fájlba, és próbáld ki a `G676`, az `IC714` és az `S890` járatszámmal. A program eleje a szokásos beolvasás. Az utána következő három ciklus a 6.3 feladat megálló ciklusa: a feltételükben a keresett tulajdonság tagadása áll.
 
 **Előbb értsd meg:**
 
@@ -11659,17 +10729,17 @@ Console.WriteLine(allOnTime ? "Ide ma minden járat pontosan indult." : "Ide ma 
 
 ## Gyakorló feladatok
 
-Az 1–5. feladat a `trains.csv`, a 6–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Mindegyiknél döntsd el előbb: biztosan van megfelelő elem, vagy lehet, hogy nincs?
+Az 1–5. feladat a [`trains.csv`](data/trains.csv), a 6–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Mindegyiknél döntsd el előbb: biztosan van megfelelő elem, vagy lehet, hogy nincs?
 
 1. **Igaz vagy hamis.** Igaz-e, hogy minden gyorsvonat legalább 4 kocsis? Van-e személyvonat, amely 20 percnél többet késett? Van-e olyan vágány (1–12), amelyről egyetlen vonat sem indult? (Az utolsóhoz ciklus és `Any` kell.)
 2. **Vágány szerint.** Kérj be egy vágányszámot; írd ki az onnan induló első és utolsó járatot, vagy azt, hogy onnan ma nem indult vonat. Hibás (nem szám) bemenetre kérdezzen újra.
 3. **Átszállás.** Az utas megad egy időpontot és két célállomást. Melyik az első járat az időpont után az egyik, illetve a másik célállomásra? Amelyikre nincs, arra a program ezt írja ki.
 4. **Pontosabb járat.** Kérj be egy járatszámot. Van-e ugyanarra a célállomásra olyan járat, amelyik kevesebbet késett? Ha van, melyik az első ilyen?
 5. **Hosszú szünet.** Melyik két egymást követő járat indulása között telt el a legtöbb idő? Holtversenynél az első ilyen párt írd ki. (Ciklus a szomszédos elemeken; a 13.5 feladat mintájára.)
-6. **Kórus.** A `choir.txt` alapján: kérj be egy nevet; a program írja ki, hányadik a névsorban, ki áll előtte és utána, vagy azt, hogy nem kórustag.
-7. **Társasjáték-ajánló.** A `boardgames.csv` alapján: a felhasználó megadja a játékosok számát és a legnagyobb játékidőt. Van-e megfelelő játék? Ha van, melyik az első a fájlban?
-8. **Kölcsönző.** A `rentals.csv` alapján: kérj be egy eszköznevet; írd ki az első és az utolsó kölcsönzését, vagy azt, hogy ilyet nem kölcsönöztek. Volt-e olyan kölcsönzés, amely hétvégén kezdődött és hétvégén is ért véget?
-9. **Színház.** A `theatre.csv` alapján: melyik volt az első telt házas előadás; igaz-e, hogy minden musical legalább 200 nézőt vonzott; volt-e olyan nap, amikor egyetlen előadáson sem volt 50 nézőnél több? (Az utolsóhoz ciklus kell a hónap napjain. Vigyázz: amelyik napon nem volt előadás, arra az `All` igazat ad.)
+6. **Kórus.** A [`choir.txt`](data/choir.txt) alapján: kérj be egy nevet; a program írja ki, hányadik a névsorban, ki áll előtte és utána, vagy azt, hogy nem kórustag.
+7. **Társasjáték-ajánló.** A [`boardgames.csv`](data/boardgames.csv) alapján: a felhasználó megadja a játékosok számát és a legnagyobb játékidőt. Van-e megfelelő játék? Ha van, melyik az első a fájlban?
+8. **Kölcsönző.** A [`rentals.csv`](data/rentals.csv) alapján: kérj be egy eszköznevet; írd ki az első és az utolsó kölcsönzését, vagy azt, hogy ilyet nem kölcsönöztek. Volt-e olyan kölcsönzés, amely hétvégén kezdődött és hétvégén is ért véget?
+9. **Színház.** A [`theatre.csv`](data/theatre.csv) alapján: melyik volt az első telt házas előadás; igaz-e, hogy minden musical legalább 200 nézőt vonzott; volt-e olyan nap, amikor egyetlen előadáson sem volt 50 nézőnél több? (Az utolsóhoz ciklus kell a hónap napjain. Vigyázz: amelyik napon nem volt előadás, arra az `All` igazat ad.)
 10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `FirstOrDefault` leírásában azt a változatot, amelynek te adod meg az alapértelmezett értéket. Mit ad a `numbers.FirstOrDefault(n => n > 100, -1)`, ha nincs 100-nál nagyobb szám? Nézd meg a `List<T>` saját metódusait is: melyik felel meg az `Any`, az `All` és a `FirstOrDefault` metódusnak? Próbáld ki őket a `trains` listán.
 
 > **Vizsgaszemmel.** A „nincs ilyen” ág a vizsgafeladatok visszatérő csapdája. A hiba itt ritkán a LINQ-n múlik, inkább azon, hogy a program az első váratlan bemenetre leáll; egy leálló programnál pedig a hiba utáni részfeladatok kiírása sem jelenik meg.
@@ -11697,7 +10767,7 @@ Ebben a fejezetben a lekérdezések hosszabbak lesznek: több metódus követi e
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [LINQ alap műveletek](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-alap-muveletek/), [LINQ halmazműveletek, összefűzés, szeletelés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-halmaz-muveletek-osszefuzes-szeleteles/), [Lista](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/lista/).
 
-**A fejezet adatfájlja.** A 14.1–14.6 feladat (és a 15–16. fejezet nagy része) a `concerts.csv` fájllal dolgozik: a háromnapos *Tóparti Hangok* fesztivál 45 koncertje, három színpadon. Az előadók kitaláltak.
+**A fejezet adatfájlja.** A 14.1–14.6 feladat (és a 15–16. fejezet nagy része) a [`concerts.csv`](data/concerts.csv) fájllal dolgozik: a háromnapos *Tóparti Hangok* fesztivál 45 koncertje, három színpadon. Az előadók kitaláltak.
 
 ```text
 Nap,Kezdes,Szinpad,Eloado,Mufaj,Orszag,Hossz_perc,Nezok
@@ -12246,7 +11316,7 @@ Kezdés  Színpad          Előadó                Műfaj         Perc
 
 ## 14.7 Használtautó-kereskedés
 
-**Cél:** záró feladat. Egy használtautó-kereskedés négy telephelyének készlete a `used-cars.csv` fájlban van. Készíts programot, amely az értékesítők tíz kérésére válaszol.
+**Cél:** záró feladat. Egy használtautó-kereskedés négy telephelyének készlete a [`used-cars.csv`](data/used-cars.csv) fájlban van. Készíts programot, amely az értékesítők tíz kérésére válaszol.
 
 A fájl eleje:
 
@@ -12372,64 +11442,7 @@ LIMIT 5;
 - A lánc szokásos sorrendje: `Where` → `OrderBy` → `Take` → `Select`.
 - A lekérdezés csak akkor fut le, amikor az eredményét használod, és minden használatkor újra.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-List<Student> students =
-[
-    new() { Name = "Antal Lili", Group = "A", Points = 72 },
-    new() { Name = "Bodó Máté", Group = "B", Points = 38 },
-    new() { Name = "Cseh Anna", Group = "A", Points = 91 },
-    new() { Name = "Dudás Bence", Group = "B", Points = 55 },
-    new() { Name = "Erdős Dóra", Group = "A", Points = 91 },
-];
-
-List<Student> groupA = students.Where(s => s.Group == "A").ToList();         // kiválogatás
-Console.WriteLine($"A csoport: {groupA.Count} fő");
-
-List<string> names = students.Select(s => s.Name).ToList();                  // leképezés: csak a nevek
-Console.WriteLine(string.Join(", ", names));
-
-var groups = students.Select(s => s.Group).Distinct().Order();               // különböző értékek, rendezve
-Console.WriteLine($"Csoportok: {string.Join(", ", groups)}");
-
-var ranking = students                                                       // rendezés két szempont szerint
-    .OrderByDescending(s => s.Points)
-    .ThenBy(s => s.Name);
-foreach (Student student in ranking)
-{
-    Console.WriteLine($"{student.Points,3}  {student.Name}");
-}
-
-var topTwoOfB = students                                                     // láncolás: szűr, rendez, levág, leképez
-    .Where(s => s.Group == "B")
-    .OrderByDescending(s => s.Points)
-    .Take(2)
-    .Select(s => $"{s.Name} ({s.Points})");
-Console.WriteLine($"B csoport legjobbjai: {string.Join(", ", topTwoOfB)}");
-
-class Student          // a rövidség kedvéért itt egy fájlban
-{
-    public string Name { get; set; }
-    public string Group { get; set; }
-    public int Points { get; set; }
-}
-```
-
-A kimenete:
-
-```text
-A csoport: 3 fő
-Antal Lili, Bodó Máté, Cseh Anna, Dudás Bence, Erdős Dóra
-Csoportok: A, B
- 91  Cseh Anna
- 91  Erdős Dóra
- 72  Antal Lili
- 55  Dudás Bence
- 38  Bodó Máté
-B csoport legjobbjai: Dudás Bence (55), Bodó Máté (38)
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch14-summary.cs`](samples/ch14-summary.cs).
 
 ## Mit ír ki?
 
@@ -12486,44 +11499,7 @@ class Dish
 
 ## Kapott program: a Nagyszínpad toplistája
 
-A `ch14-top-list.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Concert` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás, itt csak az utána következő részt látod.
-
-```csharp
-var top = concerts
-    .Where(c => c.Stage == "Nagyszínpad")
-    .OrderByDescending(c => c.Audience)
-    .Take(5)
-    .Select(c => $"{c.Performer} ({c.Audience} néző)");
-
-Console.WriteLine("A Nagyszínpad öt legnézettebb koncertje:");
-foreach (string line in top)
-{
-    Console.WriteLine($"  {line}");
-}
-```
-
-**A második és a harmadik lekérdezés:**
-
-```csharp
-var firstFive = concerts
-    .Take(5)
-    .Where(c => c.Stage == "Nagyszínpad")
-    .OrderByDescending(c => c.Audience)
-    .Select(c => $"{c.Performer} ({c.Audience} néző)");
-
-Console.WriteLine("Ez mi lehet?");
-foreach (string line in firstFive)
-{
-    Console.WriteLine($"  {line}");
-}
-
-var performers = concerts
-    .Where(c => c.Stage == "Nagyszínpad")
-    .Select(c => c.Performer)
-    .Distinct()
-    .Order();
-Console.WriteLine($"A Nagyszínpad előadói ({performers.Count()}): {string.Join(", ", performers)}");
-```
+A [`ch14-top-list.cs`](given-programs/ch14-top-list.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Concert` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás.
 
 **Előbb értsd meg:**
 
@@ -12555,7 +11531,7 @@ Console.WriteLine($"A Nagyszínpad előadói ({performers.Count()}): {string.Joi
 
 ## Gyakorló feladatok
 
-Az 1–6. feladat a `concerts.csv`, a 7–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). A hosszabb láncokat tördeld több sorba, soronként egy metódussal.
+Az 1–6. feladat a [`concerts.csv`](data/concerts.csv), a 7–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). A hosszabb láncokat tördeld több sorba, soronként egy metódussal.
 
 1. **Esti program.** Listázd a 21:00-kor vagy később kezdődő koncerteket nap, azon belül kezdés szerint.
 2. **Legrövidebbek.** Írd ki az öt legrövidebb koncertet; azonos hossznál a kisebb közönségű álljon elöl.
@@ -12563,9 +11539,9 @@ Az 1–6. feladat a `concerts.csv`, a 7–9. a korábbi fejezetek fájljaival do
 4. **Befejezés.** Melyik három koncert ér véget a legkésőbb az első napon? (A befejezés a kezdés és a hossz összege; az éjfél utáni befejezésre figyelj.)
 5. **Országok.** Írd ki országkódonként egy sorban az onnan érkezett előadók nevét (előbb a különböző országkódok, utána ciklusban egy-egy lekérdezés).
 6. **Műsorfüzet-oldal.** A felhasználó megadja az oldalméretet és az oldalszámot; a program a nap és kezdés szerint rendezett teljes program megfelelő oldalát írja ki, vagy jelzi, hogy nincs ilyen oldal.
-7. **Vonatok.** A `trains.csv` alapján: az öt legtöbbet késő járat; a célállomások névsora; a délutáni InterCity járatok jegyár szerint csökkenő sorrendben.
-8. **Mérkőzések.** A `matches.csv` alapján: a csapatok névsora; a három legnézettebb mérkőzés; egy bekért csapat összes mérkőzése időrendben, az eredménnyel.
-9. **Kölcsönző.** A `rentals.csv` alapján: az eszközfajták névsora; a három leghosszabb kölcsönzés; a novemberi kölcsönzések mentése a `november.csv` fájlba díj szerint csökkenő sorrendben.
+7. **Vonatok.** A [`trains.csv`](data/trains.csv) alapján: az öt legtöbbet késő járat; a célállomások névsora; a délutáni InterCity járatok jegyár szerint csökkenő sorrendben.
+8. **Mérkőzések.** A [`matches.csv`](data/matches.csv) alapján: a csapatok névsora; a három legnézettebb mérkőzés; egy bekért csapat összes mérkőzése időrendben, az eredménnyel.
+9. **Kölcsönző.** A [`rentals.csv`](data/rentals.csv) alapján: az eszközfajták névsora; a három leghosszabb kölcsönzés; a novemberi kölcsönzések mentése a `november.csv` fájlba díj szerint csökkenő sorrendben.
 10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `TakeLast` és a `SkipLast` metódust: mit adnak? Miben más a `TakeLast(3)`, mint a csökkenő rendezés utáni `Take(3)`? Nézd meg a `Chunk` metódust is: hogyan írnád meg vele a 14.5 feladat lapozását? Mindkettőt próbáld ki a `concerts` listán.
 
 > **Vizsgaszemmel.** A listázós részfeladatoknál három dolog szokott elcsúszni.
@@ -12591,7 +11567,7 @@ Az előző három fejezetben minden lekérdezés **egy** sorozatból indult. Mos
 
 A 7.2 feladatban ugyanezt ciklussal oldottad meg: három saját metódust írtál a metszetre, az unióra és a különbségre. A LINQ mindháromra kész metódust ad, és mindegyik **két sorozatból készít egy harmadikat**.
 
-A 15.1–15.4 feladat a 14. fejezet `concerts.csv` fájljával és `Concert` osztályával dolgozik, a 15.5 feladat két új fájllal.
+A 15.1–15.4 feladat a 14. fejezet [`concerts.csv`](data/concerts.csv) fájljával és `Concert` osztályával dolgozik, a 15.5 feladat két új fájllal.
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [LINQ halmazműveletek, összefűzés, szeletelés](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-halmaz-muveletek-osszefuzes-szeleteles/).
 
@@ -12990,7 +11966,7 @@ A piros sor átfedést jelez: a következő koncert előbb kezdődik, mint ahogy
 
 **Cél:** záró feladat. Az iskola eszközeit évente kétszer leltározzák, a két leltár két fájlban van. A program megmondja, mi tűnt el, mi új, és mi változott (másik terembe került, vagy más lett az állapota), a változásokat pedig fájlba is írja. Két állapot összehasonlítása a halmazműveletek leggyakoribb gyakorlati haszna.
 
-Az `inventory-spring.csv` eleje; az `inventory-autumn.csv` felépítése ugyanilyen:
+Az [`inventory-spring.csv`](data/inventory-spring.csv) eleje; az [`inventory-autumn.csv`](data/inventory-autumn.csv) felépítése ugyanilyen:
 
 ```text
 Leltari_szam,Megnevezes,Terem,Allapot
@@ -13111,60 +12087,7 @@ Az SQLite mind a négy szót ismeri; a MySQL az `INTERSECT` és az `EXCEPT` szó
 - `Zip`: az azonos sorszámú elemek párosítása; a rövidebb sorozat dönt. A szomszédos elemek párjai: `x.Zip(x.Skip(1))`.
 - Mielőtt kódot írsz, rajzold le a köröket.
 
-A fejezet mintái egy programban. Az első fele a 7.2 feladat két névsorával dolgozik: vesd össze az ott megírt három metódussal.
-
-```csharp
-#nullable disable
-List<string> robotics = ["Anna", "Bence", "Csilla", "Dani", "Emese", "Feri", "Gréta"];
-List<string> chess = ["Bence", "Hanna", "Dani", "Imre", "Gréta", "Janka"];
-
-var both = robotics.Intersect(chess);                                        // metszet
-Console.WriteLine($"Mindkettőre jár ({both.Count()}): {string.Join(", ", both)}");
-
-var any = robotics.Union(chess);                                             // unió
-Console.WriteLine($"Legalább az egyikre jár ({any.Count()}): {string.Join(", ", any)}");
-
-var onlyRobotics = robotics.Except(chess);                                   // különbség
-var onlyChess = chess.Except(robotics);                                      // a sorrend számít
-Console.WriteLine($"Csak robotikára jár ({onlyRobotics.Count()}): {string.Join(", ", onlyRobotics)}");
-Console.WriteLine($"Csak sakkra jár ({onlyChess.Count()}): {string.Join(", ", onlyChess)}");
-
-var exactlyOne = onlyRobotics.Union(onlyChess);                              // szimmetrikus különbség
-Console.WriteLine($"Pontosan az egyikre jár ({exactlyOne.Count()}): {string.Join(", ", exactlyOne)}");
-
-Console.WriteLine($"Jelentkezések: {robotics.Concat(chess).Count()}");       // összefűzés: ismétlődésekkel
-
-List<Member> members = [new("Anna", "9.a"), new("Bence", "9.b"), new("Csilla", "9.a"), new("Dani", "10.a")];
-var onePerClass = members.DistinctBy(m => m.Class);                          // kulcsonként az első
-Console.WriteLine($"Osztályonként egy: {string.Join(", ", onePerClass.Select(m => m.Name))}");
-
-var notInChess = members.ExceptBy(chess, m => m.Name);                       // különbség kulcs szerint
-Console.WriteLine($"Nem sakkozik: {string.Join(", ", notInChess.Select(m => $"{m.Name} ({m.Class})"))}");
-
-Console.WriteLine(members.Contains(new Member("Dani", "10.a")));             // rekord: adat szerint egyenlő
-
-string[] clubs = ["robotika", "sakk", "rajz"];
-string[] days = ["hétfő", "szerda"];
-var timetable = clubs.Zip(days, (club, day) => $"{club}: {day}");            // párosítás: a rövidebb dönt
-Console.WriteLine(string.Join("; ", timetable));
-
-record Member(string Name, string Class);        // a rövidség kedvéért itt egy fájlban
-```
-
-A kimenete:
-
-```text
-Mindkettőre jár (3): Bence, Dani, Gréta
-Legalább az egyikre jár (10): Anna, Bence, Csilla, Dani, Emese, Feri, Gréta, Hanna, Imre, Janka
-Csak robotikára jár (4): Anna, Csilla, Emese, Feri
-Csak sakkra jár (3): Hanna, Imre, Janka
-Pontosan az egyikre jár (7): Anna, Csilla, Emese, Feri, Hanna, Imre, Janka
-Jelentkezések: 13
-Osztályonként egy: Anna, Bence, Dani
-Nem sakkozik: Anna (9.a), Csilla (9.a)
-True
-robotika: hétfő; sakk: szerda
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch15-summary.cs`](samples/ch15-summary.cs). Az első fele a 7.2 feladat két névsorával dolgozik: vesd össze az ott megírt három metódussal.
 
 ## Mit ír ki?
 
@@ -13211,33 +12134,7 @@ record Pet(string Name, string Kind);
 
 ## Kapott program: jelenléti ív
 
-A `ch15-attendance.cs` fájl a jegyzet `given-programs` mappájában van. Egy szakkör névsora és két alkalom jelenléti íve áll benne; az íveket abban a sorrendben vitték fel, ahogy az aláírások következtek. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le.
-
-```csharp
-#nullable disable
-List<string> group =
-    ["Antal Lili", "Bodó Máté", "Cseh Anna", "Dudás Bence", "Erdős Dóra", "Fodor Gergő", "Gál Hanna", "Halmai Zsolt"];
-List<string> monday =
-    ["Cseh Anna", "Antal Lili", "Gál Hanna", "Bodó Máté", "Halmai Zsolt", "Cseh Anna", "Vendég Viktor"];
-List<string> tuesday =
-    ["Dudás Bence", "Antal Lili", "Erdős Dóra", "Halmai Zsolt", "Cseh Anna", "Gál Hanna "];
-
-Console.WriteLine($"Hétfő: {monday.Count} aláírás, {monday.Distinct().Count()} név");
-Console.WriteLine($"Hétfőn hiányzott: {string.Join(", ", group.Except(monday))}");
-Console.WriteLine($"Kedden hiányzott: {string.Join(", ", group.Except(tuesday))}");
-
-var bothDays = monday.Intersect(tuesday);
-Console.WriteLine($"Mindkét nap jelen volt: {string.Join(", ", bothDays)}");
-
-var missedSomething = group.Except(bothDays);
-Console.WriteLine($"Legalább egyszer hiányzott: {string.Join(", ", missedSomething)}");
-
-var neverCame = group.Except(monday.Union(tuesday));
-Console.WriteLine($"Egyszer sem volt jelen: {string.Join(", ", neverCame)}");
-
-var strangers = monday.Union(tuesday).Except(group);
-Console.WriteLine($"Nem a csoport tagja: {string.Join(", ", strangers)}");
-```
+A [`ch15-attendance.cs`](given-programs/ch15-attendance.cs) fájl a jegyzet `given-programs` mappájában van. Egy szakkör névsora és két alkalom jelenléti íve áll benne; az íveket abban a sorrendben vitték fel, ahogy az aláírások következtek. Készíts új projektet, a program szövegét másold a `Program.cs` fájlba, és futtasd le.
 
 **Előbb értsd meg:**
 
@@ -13269,17 +12166,17 @@ Console.WriteLine($"Nem a csoport tagja: {string.Join(", ", strangers)}");
 
 ## Gyakorló feladatok
 
-Az 1–5. feladat a `concerts.csv`, a 6–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Mielőtt nekikezdesz, rajzold le a köröket.
+Az 1–5. feladat a [`concerts.csv`](data/concerts.csv), a 6–9. a korábbi fejezetek fájljaival dolgozik (az osztályokat és a beolvasást onnan veheted át). Mielőtt nekikezdesz, rajzold le a köröket.
 
 1. **Két műfaj.** Mely országokból érkezett rock- és popelőadó is? Melyekből csak az egyik műfaj előadója?
 2. **Délután és este.** Mely előadók léptek fel 20:00 előtt, és 20:00-kor vagy később is? Kik léptek fel csak este?
 3. **Pontosan egy napon.** Mely előadók lépnek fel a három nap közül pontosan egyen? (Három „csak ezen a napon” névsor uniója; a buktatót a 15.2 feladat második továbbfejlesztése mutatja meg.)
 4. **Két színpad.** Kérj be két színpadnevet. Írd ki a közös előadókat, a csak az elsőn és a csak a másodikon fellépőket, mindhárom csoportot létszámmal. Ha valamelyik színpad nem létezik, jelezd.
 5. **Átfedések.** Vizsgáld végig a teljes műsort (mindhárom színpad, mindhárom nap), és listázd azokat a koncertpárokat, amelyek ugyanazon a színpadon egymásra csúsznak (15.4).
-6. **Vonatok.** A `trains.csv` alapján: mely célállomásokra megy InterCity és gyorsvonat is? Mely célállomásokra indul vonat csak délelőtt, és melyekre csak délután?
-7. **Bajnokság.** A `matches.csv` alapján: mely csapatok nyertek otthon is és idegenben is? Melyik csapat nem nyert otthon egyszer sem? (A csapatok névsora a hazai és a vendégcsapatok uniója.)
-8. **Használt autók.** A `used-cars.csv` alapján: mely márkákból van dízel és benzines autó is a készletben? Melyekből van benzines, de dízel nincs? Mely márkák kaphatók a szegedi és a győri telephely közül pontosan az egyiken?
-9. **Kölcsönző.** A `rentals.csv` alapján: mely eszközöket adták ki szeptemberben és novemberben is? Melyeket adták ki októberben úgy, hogy szeptemberben még nem? Van-e olyan eszköz, amelyet mindhárom hónapban kiadtak?
+6. **Vonatok.** A [`trains.csv`](data/trains.csv) alapján: mely célállomásokra megy InterCity és gyorsvonat is? Mely célállomásokra indul vonat csak délelőtt, és melyekre csak délután?
+7. **Bajnokság.** A [`matches.csv`](data/matches.csv) alapján: mely csapatok nyertek otthon is és idegenben is? Melyik csapat nem nyert otthon egyszer sem? (A csapatok névsora a hazai és a vendégcsapatok uniója.)
+8. **Használt autók.** A [`used-cars.csv`](data/used-cars.csv) alapján: mely márkákból van dízel és benzines autó is a készletben? Melyekből van benzines, de dízel nincs? Mely márkák kaphatók a szegedi és a győri telephely közül pontosan az egyiken?
+9. **Kölcsönző.** A [`rentals.csv`](data/rentals.csv) alapján: mely eszközöket adták ki szeptemberben és novemberben is? Melyeket adták ki októberben úgy, hogy szeptemberben még nem? Van-e olyan eszköz, amelyet mindhárom hónapban kiadtak?
 10. **Keresd meg!** Nézd meg a Microsoft Learn oldalán a `HashSet<T>` típus `IsSubsetOf`, `Overlaps` és `SetEquals` metódusát: mit ad vissza mindegyik, és melyik hétköznapi kérdésnek felel meg? Próbáld ki őket a 15.2 feladat két halmazán. Keresd meg azt is, hogyan mondhatod meg az `Intersect` metódusnak, hogy ne különböztesse meg a kis- és nagybetűt (`StringComparer`).
 
 > **Vizsgaszemmel.** A vizsgafeladatok a halmazműveleteket jellemzően nem nevezik meg, a kérdés mögött viszont ott lehetnek: „mely … szerepel mindkét listában?”, „melyik … hiányzik?”, „van-e olyan …, amely ilyen is, olyan is?”.
@@ -13308,7 +12205,7 @@ A kérdésben erről a **-nként** végződésről ismered fel: műfaj**onként*
 
 Ez a LINQ legnehezebb része, mert két szinten kell gondolkodnod: a csoportok sorozata a külső szint, egy-egy csoport elemei a belső. Ezért a fejezet lassan halad: előbb a 6.7 feladatból ismert módon, szótárral számolsz, hogy lásd, mi történik; utána jön a `GroupBy`, amely ugyanezt egy lépésben adja.
 
-A fejezet a 14. fejezet `concerts.csv` fájljával és `Concert` osztályával dolgozik.
+A fejezet a 14. fejezet [`concerts.csv`](data/concerts.csv) fájljával és `Concert` osztályával dolgozik.
 
 **Olvasnivaló a fejezethez** (csharptutorial.hu, *Helló C#! Helló Világ!*): [Asszociatív tömb (Dictionary)](https://csharptutorial.hu/docs/hellovilag-hellocsharp/6-adatstrukturak/asszociativ-tomb-dictionary/), [LINQ join, csoportosítás](https://csharptutorial.hu/docs/hellovilag-hellocsharp/8-nyelvi-szolgaltatasok/linq-join-csoportositas/), [Elemek előfordulásainak megszámolása](https://csharptutorial.hu/docs/hellovilag-hellocsharp/7-algoritmusok/elemek-elofordulasainak-megszamolasa/).
 
@@ -13857,7 +12754,7 @@ elektronikus (10 koncert)
 
 ## 16.7 Színpadok befogadóképessége
 
-**Cél:** a tűzoltóság a színpadok befogadóképességét is tudni szeretné, de ez nincs a `concerts.csv` fájlban, hanem egy másikban: a `stages.csv` fájlban. A program a két fájl adatait **összekapcsolja**: megkeresi a túlzsúfolt és a telt házas koncerteket, kiszámolja a színpadok átlagos telítettségét, és megnézi, melyik színpadon nem volt koncert.
+**Cél:** a tűzoltóság a színpadok befogadóképességét is tudni szeretné, de ez nincs a [`concerts.csv`](data/concerts.csv) fájlban, hanem egy másikban: a [`stages.csv`](data/stages.csv) fájlban. A program a két fájl adatait **összekapcsolja**: megkeresi a túlzsúfolt és a telt házas koncerteket, kiszámolja a színpadok átlagos telítettségét, és megnézi, melyik színpadon nem volt koncert.
 
 A `stages.csv` teljes tartalma:
 
@@ -13946,7 +12843,7 @@ Gyerekszínpad,300,igen
 
 *(a 2013. májusi emelt szintű informatikaérettségi „Választások” feladata alapján, új történettel és adatokkal)*
 
-**Cél:** záró feladat. A város középiskolásai diákönkormányzati képviselőket választottak. A város 8 körzetre oszlik, minden körzetből az az egy jelölt jut a testületbe, aki ott a legtöbb szavazatot kapta. A jelöltek diákszervezetek színeiben vagy függetlenként indultak. A szavazásra jogosult diákok száma 6500. Az eredmények a `election.csv` fájlban vannak.
+**Cél:** záró feladat. A város középiskolásai diákönkormányzati képviselőket választottak. A város 8 körzetre oszlik, minden körzetből az az egy jelölt jut a testületbe, aki ott a legtöbb szavazatot kapta. A jelöltek diákszervezetek színeiben vagy függetlenként indultak. A szavazásra jogosult diákok száma 6500. Az eredmények a [`election.csv`](data/election.csv) fájlban vannak.
 
 A fájl eleje:
 
@@ -14049,85 +12946,7 @@ A `representatives.txt` tartalma:
 - A kulcs lehet számított érték, logikai érték, és névtelen típussal több szempont együtt.
 - Két lista összekapcsolása: az egyikből szótár (`ToDictionary`), a másikból kulcs szerinti lekérdezés.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-List<Student> students =
-[
-    new() { Name = "Antal Lili", Group = "A", Points = 72 },
-    new() { Name = "Bodó Máté", Group = "B", Points = 38 },
-    new() { Name = "Cseh Anna", Group = "A", Points = 91 },
-    new() { Name = "Dudás Bence", Group = "B", Points = 55 },
-    new() { Name = "Erdős Dóra", Group = "A", Points = 91 },
-    new() { Name = "Fehér Zalán", Group = "C", Points = 64 },
-];
-
-Dictionary<string, int> headcount = [];                        // szótár: kulcs a csoport, érték a létszám
-foreach (Student student in students)
-{
-    if (headcount.ContainsKey(student.Group))
-    {
-        headcount[student.Group]++;
-    }
-    else
-    {
-        headcount[student.Group] = 1;
-    }
-}
-Console.WriteLine($"A B csoport létszáma: {headcount["B"]}");
-if (headcount.TryGetValue("D", out int size))                  // kérdezés és olvasás egy lépésben
-{
-    Console.WriteLine($"A D csoport létszáma: {size}");
-}
-else
-{
-    Console.WriteLine("D csoport nincs.");
-}
-
-foreach (var group in students.GroupBy(s => s.Group))          // ugyanez csoportosítással
-{
-    Console.WriteLine($"{group.Key}: {group.Count()} fő, átlag: {group.Average(s => s.Points):F1}");
-}
-
-var best = students                                            // csoportonként egy sor, rendezve
-    .GroupBy(s => s.Group)
-    .Select(g => new
-    {
-        Group = g.Key,
-        Count = g.Count(),
-        Best = g.MaxBy(s => s.Points),
-    })
-    .OrderByDescending(x => x.Best.Points);
-foreach (var item in best)
-{
-    Console.WriteLine($"{item.Group} csoport ({item.Count} fő) legjobbja: {item.Best.Name}, {item.Best.Points} pont");
-}
-
-var largest = students.GroupBy(s => s.Group).MaxBy(g => g.Count());   // melyik csoport a legnagyobb?
-Console.WriteLine($"A legnagyobb csoport: {largest.Key}");
-
-class Student          // a rövidség kedvéért itt egy fájlban
-{
-    public string Name { get; set; }
-    public string Group { get; set; }
-    public int Points { get; set; }
-}
-```
-
-A kimenete:
-
-```text
-A B csoport létszáma: 2
-D csoport nincs.
-A: 3 fő, átlag: 84,7
-B: 2 fő, átlag: 46,5
-C: 1 fő, átlag: 64,0
-A csoport (3 fő) legjobbja: Cseh Anna, 91 pont
-C csoport (1 fő) legjobbja: Fehér Zalán, 64 pont
-B csoport (2 fő) legjobbja: Dudás Bence, 55 pont
-A legnagyobb csoport: A
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch16-summary.cs`](samples/ch16-summary.cs).
 
 ## Mit ír ki?
 
@@ -14216,40 +13035,7 @@ class Sale          // a rövidség kedvéért itt egy fájlban
 
 ## Kapott program: nézőszámok színpadonként
 
-A `ch16-stage-audience.cs` fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Concert` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás, itt csak az utána következő részt látod.
-
-```csharp
-Dictionary<string, int> audienceByStage = [];
-Dictionary<string, int> concertsByStage = [];
-foreach (Concert concert in concerts)
-{
-    if (!audienceByStage.ContainsKey(concert.Stage))
-    {
-        audienceByStage[concert.Stage] = 0;
-        concertsByStage[concert.Stage] = 0;
-    }
-    audienceByStage[concert.Stage] += concert.Audience;
-    concertsByStage[concert.Stage]++;
-}
-
-foreach (KeyValuePair<string, int> pair in audienceByStage)
-{
-    double average = (double)pair.Value / concertsByStage[pair.Key];
-    Console.WriteLine($"{pair.Key}: {concertsByStage[pair.Key]} koncert, {pair.Value} néző, átlag: {average:F0}");
-}
-
-string busiest = "";
-int most = -1;
-foreach (KeyValuePair<string, int> pair in audienceByStage)
-{
-    if (pair.Value > most)
-    {
-        most = pair.Value;
-        busiest = pair.Key;
-    }
-}
-Console.WriteLine($"A legtöbb nézőt vonzó színpad: {busiest}");
-```
+A [`ch16-stage-audience.cs`](given-programs/ch16-stage-audience.cs) fájl a jegyzet `given-programs` mappájában van. Készíts új projektet a `Concert` osztállyal, a program szövegét másold a `Program.cs` fájlba, és futtasd le. A program eleje a szokásos beolvasás.
 
 **Előbb értsd meg:**
 
@@ -14279,15 +13065,15 @@ Console.WriteLine($"A legtöbb nézőt vonzó színpad: {busiest}");
 
 Mindegyik feladat csoportosítást kér; a fájlok a korábbi fejezetekből ismerősek.
 
-1. **Vonatok típusonként.** A `trains.csv` alapján írd ki típusonként a járatok számát, az összes utast és az átlagos késést, az átlagos késés szerint csökkenő sorrendben.
+1. **Vonatok típusonként.** A [`trains.csv`](data/trains.csv) alapján írd ki típusonként a járatok számát, az összes utast és az átlagos késést, az átlagos késés szerint csökkenő sorrendben.
 2. **Célállomások.** Melyik célállomásra indult a legtöbb járat? Hány célállomásra megy pontosan egy járat (13.3 feladat)? Sorold fel a legalább négy járatos célállomásokat az első és az utolsó indulás idejével.
 3. **Vágányok és órák.** Írd ki vágányonként, növekvő sorrendben az onnan induló járatok számát. Melyik vágány volt a legforgalmasabb az utasok száma szerint? Hány vonat indult az egyes órákban, és melyik órában volt a legtöbb késő járat?
-4. **Tabella.** A `matches.csv` alapján készítsd el a bajnokság tabelláját: csapatonként a lejátszott mérkőzések, a győzelmek, a döntetlenek, a vereségek, a lőtt és kapott gólok száma és a pontszám (győzelem 3, döntetlen 1 pont), pontszám szerint csökkenő sorrendben. (Egy csapat hazaiként és vendégként is szerepel: szótárral, két ágon gyűjtve a legegyszerűbb.)
+4. **Tabella.** A [`matches.csv`](data/matches.csv) alapján készítsd el a bajnokság tabelláját: csapatonként a lejátszott mérkőzések, a győzelmek, a döntetlenek, a vereségek, a lőtt és kapott gólok száma és a pontszám (győzelem 3, döntetlen 1 pont), pontszám szerint csökkenő sorrendben. (Egy csapat hazaiként és vendégként is szerepel: szótárral, két ágon gyűjtve a legegyszerűbb.)
 5. **Fordulók.** Írd ki fordulónként a gólok és a nézők számát. Melyik forduló volt a leggólgazdagabb?
-6. **Színház.** A `theatre.csv` alapján: műfajonként az előadások száma, az összes néző és a bevétel; termenként az átlagos kihasználtság; a hét napjai szerint az átlagos nézőszám.
-7. **Autók.** A `used-cars.csv` alapján: márkánként a darabszám és az átlagár; telephelyenként a legdrágább autó; üzemanyag és telephely szerint a darabszám (összetett kulcs).
-8. **Kölcsönző.** A `rentals.csv` alapján: eszközfajtánként a kölcsönzések száma, az összes nap és a bevétel, bevétel szerint csökkenő sorrendben; havonta a bevétel.
-9. **Hívások.** A `calls.csv` alapján: a három legtöbbször hívott szám; naponként a hívások száma és díja; a hívás típusa (mobil, budapesti, vidéki) és a napszak (csúcsidő vagy nem) szerint a hívások száma.
+6. **Színház.** A [`theatre.csv`](data/theatre.csv) alapján: műfajonként az előadások száma, az összes néző és a bevétel; termenként az átlagos kihasználtság; a hét napjai szerint az átlagos nézőszám.
+7. **Autók.** A [`used-cars.csv`](data/used-cars.csv) alapján: márkánként a darabszám és az átlagár; telephelyenként a legdrágább autó; üzemanyag és telephely szerint a darabszám (összetett kulcs).
+8. **Kölcsönző.** A [`rentals.csv`](data/rentals.csv) alapján: eszközfajtánként a kölcsönzések száma, az összes nap és a bevétel, bevétel szerint csökkenő sorrendben; havonta a bevétel.
+9. **Hívások.** A [`calls.csv`](data/calls.csv) alapján: a három legtöbbször hívott szám; naponként a hívások száma és díja; a hívás típusa (mobil, budapesti, vidéki) és a napszak (csúcsidő vagy nem) szerint a hívások száma.
 10. **Keresd meg!** Keresd meg a Microsoft Learn oldalán a `GroupBy` kétlambdás változatát: mit ad a `concerts.GroupBy(c => c.Genre, c => c.Performer)`? Nézd meg a `ToLookup` metódust is: miben hasonlít a `GroupBy` eredményére, és mit ad egy nem létező kulcsra (`lookup["metál"]`), szemben a szótárral? Mindkettőt próbáld ki a `concerts` listán.
 
 > **Vizsgaszemmel.** A csoportosítás a vizsgafeladatok legnehezebb része, és többnyire a feladatsor végén áll.
@@ -14330,7 +13116,7 @@ A fejezet az előlapon leírt rövid út utolsó állomása: a feladataihoz nem 
 
 **Cél:** egy benzinkút két hónapnyi tankolását dolgozza fel a program: mennyi fogyott az egyes üzemanyagokból, mikor kellett újat rendelni, és melyik autó tankolt egy napon többször.
 
-**Adatfájl:** `fuel-log.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont), időrendben. A rendszámok között régi (`PDG-206`) és új alakú (`AD ZS-052`) is van; az újban szóköz is áll, ezért a rendszámot egyben, szövegként kezeld.
+**Adatfájl:** [`fuel-log.csv`](data/fuel-log.csv) (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont), időrendben. A rendszámok között régi (`PDG-206`) és új alakú (`AD ZS-052`) is van; az újban szóköz is áll, ezért a rendszámot egyben, szövegként kezeld.
 
 ```text
 Idopont,Rendszam,Uzemanyag,Liter
@@ -14427,7 +13213,7 @@ Idopont,Rendszam,Uzemanyag,Liter
 
 **Cél:** egy programozási versenyen mindenki maga választott nyelvet. A program ugyanarra a kérdésre (melyik nyelvet hányan választották) kétféleképpen is felel: szótárral és csoportosítással. A végén te döntöd el, melyik mikor jobb.
 
-**Adatfájl:** `coding-contest.csv` (UTF-8, fejléccel, az elválasztó **pontosvessző**).
+**Adatfájl:** [`coding-contest.csv`](data/coding-contest.csv) (UTF-8, fejléccel, az elválasztó **pontosvessző**).
 
 ```text
 Nev;Nyelv;Pont
@@ -14517,7 +13303,7 @@ Vajda Nóra;Python;80
 
 **Cél:** egy naptár, amely mindkét irányban keres: megmondja, kinek van névnapja egy adott napon, és azt is, mikor van egy adott név napja.
 
-**Adatfájl:** `name-days.txt` (UTF-8, fejléc nélkül): a három téli hónap fontosabb névnapjai. Egy sor egy nap: a dátum `hh.nn` alakban, szóköz, majd a nevek vesszővel és szóközzel elválasztva.
+**Adatfájl:** [`name-days.txt`](data/name-days.txt) (UTF-8, fejléc nélkül): a három téli hónap fontosabb névnapjai. Egy sor egy nap: a dátum `hh.nn` alakban, szóköz, majd a nevek vesszővel és szóközzel elválasztva.
 
 ```text
 12.01 Elza
@@ -14589,7 +13375,7 @@ Név vagy nap (hh.nn), kilépés: üres sor: «»
 
 **Cél:** egy csillagvizsgáló az augusztusi hullócsillagok idején, 23 és 24 óra között gyűjtötte az észlelések időpontját. A program időrendbe rakja őket, megkeresi a „záporokat” (amikor gyors egymásutánban több meteor jött), a leggazdagabb percet és a leghosszabb szünetet.
 
-**Adatfájl:** `meteors.txt` (UTF-8, fejléc nélkül), soronként egy észlelés, `perc:másodperc` alakban, **rendezetlenül**.
+**Adatfájl:** [`meteors.txt`](data/meteors.txt) (UTF-8, fejléc nélkül), soronként egy észlelés, `perc:másodperc` alakban, **rendezetlenül**.
 
 **Minta kimenet:**
 
@@ -14667,7 +13453,7 @@ Név vagy nap (hh.nn), kilépés: üres sor: «»
 
 *(30 pont, ajánlott idő: 90 perc)*
 
-A városi futóversenyen három távon, 5, 10 és 21 kilométeren lehetett indulni. A `run-results.csv` fájl (UTF-8, fejléccel, az elválasztó vessző) soronként egy futó adatait tartalmazza, rendezetlenül: a rajtszámot, a nevet, a nemet, a születési évet, a klub nevét, a távot kilométerben és a futott időt. Aki nem ért célba, annál az idő helyén a `feladta` szó áll. Akinek nincs klubja, annál a klub helyén `-` szerepel.
+A városi futóversenyen három távon, 5, 10 és 21 kilométeren lehetett indulni. A [`run-results.csv`](data/run-results.csv) fájl (UTF-8, fejléccel, az elválasztó vessző) soronként egy futó adatait tartalmazza, rendezetlenül: a rajtszámot, a nevet, a nemet, a születési évet, a klub nevét, a távot kilométerben és a futott időt. Aki nem ért célba, annál az idő helyén a `feladta` szó áll. Akinek nincs klubja, annál a klub helyén `-` szerepel.
 
 ```text
 Rajtszam,Nev,Nem,SzuletesiEv,Klub,Tav_km,Ido
@@ -14741,7 +13527,7 @@ A `top3.txt` eleje:
 
 *(30 pont, ajánlott idő: 90 perc)*
 
-Egy csomagautomatába két hétig érkeztek csomagok. A `parcels.csv` fájl (UTF-8, fejléccel, az elválasztó pontosvessző) soronként egy csomag adatait tartalmazza, az érkezés sorrendjében: az azonosítót, az érkezés és az átvétel időpontját, a méretet (`S`, `M` vagy `L`) és az utánvét összegét. Ha a csomagot még nem vették át, az átvétel mezője **üres**. Ha a csomagért nem kell fizetni, az utánvét 0.
+Egy csomagautomatába két hétig érkeztek csomagok. A [`parcels.csv`](data/parcels.csv) fájl (UTF-8, fejléccel, az elválasztó pontosvessző) soronként egy csomag adatait tartalmazza, az érkezés sorrendjében: az azonosítót, az érkezés és az átvétel időpontját, a méretet (`S`, `M` vagy `L`) és az utánvét összegét. Ha a csomagot még nem vették át, az átvétel mezője **üres**. Ha a csomagért nem kell fizetni, az utánvét 0.
 
 ```text
 Csomagszam;Erkezett;Atveve;Meret;Utanvet_Ft
@@ -14831,85 +13617,7 @@ Az `hourly-arrivals.txt` eleje:
 - Időtartamnál `TotalHours`, `TotalMinutes` a teljes idő; `Hours`, `Minutes` csak egy része.
 - Két szempont együtt: összetett kulcs, `new { r.Plate, r.Time.Date }`.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-string[] lines =
-[
-    "2026-12-01 07:40;Kati;32", "2026-12-01 16:05;Kati;28", "2026-12-01 09:15;Bence;45",
-    "2026-12-02 08:00;Bence;", "2026-12-02 07:55;Kati;35", "2026-12-03 18:20;Bence;50",
-];
-
-List<Ride> rides = [];
-foreach (string line in lines)                                  // 1. beolvasás, a hiányzó adat jelölésével
-{
-    string[] parts = line.Split(';');
-    rides.Add(new Ride
-    {
-        Start = DateTime.Parse(parts[0]),
-        Name = parts[1],
-        HasArrived = parts[2] != "",
-        Minutes = parts[2] == "" ? 0 : int.Parse(parts[2]),
-    });
-}
-var arrived = rides.Where(r => r.HasArrived).ToList();          // 2. amiből számolni lehet, egyszer kiválogatva
-double averageMinutes = arrived.Average(r => r.Minutes);
-Console.WriteLine($"{rides.Count} indulás, {arrived.Count} érkezés, átlagosan {averageMinutes:F1} perc");
-
-foreach (var g in rides.GroupBy(r => r.Start.Date).OrderBy(g => g.Key))         // 3. naponként
-{
-    Console.WriteLine($"{g.Key:MM. dd.}: {g.Count()} indulás, az első: {g.MinBy(r => r.Start).Name}");
-}
-
-var sameDay = rides.GroupBy(r => new { r.Name, r.Start.Date }).Where(g => g.Count() > 1);   // 4. egy ember, egy nap
-foreach (var g in sameDay)
-{
-    Console.WriteLine($"{g.Key.Name} egy napon többször indult: {g.Key.Date:MM. dd.}");
-}
-
-int total = 0;                                                  // 5. futó összeg: hol lépi át a 100 percet?
-foreach (Ride ride in arrived.OrderBy(r => r.Start))
-{
-    if (total < 100 && total + ride.Minutes >= 100)
-    {
-        Console.WriteLine($"A 100. perc: {ride.Start:MM. dd. HH:mm}, {ride.Name}");
-    }
-    total += ride.Minutes;
-}
-
-var sorted = rides.OrderBy(r => r.Start).ToList();              // 6. szomszédok: a leghosszabb szünet
-TimeSpan longest = TimeSpan.Zero;
-for (int i = 1; i < sorted.Count; i++)
-{
-    TimeSpan gap = sorted[i].Start - sorted[i - 1].Start;
-    if (gap > longest)
-    {
-        longest = gap;
-    }
-}
-Console.WriteLine($"A leghosszabb szünet: {longest.TotalHours:F1} óra");
-
-class Ride             // a rövidség kedvéért itt egy fájlban
-{
-    public DateTime Start { get; set; }
-    public string Name { get; set; }
-    public bool HasArrived { get; set; }
-    public int Minutes { get; set; }
-}
-```
-
-A kimenete:
-
-```text
-6 indulás, 5 érkezés, átlagosan 38,0 perc
-12. 01.: 3 indulás, az első: Kati
-12. 02.: 2 indulás, az első: Kati
-12. 03.: 1 indulás, az első: Bence
-Kati egy napon többször indult: 12. 01.
-A 100. perc: 12. 01. 16:05, Kati
-A leghosszabb szünet: 34,3 óra
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch17-summary.cs`](samples/ch17-summary.cs).
 
 ## Mit ír ki?
 
@@ -15008,30 +13716,7 @@ Ha a tíz sorral megvagy: mely sorok változnának, ha a hiányzó időt 0 helye
 
 ## Kapott program: versenyjegyzőkönyv
 
-A `ch17-contest-report.cs` fájl a jegyzet `given-programs` mappájában van, a 17.2 feladat `Contestant` osztálya és adatfájlja kell hozzá. Ezt a programot egy társad írta. **Lefordul és hiba nélkül lefut, mégis több sora rossz eredményt ír ki.** Az ilyen hibát nem a fordító találja meg, hanem az, aki tudja, mit kellene látnia. A program eleje a szokásos beolvasás (az hibátlan), itt csak az utána következő részt látod.
-
-```csharp
-double average = contestants.Sum(c => c.Points) / contestants.Count;
-Console.WriteLine($"Átlagos pontszám: {average:F1}");
-
-int strong = contestants.Count(c => c.Points > 80);
-Console.WriteLine($"Legalább 80 pontot ért el: {strong} fő");
-
-Console.WriteLine("A három legjobb:");
-foreach (Contestant c in contestants.Take(3).OrderByDescending(c => c.Points))
-{
-    Console.WriteLine($"  {c.Name} ({c.Language}): {c.Points} pont");
-}
-
-Console.WriteLine("Legalább 4 versenyző választotta:");
-foreach (var g in contestants.Where(c => c.Points >= 4).GroupBy(c => c.Language))
-{
-    Console.WriteLine($"  {g.Key}: {g.Count()} fő");
-}
-
-var csharp = contestants.Where(c => c.Language == "C#").ToList();
-Console.WriteLine($"A C#-osok átlaga: {csharp.Average(c => c.Points):F1} pont");
-```
+A [`ch17-contest-report.cs`](given-programs/ch17-contest-report.cs) fájl a jegyzet `given-programs` mappájában van, a 17.2 feladat `Contestant` osztálya és adatfájlja kell hozzá. Ezt a programot egy társad írta. **Lefordul és hiba nélkül lefut, mégis több sora rossz eredményt ír ki.** Az ilyen hibát nem a fordító találja meg, hanem az, aki tudja, mit kellene látnia. A program eleje a szokásos beolvasás: az hibátlan.
 
 **Előbb értsd meg:**
 
@@ -15067,7 +13752,7 @@ Az 1–7. feladat új kérdés a fejezet adataihoz, a 8. és a 9. feladat egy-eg
 5. **Futóverseny: párosítás.** Kérj be két rajtszámot. Ha mindketten ugyanazon a távon értek célba, írd ki, ki volt a gyorsabb, és mennyivel; különben írd ki, miért nem hasonlíthatók össze.
 6. **Csomagautomata: díj.** Aki 72 órán túl veszi át a csomagját, minden **megkezdett** többletnapért 500 forintot fizet. Írd ki csomagonként a díjat és az összes bevételt. (A `CS026` egy percet késett: 500 Ft. A `CS041` pontosan 24 órát: szintén 500 Ft.)
 7. **Csomagautomata: hétköznap és hétvége.** Átlagosan naponta hány csomag érkezett hétköznap, és hány hétvégén? (Vigyázz: a napok számával kell osztani, nem a csomagokéval.)
-8. **Vasút (12. fejezet).** A `trains.csv` alapján készíts teljes jelentést: típusonként a járatok száma, a pontosan indulók aránya, a legnagyobb késés; a jelentés kerüljön a `train-report.txt` fájlba.
+8. **Vasút (12. fejezet).** A [`trains.csv`](data/trains.csv) alapján készíts teljes jelentést: típusonként a járatok száma, a pontosan indulók aránya, a legnagyobb késés; a jelentés kerüljön a `train-report.txt` fájlba.
 9. **Írj feladatsort!** Válassz egy adatfájlt a `data` mappából, írj hozzá hat kérdést pontszámokkal és minta kimenettel, oldd meg, majd cseréljétek ki a padtársaddal. Az a jó feladat, amelyik után nem kell visszakérdezni.
 10. **Keresd meg!** A dátum és az idő kiírásában a formátum betűinek kis- és nagybetűs alakja mást jelent. Keresd meg a Microsoft Learn oldalán az egyéni dátum- és időformátumok leírását (*Custom date and time format strings*): mi a különbség a `HH` és a `hh`, az `MM` és az `mm`, a `ddd` és a `dddd` között? Mit ír ki a `{t:HH:MM}` egy augusztusi estén 23:05-kor? Nézd meg a `TimeSpan` formátumait is (*Custom TimeSpan format strings*): miért kell a kettőspont elé fordított perjel (`mm\\:ss`), és mit mutat a `hh\\:mm` egy 26 órás időtartamnál?
 
@@ -15490,7 +14175,7 @@ Az eredeti számla változatlan: 2026/0002, 120 000 Ft
 
 ## 18.5 Esővízgyűjtő hordók
 
-**Cél:** záró feladat. Az iskolakertben három esővízgyűjtő hordó áll: a `tető` (200 liter), a `garázs` (120 liter) és a `kert` (80 liter). A `barrel-events.txt` fájl egy hét eseményeit tartalmazza; kézzel írták, hibás sorok is vannak benne. A hordó maga vigyáz arra, hogy a vízszintje 0 és az űrtartalma között maradjon. A program a szabálytalan eseményeket elutasítja, a végén összesít.
+**Cél:** záró feladat. Az iskolakertben három esővízgyűjtő hordó áll: a `tető` (200 liter), a `garázs` (120 liter) és a `kert` (80 liter). A [`barrel-events.txt`](data/barrel-events.txt) fájl egy hét eseményeit tartalmazza; kézzel írták, hibás sorok is vannak benne. A hordó maga vigyáz arra, hogy a vízszintje 0 és az űrtartalma között maradjon. A program a szabálytalan eseményeket elutasítja, a végén összesít.
 
 **Adatfájl:** `barrel-events.txt` (UTF-8, fejléc nélkül; soronként egy esemény, a részeit szóköz választja el).
 
@@ -15602,98 +14287,7 @@ Elutasított esemény: 6
 - Egy metódus megkaphat egy másik, ugyanolyan típusú objektumot: `first.HasMoreThan(second)`.
 - Privát segédmetódus: az osztály belső munkájához való, kívülről nem hívható.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-LoyaltyCard first = new("Fehér Zalán");
-LoyaltyCard second = new("Cseh Anna");
-
-Console.WriteLine(first.Collect(4_990) ? "Pont jóváírva." : "Hibás összeg.");
-Console.WriteLine(first.Collect(-500) ? "Pont jóváírva." : "Hibás összeg.");
-second.Collect(12_000);
-Console.WriteLine(second.Redeem(200) ? "Beváltva." : "Nincs elég pont.");
-Console.WriteLine(second.Redeem(100) ? "Beváltva." : "Nincs elég pont.");
-
-first.Email = "zalan@example.com";                       // a set ellenőriz, és beírja
-try
-{
-    second.Email = "nincs benne kukac";                  // a set kivételt dob, az adat nem változik
-}
-catch (ArgumentException)
-{
-    Console.WriteLine("Hibás e-mail-cím.");
-}
-
-Console.WriteLine(first);                                // a felülírt ToString
-Console.WriteLine(second);
-Console.WriteLine($"Több pontja van: {(first.HasMoreThan(second) ? first.Owner : second.Owner)}");
-
-class LoyaltyCard          // a rövidség kedvéért itt egy fájlban
-{
-    private const int ForintPerPoint = 100;              // szabály: névvel ellátott állandó
-    private string email = "";                           // privát mező: csak az osztály éri el
-
-    public string Owner { get; }                         // csak olvasható: a konstruktor állítja be
-    public int Points { get; private set; }              // kívülről olvasható, csak belülről írható
-    public bool HasEmail => Email != "";                 // számított: nincs tárolva
-
-    public string Email                                  // tulajdonság ellenőrzéssel
-    {
-        get => email;
-        set
-        {
-            if (!value.Contains('@'))
-            {
-                throw new ArgumentException("Az e-mail-címben legyen @ jel.", nameof(value));
-            }
-            email = value;
-        }
-    }
-
-    public LoyaltyCard(string owner)
-    {
-        Owner = owner;
-    }
-
-    public bool Collect(int amount)
-    {
-        bool valid = amount > 0;
-        if (valid)
-        {
-            Points += amount / ForintPerPoint;
-        }
-        return valid;                                    // rossz kérésre az objektum nem változik
-    }
-
-    public bool Redeem(int points)
-    {
-        bool valid = points > 0 && points <= Points;
-        if (valid)
-        {
-            Points -= points;
-        }
-        return valid;
-    }
-
-    public bool HasMoreThan(LoyaltyCard other) => Points > other.Points;
-
-    public override string ToString() => $"{Owner}: {Points} pont{(HasEmail ? ", " + Email : "")}";
-}
-```
-
-A kimenete:
-
-```text
-Pont jóváírva.
-Hibás összeg.
-Nincs elég pont.
-Beváltva.
-Hibás e-mail-cím.
-Fehér Zalán: 49 pont, zalan@example.com
-Cseh Anna: 20 pont
-Több pontja van: Fehér Zalán
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch18-summary.cs`](samples/ch18-summary.cs).
 
 ## Mit ír ki?
 
@@ -15787,41 +14381,7 @@ Console.WriteLine(phone.Label);       // I
 
 ## Kapott program: parkolóház
 
-A `ch18-parking-garage.cs` fájl a jegyzet `given-programs` mappájában van. Egy háromállásos parkolóház forgalmát követi. Lefut, de **a kimenete képtelenség**: nézd végig, mielőtt a kódhoz nyúlsz.
-
-```csharp
-#nullable disable
-ParkingGarage garage = new();
-garage.Capacity = 3;
-garage.PricePerHour = 600;
-
-string[] events = ["be", "be", "ki 2", "be", "be", "be", "ki 5", "ki 1", "ki 1", "ki 3", "ki 2"];
-foreach (string text in events)
-{
-    string[] parts = text.Split(' ');
-    if (parts[0] == "be")
-    {
-        garage.Occupied++;
-        Console.WriteLine($"Behajtás. Foglalt: {garage.Occupied}/{garage.Capacity}");
-    }
-    else
-    {
-        int fee = int.Parse(parts[1]) * garage.PricePerHour;
-        garage.Occupied--;
-        garage.Revenue += fee;
-        Console.WriteLine($"Kihajtás, {fee} Ft. Foglalt: {garage.Occupied}/{garage.Capacity}");
-    }
-}
-Console.WriteLine($"Bevétel: {garage.Revenue} Ft");
-
-class ParkingGarage
-{
-    public int Capacity;
-    public int PricePerHour;
-    public int Occupied;
-    public int Revenue;
-}
-```
+A [`ch18-parking-garage.cs`](given-programs/ch18-parking-garage.cs) fájl a jegyzet `given-programs` mappájában van. Egy háromállásos parkolóház forgalmát követi. Lefut, de **a kimenete képtelenség**: nézd végig, mielőtt a kódhoz nyúlsz.
 
 **Előbb értsd meg:**
 
@@ -16070,7 +14630,7 @@ A műsor a számok hossza szerint:
 
 **Cél:** egy flotta autóinak éves adóját számolja ki a program. Az adó a teljesítménytől és a kortól függ, ezért az autó maga tudja kiszámolni, mennyi adót kell fizetni utána egy adott évben.
 
-**Adatfájl:** `cars.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Rendszam`, `Evjarat` (gyártási év), `Teljesitmeny_kW`.
+**Adatfájl:** [`cars.csv`](data/cars.csv) (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Rendszam`, `Evjarat` (gyártási év), `Teljesitmeny_kW`.
 
 ```text
 Rendszam,Evjarat,Teljesitmeny_kW
@@ -16262,8 +14822,8 @@ tej          399 Ft  (raktáron: 5 db)
 
 **Adatfájlok** (UTF-8, fejléccel, `,` elválasztóval):
 
-- `clubs.csv`: `Szakkor`, `Ferohely`, `MinEvfolyam`. A harmadik adat hiányozhat: az ilyen szakkör a 9. évfolyamtól látogatható.
-- `club-signups.csv`: `Nev`, `Evfolyam`, `Szakkor`; a jelentkezések időrendben.
+- [`clubs.csv`](data/clubs.csv): `Szakkor`, `Ferohely`, `MinEvfolyam`. A harmadik adat hiányozhat: az ilyen szakkör a 9. évfolyamtól látogatható.
+- [`club-signups.csv`](data/club-signups.csv): `Nev`, `Evfolyam`, `Szakkor`; a jelentkezések időrendben.
 
 ```text
 Szakkor,Ferohely,MinEvfolyam
@@ -16356,118 +14916,7 @@ Bodó Máté,10,Programozás
 - **Többféle eredmény:** ha a `bool` kevés, a metódus felsorolást ad vissza (`SaleResult`), és a főprogram dönti el, mit ír ki hozzá.
 - **Metódus-túlterhelés:** ugyanaz a név, más paraméterlista; a rövidebb változat a hosszabbat hívja.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-Bus first = new("1. busz", 3);
-Bus second = new("2. busz");                             // a rövidebb konstruktor: 4 ülés
-
-string[] names = ["Antal Lili", "Bodó Máté", "Cseh Anna", "Bodó Máté", "Dudás Bence", "Erdős Dóra"];
-foreach (string name in names)
-{
-    Bus bus = first;
-    BoardResult result = first.Board(name);
-    if (result == BoardResult.Full)                      // ha az első megtelt, a második következik
-    {
-        bus = second;
-        result = second.Board(name);
-    }
-    Console.WriteLine($"{name}: {bus.Name}, {Describe(result)}");
-}
-
-List<string> copy = first.Passengers;                    // másolat: a busz listája nem ez
-copy.Add("potyautas");
-Console.WriteLine($"{first.Name}: {first.Passengers.Count} utas, szabad hely: {first.FreeSeats}");
-Console.WriteLine(first);
-Console.WriteLine(second);
-
-try
-{
-    Bus wrong = new("3. busz", 0);
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Hibás adat: {ex.ParamName}");
-}
-
-static string Describe(BoardResult result) => result switch
-{
-    BoardResult.Boarded => "felszállt",
-    BoardResult.AlreadyOnBoard => "már a buszon ül",
-    _ => "nem fért fel",
-};
-
-enum BoardResult                                         // a rövidség kedvéért itt egy fájlban
-{
-    Boarded,
-    AlreadyOnBoard,
-    Full,
-}
-
-class Bus
-{
-    public const int DefaultSeats = 4;
-
-    private readonly List<string> passengers = [];       // a lista a buszé, kívülről nem látszik
-
-    public string Name { get; }
-    public int Seats { get; }
-
-    public int FreeSeats => Seats - passengers.Count;
-    public List<string> Passengers => passengers.ToList();           // kifelé csak másolat megy
-
-    public Bus(string name, int seats)                   // minden ellenőrzés itt van
-    {
-        if (seats <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(seats), seats, "Az ülések száma csak pozitív lehet.");
-        }
-        Name = name;
-        Seats = seats;
-    }
-
-    public Bus(string name) : this(name, DefaultSeats)   // a rövidebb a hosszabbra épít
-    {
-    }
-
-    public BoardResult Board(string passenger)
-    {
-        BoardResult result;
-        if (passengers.Contains(passenger))
-        {
-            result = BoardResult.AlreadyOnBoard;
-        }
-        else if (FreeSeats == 0)
-        {
-            result = BoardResult.Full;
-        }
-        else
-        {
-            passengers.Add(passenger);
-            result = BoardResult.Boarded;
-        }
-        return result;
-    }
-
-    public override string ToString() => $"{Name} ({passengers.Count}/{Seats}): {string.Join(", ", passengers)}";
-}
-```
-
-A kimenete:
-
-```text
-Antal Lili: 1. busz, felszállt
-Bodó Máté: 1. busz, felszállt
-Cseh Anna: 1. busz, felszállt
-Bodó Máté: 1. busz, már a buszon ül
-Dudás Bence: 2. busz, felszállt
-Erdős Dóra: 2. busz, felszállt
-1. busz: 3 utas, szabad hely: 0
-1. busz (3/3): Antal Lili, Bodó Máté, Cseh Anna
-2. busz (2/4): Dudás Bence, Erdős Dóra
-Hibás adat: seats
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch19-summary.cs`](samples/ch19-summary.cs).
 
 ## Mit ír ki?
 
@@ -16581,62 +15030,7 @@ class Team
 
 ## Kapott program: büférendelés
 
-A `ch19-buffet-order.cs` fájl a jegyzet `given-programs` mappájában van. Az iskolai büfé rendeléseit összesíti. Lefut, de **a kimenete képtelenség**: nézd végig, mielőtt a kódhoz nyúlsz.
-
-```csharp
-#nullable disable
-Order first = new("Antal Lili");
-first.Items.Add(new OrderItem("szendvics", 650, 2));
-first.Items.Add(new OrderItem("tea", 300, 1));
-Console.WriteLine($"{first.Customer}: {first.Total()} Ft");
-
-Order second = new("", 150);
-second.Items.Add(new OrderItem("pizzaszelet", 890, 2));
-Console.WriteLine($"{second.Customer}: {second.Total()} Ft");
-
-Order third = new("Cseh Anna", 10);
-third.Items.Add(new OrderItem("kakaós csiga", 420, -3));
-third.Items.Add(new OrderItem("üdítő", 450, 1));
-Console.WriteLine($"{third.Customer}: {third.Total()} Ft");
-
-first.Items.Clear();
-Console.WriteLine($"{first.Customer}: {first.Total()} Ft");
-
-record OrderItem(string Name, int UnitPrice, int Quantity);
-
-class Order
-{
-    public string Customer;
-    public int DiscountPercent;
-    public List<OrderItem> Items = [];
-
-    public Order(string customer)
-    {
-        if (string.IsNullOrWhiteSpace(customer))
-        {
-            throw new ArgumentException("A megrendelő neve nem lehet üres.", nameof(customer));
-        }
-        Customer = customer;
-        DiscountPercent = 0;
-    }
-
-    public Order(string customer, int discountPercent)
-    {
-        Customer = customer;
-        DiscountPercent = discountPercent;
-    }
-
-    public int Total()
-    {
-        int sum = 0;
-        foreach (OrderItem item in Items)
-        {
-            sum += item.UnitPrice * item.Quantity;
-        }
-        return sum - sum * DiscountPercent / 100;
-    }
-}
-```
+A [`ch19-buffet-order.cs`](given-programs/ch19-buffet-order.cs) fájl a jegyzet `given-programs` mappájában van. Az iskolai büfé rendeléseit összesíti. Lefut, de **a kimenete képtelenség**: nézd végig, mielőtt a kódhoz nyúlsz.
 
 **Előbb értsd meg:**
 
@@ -16669,8 +15063,8 @@ Mindegyikben külön fájlba kerüljön az osztály; a főprogram csak bekér, m
 3. **Kockapohár.** A `DiceCup` konstruktora a kockák számát kapja (1 és 6 között); a paraméter nélküli változat 5 kockával dolgozik. A `Roll(Random random)` az összes kockát újradobja; a dobások listája privát. `Sum`, `CountOf(int value)`, `AllSame`, és a dobások másolata.
 4. **Bevásárlólista.** A `ShoppingList` privát listában őrzi a tételek nevét. `bool Add(string item)`: üres nevet és már szereplő tételt nem vesz fel (a kis- és nagybetű ne számítson). `bool Remove(string item)`; `Items`: ábécérendbe rendezett másolat. A főprogram menüt adjon.
 5. **Osztályzatok.** A `Subject` (tantárgy) privát listában őrzi a jegyeket. `bool Add(int grade)`: csak 1 és 5 közötti jegyet fogad el. `Count`, `Average` (jegy nélkül 0). Két konstruktor: csak névvel, illetve névvel és a kezdő jegyek tömbjével; a második minden jegyet az `Add` metódussal vegyen fel.
-6. **Használt autók.** A `used-cars.csv` (14.7) alapján: `UsedCar` osztály `KmPerYear(int currentYear)` és `IsCheaperThan(UsedCar other)` metódussal. Melyik autót használták a legkevesebbet évente?
-7. **Kölcsönzés.** A `rentals.csv` (9.5) alapján: a `Rental` osztály maga számolja ki a napok számát és a díjat. A díjszabás a 9. fejezet 7. gyakorló feladatáé: 7 napig a napidíj jár, a 8. naptól a másfélszerese; ez a két szám névvel ellátott konstans legyen. A főprogramban ne maradjon számolás. Ellenőrzés: az összes bevétel 358 500 Ft.
+6. **Használt autók.** A [`used-cars.csv`](data/used-cars.csv) (14.7) alapján: `UsedCar` osztály `KmPerYear(int currentYear)` és `IsCheaperThan(UsedCar other)` metódussal. Melyik autót használták a legkevesebbet évente?
+7. **Kölcsönzés.** A [`rentals.csv`](data/rentals.csv) (9.5) alapján: a `Rental` osztály maga számolja ki a napok számát és a díjat. A díjszabás a 9. fejezet 7. gyakorló feladatáé: 7 napig a napidíj jár, a 8. naptól a másfélszerese; ez a két szám névvel ellátott konstans legyen. A főprogramban ne maradjon számolás. Ellenőrzés: az összes bevétel 358 500 Ft.
 8. **Flotta.** A 19.3 feladathoz írj `Fleet` osztályt, amely privát listában őrzi az autókat. `bool Add(Car car)`: ugyanaz a rendszám nem szerepelhet kétszer. `TotalTax(int year)`, `MostTaxed(int year)`. Az utóbbi kiad egy `Car` objektumot: miért nem baj ez itt?
 9. **Leltár.** A 19.4 feladat boltja kapjon `StockValue` számított tulajdonságot (a raktáron lévő áru összértéke) és `Remove(string name)` metódust, amely csak kifogyott terméket töröl. Mi legyen a `Remove` eredménye: `bool`, felsorolás vagy kivétel? Indokold meg.
 10. **Keresd meg!** A lista másolása helyett „csak olvasható nézet” is adható. Keresd meg a Microsoft Learn oldalán a `List<T>.AsReadOnly` metódust! Mi történik, ha a kapott nézeten `Add` metódust hívnál? Mit mutat a nézet, ha utána új szám kerül a műsorba, és miben más ez, mint a `ToList` másolat? Próbáld ki a 19.2 feladaton.
@@ -17013,7 +15407,7 @@ True
 
 **A szabályok:** az előadások minden nap 8:00-kor kezdődnek, és egymás után következnek. Minden előadást 20 perces vita követ. Azt a vitát, amely 12:00-kor vagy utána ér véget, egyórás ebédszünet követi (naponta egyszer).
 
-**Adatfájl:** `talks.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Nap`, `Sorszam` (a napon belül), `Hossz_perc` (az előadás hossza), `Eloado`. A sorok nincsenek időrendben.
+**Adatfájl:** [`talks.csv`](data/talks.csv) (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Nap`, `Sorszam` (a napon belül), `Hossz_perc` (az előadás hossza), `Eloado`. A sorok nincsenek időrendben.
 
 ```text
 Nap,Sorszam,Hossz_perc,Eloado
@@ -17121,91 +15515,7 @@ A `schedule.txt` eleje:
 - **A közös, írható adat veszélyes:** a program bármely pontjáról átírható. Statikus mező legyen privát, és csak az osztály írja.
 - **Bővítő metódus:** statikus osztály statikus metódusa, az első paramétere előtt `this` áll; úgy hívható, mint a típus saját metódusa. Így készült a LINQ.
 
-A fejezet mintái egy programban:
-
-```csharp
-#nullable disable
-string[] lines = ["Fehér Zalán;2,4", "Cseh Anna;0,3", "Barta Olivér;12"];
-List<Parcel> parcels = [];
-foreach (string line in lines)
-{
-    parcels.Add(Parcel.Parse(line));                     // statikus metódus: az osztály nevén át hívod
-}
-
-foreach (Parcel parcel in parcels)
-{
-    Console.WriteLine($"{parcel.Code}  {parcel.Recipient,-13}{parcel.WeightKg,5:F1} kg {parcel.Fee.ToForint(),9}");
-}
-try
-{
-    parcels.Add(Parcel.Parse("Dudás Bence;25"));         // túl nehéz: nem jön létre, sorszámot sem kap
-}
-catch (ArgumentOutOfRangeException)
-{
-    Console.WriteLine("A 25 kg-os csomag nem adható fel.");
-}
-Console.WriteLine($"Feladott csomagok: {Parcel.Count}");                 // statikus tulajdonság
-Console.WriteLine($"Összesen: {parcels.Sum(p => p.Fee).ToForint()}");    // bővítő metódus
-Console.WriteLine($"Legfeljebb {Shipping.MaxWeightKg} kg adható fel, {Shipping.LastPickup:HH:mm}-ig aznap indul.");
-
-static class MoneyExtensions                             // a rövidség kedvéért itt egy fájlban
-{
-    public static string ToForint(this int amount) => $"{amount:N0} Ft";
-}
-
-static class Shipping                                    // statikus osztály: szabályok, saját adat nélkül
-{
-    public const int BaseFee = 990;
-    public const int FeePerKg = 150;
-    public const int MaxWeightKg = 20;
-    public static readonly TimeOnly LastPickup = new(16, 30);            // TimeOnly nem lehet const
-
-    public static int FeeFor(double weightKg) => BaseFee + (int)Math.Ceiling(weightKg) * FeePerKg;
-}
-
-class Parcel
-{
-    private static int count;                            // az osztályé: egyetlen számláló
-
-    public static int Count => count;
-
-    public string Code { get; }                          // a példányé: minden csomagnak sajátja van
-    public string Recipient { get; }
-    public double WeightKg { get; }
-
-    public int Fee => Shipping.FeeFor(WeightKg);
-
-    public Parcel(string recipient, double weightKg)
-    {
-        if (weightKg <= 0 || weightKg > Shipping.MaxWeightKg)
-        {
-            throw new ArgumentOutOfRangeException(nameof(weightKg), weightKg, "A csomag tömege nem megengedett.");
-        }
-        Recipient = recipient;
-        WeightKg = weightKg;
-        count++;
-        Code = $"CS-{count:D4}";
-    }
-
-    public static Parcel Parse(string line)              // gyártó metódus: szövegből objektum
-    {
-        string[] parts = line.Split(';');
-        return new Parcel(parts[0], double.Parse(parts[1]));
-    }
-}
-```
-
-A kimenete:
-
-```text
-CS-0001  Fehér Zalán    2,4 kg  1 440 Ft
-CS-0002  Cseh Anna      0,3 kg  1 140 Ft
-CS-0003  Barta Olivér  12,0 kg  2 790 Ft
-A 25 kg-os csomag nem adható fel.
-Feladott csomagok: 3
-Összesen: 5 370 Ft
-Legfeljebb 20 kg adható fel, 16:30-ig aznap indul.
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch20-summary.cs`](samples/ch20-summary.cs).
 
 ## Mit ír ki?
 
@@ -17303,48 +15613,7 @@ Math.PI = 3;                                // K
 
 ## Kapott program: kvízverseny
 
-A `ch20-quiz-game.cs` fájl a jegyzet `given-programs` mappájában van. Két játékos pontjait számolja egy kvízversenyen. Lefut, de **a kimenete hibás**: nézd végig, mielőtt a kódhoz nyúlsz.
-
-```csharp
-#nullable disable
-Player first = new("Antal Lili");
-Player second = new("Bodó Máté");
-
-first.Answer(true);
-first.Answer(true);
-second.Answer(false);
-second.Answer(true);
-
-Console.WriteLine($"{first.Name}: {first.Points} pont");
-Console.WriteLine($"{second.Name}: {second.Points} pont");
-Console.WriteLine($"Játékosok száma: {second.PlayerCount}");
-
-class Player
-{
-    private static string name;
-    private static int points;
-    private int playerCount;
-    private int pointsPerAnswer = 10;
-
-    public string Name => name;
-    public int Points => points;
-    public int PlayerCount => playerCount;
-
-    public Player(string playerName)
-    {
-        name = playerName;
-        playerCount++;
-    }
-
-    public void Answer(bool correct)
-    {
-        if (correct)
-        {
-            points += pointsPerAnswer;
-        }
-    }
-}
-```
+A [`ch20-quiz-game.cs`](given-programs/ch20-quiz-game.cs) fájl a jegyzet `given-programs` mappájában van. Két játékos pontjait számolja egy kvízversenyen. Lefut, de **a kimenete hibás**: nézd végig, mielőtt a kódhoz nyúlsz.
 
 **Előbb értsd meg:**
 
@@ -17416,7 +15685,7 @@ Az ábra a 21.1 feladat osztályait mutatja. Az ilyen rajz neve **osztálydiagra
 
 **Cél:** egy cég járműveit tartja nyilván a program. A közös adatok (rendszám, márka, gyártási év) az ősosztályban vannak, a típusonként eltérő adat (ülések száma, teherbírás, hengerűrtartalom) a leszármazottakban. A járművek egyetlen listába kerülnek.
 
-**Adatfájl:** `vehicles.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`személyautó`, `teherautó` vagy `motor`), `Rendszam`, `Marka`, `Evjarat`, `Adat`. Az `Adat` jelentése típusonként más: személyautónál az ülések száma, teherautónál a teherbírás kg-ban, motornál a hengerűrtartalom cm³-ben.
+**Adatfájl:** [`vehicles.csv`](data/vehicles.csv) (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`személyautó`, `teherautó` vagy `motor`), `Rendszam`, `Marka`, `Evjarat`, `Adat`. Az `Adat` jelentése típusonként más: személyautónál az ülések száma, teherautónál a teherbírás kg-ban, motornál a hengerűrtartalom cm³-ben.
 
 ```text
 Tipus,Rendszam,Marka,Evjarat,Adat
@@ -17718,7 +15987,7 @@ Bármi lehet object:
 
 **Cél:** a 21.3 feladat osztályaival dolgozol tovább, de a leltár most fájlból érkezik, egyetlen `List<Device>` listába. A kérdések egy része csak bizonyos típusú eszközökre vonatkozik: ehhez ki kell deríteni, mi van valójában a listában.
 
-**Adatfájl:** `devices.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`számítógép`, `laptop` vagy `projektor`), `LeltariSzam`, `Terem`, `Ev`, `Ram_GB`, `Tomeg_g`, `Fenyero_lm`. Ami egy típusnál nem értelmezhető, annak a helye üres.
+**Adatfájl:** [`devices.csv`](data/devices.csv) (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`számítógép`, `laptop` vagy `projektor`), `LeltariSzam`, `Terem`, `Ev`, `Ram_GB`, `Tomeg_g`, `Fenyero_lm`. Ami egy típusnál nem értelmezhető, annak a helye üres.
 
 ```text
 Tipus,LeltariSzam,Terem,Ev,Ram_GB,Tomeg_g,Fenyero_lm
@@ -17812,7 +16081,7 @@ Másold át a 21.3 feladat négy osztályát. A beolvasáshoz írj `CreateDevice
 
 **Cél:** záró feladat. Egy ingatlaniroda lakásokat, házakat és telkeket hirdet. A program beolvassa a hirdetéseket, és válaszol az érdeklődők kérdéseire. **Az osztályokat te tervezed meg** a leírás alapján: mi kerül az ősbe, mi a leszármazottakba.
 
-**Adatfájl:** `real-estate.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`lakás`, `ház` vagy `telek`), `Telepules`, `Terulet_m2`, `Ar_Ft`, `Adat`. Az `Adat` jelentése típusonként más: lakásnál az emelet (a `0` a földszint), háznál a telek területe m²-ben, teleknél az, hogy közműves-e (`igen` vagy `nem`). A terület lakásnál és háznál a lakóterület, teleknél a telek területe. A települések és az árak kitaláltak.
+**Adatfájl:** [`real-estate.csv`](data/real-estate.csv) (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Tipus` (`lakás`, `ház` vagy `telek`), `Telepules`, `Terulet_m2`, `Ar_Ft`, `Adat`. Az `Adat` jelentése típusonként más: lakásnál az emelet (a `0` a földszint), háznál a telek területe m²-ben, teleknél az, hogy közműves-e (`igen` vagy `nem`). A terület lakásnál és háznál a lakóterület, teleknél a telek területe. A települések és az árak kitaláltak.
 
 ```text
 Tipus,Telepules,Terulet_m2,Ar_Ft,Adat
@@ -17904,96 +16173,7 @@ telek,Szélmalom,1200,7900000,nem
 - **Több szint:** a leszármazottnak is lehet leszármazottja, de egy osztálynak csak egy őse van. Minden osztály őse az `object`: tőle jön a `ToString`, az `Equals` és a `GetType`.
 - **A tényleges típus:** `device is Computer computer`, `devices.OfType<Laptop>()`; pontos egyezésre `GetType() == typeof(Computer)`.
 
-A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
-
-```csharp
-#nullable disable
-List<Plant> garden =
-[
-    new Tree("tölgy", 2012, 9.5),
-    new FruitTree("almafa", 2019, 3.2, "alma"),
-    new Flower("tulipán", 2026, "piros"),
-    new FruitTree("meggyfa", 2024, 1.8, "meggy"),
-];
-
-foreach (Plant plant in garden)                                  // egy lista, többféle objektum
-{
-    Console.WriteLine(plant);
-}
-Console.WriteLine($"Fák: {garden.OfType<Tree>().Count()}");      // a gyümölcsfa is fa
-foreach (Plant plant in garden)
-{
-    if (plant is FruitTree fruitTree && fruitTree.BearsFruitIn(2026))        // vizsgálat és átalakítás egyben
-    {
-        Console.WriteLine($"Idén terem: {fruitTree.Name} ({fruitTree.Fruit})");
-    }
-}
-
-class Plant                                                      // ősosztály: ami minden növényben közös
-{
-    public string Name { get; }
-    public int PlantedIn { get; }
-
-    public Plant(string name, int plantedIn)
-    {
-        Name = name;
-        PlantedIn = plantedIn;
-    }
-
-    protected int AgeIn(int year) => year - PlantedIn;           // csak a leszármazottak látják
-
-    public override string ToString() => $"{Name} ({PlantedIn})";
-}
-
-class Tree : Plant                                               // leszármazott: a fa egyfajta növény
-{
-    public double HeightM { get; }
-
-    public Tree(string name, int plantedIn, double heightM) : base(name, plantedIn)   // előbb az ős konstruktora
-    {
-        HeightM = heightM;
-    }
-
-    public override string ToString() => $"{base.ToString()}, {HeightM:F1} m";         // az ős szövege, kiegészítve
-}
-
-class FruitTree : Tree                                           // második szint: a gyümölcsfa egyfajta fa
-{
-    public string Fruit { get; }
-
-    public FruitTree(string name, int plantedIn, double heightM, string fruit) : base(name, plantedIn, heightM)
-    {
-        Fruit = fruit;
-    }
-
-    public bool BearsFruitIn(int year) => AgeIn(year) >= 4;      // a Plant védett metódusát használja
-
-    public override string ToString() => $"{base.ToString()}, termése: {Fruit}";
-}
-
-class Flower : Plant
-{
-    public string Colour { get; }
-
-    public Flower(string name, int plantedIn, string colour) : base(name, plantedIn)
-    {
-        Colour = colour;
-    }
-
-    public override string ToString() => $"{base.ToString()}, {Colour}";
-}
-```
-
-A kimenete:
-
-```text
-tölgy (2012), 9,5 m
-almafa (2019), 3,2 m, termése: alma
-tulipán (2026), piros
-meggyfa (2024), 1,8 m, termése: meggy
-Fák: 3
-Idén terem: almafa (alma)
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch21-summary.cs`](samples/ch21-summary.cs).
 
 ## Mit ír ki?
 
@@ -18133,61 +16313,7 @@ Fish f = (Fish)a;                           // K
 
 ## Kapott program: iskolai könyvtár
 
-A `ch21-school-library.cs` fájl a jegyzet `given-programs` mappájában van. Egy iskolai könyvtár könyveit és filmjeit tartja nyilván. Lefut, de a két osztály szinte ugyanaz, és az egyik szabály kétféleképpen szerepel benne.
-
-```csharp
-#nullable disable
-const int CurrentYear = 2026;
-List<Book> books = [new("Egri csillagok", 2004, 520), new("Programozás lépésről lépésre", 2016, 310)];
-List<Dvd> dvds = [new("Madarak nyomában", 2011, 52), new("A Balaton élővilága", 2016, 47)];
-
-foreach (Book book in books)
-{
-    Console.WriteLine(book);
-}
-foreach (Dvd dvd in dvds)
-{
-    Console.WriteLine(dvd);
-}
-int old = books.Count(b => b.IsOld(CurrentYear)) + dvds.Count(d => d.IsOld(CurrentYear));
-Console.WriteLine($"Selejtezhető (10 évnél régebbi): {old} tétel");
-
-class Book
-{
-    public string Title { get; }
-    public int Year { get; }
-    public int Pages { get; }
-
-    public Book(string title, int year, int pages)
-    {
-        Title = title;
-        Year = year;
-        Pages = pages;
-    }
-
-    public bool IsOld(int currentYear) => currentYear - Year > 10;
-
-    public override string ToString() => $"{Title} ({Year}), {Pages} oldal";
-}
-
-class Dvd
-{
-    public string Title { get; }
-    public int Year { get; }
-    public int Minutes { get; }
-
-    public Dvd(string title, int year, int minutes)
-    {
-        Title = title;
-        Year = year;
-        Minutes = minutes;
-    }
-
-    public bool IsOld(int currentYear) => currentYear - Year >= 10;
-
-    public override string ToString() => $"{Title} ({Year}), {Minutes} perc";
-}
-```
+A [`ch21-school-library.cs`](given-programs/ch21-school-library.cs) fájl a jegyzet `given-programs` mappájában van. Egy iskolai könyvtár könyveit és filmjeit tartja nyilván. Lefut, de a két osztály szinte ugyanaz, és az egyik szabály kétféleképpen szerepel benne.
 
 **Előbb értsd meg:**
 
@@ -18263,7 +16389,7 @@ Ebben a fejezetben a leszármazott az őstől örökölt metódust **a maga mód
 - Motor: 125 cm³-ig 25 000 Ft, fölötte 45 000 Ft.
 - A **8 évnél idősebb** jármű díja 10%-kal kevesebb, bármelyik típus.
 
-**Adatfájl:** a 21.1 feladat `vehicles.csv` fájlja.
+**Adatfájl:** a 21.1 feladat [`vehicles.csv`](data/vehicles.csv) fájlja.
 
 **Minta kimenet:**
 
@@ -18433,7 +16559,7 @@ A lovag sem gyógyítható sebzéssel: amount
 
 **Cél:** az iskola év közben újraszámolta az eszközeit. Mi hiányzik a tavaszi leltárhoz képest, mi új, mi került másik terembe? A 15.5 feladatban ugyanezt rekordokkal oldottad meg. Most az eszközök a 21.4 feladat osztályai, és két külön beolvasott `Device` objektumot a program nem tekint egyenlőnek, hiába azonos a leltári számuk (11.2). Az osztály maga mondja meg, mikor egyenlő két példánya: felülírja az `object` osztálytól örökölt `Equals` metódust.
 
-**Adatfájlok:** a tavaszi leltár a 21.4 feladat `devices.csv` fájlja; az újraszámolt leltár a `devices-recount.csv`, ugyanazokkal az oszlopokkal. A leltári szám azonosítja az eszközt.
+**Adatfájlok:** a tavaszi leltár a 21.4 feladat [`devices.csv`](data/devices.csv) fájlja; az újraszámolt leltár a [`devices-recount.csv`](data/devices-recount.csv), ugyanazokkal az oszlopokkal. A leltári szám azonosítja az eszközt.
 
 **Minta kimenet:**
 
@@ -18652,7 +16778,7 @@ Még egy húzás: Elfogyott a pakli.
 - Műszakvezető: az alkalmazott bére, és beosztottanként 12 000 Ft vezetői pótlék.
 - Gyakornok: az alapbér 60%-a. Hűségpótlék nem jár.
 
-**Adatfájl:** `staff.csv` (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Torzsszam`, `Beosztas` (`alkalmazott`, `értékesítő`, `műszakvezető` vagy `gyakornok`), `Nev`, `Belepes_ev`, `Alapber_Ft`, `Adat`. Az `Adat` értékesítőnél a havi forgalom forintban, műszakvezetőnél a beosztottak száma, a többieknél üres. A törzsszám azonosítja a dolgozót. A nevek kitaláltak.
+**Adatfájl:** [`staff.csv`](data/staff.csv) (UTF-8, fejléccel, `,` elválasztóval). Oszlopok: `Torzsszam`, `Beosztas` (`alkalmazott`, `értékesítő`, `műszakvezető` vagy `gyakornok`), `Nev`, `Belepes_ev`, `Alapber_Ft`, `Adat`. Az `Adat` értékesítőnél a havi forgalom forintban, műszakvezetőnél a beosztottak száma, a többieknél üres. A törzsszám azonosítja a dolgozót. A nevek kitaláltak.
 
 ```text
 Torzsszam,Beosztas,Nev,Belepes_ev,Alapber_Ft,Adat
@@ -18738,104 +16864,7 @@ Fodor Nóra, értékesítő: alapbér 380 000 Ft + hűségpótlék 30 000 Ft +
 - **Lezárt osztály:** a `sealed class` osztályból nem lehet örökölni.
 - **Két figyelmeztetés, amely hibát jelez:** `CS0114` (lemaradt az `override`) és `CS0659` (az `Equals` mellől hiányzik a `GetHashCode`).
 
-A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
-
-```csharp
-#nullable disable
-List<Account> accounts =
-[
-    new Account("HU-1001", 50_000),
-    new FeeAccount("HU-1002", 50_000),
-    new LockedAccount("HU-1003", 50_000),
-];
-
-Bank bank = new();
-foreach (Account account in accounts)
-{
-    bool success = account.Withdraw(20_000);             // a tényleges típus Withdraw metódusa fut le
-    Console.WriteLine($"{account} | kivét sikerült: {success}");
-    bank.Open(account);
-}
-bool opened = bank.Open(new Account("HU-1002", 0));      // másik objektum, de ugyanaz a számlaszám
-Console.WriteLine($"Ugyanazzal a számmal: {opened} | számlák: {bank.Count} | összesen: {bank.Total:N0} Ft");
-
-class Account
-{
-    public string Number { get; }
-    public int Balance { get; private set; }
-
-    public Account(string number, int balance)
-    {
-        Number = number;
-        Balance = balance;
-    }
-
-    public virtual bool Withdraw(int amount)              // virtual: a leszármazott felülírhatja
-    {
-        bool enough = amount > 0 && amount <= Balance;
-        if (enough)
-        {
-            Balance -= amount;
-        }
-        return enough;
-    }
-
-    public override bool Equals(object obj) => obj is Account other && Number == other.Number;
-
-    public override int GetHashCode() => Number.GetHashCode();     // az Equals párja, mindig együtt
-
-    public override string ToString() => $"{Number}: {Balance,7:N0} Ft";
-}
-
-class FeeAccount : Account                                // díjas számla: minden kivétnek díja van
-{
-    private const int Fee = 500;
-
-    public FeeAccount(string number, int balance) : base(number, balance)
-    {
-    }
-
-    public override bool Withdraw(int amount) => amount > 0 && base.Withdraw(amount + Fee);     // kiegészíti
-
-    public override string ToString() => $"{base.ToString()} (díjas)";
-}
-
-class LockedAccount : Account                             // zárolt számla: nem lehet róla pénzt kivenni
-{
-    public LockedAccount(string number, int balance) : base(number, balance)
-    {
-    }
-
-    public override bool Withdraw(int amount) => false;   // teljesen lecseréli az ősét
-}
-
-class Bank                                                // a banknak VANNAK számlái (tartalmazás)
-{
-    private readonly List<Account> accounts = [];
-
-    public int Count => accounts.Count;
-    public int Total => accounts.Sum(a => a.Balance);
-
-    public bool Open(Account account)
-    {
-        bool isNew = !accounts.Contains(account);         // a Contains az Equals metódust hívja
-        if (isNew)
-        {
-            accounts.Add(account);
-        }
-        return isNew;
-    }
-}
-```
-
-A kimenete:
-
-```text
-HU-1001:  30 000 Ft | kivét sikerült: True
-HU-1002:  29 500 Ft (díjas) | kivét sikerült: True
-HU-1003:  50 000 Ft | kivét sikerült: False
-Ugyanazzal a számmal: False | számlák: 3 | összesen: 109 500 Ft
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch22-summary.cs`](samples/ch22-summary.cs).
 
 ## Mit ír ki?
 
@@ -18991,65 +17020,7 @@ class MiniDrone : Drone                                               // F
 
 ## Kapott program: szállásdíj
 
-A `ch22-room-rates.cs` fájl a jegyzet `given-programs` mappájában van. Egy panzió háromféle szobájának árát számolja ki. Lefordul és lefut, de a fordító figyelmeztetést ad rá, az egyik ár hibás, és az egyik szabály két helyen szerepel benne.
-
-```csharp
-#nullable disable
-const int Nights = 3;
-
-List<Room> rooms =
-[
-    new Room("101", 2),
-    new Suite("201", 2, true),
-    new Suite("202", 4, false),
-    new Dorm("005", 6),
-];
-
-foreach (Room room in rooms)
-{
-    Console.WriteLine($"{room}: {room.Price(Nights),8:N0} Ft");
-}
-Console.WriteLine($"Összesen {Nights} éjszakára: {rooms.Sum(r => r.Price(Nights)):N0} Ft");
-
-class Room
-{
-    public string Number { get; }
-    public int Beds { get; }
-
-    public Room(string number, int beds)
-    {
-        Number = number;
-        Beds = beds;
-    }
-
-    public virtual int NightlyRate() => 9_000 * Beds;
-
-    public int Price(int nights) => nights >= 3 ? NightlyRate() * nights * 9 / 10 : NightlyRate() * nights;
-
-    public override string ToString() => $"{Number}. szoba, {Beds} ágy";
-}
-
-class Suite : Room
-{
-    public bool HasBalcony { get; }
-
-    public Suite(string number, int beds, bool hasBalcony) : base(number, beds)
-    {
-        HasBalcony = hasBalcony;
-    }
-
-    public override int NightlyRate() => 9_000 * Beds + 5_000 + (HasBalcony ? 3_000 : 0);
-}
-
-class Dorm : Room
-{
-    public Dorm(string number, int beds) : base(number, beds)
-    {
-    }
-
-    public int NightlyRate() => 4_000 * Beds;
-}
-```
+A [`ch22-room-rates.cs`](given-programs/ch22-room-rates.cs) fájl a jegyzet `given-programs` mappájában van. Egy panzió háromféle szobájának árát számolja ki. Lefordul és lefut, de a fordító figyelmeztetést ad rá, az egyik ár hibás, és az egyik szabály két helyen szerepel benne.
 
 **Előbb értsd meg:**
 
@@ -19080,7 +17051,7 @@ class Dorm : Room
 1. **Hangszerek hanggal.** A 21. fejezet 1. gyakorló feladatának `Instrument` osztálya kapjon `virtual string Sound()` metódust, amely `"..."` szöveget ad. A húros hangszer válasza `"peng"`, a fúvósé `"tüü"`. Írd ki a lista minden hangszerének nevét és hangját egy ciklussal, elágazás nélkül.
 2. **Előfizetések.** `Subscription` névvel és `virtual int MonthlyFee()` metódussal (3 000 Ft). A `StudentSubscription` díja az ős díjának fele; a `FamilySubscription` díja az ős díja, és a második családtagtól személyenként 1 000 Ft. Mindkettő a `base.MonthlyFee()` hívásra épüljön. Mennyit fizet egy négytagú család?
 3. **Paladin.** Készítsd el a 22.2 feladat második továbbfejlesztési pontját, és rendezz párbajt a paladin és a troll között; a paladin kezd.
-4. **Naplózó számla.** Az összefoglaló programhoz: `LoggedAccount`, az `Account` leszármazottja. Minden kivételi kísérletet feljegyez egy privát listába (összeg, sikerült-e), és a `PrintLog()` metódusa kiírja a naplót. A pénzt továbbra is az ős kezelje.
+4. **Naplózó számla.** Az összefoglaló programhoz ([`ch22-summary.cs`](samples/ch22-summary.cs)): `LoggedAccount`, az `Account` leszármazottja. Minden kivételi kísérletet feljegyez egy privát listába (összeg, sikerült-e), és a `PrintLog()` metódusa kiírja a naplót. A pénzt továbbra is az ős kezelje.
 5. **Pont a síkon.** `Point` osztály `X` és `Y` egész koordinátával. Két pont akkor egyenlő, ha mindkét koordinátájuk egyezik (`Equals`, `GetHashCode`). Hány különböző pont van ebben a listában: (1; 2), (1; 2), (2; 1), (1; 2)? Oldd meg ugyanezt rekorddal is (11.3): melyik rövidebb?
 6. **Majdnem jó `Equals`.** Valaki így írta meg: `public bool Equals(Tool other) => Code == other.Code;`. A `tools.Contains(new Tool("K-1"))` mégis `False`, pedig a listában van `K-1` kódú szerszám. Mi a hiba? Mit mond a fordító, ha a metódus elé odaírod az `override` szót?
 7. **Várólista.** `WaitingList` osztály privát névlistával: a `Join(string name)` a sor végére állít valakit, de ugyanaz a név kétszer nem állhat sorba; a `Next()` a sor elejéről veszi ki a következőt; a `Count` a várakozók száma. Miért nem jó megoldás a `class WaitingList : List<string>`?
@@ -19222,7 +17193,7 @@ Célba ért a 20. körben: Teknős
 
 **Cél:** síkidomok területét és kerületét számolja a program. A 23.1 feladat `Racer` osztályában a `Step` metódus 0-t adott vissza, csak hogy legyen mit felülírni. Egy alakzat területére ilyen kibúvó sincs: „alakzat” önmagában nem létezik, csak kör, téglalap vagy négyzet. Az ősosztály itt csak előírja, mit kell tudnia minden alakzatnak.
 
-**Adatfájl:** `shapes.txt` (UTF-8, fejléc nélkül, szóközzel elválasztva). Soronként az alakzat neve és a méretei: `kör` sugár, `téglalap` két oldal, `négyzet` oldal. A tizedesjel **pont**.
+**Adatfájl:** [`shapes.txt`](data/shapes.txt) (UTF-8, fejléc nélkül, szóközzel elválasztva). Soronként az alakzat neve és a méretei: `kör` sugár, `téglalap` két oldal, `négyzet` oldal. A tizedesjel **pont**.
 
 ```text
 kör 2.5
@@ -19561,7 +17532,7 @@ A fajtától függő részek `switch` kifejezések: ahány ilyen tulajdonság va
 
 **Cél:** záró feladat. Egy állatmenhely kutyákat, macskákat és nyulakat gondoz. A program beolvassa az állatok adatait, kiszámolja a napi tápigényt, és válaszol a gondozók kérdéseire. **Az osztályokat te tervezed meg** a leírás alapján: mi kerül az ősbe, mi a leszármazottakba, mi legyen absztrakt.
 
-**Adatfájl:** `animals.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont). Oszlopok: `Faj` (`kutya`, `macska` vagy `nyúl`), `Nev`, `SzuletesiEv`, `Tomeg_kg`, `Erkezes` (a menhelyre érkezés napja, `éééé-hh-nn` alakban), `Adat`. Az `Adat` kutyánál a mozgásigény (`kicsi`, `közepes` vagy `nagy`), macskánál az, hogy lakásban tartható-e (`igen` vagy `nem`), nyúlnál `-`.
+**Adatfájl:** [`animals.csv`](data/animals.csv) (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont). Oszlopok: `Faj` (`kutya`, `macska` vagy `nyúl`), `Nev`, `SzuletesiEv`, `Tomeg_kg`, `Erkezes` (a menhelyre érkezés napja, `éééé-hh-nn` alakban), `Adat`. Az `Adat` kutyánál a mozgásigény (`kicsi`, `közepes` vagy `nagy`), macskánál az, hogy lakásban tartható-e (`igen` vagy `nem`), nyúlnál `-`.
 
 ```text
 Faj,Nev,SzuletesiEv,Tomeg_kg,Erkezes,Adat
@@ -19667,87 +17638,7 @@ A táp tört szám (`double`); csak a kiírásnál kerekítsd egészre, az `F0` 
 - **Típuskód vagy felülírás:** ha kevés a fajta, és csak adatban térnek el, elég a felsorolás és egy `switch`. Ha a viselkedésük más, több metódusban is, osztályok kellenek.
 - **`protected` konstruktor** az absztrakt ősben; **`DateOnly`** a dátumhoz, `DayNumber` a napok számolásához.
 
-A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
-
-```csharp
-#nullable disable
-List<Message> outbox =
-[
-    new Email("Holnap 8-kor találkozunk a főbejáratnál."),
-    new Sms("Úton vagyok."),
-    new Sms(new string('x', 200)),                       // 200 karakter: két SMS-nyi szöveg
-    new Letter("Tisztelt Címzett! Értesítjük, hogy a rendelése megérkezett."),
-];
-
-foreach (Message message in outbox)
-{
-    Console.WriteLine(message);                          // az ős ToString metódusa, a leszármazott adataival
-}
-Console.WriteLine($"Összesen: {TotalCost(outbox)} Ft");
-
-static int TotalCost(List<Message> messages)             // ős típusú paraméter: bármilyen üzenet jöhet
-{
-    return messages.Sum(m => m.Cost());
-}
-
-abstract class Message                                   // absztrakt: „üzenet” önmagában nincs
-{
-    public string Text { get; }
-
-    protected Message(string text)                       // csak a leszármazottak hívják
-    {
-        Text = text;
-    }
-
-    public abstract string Channel { get; }              // nincs törzse: a leszármazott dolga
-    public abstract int Cost();
-
-    public override string ToString() => $"{Channel,-6} {Text.Length,3} karakter, {Cost(),3} Ft";
-}
-
-class Email : Message
-{
-    public Email(string text) : base(text)
-    {
-    }
-
-    public override string Channel => "e-mail";
-    public override int Cost() => 0;
-}
-
-class Sms : Message
-{
-    private const int PartLength = 160;
-    private const int PartPrice = 25;
-
-    public Sms(string text) : base(text)
-    {
-    }
-
-    public override string Channel => "SMS";
-    public override int Cost() => (Text.Length + PartLength - 1) / PartLength * PartPrice;
-}
-
-class Letter : Message
-{
-    public Letter(string text) : base(text)
-    {
-    }
-
-    public override string Channel => "levél";
-    public override int Cost() => 250;
-}
-```
-
-A kimenete:
-
-```text
-e-mail  40 karakter,   0 Ft
-SMS     12 karakter,  25 Ft
-SMS    200 karakter,  50 Ft
-levél   59 karakter, 250 Ft
-Összesen: 325 Ft
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch23-summary.cs`](samples/ch23-summary.cs).
 
 ## Mit ír ki?
 
@@ -19856,55 +17747,7 @@ class Child : Parent
 
 ## Kapott program: jegypénztár
 
-A `ch23-ticket-office.cs` fájl a jegyzet `given-programs` mappájában van. A program jól működik. A baj akkor kezdődik, amikor új jegyfajta kell: a `Ticket` osztály mindkét metódusában ugyanaz a `switch` áll, és a fajtát egy szöveg jelzi.
-
-```csharp
-#nullable disable
-List<Ticket> tickets =
-[
-    new("felnőtt", 1),
-    new("diák", 1),
-    new("csoportos", 12),
-    new("diák", 2),
-    new("csoportos", 25),
-];
-
-foreach (Ticket ticket in tickets)
-{
-    Console.WriteLine($"{ticket.Description()}: {ticket.Price()} Ft");
-}
-Console.WriteLine($"Összesen: {tickets.Sum(t => t.Price())} Ft, {tickets.Sum(t => t.Count)} fő");
-
-class Ticket
-{
-    private const int FullPrice = 3200;
-
-    public string Kind { get; }
-    public int Count { get; }
-
-    public Ticket(string kind, int count)
-    {
-        Kind = kind;
-        Count = count;
-    }
-
-    public int Price() => Kind switch
-    {
-        "felnőtt" => Count * FullPrice,
-        "diák" => Count * FullPrice / 2,
-        "csoportos" => (Count - Count / 10) * FullPrice * 8 / 10,
-        _ => 0,
-    };
-
-    public string Description() => Kind switch
-    {
-        "felnőtt" => $"{Count} teljes árú jegy",
-        "diák" => $"{Count} diákjegy",
-        "csoportos" => $"csoport, {Count} fő",
-        _ => "ismeretlen jegy",
-    };
-}
-```
+A [`ch23-ticket-office.cs`](given-programs/ch23-ticket-office.cs) fájl a jegyzet `given-programs` mappájában van. A program jól működik. A baj akkor kezdődik, amikor új jegyfajta kell: a `Ticket` osztály mindkét metódusában ugyanaz a `switch` áll, és a fajtát egy szöveg jelzi.
 
 **Előbb értsd meg:**
 
@@ -19936,7 +17779,7 @@ class Ticket
 4. **Sakkbábuk.** Absztrakt `Piece` oszloppal és sorral, `bool CanMove(int column, int row)` metódussal; bástya, futó, király. Üres táblán számolunk. Írd ki egy 8 × 8-as táblán `x` jellel, hová léphet a d4 mezőn álló futó.
 5. **Szövegátalakítók.** Absztrakt `TextFilter`, `string Apply(string text)` metódussal. Leszármazottak: csupa nagybetűre alakító, megfordító, és a szóközöket csillagra cserélő. Egy `List<TextFilter>` elemeit sorban alkalmazd a `jó reggelt` szövegre.
 6. **Számológép műveletei.** Absztrakt `Operation` (`Symbol` és `double Apply(double a, double b)`), négy leszármazottal. A 2. fejezet számológépe most `switch` nélkül: a műveletek listájából a bekért jel alapján keresd ki a megfelelőt (`FirstOrDefault`). Mit kell tenni egy ötödik művelethez?
-7. **Új üzenetfajta.** Az összefoglaló programhoz: `PushMessage`, amely ingyenes, de legfeljebb 100 karakteres (a hosszabb szöveget a konstruktor levágja). Mit kellett a főprogramon és a `TotalCost` metóduson módosítani?
+7. **Új üzenetfajta.** Az összefoglaló programhoz ([`ch23-summary.cs`](samples/ch23-summary.cs)): `PushMessage`, amely ingyenes, de legfeljebb 100 karakteres (a hosszabb szöveget a konstruktor levágja). Mit kellett a főprogramon és a `TotalCost` metóduson módosítani?
 8. **Típuskód vagy osztály?** Döntsd el, és indokold egy mondatban: pólóméretek (S, M, L, XL); a rendelés állapota (11.4); fizetési módok, ahol a kártyának díja van, az utánvétnek felára, az átutalás ingyenes; a sakk bábui; a hét napjai.
 9. **Visszafelé.** Keress egy korábbi programodat, amelyben egy szöveg vagy szám dönti el egy `switch` ágaiban, mi történjen. Megérné osztályokra bontani? Írd le két mondatban, miért igen, vagy miért nem.
 10. **Keresd meg!** A 9. fejezetben a fájlokat `StreamReader` olvasta. Keresd meg a Microsoft Learn oldalán az ősét, a [`TextReader`](https://learn.microsoft.com/dotnet/api/system.io.textreader) osztályt: mi áll a deklarációjában a `class` szó előtt? Mit jelent ez? Mely metódusait ismered a `StreamReader` használatából?
@@ -20359,7 +18202,7 @@ A győztes: Anna
 
 **Cél:** záró feladat. Egy webáruház kosarában termékek, e-könyvek és szolgáltatások vannak. A program összesíti a kosarat, kiszámolja a csomag tömegét, és a 24.2 feladat szállítási módjai közül kiválasztja a legolcsóbbat. **Az osztályokat te tervezed meg** a leírás alapján: mi kerül az ősbe, mi lesz interfész, ki mit vállal.
 
-**Adatfájl:** `cart.csv` (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont). Oszlopok: `Tipus` (`termék`, `e-könyv` vagy `szolgáltatás`), `Nev`, `Egysegar` (Ft), `Darab`, `Adat`. Az `Adat` terméknél egy darab tömege kilogrammban, e-könyvnél a fájl mérete megabájtban, szolgáltatásnál `-`.
+**Adatfájl:** [`cart.csv`](data/cart.csv) (UTF-8, fejléccel, `,` elválasztóval, a tizedesjel pont). Oszlopok: `Tipus` (`termék`, `e-könyv` vagy `szolgáltatás`), `Nev`, `Egysegar` (Ft), `Darab`, `Adat`. Az `Adat` terméknél egy darab tömege kilogrammban, e-könyvnél a fájl mérete megabájtban, szolgáltatásnál `-`.
 
 ```text
 Tipus,Nev,Egysegar,Darab,Adat
@@ -20454,91 +18297,7 @@ szolgáltatás,díszcsomagolás,590,1,-
 - **Cserélhető rész:** az osztály interfész típusú mezőt tart, a megvalósítást a konstruktorban kapja. Így a rész kicserélhető, és a működés ismert adatokkal ellenőrizhető.
 - **Beépített szerződések:** `IEnumerable<T>` (`foreach`, LINQ), `IComparable<T>` (rendezés), `IDisposable` (`using`).
 
-A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban):
-
-```csharp
-#nullable disable
-List<Media> shelf = [new Film("A nagy út", 112), new Podcast("Kódbeszéd", 45, 38), new Film("Rövid nyár", 87)];
-shelf.Sort();                                            // a Media.CompareTo szerint: hossz
-foreach (Media media in shelf)
-{
-    Console.WriteLine(media);
-}
-
-List<IDownloadable> downloads = shelf.OfType<IDownloadable>().ToList();
-downloads.Add(new Game("Toronyépítő", 950));             // nem műsor, mégis letölthető
-Console.WriteLine($"Letölthető: {downloads.Count} db, összesen {TotalSize(downloads)} MB");
-Console.WriteLine($"A leghosszabb műsor: {shelf.Max().Title}");
-
-static int TotalSize(List<IDownloadable> items)          // interfész típusú paraméter
-{
-    return items.Sum(i => i.SizeMb);
-}
-
-interface IDownloadable                                  // szerződés: mit tud, aki megvalósítja
-{
-    int SizeMb { get; }
-}
-
-abstract class Media : IComparable<Media>                // az ős vállalja a rendezhetőséget
-{
-    public string Title { get; }
-    public int Minutes { get; }
-
-    protected Media(string title, int minutes)
-    {
-        Title = title;
-        Minutes = minutes;
-    }
-
-    public abstract string Kind { get; }
-    public int CompareTo(Media other) => Minutes.CompareTo(other.Minutes);
-    public override string ToString() => $"{Kind,-8} {Title,-12} {Minutes,3} perc";
-}
-
-class Film : Media
-{
-    public Film(string title, int minutes) : base(title, minutes)
-    {
-    }
-
-    public override string Kind => "film";
-}
-
-class Podcast : Media, IDownloadable                     // egy ős, mellette interfész
-{
-    public int SizeMb { get; }
-
-    public Podcast(string title, int minutes, int sizeMb) : base(title, minutes)
-    {
-        SizeMb = sizeMb;
-    }
-
-    public override string Kind => "podcast";
-}
-
-class Game : IDownloadable                               // ős nélkül is megvalósítható
-{
-    public string Title { get; }
-    public int SizeMb { get; }
-
-    public Game(string title, int sizeMb)
-    {
-        Title = title;
-        SizeMb = sizeMb;
-    }
-}
-```
-
-A kimenete:
-
-```text
-podcast  Kódbeszéd     45 perc
-film     Rövid nyár    87 perc
-film     A nagy út    112 perc
-Letölthető: 2 db, összesen 988 MB
-A leghosszabb műsor: A nagy út
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch24-summary.cs`](samples/ch24-summary.cs).
 
 ## Mit ír ki?
 
@@ -20635,66 +18394,7 @@ class Clock : IGreeter                                   // G
 
 ## Kapott program: okosotthon
 
-A `ch24-smart-home.cs` fájl a jegyzet `given-programs` mappájában van. A program egy lakás lámpáit és fűtőtesteit kezeli, és jól működik. A két osztályt két ember írta, ezért ugyanazt másképp nevezik, a főprogramban pedig minden kétszer szerepel.
-
-```csharp
-#nullable disable
-List<Lamp> lamps = [new("nappali", 9), new("konyha", 12), new("előszoba", 6)];
-List<Heater> heaters = [new("fürdő", 1200), new("háló", 800)];
-lamps[1].SwitchOff();
-
-foreach (Lamp lamp in lamps.Where(l => l.IsOn))
-{
-    Console.WriteLine($"{lamp.Room} lámpa: {lamp.Watts} W");
-}
-foreach (Heater heater in heaters.Where(h => h.Active))
-{
-    Console.WriteLine($"{heater.Place} fűtés: {heater.Power} W");
-}
-int total = lamps.Where(l => l.IsOn).Sum(l => l.Watts) + heaters.Where(h => h.Active).Sum(h => h.Power);
-Console.WriteLine($"Pillanatnyi fogyasztás: {total} W");
-
-foreach (Lamp lamp in lamps)                             // éjszakai mód: minden kikapcsol
-{
-    lamp.SwitchOff();
-}
-foreach (Heater heater in heaters)
-{
-    heater.Stop();
-}
-int stillOn = lamps.Count(l => l.IsOn) + heaters.Count(h => h.Active);
-Console.WriteLine($"Éjszakai mód: {stillOn} eszköz maradt bekapcsolva.");
-
-class Lamp
-{
-    public string Room { get; }
-    public int Watts { get; }
-    public bool IsOn { get; private set; } = true;
-
-    public Lamp(string room, int watts)
-    {
-        Room = room;
-        Watts = watts;
-    }
-
-    public void SwitchOff() => IsOn = false;
-}
-
-class Heater
-{
-    public string Place { get; }
-    public int Power { get; }
-    public bool Active { get; private set; } = true;
-
-    public Heater(string place, int power)
-    {
-        Place = place;
-        Power = power;
-    }
-
-    public void Stop() => Active = false;
-}
-```
+A [`ch24-smart-home.cs`](given-programs/ch24-smart-home.cs) fájl a jegyzet `given-programs` mappájában van. A program egy lakás lámpáit és fűtőtesteit kezeli, és jól működik. A két osztályt két ember írta, ezért ugyanazt másképp nevezik, a főprogramban pedig minden kétszer szerepel.
 
 **Előbb értsd meg:**
 
@@ -20722,7 +18422,7 @@ class Heater
 
 1. **Értesítések.** `INotifier` interfész egy `Send(string message)` metódussal; három megvalósítás: az egyik a konzolra ír, a másik fájlba (9.6), a harmadik csak megszámolja és megjegyzi az üzeneteket. Mire jó a harmadik, ha egy programot ellenőrizni akarsz?
 2. **Kedvezmények.** `IDiscount` interfész `int Apply(int price)` metódussal: százalékos, fix összegű (az ár nem mehet 0 alá), és „nincs kedvezmény”. A főprogram írja ki, melyik adja a legkisebb árat egy adott termékre.
-3. **Rendezhető túrák.** A `hikes.txt` (a 9. fejezet kapott programjának fájlja) túrái legyenek rendezhetők a `Sort()` metódussal: táv szerint csökkenően, azonos távnál dátum szerint.
+3. **Rendezhető túrák.** A [`hikes.txt`](data/hikes.txt) (a 9. fejezet kapott programjának fájlja) túrái legyenek rendezhetők a `Sort()` metódussal: táv szerint csökkenően, azonos távnál dátum szerint.
 4. **Állatmenhely, rendezve.** A 23.5 feladat állatai legyenek rendezhetők a napi táp szerint; a szerződést az `Animal` ős vállalja. Rendezés után az első `Pamacs`, az utolsó `Vakarcs`.
 5. **Jegypénztár, rendezve.** A 23. fejezet átírt kapott programjának jegyei legyenek ár szerint rendezhetők, azonos árnál a kevesebb fő kerüljön előre. Rendezés után az első `1 diákjegy`, az utolsó `csoport, 25 fő`.
 6. **Csak olvasható lista.** A 19.2 feladat rádióműsora a számok listájáról másolatot adott ki. Add ki helyette `IReadOnlyList<T>` típusú tulajdonságként magát a listát. (Ez egy beépített interfész, a `List<T>` is megvalósítja: a lista olvasó műveletei vannak benne, a módosítók nincsenek.) Mi fordul le rajta kívülről (`Count`, indexelés, `foreach`, `Add`)? Mi szól a másolat mellett?
@@ -20762,7 +18462,7 @@ Honnan tudod, hogy a kódod **nem** hibás? Úgy, hogy olyan darabokra bontod, a
 
 **Cél:** egy lemezgyűjtemény adatai két fájlban vannak, két különböző alakban. A program mindkettőt ugyanabba a listába olvassa be. Közben kiderül, miért jó, ha az `Album` osztály **nem** tudja, hogyan néz ki a fájl.
 
-**Adatfájlok** (UTF-8): az `albums.csv` fejléces, pontosvesszős; az `albums-old.txt` régi, kézzel írt lista, és az egyik sora hibás.
+**Adatfájlok** (UTF-8): az [`albums.csv`](data/albums.csv) fejléces, pontosvesszős; az [`albums-old.txt`](data/albums-old.txt) régi, kézzel írt lista, és az egyik sora hibás.
 
 ```text
 Cim;Eloado;Ev;Perc
@@ -21128,7 +18828,7 @@ sajt          3 490 Ft   33 155 Ft   82 887 Ft  165 775 Ft
 
 **Cél:** záró feladat. Egy vetélkedő minden kérdésére egy egész szám a válasz. A kérdések egy fájlban vannak, témakörrel és pontszámmal. A program jellemzi a kérdéssort, feltesz egy véletlen kérdést a kért témakörből, és összeállít egy tízkérdéses feladatlapot. A megoldás három projektből áll: a program, a közös osztálykönyvtár és a tesztek.
 
-**Adatfájl:** `quiz-questions.txt` (UTF-8, fejléc nélkül). Egy kérdés **két sor**: az első a kérdés szövege, a második a helyes válasz, a pontszám (1–3) és a témakör, szóközzel elválasztva.
+**Adatfájl:** [`quiz-questions.txt`](data/quiz-questions.txt) (UTF-8, fejléc nélkül). Egy kérdés **két sor**: az első a kérdés szövege, a második a helyes válasz, a pontszám (1–3) és a témakör, szóközzel elválasztva.
 
 ```text
 Melyik évben volt a mohácsi csata?
@@ -21234,66 +18934,7 @@ A feladatsorra összesen 18 pont adható.
 - **Névtér:** a könyvtárban `namespace Shop.Core;`, ahol használod, ott `using Shop.Core;`.
 - **Láthatóság a projektek között:** a `public` mindenhonnan elérhető, az `internal` (osztálynál az alapértelmezés) csak a saját projektjéből.
 
-A fejezet mintái egy programban (a rövidség kedvéért itt egy fájlban; tesztkeretrendszer helyett egy saját `Check` metódus hasonlítja össze az elvárt és a tényleges értéket):
-
-```csharp
-#nullable disable
-Order order = OrderParser.FromLine("Kék Bolygó;3;2500");            // a sor alakját csak az értelmező ismeri
-Console.WriteLine($"{order.Show}: {Pricing.Total(order):N0} Ft");   // a számolás nem ír ki: a főprogram ír
-
-Check("3 jegy", 7_500, Pricing.Total(order));                       // kézi teszt: elvárt és tényleges érték
-Check("4 jegy: még nincs kedvezmény", 10_000, Pricing.Total(new Order("x", 4, 2_500)));
-Check("5 jegy: 10% kedvezmény", 11_250, Pricing.Total(new Order("x", 5, 2_500)));
-
-static void Check(string name, int expected, int actual)
-{
-    string result = expected == actual ? "rendben" : $"HIBA: elvárt {expected}, tényleges {actual}";
-    Console.WriteLine($"{name,-30}{result}");
-}
-
-class Order                                         // csak azt tudja, mi egy rendelés
-{
-    public string Show { get; }
-    public int Tickets { get; }
-    public int UnitPrice { get; }
-
-    public Order(string show, int tickets, int unitPrice)
-    {
-        Show = show;
-        Tickets = tickets;
-        UnitPrice = unitPrice;
-    }
-}
-
-static class OrderParser                            // a fájl formája külön osztályban
-{
-    public static Order FromLine(string line)
-    {
-        string[] parts = line.Split(';');
-        return new Order(parts[0], int.Parse(parts[1]), int.Parse(parts[2]));
-    }
-}
-
-static class Pricing                                // tesztelhető: paramétert kap, eredményt ad vissza
-{
-    public const int GroupSize = 5;
-
-    public static int Total(Order order)
-    {
-        int full = order.Tickets * order.UnitPrice;
-        return order.Tickets >= GroupSize ? full * 90 / 100 : full;
-    }
-}
-```
-
-A kimenete:
-
-```text
-Kék Bolygó: 7 500 Ft
-3 jegy                        rendben
-4 jegy: még nincs kedvezmény  rendben
-5 jegy: 10% kedvezmény        rendben
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch25-summary.cs`](samples/ch25-summary.cs). Tesztkeretrendszer helyett egy saját `Check` metódus hasonlítja össze az elvárt és a tényleges értéket.
 
 ## Mit ír ki?
 
@@ -21503,37 +19144,7 @@ static class ShowParser
 
 ## Kapott program: taxióra
 
-A `ch25-taxi-meter.cs` fájl a jegyzet `given-programs` mappájában van. A program egy taxi viteldíját számolja ki, és jól működik. Kipróbálni viszont nehéz: az eredménye attól is függ, hány óra van éppen.
-
-```csharp
-#nullable disable
-const int BaseFare = 1_100;
-const int PerKm = 440;
-
-Console.Write("Megtett út (km): ");
-int km = int.Parse(Console.ReadLine());
-PrintFare(km);
-
-Console.Write("Még egy út (km): ");
-km = int.Parse(Console.ReadLine());
-PrintFare(km);
-
-static void PrintFare(int km)
-{
-    int fare = BaseFare + km * PerKm;
-    int hour = DateTime.Now.Hour;
-    if (hour >= 22 || hour < 6)
-    {
-        fare = fare * 120 / 100;                    // éjszakai pótdíj: 20%
-        Console.WriteLine("Éjszakai díjszabás.");
-    }
-    if (km > 30)
-    {
-        fare = fare * 90 / 100;                     // hosszú út: 10% kedvezmény
-    }
-    Console.WriteLine($"Fizetendő: {fare:N0} Ft");
-}
-```
+A [`ch25-taxi-meter.cs`](given-programs/ch25-taxi-meter.cs) fájl a jegyzet `given-programs` mappájában van. A program egy taxi viteldíját számolja ki, és jól működik. Kipróbálni viszont nehéz: az eredménye attól is függ, hány óra van éppen.
 
 **Előbb értsd meg:**
 
@@ -21602,7 +19213,7 @@ A fejezet az SQLite adatbázis-kezelőt használja: nem kell hozzá külön kisz
 
 ## 26.1 Az első adatbázis
 
-**Cél:** a pizzéria étlapja a `pizza-menu.csv` fájlban van. A betöltő program adatbázist készít belőle: létrehozza a `pizzeria.db` fájlt, benne a `pizzas` táblát, és beszúrja a tizenkét pizzát. A következő feladatok programjai már ebből az adatbázisból dolgoznak.
+**Cél:** a pizzéria étlapja a [`pizza-menu.csv`](data/pizza-menu.csv) fájlban van. A betöltő program adatbázist készít belőle: létrehozza a `pizzeria.db` fájlt, benne a `pizzas` táblát, és beszúrja a tizenkét pizzát. A következő feladatok programjai már ebből az adatbázisból dolgoznak.
 
 **Adatfájl:** `pizza-menu.csv` (UTF-8, fejléccel, az elválasztó vessző): név, ár, vegetáriánus-e (`igen` vagy `nem`).
 
@@ -22002,7 +19613,7 @@ Keresett név vagy névrészlet: «dell'»
 
 **Cél:** a rendelések is adatbázisba kerülnek. A pultos program (`Pizzeria.Counter`) a 11.4 feladat programjának utóda: a rendelést a következő állapotba lépteti, de a változás most megmarad, a következő indításkor is látszik. A nap végén a törölt rendelések kikerülnek az adatbázisból.
 
-**Adatfájl:** `pizza-order-log.csv` (UTF-8, fejléccel, az elválasztó vessző): azonosító, a pizza neve, darabszám, állapot. Az állapot a 11.4 feladat `OrderStatus` felsorolásának egyik neve.
+**Adatfájl:** [`pizza-order-log.csv`](data/pizza-order-log.csv) (UTF-8, fejléccel, az elválasztó vessző): azonosító, a pizza neve, darabszám, állapot. Az állapot a 11.4 feladat `OrderStatus` felsorolásának egyik neve.
 
 ```text
 Azonosito,Pizza,Darab,Allapot
@@ -22254,7 +19865,7 @@ SQL: az adatbázis számol
 
 **Cél:** záró feladat. Egy tóparti kölcsönző kajakokat, SUP-deszkákat, vízibicikliket és egy elektromos csónakot ad ki. A díj megkezdett fél óránként az óradíj fele. A program adatbázisban tartja nyilván, melyik eszköz van kint, rögzíti a kiadást és a visszavételt, kiszámolja a díjat, és napi összesítőt készít.
 
-**Adatfájlok** (UTF-8, fejléccel, az elválasztó vessző): a `rental-items.csv` az eszközöket tartalmazza (kód, típus, óradíj), a `rental-log.csv` a nap eddigi kölcsönzéseit (eszköz, kezdés, vég). Ahol a vég üres, az eszköz még kint van.
+**Adatfájlok** (UTF-8, fejléccel, az elválasztó vessző): a [`rental-items.csv`](data/rental-items.csv) az eszközöket tartalmazza (kód, típus, óradíj), a [`rental-log.csv`](data/rental-log.csv) a nap eddigi kölcsönzéseit (eszköz, kezdés, vég). Ahol a vég üres, az eszköz még kint van.
 
 ```text
 Kod,Tipus,Oradij
@@ -22421,61 +20032,7 @@ Választás: «0»
 - **`NULL`:** hiányzó érték. Keresni `IS NULL` feltétellel, olvasás előtt megkérdezni `IsDBNull` hívással kell.
 - **LINQ vagy SQL:** amit a tábla összes sorából kell kiszámolni, azt az adatbázis végezze.
 
-A fejezet mintái egy programban. Az adatbázis itt a memóriában él (`Data Source=:memory:`), így a program nem hagy fájlt maga után:
-
-```csharp
-#nullable disable
-using Microsoft.Data.Sqlite;
-
-using SqliteConnection connection = new("Data Source=:memory:");   // a memóriában: a program végén eltűnik
-connection.Open();
-
-using SqliteCommand create = connection.CreateCommand();
-create.CommandText = "CREATE TABLE drinks (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL)";
-create.ExecuteNonQuery();
-
-string[] names = ["limonádé", "kakaó", "tea", "forró csoki"];
-int[] prices = [890, 750, 590, 990];
-using SqliteTransaction transaction = connection.BeginTransaction();    // a négy beszúrás: mind vagy egyik sem
-for (int i = 0; i < names.Length; i++)
-{
-    using SqliteCommand insert = connection.CreateCommand();
-    insert.CommandText = "INSERT INTO drinks (name, price) VALUES ($name, $price)";
-    insert.Parameters.AddWithValue("$name", names[i]);                  // az érték paraméter, nem a szöveg része
-    insert.Parameters.AddWithValue("$price", prices[i]);
-    insert.ExecuteNonQuery();
-}
-transaction.Commit();
-
-using SqliteCommand update = connection.CreateCommand();
-update.CommandText = "UPDATE drinks SET price = price + 100 WHERE price < $limit";
-update.Parameters.AddWithValue("$limit", 800);
-Console.WriteLine($"Drágult: {update.ExecuteNonQuery()} ital");             // az érintett sorok száma
-
-using SqliteCommand count = connection.CreateCommand();
-count.CommandText = "SELECT COUNT(*) FROM drinks WHERE price >= $limit";
-count.Parameters.AddWithValue("$limit", 800);
-Console.WriteLine($"Legalább 800 Ft: {Convert.ToInt32(count.ExecuteScalar())} ital");    // egyetlen érték
-
-using SqliteCommand select = connection.CreateCommand();
-select.CommandText = "SELECT id, name, price FROM drinks ORDER BY price DESC, id";
-using SqliteDataReader reader = select.ExecuteReader();
-while (reader.Read())                                                       // soronként halad
-{
-    Console.WriteLine($"{reader.GetInt32(0)}. {reader.GetString(1),-12}{reader.GetInt32(2),5:N0} Ft");
-}
-```
-
-A kimenete:
-
-```text
-Drágult: 2 ital
-Legalább 800 Ft: 3 ital
-4. forró csoki   990 Ft
-1. limonádé      890 Ft
-2. kakaó         850 Ft
-3. tea           690 Ft
-```
+A fejezet mintái egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch26-summary.cs`](samples/ch26-summary.cs). Az adatbázis itt a memóriában él (`Data Source=:memory:`), így a program nem hagy fájlt maga után.
 
 ## Mit ír ki?
 
@@ -22587,50 +20144,7 @@ static int Count(SqliteConnection db)
 
 ## Kapott program: pontszámtábla
 
-A `ch26-high-scores.cs` fájl a jegyzet `given-programs` mappájában van. A program egy játék pontszámait gyűjti adatbázisba, és kiírja a ranglistát. Működik, de két szokása veszélyes.
-
-```csharp
-#nullable disable
-// Kapott program a 26. fejezethez: pontszámtábla. A projekthez a Microsoft.Data.Sqlite NuGet-csomag kell (26.1).
-using Microsoft.Data.Sqlite;
-
-using SqliteConnection connection = new("Data Source=scores.db");
-connection.Open();
-
-using SqliteCommand create = connection.CreateCommand();
-create.CommandText = @"
-    CREATE TABLE IF NOT EXISTS scores (
-        id INTEGER PRIMARY KEY,
-        player TEXT NOT NULL,
-        points INTEGER NOT NULL
-    );";
-create.ExecuteNonQuery();
-
-Console.Write("Játékos neve (üres: vége): ");
-string player = Console.ReadLine();
-while (player != "")
-{
-    Console.Write("Pontszám: ");
-    int points = int.Parse(Console.ReadLine());
-
-    using SqliteCommand insert = connection.CreateCommand();
-    insert.CommandText = "INSERT INTO scores (player, points) VALUES ('" + player + "', " + points + ")";
-    insert.ExecuteNonQuery();
-
-    Console.Write("Játékos neve (üres: vége): ");
-    player = Console.ReadLine();
-}
-
-using SqliteCommand select = connection.CreateCommand();
-select.CommandText = "SELECT * FROM scores ORDER BY points DESC";
-using SqliteDataReader reader = select.ExecuteReader();
-int place = 1;
-while (reader.Read())
-{
-    Console.WriteLine($"{place,2}. {reader.GetString(1),-12}{reader.GetInt32(2),5}");
-    place++;
-}
-```
+A [`ch26-high-scores.cs`](given-programs/ch26-high-scores.cs) fájl a jegyzet `given-programs` mappájában van. A program egy játék pontszámait gyűjti adatbázisba, és kiírja a ranglistát. Működik, de két szokása veszélyes.
 
 **Előbb értsd meg:**
 
@@ -22702,7 +20216,7 @@ while (reader.Read())
    ```
 
 8. **SQL-konzol.** A program bekér egy `SELECT` utasítást, lefuttatja a pizzéria adatbázisán, és kiírja az eredményt fejléccel, bármilyen oszlopokból áll is. Ehhez az olvasó három tagja kell: `reader.FieldCount` (az oszlopok száma), `reader.GetName(i)` (az oszlop neve) és `reader.GetValue(i)` (az érték `object` típusként). A hibás utasítás ne állítsa le a programot. Itt a felhasználó szándékosan ír SQL-t: miért nem szabad ilyen programot bárki kezébe adni?
-9. **Koncertek adatbázisban.** Töltsd be a 14. fejezet `concerts.csv` fájlját egy `concerts` táblába; az oszlopok neve: `day`, `start`, `stage`, `performer`, `genre`, `country`, `minutes`, `audience`. A napot és a kezdést szövegként tárold, ahogy a fájlban áll. Ezután az előző feladat konzoljával próbáld ki a 14–16. fejezet végén álló „Tétel, LINQ, SQL” táblázatok lekérdezéseit. Egyezik az eredmény azzal, amit a LINQ adott? A 12–13. fejezet táblázataihoz a `trains.csv` fájlt töltsd be ugyanígy.
+9. **Koncertek adatbázisban.** Töltsd be a 14. fejezet [`concerts.csv`](data/concerts.csv) fájlját egy `concerts` táblába; az oszlopok neve: `day`, `start`, `stage`, `performer`, `genre`, `country`, `minutes`, `audience`. A napot és a kezdést szövegként tárold, ahogy a fájlban áll. Ezután az előző feladat konzoljával próbáld ki a 14–16. fejezet végén álló „Tétel, LINQ, SQL” táblázatok lekérdezéseit. Egyezik az eredmény azzal, amit a LINQ adott? A 12–13. fejezet táblázataihoz a [`trains.csv`](data/trains.csv) fájlt töltsd be ugyanígy.
 10. **Keresd meg!** A Microsoft Learn [Data types](https://learn.microsoft.com/dotnet/standard/data/sqlite/types) oldala szerint hány alaptípusa van az SQLite-nak, és melyek ezek? Milyen alakú szövegként tárolja a `Microsoft.Data.Sqlite` a `DateTime` és a `TimeOnly` értéket? Miért szövegként tárolja a `decimal` értéket, és nem `REAL` típusként?
 
 > **Vizsgaszemmel.** A képzési és kimeneti követelmények szerint a szoftverfejlesztő „adatbázis kezelést is végző konzolos vagy grafikus felületű asztali alkalmazást készít”, a projektfeladat webes részében pedig a kiszolgáló „adatbázis lekérdezést is végző” program. A konzolos vizsgafeladat adata jellemzően fájlból érkezik; amit itt megtanultál, annak a grafikus felületű és a webes feladatokban veszed hasznát.
@@ -23017,7 +20531,7 @@ A rendezetlen tömb rendezése (Array.Sort): 165,1 ms
 
 ## 27.4 A következő vonat
 
-**Cél:** a 12. fejezet pályaudvarán állsz. A program megkérdezi, mikor érsz ki, megmondja, melyik vonat indul leghamarabb, és hány indul még utána. A `trains.csv` időrendben tartalmazza a vonatokat, ezért binárisan lehet benne keresni. Most nem pontos egyezést keresünk, hanem **az első olyan elemet, amely legalább akkora**, mint a megadott érték.
+**Cél:** a 12. fejezet pályaudvarán állsz. A program megkérdezi, mikor érsz ki, megmondja, melyik vonat indul leghamarabb, és hány indul még utána. A [`trains.csv`](data/trains.csv) időrendben tartalmazza a vonatokat, ezért binárisan lehet benne keresni. Most nem pontos egyezést keresünk, hanem **az első olyan elemet, amely legalább akkora**, mint a megadott érték.
 
 **Adatfájl:** `trains.csv` (12.1): egy pályaudvar 51 induló vonata, az indulás ideje szerint növekvő sorrendben.
 
@@ -23651,76 +21165,7 @@ Fordított sorrend (10 000 szám)
 | beszúrásos rendezés | O(n) | O(n²) | O(n²) | igen |
 | gyorsrendezés | O(n log n) | O(n log n) | O(n²) | nem |
 
-A fejezet három algoritmusa egy programban:
-
-```csharp
-#nullable disable
-int[] numbers = [42, 7, 19, 73, 5, 28, 61, 34];
-
-InsertionSort(numbers);
-Console.WriteLine($"Rendezve: {string.Join(" ", numbers)}");
-Console.WriteLine($"A 28 indexe: {BinarySearch(numbers, 28)}");
-Console.WriteLine($"A 30 indexe: {BinarySearch(numbers, 30)}");
-Console.WriteLine($"Az elemek összege rekurzívan: {Sum(numbers, numbers.Length)}");
-
-static void InsertionSort(int[] numbers)
-{
-    for (int i = 1; i < numbers.Length; i++)
-    {
-        int current = numbers[i];
-        int j = i - 1;
-        while (j >= 0 && numbers[j] > current)
-        {
-            numbers[j + 1] = numbers[j];
-            j--;
-        }
-        numbers[j + 1] = current;
-    }
-}
-
-static int BinarySearch(int[] numbers, int target)
-{
-    int low = 0;
-    int high = numbers.Length - 1;
-    int position = -1;
-    while (low <= high && position == -1)
-    {
-        int middle = low + (high - low) / 2;
-        if (numbers[middle] == target)
-        {
-            position = middle;
-        }
-        else if (numbers[middle] < target)
-        {
-            low = middle + 1;
-        }
-        else
-        {
-            high = middle - 1;
-        }
-    }
-    return position;
-}
-
-static int Sum(int[] numbers, int count)        // az első count darab elem összege
-{
-    int result = 0;                             // megállási feltétel: nulla darab elem összege 0
-    if (count > 0)
-    {
-        result = Sum(numbers, count - 1) + numbers[count - 1];
-    }
-    return result;
-}
-```
-
-A kimenete:
-
-```text
-Rendezve: 5 7 19 28 34 42 61 73
-A 28 indexe: 3
-A 30 indexe: -1
-Az elemek összege rekurzívan: 269
-```
+A fejezet három algoritmusa egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch27-summary.cs`](samples/ch27-summary.cs).
 
 ## Mit ír ki?
 
@@ -23913,43 +21358,7 @@ Console.WriteLine($"E: {both}");
 
 ## Kapott program: közös törzsvásárlók
 
-A `ch27-common-customers.cs` fájl a jegyzet `given-programs` mappájában van. Egy üzletlánc két boltjában húszezer-húszezer törzsvásárlói kártyát használtak; a program megszámolja, hány kártya fordult meg mindkét boltban. Jól működik, csak lassú.
-
-```csharp
-#nullable disable
-const int Count = 20_000;
-
-Random random = new(27);
-int[] northCards = MakeCards(random, Count);    // az északi bolt törzsvásárlói kártyái
-int[] southCards = MakeCards(random, Count);    // a déli bolt kártyái
-
-int common = 0;
-foreach (int card in northCards)
-{
-    int index = 0;
-    while (index < southCards.Length && southCards[index] != card)
-    {
-        index++;
-    }
-    if (index < southCards.Length)
-    {
-        common++;
-    }
-}
-Console.WriteLine($"Északi bolt: {northCards.Length:N0} kártya, déli bolt: {southCards.Length:N0} kártya.");
-Console.WriteLine($"Mindkét boltban vásárolt: {common:N0} kártya.");
-
-static int[] MakeCards(Random random, int count)
-{
-    int[] pool = new int[3 * count];            // háromszor annyi kártyaszám közül választunk
-    for (int i = 0; i < pool.Length; i++)
-    {
-        pool[i] = 500_000 + i;
-    }
-    random.Shuffle(pool);
-    return pool.Take(count).ToArray();          // az első count darab: nincs köztük két egyforma
-}
-```
+A [`ch27-common-customers.cs`](given-programs/ch27-common-customers.cs) fájl a jegyzet `given-programs` mappájában van. Egy üzletlánc két boltjában húszezer-húszezer törzsvásárlói kártyát használtak; a program megszámolja, hány kártya fordult meg mindkét boltban. Jól működik, csak lassú.
 
 **Előbb értsd meg:**
 
@@ -24919,44 +22328,7 @@ Ellenőrzés: találatok: 198, 198, 198, 198; az összegek egyeznek: True; a leg
 | halmaz, szótár (`HashSet<T>`, `Dictionary<TKey, TValue>`) | nincs | jellemzően O(1) | jellemzően O(1) | nincs |
 | rendezett halmaz (`SortedSet<T>`) | nincs | O(log n) | O(log n) | mindig rendezett |
 
-A fejezet öt beépített gyűjteménye egy programban:
-
-```csharp
-#nullable disable
-int[] numbers = [42, 7, 19, 7, 73, 42, 5];
-
-Stack<int> stack = new();
-Queue<int> queue = new();
-LinkedList<int> linked = new();
-HashSet<int> set = [];
-SortedSet<int> sorted = [];
-foreach (int number in numbers)
-{
-    stack.Push(number);             // a tetejére
-    queue.Enqueue(number);          // a végére
-    linked.AddFirst(number);        // az elejére
-    set.Add(number);                // ha még nincs benne
-    sorted.Add(number);             // ha még nincs benne, a helyére
-}
-
-Console.WriteLine($"Verem (felülről):  {string.Join(" ", stack)}");
-Console.WriteLine($"Sor (elölről):     {string.Join(" ", queue)}");
-Console.WriteLine($"Láncolt lista:     {string.Join(" ", linked)}");
-Console.WriteLine($"Halmaz:            {set.Count} különböző elem; a 19 benne van: {set.Contains(19)}");
-Console.WriteLine($"Rendezett halmaz:  {string.Join(" ", sorted)}");
-Console.WriteLine($"Pop: {stack.Pop()}, Dequeue: {queue.Dequeue()}, Min: {sorted.Min}, Last: {linked.Last.Value}");
-```
-
-A kimenete:
-
-```text
-Verem (felülről):  5 42 73 7 19 7 42
-Sor (elölről):     42 7 19 7 73 42 5
-Láncolt lista:     5 42 73 7 19 7 42
-Halmaz:            5 különböző elem; a 19 benne van: True
-Rendezett halmaz:  5 7 19 42 73
-Pop: 5, Dequeue: 42, Min: 5, Last: 42
-```
+A fejezet öt beépített gyűjteménye egy programban, megjegyzésekkel és a program kimenetével: [`samples/ch28-summary.cs`](samples/ch28-summary.cs).
 
 ## Mit ír ki?
 
@@ -25097,36 +22469,7 @@ Console.WriteLine($"E: {tree.Add(30)} {tree.Add(35)} {tree.Count} {tree.Height()
 
 ## Kapott program: előzmények
 
-A `ch28-screen-history.cs` fájl a jegyzet `given-programs` mappájában van. A program egy alkalmazás képernyői között lépked: a műveletek tömbjében egy név az adott képernyő megnyitását jelenti, a `vissza` a visszalépés gombját. Jól működik, de az előzményeket listában tartja, pedig van erre való gyűjtemény.
-
-```csharp
-#nullable disable
-// egy alkalmazás képernyői: a szöveg egy képernyő megnyitása, a "vissza" a visszalépés gombja
-string[] actions =
-[
-    "Hírek", "Sport", "Tabella", "vissza", "Időjárás", "vissza", "vissza",
-    "Menetrend", "Hírek", "vissza", "vissza", "vissza", "vissza",
-];
-
-List<string> history = [];                  // a korábbi képernyők
-string current = "Kezdőlap";
-Console.WriteLine($"{"Művelet",-10} {"Képernyő",-10} Előzmények");
-foreach (string action in actions)
-{
-    if (action != "vissza")
-    {
-        history.Add(current);               // ahonnan elindulunk, az előzmény lesz
-        current = action;
-    }
-    else if (history.Count > 0)
-    {
-        current = history[history.Count - 1];
-        history.RemoveAt(history.Count - 1);
-    }
-    Console.WriteLine($"{action,-10} {current,-10} {string.Join(" | ", history)}");
-}
-Console.WriteLine($"A végén: {current}, az előzmények száma: {history.Count}.");
-```
+A [`ch28-screen-history.cs`](given-programs/ch28-screen-history.cs) fájl a jegyzet `given-programs` mappájában van. A program egy alkalmazás képernyői között lépked: a műveletek tömbjében egy név az adott képernyő megnyitását jelenti, a `vissza` a visszalépés gombját. Jól működik, de az előzményeket listában tartja, pedig van erre való gyűjtemény.
 
 **Előbb értsd meg:**
 
@@ -25268,11 +22611,11 @@ class Item             // a saját fájljába kerül: Item.cs
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
-| `boardgames.csv` (fejléc, vessző, tizedespont) | 16 elem |
-| `trains.csv` (időpont) | 51 elem |
-| `coding-contest.csv` (pontosvessző) | 39 elem |
-| `parcels.csv` (dátum és időpont, üres mező) | 80 elem |
-| `market-prices.csv` (nincs fejléc, tizedesvessző, szóközök, üres sor) | 11 elem; aki ezt tíz perc alatt megírja, azt a vizsgán nem éri meglepetés |
+| [`boardgames.csv`](data/boardgames.csv) (fejléc, vessző, tizedespont) | 16 elem |
+| [`trains.csv`](data/trains.csv) (időpont) | 51 elem |
+| [`coding-contest.csv`](data/coding-contest.csv) (pontosvessző) | 39 elem |
+| [`parcels.csv`](data/parcels.csv) (dátum és időpont, üres mező) | 80 elem |
+| [`market-prices.csv`](data/market-prices.csv) (nincs fejléc, tizedesvessző, szóközök, üres sor) | 11 elem; aki ezt tíz perc alatt megírja, azt a vizsgán nem éri meglepetés |
 
 ---
 
@@ -25325,7 +22668,7 @@ A kapott program (a fejezet végén) pont erről szól: egy félbemaradt, le nem
 
 *(15 pont, 55 perc)*
 
-Egy család napelemet szereltetett a háza tetejére, és egész nyáron feljegyezték, mennyi áramot termelt a rendszer, és mennyit fogyasztottak. A `solar.csv` fájl (UTF-8 kódolású, az első sora fejléc, az elválasztó vessző, a tizedesjel pont) soronként egy nap adatait tartalmazza, időrendben: a dátumot, a termelést és a fogyasztást kilowattórában (kWh), valamint az időjárást, amely `napos`, `felhős`, `borult` vagy `esős` lehet.
+Egy család napelemet szereltetett a háza tetejére, és egész nyáron feljegyezték, mennyi áramot termelt a rendszer, és mennyit fogyasztottak. A [`solar.csv`](data/solar.csv) fájl (UTF-8 kódolású, az első sora fejléc, az elválasztó vessző, a tizedesjel pont) soronként egy nap adatait tartalmazza, időrendben: a dátumot, a termelést és a fogyasztást kilowattórában (kWh), valamint az időjárást, amely `napos`, `felhős`, `borult` vagy `esős` lehet.
 
 ```text
 Datum,Termeles_kWh,Fogyasztas_kWh,Idojaras
@@ -25398,7 +22741,7 @@ A `monthly-balance.txt` tartalma:
 
 *(15 pont, 55 perc)*
 
-Egy helyi rádió minden lejátszott dalt naplóz. A `playlist.csv` fájl (UTF-8 kódolású, az első sora fejléc, az elválasztó vessző) egy délelőtt adásának dalait tartalmazza időrendben: a kezdés időpontját, az előadó nevét, a dal címét, a hosszát másodpercben, és hogy magyar nyelvű-e (`igen` vagy `nem`).
+Egy helyi rádió minden lejátszott dalt naplóz. A [`playlist.csv`](data/playlist.csv) fájl (UTF-8 kódolású, az első sora fejléc, az elválasztó vessző) egy délelőtt adásának dalait tartalmazza időrendben: a kezdés időpontját, az előadó nevét, a dal címét, a hosszát másodpercben, és hogy magyar nyelvű-e (`igen` vagy `nem`).
 
 ```text
 Kezdet,Eloado,Cim,Masodperc,Magyar
@@ -25477,7 +22820,7 @@ Az `hourly-songs.txt` eleje:
 
 *(15 pont, 55 perc)*
 
-Egy madárgyűrűző táborban a befogott madarakra egyedi számú gyűrű kerül, megmérik őket, és elengedik. Ha egy madarat később újra befognak, a gyűrűjéről felismerik, és ismét megmérik. A `ringing.csv` fájl (UTF-8 kódolású, az első sora fejléc, az elválasztó vessző, a tizedesjel pont) soronként egy **befogás** adatait tartalmazza, rendezetlenül: a gyűrű számát, a madár faját, a befogás napját és helyszínét, a szárny hosszát milliméterben és a madár tömegét grammban.
+Egy madárgyűrűző táborban a befogott madarakra egyedi számú gyűrű kerül, megmérik őket, és elengedik. Ha egy madarat később újra befognak, a gyűrűjéről felismerik, és ismét megmérik. A [`ringing.csv`](data/ringing.csv) fájl (UTF-8 kódolású, az első sora fejléc, az elválasztó vessző, a tizedesjel pont) soronként egy **befogás** adatait tartalmazza, rendezetlenül: a gyűrű számát, a madár faját, a befogás napját és helyszínét, a szárny hosszát milliméterben és a madár tömegét grammban.
 
 ```text
 Gyuruszam,Faj,Datum,Helyszin,Szarny_mm,Tomeg_g
@@ -25557,55 +22900,9 @@ Nádas: csuszka, erdei pinty, kék cinege, széncinege, tengelic, vörösbegy, z
 
 ## Kapott program: félbemaradt megoldás
 
-A `ch29-unfinished.cs` fájl a jegyzet `given-programs` mappájában van, a `used-cars.csv` (14.7 feladat) kell hozzá. Ez egy félbemaradt vizsgamegoldás. **Nem fordul le.** Állíts be tíz percet, és tedd működővé.
+A [`ch29-unfinished.cs`](given-programs/ch29-unfinished.cs) fájl a jegyzet `given-programs` mappájában van, a [`used-cars.csv`](data/used-cars.csv) (14.7 feladat) kell hozzá. Ez egy félbemaradt vizsgamegoldás. **Nem fordul le.** Állíts be tíz percet, és tedd működővé.
 
-```csharp
-#nullable disable
-const string FilePath = "..\\..\\..\\data\\used-cars.csv";
-
-List<UsedCar> cars = [];
-using StreamReader reader = new(FilePath);
-while (!reader.EndOfStream)
-{
-    string[] parts = reader.ReadLine().Split(',');
-    cars.Add(new UsedCar
-    {
-        Brand = parts[0],
-        Model = parts[1],
-        Year = int.Parse(parts[2]),
-        Km = parts[3],
-        Fuel = parts[4],
-        Price = int.Parse(parts[5]),
-    });
-}
-
-Console.WriteLine($"1. feladat: {cars.Count} autó");
-
-UsedCar cheapest = cars.Min(c => c.Price);
-Console.WriteLine($"2. feladat: A legolcsóbb: {cheapest.Brand} {cheapest.Model}, {cheapest.Price:N0} Ft")
-
-Console.WriteLine($"3. feladat: Az átlagár: {car.Average(c => c.Price):N0} Ft");
-
-Console.WriteLine("4. feladat:");
-foreach (var g in cars.GroupBy(c => c.Fuel).OrderByDescending(g => g.Count()))
-{
-    Console.WriteLine($"    {g.Fuel}: {g.Count()} db");
-}
-```
-
-Az osztály a rövidség kedvéért ugyanennek a fájlnak a végén áll:
-
-```csharp
-class UsedCar
-{
-    public string Brand { get; set; }
-    public string Model { get; set; }
-    public int Year { get; set; }
-    public int Km { get; set; }
-    public string Fuel { get; set; }
-    public int Price { get; set; }
-}
-```
+Az osztály a rövidség kedvéért ugyanennek a fájlnak a végén áll.
 
 **Előbb értsd meg:**
 
@@ -25633,16 +22930,16 @@ class UsedCar
 
 | # | Fájl | Kérdés | Válasz |
 |---|---|---|---|
-| 1. | `trains.csv` | Hány nemzetközi vonat indult legalább 10 perc késéssel? | 2 |
+| 1. | [`trains.csv`](data/trains.csv) | Hány nemzetközi vonat indult legalább 10 perc késéssel? | 2 |
 | 2. | `trains.csv` | Melyik vonaton utaztak a legtöbben, és hová ment? | IC815, Debrecen (689 utas) |
-| 3. | `theatre.csv` | Melyik műfaj hozta a legtöbb bevételt, és mennyit? | musical, 10 443 800 Ft |
-| 4. | `used-cars.csv` | Hány 2015 utáni (2016-os vagy újabb) dízel van, és mennyi az átlagáruk? | 5 db, 3 462 000 Ft |
-| 5. | `concerts.csv` | Hány koncert kezdődött 20:00-kor vagy később, és összesen hány nézővel? | 18 koncert, 98 418 néző |
-| 6. | `rentals.csv` | Melyik kölcsönzés hozta a legtöbb bevételt? (Az első és az utolsó nap is számít.) | K111, parkettacsiszoló, 72 000 Ft |
-| 7. | `matches.csv` | Hány mérkőzésen esett legalább négy gól? | 11 |
-| 8. | `election.csv` | Melyik körzetben volt a legszorosabb a verseny az első két jelölt között? | 1. körzet, 17 szavazat |
-| 9. | `boardgames.csv` | Hány játék játszható négy fővel legfeljebb 60 perc alatt? | 9 |
-| 10. | `calls.csv` | Melyik napon telefonáltak összesen a legtöbbet, és mennyit? | 09. 14., 1:00:52 |
+| 3. | [`theatre.csv`](data/theatre.csv) | Melyik műfaj hozta a legtöbb bevételt, és mennyit? | musical, 10 443 800 Ft |
+| 4. | [`used-cars.csv`](data/used-cars.csv) | Hány 2015 utáni (2016-os vagy újabb) dízel van, és mennyi az átlagáruk? | 5 db, 3 462 000 Ft |
+| 5. | [`concerts.csv`](data/concerts.csv) | Hány koncert kezdődött 20:00-kor vagy később, és összesen hány nézővel? | 18 koncert, 98 418 néző |
+| 6. | [`rentals.csv`](data/rentals.csv) | Melyik kölcsönzés hozta a legtöbb bevételt? (Az első és az utolsó nap is számít.) | K111, parkettacsiszoló, 72 000 Ft |
+| 7. | [`matches.csv`](data/matches.csv) | Hány mérkőzésen esett legalább négy gól? | 11 |
+| 8. | [`election.csv`](data/election.csv) | Melyik körzetben volt a legszorosabb a verseny az első két jelölt között? | 1. körzet, 17 szavazat |
+| 9. | [`boardgames.csv`](data/boardgames.csv) | Hány játék játszható négy fővel legfeljebb 60 perc alatt? | 9 |
+| 10. | [`calls.csv`](data/calls.csv) | Melyik napon telefonáltak összesen a legtöbbet, és mennyit? | 09. 14., 1:00:52 |
 
 > **Vizsgaszemmel.** A felkészülés utolsó heteire:
 >

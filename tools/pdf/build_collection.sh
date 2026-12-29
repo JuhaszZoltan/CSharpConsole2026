@@ -1,5 +1,5 @@
 #!/bin/sh
-# használat: build_collection.sh <gyujtemeny.md> "<cím>" "<alcím>" "<lábléc>"
+# használat: build_collection.sh <gyujtemeny.md> "<cím>" "<alcím>" "<lábléc>" "<hivatkozások alapcíme>"
 # Markdown -> HTML (pandoc, a képek beágyazva) -> PDF (Chromium/Playwright, build_pdf.js)
 # Előfeldolgozás: collection_preprocess.py (drótváz → SVG, pdf-only blokkok, címsor elhagyása).
 set -e
@@ -10,5 +10,5 @@ python3 "$DIR/collection_preprocess.py" "$IN" "$SRC"
 pandoc "$SRC" -s --embed-resources --resource-path="$(dirname "$IN")" \
   --css "$DIR/test_sheet.css" --css "$DIR/task_collection.css" --css "$DIR/notes.css" \
   --metadata title="$2" --metadata subtitle="$3" --metadata lang=hu -o "$TMP"
-node "$DIR/build_pdf.js" "$TMP" "$OUT" "$4"
+node "$DIR/build_pdf.js" "$TMP" "$OUT" "$4" "$5"
 rm -f "$SRC" "$TMP"

@@ -14,8 +14,9 @@ figure img { width: auto; max-width: 100%; }  /* az SVG saját mérete: minden �
 figcaption { display: none; }
 table { break-inside: auto; }
 /* fejléc-táblák üres fejlécsorral (pandoc): a fejlécsort elrejtjük */
-thead tr th:empty { display: none; }
-thead:has(th:empty) { display: none; }
+thead:not(:has(th:not(:empty))) { display: none; }
+/* a pipálós lista négyzetei ne lógjanak ki a szedéstükörből */
+ul.task-list { margin-left: 3pt; }
 /* a „UI-vázlat:”, „Vezérlők:” stb. bevezető sor ne maradjon árván az oldal alján */
 p:has(+ figure), p:has(+ table), p:has(+ ol), p:has(+ ul) { break-after: avoid; }
 /* a pandoc kódsor-horgonyai miatti behúzás kikapcsolása */
